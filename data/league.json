@@ -1,5 +1,5 @@
 {
- "updated": 1797435321657,
+ "updated": 1797446115101,
  "week": 8,
  "days": [
   "Mon 12/14",
@@ -45,7 +45,7 @@
     },
     {
      "slot": "Util",
-     "name": "Tre Jones"
+     "name": "Kevin Porter Jr."
     },
     {
      "slot": "BN",
@@ -169,11 +169,15 @@
     },
     {
      "slot": "Util",
-     "name": "Maxime Raynaud"
+     "name": "Klay Thompson"
     },
     {
      "slot": "Util",
-     "name": "Klay Thompson"
+     "name": "Jalen Green"
+    },
+    {
+     "slot": "BN",
+     "name": "Maxime Raynaud"
     },
     {
      "slot": "BN",
@@ -182,10 +186,6 @@
     {
      "slot": "BN",
      "name": "Tyrese Haliburton"
-    },
-    {
-     "slot": "BN",
-     "name": "Jalen Green"
     },
     {
      "slot": "BN",
