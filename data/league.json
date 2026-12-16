@@ -1,5 +1,5 @@
 {
- "updated": 1797446115101,
+ "updated": 1797456728622,
  "week": 8,
  "days": [
   "Mon 12/14",
@@ -105,15 +105,15 @@
     },
     {
      "slot": "Util",
-     "name": "Collin Murray-Boyles"
-    },
-    {
-     "slot": "Util",
      "name": "Jalen Suggs"
     },
     {
-     "slot": "BN",
+     "slot": "Util",
      "name": "Payton Pritchard"
+    },
+    {
+     "slot": "BN",
+     "name": "Collin Murray-Boyles"
     },
     {
      "slot": "BN",
@@ -413,7 +413,7 @@
     },
     {
      "slot": "C",
-     "name": "Victor Wembanyama"
+     "name": "Domantas Sabonis"
     },
     {
      "slot": "Util",
@@ -425,11 +425,11 @@
     },
     {
      "slot": "Util",
-     "name": "Domantas Sabonis"
+     "name": "Anthony Black"
     },
     {
      "slot": "BN",
-     "name": "Anthony Black"
+     "name": "Victor Wembanyama"
     },
     {
      "slot": "BN",
@@ -481,15 +481,19 @@
     },
     {
      "slot": "Util",
-     "name": "Isaiah Joe"
-    },
-    {
-     "slot": "Util",
      "name": "Cam Spencer"
     },
     {
      "slot": "Util",
      "name": "Paul George"
+    },
+    {
+     "slot": "Util",
+     "name": "Jalen Smith"
+    },
+    {
+     "slot": "BN",
+     "name": "Isaiah Joe"
     },
     {
      "slot": "BN",
@@ -502,10 +506,6 @@
     {
      "slot": "BN",
      "name": "Derrick White"
-    },
-    {
-     "slot": "BN",
-     "name": "Jalen Smith"
     },
     {
      "slot": "IL",
@@ -593,7 +593,7 @@
     },
     {
      "slot": "G",
-     "name": "Duncan Robinson"
+     "name": "Immanuel Quickley"
     },
     {
      "slot": "F",
@@ -617,11 +617,11 @@
     },
     {
      "slot": "Util",
-     "name": "Immanuel Quickley"
+     "name": "Jonathan Kuminga"
     },
     {
      "slot": "BN",
-     "name": "Jonathan Kuminga"
+     "name": "Duncan Robinson"
     },
     {
      "slot": "BN",
@@ -819,8 +819,8 @@
    "games": {
     "10": {
      "played": 8,
-     "max": 31,
-     "left": 23
+     "max": 30,
+     "left": 22
     },
     "12": {
      "played": 8,
