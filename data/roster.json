@@ -1,0 +1,76 @@
+{
+ "team": "Marksmen",
+ "asOf": "2026-12-15",
+ "roster": [
+  {
+   "name": "Nickeil Alexander-Walker",
+   "team": "ATL",
+   "slot": "G"
+  },
+  {
+   "name": "Fred VanVleet",
+   "team": "HOU",
+   "slot": "G"
+  },
+  {
+   "name": "Trey Murphy III",
+   "team": "BKN",
+   "slot": "F"
+  },
+  {
+   "name": "Keegan Murray",
+   "team": "SAC",
+   "slot": "F"
+  },
+  {
+   "name": "Collin Murray-Boyles",
+   "team": "TOR",
+   "slot": "C"
+  },
+  {
+   "name": "Khaman Maluach",
+   "team": "PHX",
+   "slot": "Util"
+  },
+  {
+   "name": "Jalen Suggs",
+   "team": "ORL",
+   "slot": "Util"
+  },
+  {
+   "name": "Payton Pritchard",
+   "team": "BOS",
+   "slot": "Util"
+  },
+  {
+   "name": "Mikel Brown Jr.",
+   "team": "BKN",
+   "slot": "BN"
+  },
+  {
+   "name": "Dejounte Murray",
+   "team": "PHX",
+   "slot": "BN"
+  },
+  {
+   "name": "Kel'el Ware",
+   "team": "MIL",
+   "slot": "BN"
+  },
+  {
+   "name": "Kawhi Leonard",
+   "team": "TOR",
+   "slot": "BN"
+  },
+  {
+   "name": "Jalen Johnson",
+   "team": "ATL",
+   "slot": "IL"
+  },
+  {
+   "name": "Anthony Edwards",
+   "team": "MIN",
+   "slot": "IL"
+  }
+ ]
+}

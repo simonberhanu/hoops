@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marksmen DURANT rankings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1d1f22);--ink:light-dark(#111,#f1f1f2);--mute:light-dark(#5d6168,#9a9ea6);--line:light-dark(#d3d5d9,#2c2f33);--acc:#ff4f00;--good:light-dark(#0a7a3d,#4cd38a);--bad:light-dark(#b3261e,#ff7b72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:500;margin:0 0 6px}
+h2{font-size:20px;font-weight:500;margin:0 0 8px}
+p{margin:0 0 10px}
+.sub{color:var(--mute);margin-bottom:20px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;color:var(--ink);font:inherit;font-size:15px;min-height:40px;padding:0 14px;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button,input,textarea,select{font:inherit}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:15px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;font-weight:500;color:var(--mute)}
+th.s{cursor:pointer;user-select:none}
+th.on{color:var(--acc)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.pl{font-weight:500}
+.meta{color:var(--mute);font-size:13px}
+.rk{font-size:18px;font-weight:700}
+.big{display:inline-block;min-width:3ch}
+.slot{display:inline-block;font-size:12px;padding:2px 7px;border-radius:6px;border:1px solid var(--line);color:var(--mute)}
+.slot.il{border-color:var(--bad);color:var(--bad)}
+.up{color:var(--good)}.down{color:var(--bad)}
+.tier{display:block;height:4px;border-radius:2px;background:var(--line);margin-top:4px;width:72px;margin-left:auto}
+.tier i{display:block;height:100%;border-radius:2px;background:var(--acc)}
+details{margin-top:18px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
+.imp{padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:10px}
+textarea{width:100%;min-height:150px;font-size:14px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:ui-monospace,monospace}
+label{display:block;font-weight:500;margin-bottom:4px}
+.note{font-size:14px;color:var(--mute)}
+.status{font-size:14px;margin-top:6px;min-height:1.4em}
+.miss{color:var(--bad)}
+ol{padding-left:20px;margin:0 0 10px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}.rk{font-size:16px}.hide-s{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Marksmen, by DURANT H2H</h1>
+<p class="sub">DURANT H2H per-game ranks.</p>
+
+<div class="bar">
+  <span class="meta">Sort by</span>
+  <div class="seg" role="group" aria-label="Sort by range">
+    <button data-k="season" aria-pressed="true">Season</button>
+    <button data-k="w1" aria-pressed="false">Last week</button>
+    <button data-k="w2" aria-pressed="false">Last 2 weeks</button>
+  </div>
+  <div class="seg" role="group" aria-label="Show">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="active" aria-pressed="false">Skip IL</button>
+  </div>
+</div>
+
+<div class="card scroll">
+<table>
+<thead><tr>
+  <th>Player</th>
+  <th class="hide-s">Slot</th>
+  <th class="n s" data-k="season">Season</th>
+  <th class="n s" data-k="w1">Last wk</th>
+  <th class="n s" data-k="w2">Last 2 wk</th>
+  <th class="n hide-s" title="Last 2 weeks rank compared with season rank">Trend</th>
+</tr></thead>
+<tbody id="rows"><tr><td colspan="6" class="meta">Loading…</td></tr></tbody>
+</table>
+</div>
+<p class="note" id="stamp" style="margin-top:10px"></p>
+<p class="note">Ranks refresh every morning.</p>
+</main>
+
+<script>
+{
+const KEYS=["season","w1","w2"], LBL={season:"Season",w1:"Last week",w2:"Last 2 weeks"};
+let roster=[], ranks={season:[],w1:[],w2:[]}, updated=null, asOf="", sortK="season", filt="all";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z ]/g,"").replace(/\b(jr|sr|ii|iii|iv)\b/g,"").replace(/\s+/g," ").trim();
+function lookup(k){const m=new Map();for(const p of ranks[k]||[]){const n=norm(p.name);if(!m.has(n))m.set(n,p)}return m}
+function render(){
+  const maps=Object.fromEntries(KEYS.map(k=>[k,lookup(k)]));
+  let rows=roster.map(p=>{const n=norm(p.name);return {...p,season:maps.season.get(n),w1:maps.w1.get(n),w2:maps.w2.get(n)}});
+  if(filt==="active") rows=rows.filter(r=>!/^IL/i.test(r.slot));
+  rows.sort((a,b)=>(a[sortK]?.rank??1e9)-(b[sortK]?.rank??1e9));
+  const maxR=Math.max(300,...rows.flatMap(r=>KEYS.map(k=>r[k]?.rank||0)));
+  const cell=(r,k)=>{const x=r[k];if(!x)return `<td class="n meta" title="No games in this range">–</td>`;
+    const w=Math.max(4,100-100*(x.rank-1)/maxR), on=k===sortK;
+    const v=x.value==null?"":` title="Value ${esc(x.value)}"`;
+    return `<td class="n"${v}><span class="${on?"rk":""} big">${esc(x.rank)}</span>${on?`<span class="tier"><i style="width:${w.toFixed(0)}%"></i></span>`:""}</td>`};
+  $("#rows").innerHTML=rows.map(r=>{
+    let tr="–";if(r.season&&r.w2){const d=r.season.rank-r.w2.rank;tr=d>0?`<span class="up">up ${d}</span>`:d<0?`<span class="down">down ${-d}</span>`:"even"}
+    return `<tr><td><span class="pl">${esc(r.name)}</span> <span class="meta">${esc(r.team)}</span></td><td class="hide-s"><span class="slot ${/^IL/i.test(r.slot)?"il":""}">${esc(r.slot)}</span></td>${KEYS.map(k=>cell(r,k)).join("")}<td class="n hide-s">${tr}</td></tr>`}).join("");
+  document.querySelectorAll("[data-k]").forEach(b=>{if(b.tagName==="BUTTON")b.setAttribute("aria-pressed",b.dataset.k===sortK);else b.classList.toggle("on",b.dataset.k===sortK)});
+  document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===filt));
+  $("#stamp").textContent=`Ranks updated ${updated?new Date(updated).toLocaleString():"—"}. Roster as of ${asOf||"—"}.`;
+}
+document.querySelectorAll("[data-k]").forEach(b=>b.addEventListener("click",()=>{sortK=b.dataset.k;render()}));
+document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{filt=b.dataset.f;render()}));
+Promise.all(["data/rankings.json","data/roster.json"].map(u=>fetch(u,{cache:"no-cache"}).then(r=>r.json()))).then(([rk,ro])=>{
+  ranks={season:rk.ranks.season||[],w1:rk.ranks.w1||[],w2:rk.ranks.w2||[]};updated=rk.updated;roster=ro.roster;asOf=ro.asOf;render();
+}).catch(()=>{$("#rows").innerHTML=`<tr><td colspan="6" class="meta">Couldn't load the data files.</td></tr>`});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+name: Refresh ranks and deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 12 * * *"   # 12:00 UTC = 7 AM Toronto (8 AM during daylight time)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch DURANT H2H ranks
+        if: github.event_name != 'push'
+        env:
+          RANKINGS_URL: ${{ secrets.RANKINGS_URL }}
+        run: python scripts/fetch_ranks.py data/rankings.json
+      - name: Commit updated ranks
+        if: github.event_name != 'push'
+        run: |
+          if git diff --quiet data/rankings.json; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/rankings.json
+          git commit -m "Update DURANT H2H ranks"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
