@@ -1,5 +1,5 @@
 {
- "updated": 1797425022447,
+ "updated": 1797435321657,
  "week": 8,
  "days": [
   "Mon 12/14",
@@ -269,18 +269,26 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Ja Morant"
+     "name": "Bones Hyland"
     },
     {
-     "slot": "F",
+     "slot": "G",
      "name": "Devin Vassell"
     },
     {
      "slot": "F",
-     "name": "Toumani Camara"
+     "name": "Zion Williamson"
+    },
+    {
+     "slot": "F",
+     "name": "Kelly Oubre Jr."
     },
     {
      "slot": "C",
+     "name": "Karl-Anthony Towns"
+    },
+    {
+     "slot": "Util",
      "name": "Jakob Poeltl"
     },
     {
@@ -289,31 +297,23 @@
     },
     {
      "slot": "Util",
-     "name": "AJ Dybantsa"
-    },
-    {
-     "slot": "Util",
      "name": "Giannis Antetokounmpo"
     },
     {
      "slot": "BN",
-     "name": "Karl-Anthony Towns"
+     "name": "AJ Dybantsa"
     },
     {
      "slot": "BN",
-     "name": "Zion Williamson"
+     "name": "Toumani Camara"
     },
     {
      "slot": "BN",
-     "name": "Bones Hyland"
+     "name": "Ja Morant"
     },
     {
      "slot": "BN",
      "name": "Josh Giddey"
-    },
-    {
-     "slot": "BN",
-     "name": "Kelly Oubre Jr."
     },
     {
      "slot": "IL",
@@ -401,7 +401,7 @@
     },
     {
      "slot": "G",
-     "name": "Anthony Black"
+     "name": "Austin Reaves"
     },
     {
      "slot": "F",
@@ -417,15 +417,23 @@
     },
     {
      "slot": "Util",
-     "name": "Jeremiah Fears"
+     "name": "Darius Garland"
     },
     {
      "slot": "Util",
-     "name": "Austin Reaves"
+     "name": "Brandon Ingram"
     },
     {
      "slot": "Util",
      "name": "Domantas Sabonis"
+    },
+    {
+     "slot": "BN",
+     "name": "Anthony Black"
+    },
+    {
+     "slot": "BN",
+     "name": "Jeremiah Fears"
     },
     {
      "slot": "BN",
@@ -434,14 +442,6 @@
     {
      "slot": "BN",
      "name": "Alex Sarr"
-    },
-    {
-     "slot": "BN",
-     "name": "Darius Garland"
-    },
-    {
-     "slot": "BN",
-     "name": "Brandon Ingram"
     },
     {
      "slot": "IL",
@@ -533,7 +533,7 @@
     },
     {
      "slot": "F",
-     "name": "Tristan da Silva"
+     "name": "Norman Powell"
     },
     {
      "slot": "F",
@@ -553,11 +553,15 @@
     },
     {
      "slot": "Util",
-     "name": "Ja'Kobi Gillespie"
+     "name": "Darius Acuff Jr."
     },
     {
      "slot": "BN",
-     "name": "Norman Powell"
+     "name": "Tristan da Silva"
+    },
+    {
+     "slot": "BN",
+     "name": "Ja'Kobi Gillespie"
     },
     {
      "slot": "BN",
@@ -566,10 +570,6 @@
     {
      "slot": "BN",
      "name": "Saddiq Bey"
-    },
-    {
-     "slot": "BN",
-     "name": "Darius Acuff Jr."
     },
     {
      "slot": "IL",
@@ -872,8 +872,8 @@
     },
     "7": {
      "played": 10,
-     "max": 34,
-     "left": 24
+     "max": 39,
+     "left": 29
     }
    },
    "totals": {
@@ -1011,8 +1011,8 @@
    "games": {
     "5": {
      "played": 11,
-     "max": 30,
-     "left": 19
+     "max": 33,
+     "left": 22
     },
     "6": {
      "played": 8,
