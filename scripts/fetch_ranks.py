@@ -4,7 +4,7 @@ import html, http.cookiejar, json, os, re, sys, time, urllib.parse, urllib.reque
 
 URL = os.environ["RANKINGS_URL"]
 OUT = sys.argv[1] if len(sys.argv) > 1 else "data/rankings.json"
-RANGES = [("season", "FullSeason"), ("w1", "LastWeek"), ("w2", "LastTwoWeeks")]
+RANGES = [("season", "FullSeason"), ("m1", "LastMonth"), ("w2", "LastTwoWeeks"), ("w1", "LastWeek")]
 WANT = {"ValueTransformationTypeControl": "duranth2h", "ValueDisplayType": "PerGame",
         "StatDisplayType": "PerGame", "PlayerFilterControl": "AllPlayers"}
 
