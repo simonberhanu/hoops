@@ -395,7 +395,7 @@ body.lock{overflow:hidden}
 .mins text{fill:var(--mute);font-size:9px;font-family:inherit}
 .glw{overflow-x:auto;margin:0 -16px;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch}
 @media (min-width:900px){.glw{margin:0;border:1px solid var(--line);border-radius:12px}}
-.glog{border-collapse:collapse;width:100%;min-width:560px;font-size:12px}
+.glog{border-collapse:collapse;width:100%;min-width:680px;font-size:12px}
 .glog th,.glog td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
 .glog th{font-size:10px;font-weight:700;color:var(--mute);letter-spacing:.03em}
 .glog td:first-child,.glog th:first-child{position:sticky;left:0;background:var(--bg);text-align:left;padding-left:16px;z-index:1}
@@ -928,14 +928,15 @@ function drawMinutes(log,sz){
   $("#minSub").textContent=`last ${n} games · dashed = season avg ${(+avg).toFixed(1)}`;
 }
 function drawLog(log,sz){
-  const C=[["MIN","minutes"],["PTS","points"],["3PM","threePointFieldGoalsMade-threePointFieldGoalsAttempted",1],["REB","totalRebounds"],["AST","assists"],["STL","steals"],["BLK","blocks"],["TO","turnovers"],["FG","fieldGoalsMade-fieldGoalsAttempted",2],["FT","freeThrowsMade-freeThrowsAttempted",2]];
+  const C=[["MIN","minutes"],["FGM/A","fieldGoalsMade-fieldGoalsAttempted",2],["FG%","fieldGoalsMade-fieldGoalsAttempted",3],["FTM/A","freeThrowsMade-freeThrowsAttempted",2],["FT%","freeThrowsMade-freeThrowsAttempted",3],["3PM","threePointFieldGoalsMade-threePointFieldGoalsAttempted",1],["PTS","points"],["REB","totalRebounds"],["AST","assists"],["STL","steals"],["BLK","blocks"],["TO","turnovers"]];
+  const pc=(m,a)=>a?(m/a).toFixed(3).replace(/^0/,""):"–";
   const AVG={MIN:"min",PTS:"pts","3PM":"tpm",REB:"reb",AST:"ast",STL:"stl",BLK:"blk",TO:"to"};
-  const val=(x,c)=>{const v=x.s[c[1]];if(c[2]===1)return split(v)[0];if(c[2]===2)return v||"–";return v==null||v===""?null:+v};
-  const cell=(x,c)=>{const v=val(x,c);if(c[2]===2)return `<td>${esc(v)}</td>`;const a=sz&&AVG[c[0]]?+sz[AVG[c[0]]]:null;
+  const val=(x,c)=>{const v=x.s[c[1]];if(c[2]===1)return split(v)[0];if(c[2]===2)return v?v.replace("-","/"):"–";if(c[2]===3){const[m,a]=split(v);return pc(m,a)}return v==null||v===""?null:+v};
+  const cell=(x,c)=>{const v=val(x,c);if(c[2]===2||c[2]===3)return `<td>${esc(v)}</td>`;const a=sz&&AVG[c[0]]?+sz[AVG[c[0]]]:null;
     let cls="";if(a!=null&&v!=null){if(c[0]==="TO"){if(v>=Math.max(3,a*1.6))cls="bad"}else if(c[0]!=="MIN"&&v>=Math.max(a*1.5,a+2)&&v>=2)cls="hi"}
     return `<td class="${cls}"><span>${v??"–"}</span></td>`};
   const played=log.filter(x=>+x.s.minutes>0),l5=played.slice(0,5);
-  const avg=c=>{if(c[2]===2){const t=l5.reduce((a,x)=>{const[m,n]=split(x.s[c[1]]);return [a[0]+m,a[1]+n]},[0,0]);return t[1]?(t[0]/t[1]).toFixed(3).replace(/^0/,""):"–"}const v=l5.map(x=>val(x,c)).filter(v=>v!=null);return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):"–"};
+  const avg=c=>{if(c[2]===2||c[2]===3){const t=l5.reduce((a,x)=>{const[m,n]=split(x.s[c[1]]);return [a[0]+m,a[1]+n]},[0,0]);return c[2]===3?pc(t[0],t[1]):l5.length?`${(t[0]/l5.length).toFixed(1)}/${(t[1]/l5.length).toFixed(1)}`:"–"}const v=l5.map(x=>val(x,c)).filter(v=>v!=null);return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):"–"};
   const rows=(S.glAll?log:log.slice(0,10)).map(x=>{const d=new Date(x.date);const dnp=!(+x.s.minutes>0);
     return `<tr class="${dnp?"dnp":""}"><td>${d.toLocaleDateString([], {month:"numeric",day:"numeric"})} ${x.at?"@":"vs"} ${esc(x.opp)}<small><span class="${esc(x.res)}">${esc(x.res)}</span> ${esc(x.score)}</small></td>${C.map(c=>cell(x,c)).join("")}</tr>`}).join("");
   $("#glSub").textContent=`${played.length} games · bold = well above season average`;
