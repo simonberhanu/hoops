@@ -1,5 +1,5 @@
 {
- "updated": 1797410125899,
+ "updated": 1797425022447,
  "week": 8,
  "days": [
   "Mon 12/14",
@@ -272,10 +272,6 @@
      "name": "Ja Morant"
     },
     {
-     "slot": "G",
-     "name": "--empty--"
-    },
-    {
      "slot": "F",
      "name": "Devin Vassell"
     },
@@ -477,7 +473,7 @@
     },
     {
      "slot": "F",
-     "name": "Stephon Castle"
+     "name": "Cooper Flagg"
     },
     {
      "slot": "C",
@@ -493,7 +489,15 @@
     },
     {
      "slot": "Util",
+     "name": "Paul George"
+    },
+    {
+     "slot": "BN",
      "name": "Scoot Henderson"
+    },
+    {
+     "slot": "BN",
+     "name": "Stephon Castle"
     },
     {
      "slot": "BN",
@@ -502,14 +506,6 @@
     {
      "slot": "BN",
      "name": "Jalen Smith"
-    },
-    {
-     "slot": "BN",
-     "name": "Paul George"
-    },
-    {
-     "slot": "BN",
-     "name": "Cooper Flagg"
     },
     {
      "slot": "IL",
@@ -601,11 +597,11 @@
     },
     {
      "slot": "F",
-     "name": "Jonathan Kuminga"
+     "name": "OG Anunoby"
     },
     {
      "slot": "F",
-     "name": "OG Anunoby"
+     "name": "Yaxel Lendeborg"
     },
     {
      "slot": "C",
@@ -613,15 +609,19 @@
     },
     {
      "slot": "Util",
+     "name": "Trae Young"
+    },
+    {
+     "slot": "Util",
+     "name": "Neemias Queta"
+    },
+    {
+     "slot": "Util",
      "name": "Immanuel Quickley"
     },
     {
-     "slot": "Util",
-     "name": "Yaxel Lendeborg"
-    },
-    {
-     "slot": "Util",
-     "name": "Trae Young"
+     "slot": "BN",
+     "name": "Jonathan Kuminga"
     },
     {
      "slot": "BN",
@@ -634,10 +634,6 @@
     {
      "slot": "BN",
      "name": "Aaron Wiggins"
-    },
-    {
-     "slot": "BN",
-     "name": "Neemias Queta"
     },
     {
      "slot": "IL",
@@ -736,10 +732,6 @@
      "name": "Evan Mobley"
     },
     {
-     "slot": "Util",
-     "name": "--empty--"
-    },
-    {
      "slot": "BN",
      "name": "Dylan Harper"
     },
@@ -784,8 +776,8 @@
     },
     "8": {
      "played": 11,
-     "max": 34,
-     "left": 23
+     "max": 35,
+     "left": 24
     }
    },
    "totals": {
@@ -827,8 +819,8 @@
    "games": {
     "10": {
      "played": 8,
-     "max": 30,
-     "left": 22
+     "max": 31,
+     "left": 23
     },
     "12": {
      "played": 8,
@@ -841,7 +833,7 @@
      "fgma": "48/102",
      "fgp": ".471",
      "ftma": "26/32",
-     "ftp": ".812",
+     "ftp": ".813",
      "tpm": "14",
      "pts": "136",
      "reb": "51",
@@ -887,7 +879,7 @@
    "totals": {
     "2": {
      "fgma": "43/80",
-     "fgp": ".537",
+     "fgp": ".538",
      "ftma": "12/16",
      "ftp": ".750",
      "tpm": "16",
@@ -985,7 +977,7 @@
      "fgma": "59/123",
      "fgp": ".480",
      "ftma": "39/48",
-     "ftp": ".812",
+     "ftp": ".813",
      "tpm": "18",
      "pts": "175",
      "reb": "44",
