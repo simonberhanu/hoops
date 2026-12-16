@@ -50,20 +50,31 @@ def table(h):
         rows.append([" ".join(html.unescape(re.sub(r"<[^>]+>", " ", c)).split()) for c in cells])
     return rows
 
+CATS = ["pV", "3V", "rV", "aV", "sV", "bV", "fg%V", "ft%V", "toV"]
+STATS = {"p/g": "pts", "3/g": "tpm", "r/g": "reb", "a/g": "ast", "s/g": "stl", "b/g": "blk",
+         "fg%": "fgp", "ft%": "ftp", "to/g": "to", "m/g": "min"}
+
+def num(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
 def parse(h):
     rows = table(h)
     hdr = rows[0]
-    ri, ni = hdr.index("Rank"), hdr.index("Name")
+    col = {name: i for i, name in enumerate(hdr)}
     vi = next(i for i, x in enumerate(hdr) if x.lower().startswith("value"))
     out = []
     for r in rows[1:]:
-        if len(r) <= ni or not r[ri].isdigit():
+        if len(r) < len(hdr) or not r[col["Rank"]].isdigit():
             continue
-        try:
-            v = float(r[vi])
-        except ValueError:
-            v = None
-        out.append({"name": r[ni], "rank": int(r[ri]), "value": v})
+        p = {"name": r[col["Name"]], "team": r[col["Team"]], "pos": r[col["Pos"]],
+             "inj": r[col["Inj"]] if "Inj" in col else "", "g": int(num(r[col["g"]]) or 0),
+             "rank": int(r[col["Rank"]]), "value": num(r[vi]),
+             "cats": [num(r[col[c]]) if c in col else None for c in CATS]}
+        p.update({short: num(r[col[k]]) for k, short in STATS.items() if k in col})
+        out.append(p)
     return out
 
 h = get()

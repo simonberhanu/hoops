@@ -2,124 +2,285 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marksmen DURANT rankings</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>hoops</title>
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF2A1F' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20M12 2v20M5.2 4.7c2.6 2.2 4 4.6 4 7.3s-1.4 5.1-4 7.3M18.8 4.7c-2.6 2.2-4 4.6-4 7.3s1.4 5.1 4 7.3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* apply the saved theme before first paint */
+try{const t=localStorage.getItem("hoops-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}
+</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1d1f22);--ink:light-dark(#111,#f1f1f2);--mute:light-dark(#5d6168,#9a9ea6);--line:light-dark(#d3d5d9,#2c2f33);--acc:#ff4f00;--good:light-dark(#0a7a3d,#4cd38a);--bad:light-dark(#b3261e,#ff7b72)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{
+  --bg:#FFFFFF;--sf:#F2F2F2;--ink:#000000;--mute:#6B6B6B;--line:#E6E6E6;--chip:#FFFFFF;--neu:#F1F1F1;
+  --acc:#FF2A1F;--pos:0,0,0;--neg:255,42,31;--cold:#5B8DEF;--good:#16A34A;--shadow:0 1px 2px rgba(0,0,0,.12);
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --bg:#000000;--sf:#151515;--ink:#FFFFFF;--mute:#9C9C9C;--line:#232323;--chip:#2A2A2A;--neu:#141414;
+  --pos:255,255,255;--neg:255,59,48;--good:#22C55E;--shadow:0 1px 2px rgba(0,0,0,.6);color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme=light]){
+    --bg:#000000;--sf:#151515;--ink:#FFFFFF;--mute:#9C9C9C;--line:#232323;--chip:#2A2A2A;--neu:#141414;
+    --pos:255,255,255;--neg:255,59,48;--good:#22C55E;--shadow:0 1px 2px rgba(0,0,0,.6);color-scheme:dark;
+  }
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
-main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
-h1{font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:500;margin:0 0 6px}
-h2{font-size:20px;font-weight:500;margin:0 0 8px}
-p{margin:0 0 10px}
-.sub{color:var(--mute);margin-bottom:20px}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
-.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
-.seg button{border:0;background:none;color:var(--ink);font:inherit;font-size:15px;min-height:40px;padding:0 14px;border-radius:7px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-button,input,textarea,select{font:inherit}
-.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:15px}
-.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse}
-th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
-th{font-size:13px;font-weight:500;color:var(--mute)}
-th.s{cursor:pointer;user-select:none}
-th.on{color:var(--acc)}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-tr:last-child td{border-bottom:0}
-.pl{font-weight:500}
-.meta{color:var(--mute);font-size:13px}
-.rk{font-size:18px;font-weight:700}
-.big{display:inline-block;min-width:3ch}
-.slot{display:inline-block;font-size:12px;padding:2px 7px;border-radius:6px;border:1px solid var(--line);color:var(--mute)}
-.slot.il{border-color:var(--bad);color:var(--bad)}
-.up{color:var(--good)}.down{color:var(--bad)}
-.tier{display:block;height:4px;border-radius:2px;background:var(--line);margin-top:4px;width:72px;margin-left:auto}
-.tier i{display:block;height:100%;border-radius:2px;background:var(--acc)}
-details{margin-top:18px}
-summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
-.imp{padding:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:10px}
-textarea{width:100%;min-height:150px;font-size:14px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:ui-monospace,monospace}
-label{display:block;font-weight:500;margin-bottom:4px}
-.note{font-size:14px;color:var(--mute)}
-.status{font-size:14px;margin-top:6px;min-height:1.4em}
-.miss{color:var(--bad)}
-ol{padding-left:20px;margin:0 0 10px}
-@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}.rk{font-size:16px}.hide-s{display:none}}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Geist,Inter,system-ui,-apple-system,sans-serif;font-feature-settings:"tnum" 1}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+svg{display:block}
+
+/* shell */
+.app{display:flex;min-height:100dvh}
+.side{display:none}
+.main{flex:1;max-width:1180px;margin:0 auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:7px;flex:1;color:var(--ink);text-decoration:none}
+.brand svg{color:var(--acc)}
+.brand b{font-size:24px;font-weight:800;letter-spacing:-.05em}
+.team{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.team h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.team p{margin:2px 0 0;font-size:12px;color:var(--mute)}
+
+/* controls */
+.seg{display:flex;padding:3px;border-radius:11px;background:var(--sf);gap:2px}
+.seg button{flex:1;border:0;background:none;min-height:36px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--chip);color:var(--ink);box-shadow:var(--shadow)}
+.seg.icons button{flex:none;width:36px;min-height:32px;padding:0;display:grid;place-items:center}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.ctl .seg.range{flex:1 1 260px}
+.btn{min-height:42px;padding:0 12px;border-radius:11px;border:1px solid var(--line);background:transparent;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.punt{display:none;margin:-4px 0 14px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.punt.open{display:block}
+.punt p{margin:0 0 10px;font-size:12px;color:var(--mute)}
+.chips{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.chips button{min-height:36px;border-radius:8px;border:1px solid var(--line);background:transparent;font-size:11px;font-weight:700}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);text-decoration:line-through}
+
+/* category cells */
+.cats{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}
+.c{height:24px;border-radius:6px;background:var(--neu);color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1}
+.c i{font-style:normal;font-size:9px;font-weight:700;letter-spacing:.02em}
+.c em{font-style:normal;font-size:12px;font-weight:700;display:none}
+.c.off{opacity:.25}
+.strip{margin-bottom:6px}
+.strip .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;font-weight:600}
+.legend{display:flex;gap:10px;font-size:11px;font-weight:500;color:var(--mute)}
+.legend span{display:flex;align-items:center;gap:4px}
+.legend b{width:10px;height:10px;border-radius:3px}
+.strip .c{height:42px}
+.strip .c i{font-size:10px;opacity:.85}
+.strip .c em{display:block}
+
+/* list */
+.list{margin:0 -16px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:34px 42px minmax(0,1fr) 58px;align-items:center;column-gap:12px;row-gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.row .cats{grid-column:1/-1}
+.sect{padding:16px 16px 6px;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mute);border-bottom:1px solid var(--line)}
+.slot{text-align:center;font-size:10px;font-weight:700;letter-spacing:.04em;border:1px solid var(--line);border-radius:6px;line-height:22px}
+.slot.bn{color:var(--mute)}.slot.il{color:var(--acc)}
+.av{position:relative;width:42px;height:42px}
+.av .ph{position:absolute;inset:0;border-radius:50%;background:var(--sf);overflow:hidden;display:grid;place-items:center;font-weight:700;font-size:14px}
+.av .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.35);transform-origin:50% 20%}
+.av .lg{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.av .lg img{width:15px;height:15px;object-fit:contain}
+.av .fx{position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--acc)}
+.hot .fx{animation:ripple 1.6s ease-out infinite}.hot .fx+.fx{animation-delay:.8s}
+.cold .fx{border-color:var(--cold);animation:breathe 3.2s ease-in-out infinite}
+.cold .ph{filter:grayscale(.6);opacity:.85}
+.who{display:flex;flex-direction:column;gap:2px}
+.nm{display:flex;align-items:center;gap:6px}
+.nm b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mute);flex-wrap:wrap}
+.inj{font-size:10px;font-weight:700;color:var(--acc)}.inj.q{color:#F59E0B}
+.small{font-size:10px;font-weight:600;color:var(--mute);border:1px dashed var(--line);border-radius:4px;padding:0 4px}
+.tag{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:800;letter-spacing:.08em;color:var(--acc)}
+.tag:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;animation:blink 1.2s ease-in-out infinite}
+.tag.cold{color:var(--cold)}.tag.cold:before{animation:breathe 3.2s ease-in-out infinite}
+.rk{display:flex;flex-direction:column;align-items:center;gap:3px}
+.badge{min-width:52px;height:40px;padding:7px 6px 0;border-radius:10px;background:var(--sf);display:flex;align-items:baseline;justify-content:center;gap:1px}
+.badge.top{background:var(--acc);color:#fff}
+.badge s{text-decoration:none;font-size:13px;font-weight:700;opacity:.6}
+.badge b{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.badge.none b{font-size:16px;opacity:.5}
+.d{font-size:11px;font-weight:600;white-space:nowrap}
+.d.up{color:var(--good)}.d.dn{color:var(--acc)}.d.mu{color:var(--mute);font-weight:500}
+.others{display:none}
+.seg .l{display:none}
+@media (min-width:520px){.seg .l{display:inline}.seg .s{display:none}}
+.foot{margin-top:18px;font-size:12px;color:var(--mute)}
+
+@keyframes ripple{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@keyframes breathe{0%,100%{opacity:.25}50%{opacity:.9}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+
+/* desktop */
+@media (min-width: 900px){
+  .side{display:flex;flex-direction:column;gap:22px;width:232px;flex:none;padding:22px 14px;border-right:1px solid var(--line);position:sticky;top:0;height:100dvh}
+  .side .themes{margin-top:auto}
+  .side .brand{flex:none;padding:0 6px}
+  .main{padding:28px 32px 40px}
+  .top{display:none}
+  .team h1{font-size:34px}
+  .list{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .row{grid-template-columns:40px 44px minmax(200px,1.1fr) 64px minmax(430px,2fr);row-gap:0;padding:10px 16px}
+  .row .cats{grid-column:auto}
+  .row .c{height:34px}.row .c em{display:block;font-size:11px}.row .c i{font-size:9px;opacity:.85}
+  .others{display:flex;gap:10px;font-size:11px;color:var(--mute)}
+  .ctl{flex-wrap:nowrap}.ctl .seg.range{flex:0 1 420px}
+  .strip{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+}
 </style>
 </head>
 <body>
-<main>
-<h1>Marksmen, by DURANT H2H</h1>
-<p class="sub">DURANT H2H per-game ranks.</p>
-
-<div class="bar">
-  <span class="meta">Sort by</span>
-  <div class="seg" role="group" aria-label="Sort by range">
-    <button data-k="season" aria-pressed="true">Season</button>
-    <button data-k="w1" aria-pressed="false">Last week</button>
-    <button data-k="w2" aria-pressed="false">Last 2 weeks</button>
-  </div>
-  <div class="seg" role="group" aria-label="Show">
-    <button data-f="all" aria-pressed="true">All</button>
-    <button data-f="active" aria-pressed="false">Skip IL</button>
-  </div>
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="./"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2v20M5.2 4.7c2.6 2.2 4 4.6 4 7.3s-1.4 5.1-4 7.3M18.8 4.7c-2.6 2.2-4 4.6-4 7.3s1.4 5.1 4 7.3"/></svg><b>hoops</b></a>
+    <div class="themes"></div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <a class="brand" href="./"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2v20M5.2 4.7c2.6 2.2 4 4.6 4 7.3s-1.4 5.1-4 7.3M18.8 4.7c-2.6 2.2-4 4.6-4 7.3s1.4 5.1 4 7.3"/></svg><b>hoops</b></a>
+      <div class="themes"></div>
+    </div>
+    <div class="team">
+      <div><h1 id="teamName">Marksmen</h1><p id="sub">DURANT H2H · per game</p></div>
+      <div class="seg" role="group" aria-label="Order" id="order">
+        <button data-o="slot" aria-pressed="true">Slot</button><button data-o="rank" aria-pressed="false">Rank</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <div class="seg range" role="group" aria-label="Range" id="range">
+        <button data-r="season" aria-pressed="true">Season</button><button data-r="w2" aria-pressed="false"><span class="l">Last 2 weeks</span><span class="s">2W</span></button><button data-r="w1" aria-pressed="false"><span class="l">Last week</span><span class="s">1W</span></button>
+      </div>
+      <button class="btn" id="puntBtn" aria-pressed="false" aria-controls="punt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Punt</button>
+    </div>
+    <div class="punt" id="punt">
+      <p>Tap categories to punt. Ranks are recalculated from the remaining category values.</p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <section class="strip">
+      <div class="head"><span>Team categories</span><span class="legend"><span><b style="background:rgb(var(--pos))"></b>Helps</span><span><b style="background:rgb(var(--neg))"></b>Hurts</span></span></div>
+      <div class="cats" id="teamCats"></div>
+    </section>
+    <div class="list" id="list"><div class="sect">Loading…</div></div>
+    <p class="foot" id="foot"></p>
+  </main>
 </div>
-
-<div class="card scroll">
-<table>
-<thead><tr>
-  <th>Player</th>
-  <th class="hide-s">Slot</th>
-  <th class="n s" data-k="season">Season</th>
-  <th class="n s" data-k="w1">Last wk</th>
-  <th class="n s" data-k="w2">Last 2 wk</th>
-  <th class="n hide-s" title="Last 2 weeks rank compared with season rank">Trend</th>
-</tr></thead>
-<tbody id="rows"><tr><td colspan="6" class="meta">Loading…</td></tr></tbody>
-</table>
-</div>
-<p class="note" id="stamp" style="margin-top:10px"></p>
-<p class="note">Ranks refresh every morning.</p>
-</main>
-
 <script>
 {
-const KEYS=["season","w1","w2"], LBL={season:"Season",w1:"Last week",w2:"Last 2 weeks"};
-let roster=[], ranks={season:[],w1:[],w2:[]}, updated=null, asOf="", sortK="season", filt="all";
+const CATS=["PTS","3PM","REB","AST","STL","BLK","FG%","FT%","TO"];
+const RANGES={season:"Season",w2:"Last 2 weeks",w1:"Last week"};
+const SLOTS={G:0,F:1,C:2,Util:3,BN:4,IL:5};
+const TEAM_MAP={GSW:"GS",NOR:"NO",NYK:"NY",PHO:"PHX",SAS:"SA",UTA:"UTAH",WAS:"WSH"};
+const S={range:"season",order:"slot",punt:new Set()};
+let D=null;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z ]/g,"").replace(/\b(jr|sr|ii|iii|iv)\b/g,"").replace(/\s+/g," ").trim();
-function lookup(k){const m=new Map();for(const p of ranks[k]||[]){const n=norm(p.name);if(!m.has(n))m.set(n,p)}return m}
-function render(){
-  const maps=Object.fromEntries(KEYS.map(k=>[k,lookup(k)]));
-  let rows=roster.map(p=>{const n=norm(p.name);return {...p,season:maps.season.get(n),w1:maps.w1.get(n),w2:maps.w2.get(n)}});
-  if(filt==="active") rows=rows.filter(r=>!/^IL/i.test(r.slot));
-  rows.sort((a,b)=>(a[sortK]?.rank??1e9)-(b[sortK]?.rank??1e9));
-  const maxR=Math.max(300,...rows.flatMap(r=>KEYS.map(k=>r[k]?.rank||0)));
-  const cell=(r,k)=>{const x=r[k];if(!x)return `<td class="n meta" title="No games in this range">–</td>`;
-    const w=Math.max(4,100-100*(x.rank-1)/maxR), on=k===sortK;
-    const v=x.value==null?"":` title="Value ${esc(x.value)}"`;
-    return `<td class="n"${v}><span class="${on?"rk":""} big">${esc(x.rank)}</span>${on?`<span class="tier"><i style="width:${w.toFixed(0)}%"></i></span>`:""}</td>`};
-  $("#rows").innerHTML=rows.map(r=>{
-    let tr="–";if(r.season&&r.w2){const d=r.season.rank-r.w2.rank;tr=d>0?`<span class="up">up ${d}</span>`:d<0?`<span class="down">down ${-d}</span>`:"even"}
-    return `<tr><td><span class="pl">${esc(r.name)}</span> <span class="meta">${esc(r.team)}</span></td><td class="hide-s"><span class="slot ${/^IL/i.test(r.slot)?"il":""}">${esc(r.slot)}</span></td>${KEYS.map(k=>cell(r,k)).join("")}<td class="n hide-s">${tr}</td></tr>`}).join("");
-  document.querySelectorAll("[data-k]").forEach(b=>{if(b.tagName==="BUTTON")b.setAttribute("aria-pressed",b.dataset.k===sortK);else b.classList.toggle("on",b.dataset.k===sortK)});
-  document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===filt));
-  $("#stamp").textContent=`Ranks updated ${updated?new Date(updated).toLocaleString():"—"}. Roster as of ${asOf||"—"}.`;
+try{const p=JSON.parse(localStorage.getItem("hoops-view")||"{}");if(RANGES[p.range])S.range=p.range;if(p.order)S.order=p.order;(p.punt||[]).forEach(i=>S.punt.add(i))}catch(e){}
+const save=()=>{try{localStorage.setItem("hoops-view",JSON.stringify({range:S.range,order:S.order,punt:[...S.punt]}))}catch(e){}};
+
+/* theme */
+const THEMES=[["light","Light",'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>'],["dark","Dark",'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>'],["system","System",'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>']];
+function theme(){let t="system";try{t=localStorage.getItem("hoops-theme")||"system"}catch(e){}return t}
+function setTheme(t){try{localStorage.setItem("hoops-theme",t)}catch(e){}if(t==="system")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;drawThemes()}
+function drawThemes(){const cur=theme();document.querySelectorAll(".themes").forEach(el=>{el.innerHTML=`<div class="seg icons" role="group" aria-label="Theme">${THEMES.map(([k,l,p])=>`<button data-t="${k}" aria-label="${l} theme" aria-pressed="${k===cur}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg></button>`).join("")}</div>`})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)setTheme(b.dataset.t)});
+drawThemes();
+
+/* data helpers */
+function idx(list){const m=new Map();for(const p of list||[]){const n=norm(p.name);if(!m.has(n))m.set(n,p)}return m}
+function puntRanks(list){
+  // re-rank every player in the range by the sum of the categories that are not punted
+  const keep=CATS.map((_,i)=>!S.punt.has(i));
+  const sc=list.map(p=>({p,s:p.cats.reduce((a,v,i)=>a+(keep[i]?(v||0):0),0)})).sort((a,b)=>b.s-a.s);
+  const m=new Map();sc.forEach((x,i)=>m.set(norm(x.p.name),i+1));return m;
 }
-document.querySelectorAll("[data-k]").forEach(b=>b.addEventListener("click",()=>{sortK=b.dataset.k;render()}));
-document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{filt=b.dataset.f;render()}));
-Promise.all(["data/rankings.json","data/roster.json"].map(u=>fetch(u,{cache:"no-cache"}).then(r=>r.json()))).then(([rk,ro])=>{
-  ranks={season:rk.ranks.season||[],w1:rk.ranks.w1||[],w2:rk.ranks.w2||[]};updated=rk.updated;roster=ro.roster;asOf=ro.asOf;render();
-}).catch(()=>{$("#rows").innerHTML=`<tr><td colspan="6" class="meta">Couldn't load the data files.</td></tr>`});
+function photo(p,team){
+  const pl=D.players[norm(p.name)]||D.players["~"+norm(p.name).split(" ").pop()+"|"+(TEAM_MAP[team]||team)];
+  return pl&&pl.photo;
+}
+function logo(team){const t=D.teams[TEAM_MAP[team]||team];if(!t)return null;const dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);return dark?t.logoDark:t.logo}
+function heat(v,scale){
+  if(v==null)return "";
+  const a=Math.min(1,Math.abs(v)/scale);
+  if(a<.075)return "";
+  const al=.22+.78*a, strong=al>.6, pos=v>0;
+  const fg=strong?(pos?"var(--bg)":"#fff"):"var(--ink)";
+  return `background:rgba(var(${pos?"--pos":"--neg"}),${al.toFixed(2)});color:${fg}`;
+}
+const fmt=v=>v==null?"–":(Math.abs(v)<.05?"0.0":(v>0?"+":"")+v.toFixed(1));
+function cells(vals,scale){
+  return CATS.map((c,i)=>{const v=vals[i];const off=S.punt.has(i);
+    return `<div class="c${off?" off":""}" style="${off?"":heat(v,scale)}" title="${c} ${v==null?"–":(v>0?"+":"")+v.toFixed(2)}"><i>${c}</i><em>${fmt(v)}</em></div>`}).join("");
+}
+function injTag(s){if(!s||s==="Off Inj")return "";const out=/^INJ/.test(s);return `<span class="inj${out?"":" q"}">${out?"OUT":esc(s)}</span>`}
+
+function render(){
+  if(!D)return;
+  const R=D.ranks, cur=R[S.range]||[];
+  const maps={season:idx(R.season),w2:idx(R.w2),w1:idx(R.w1)};
+  const pr=S.punt.size?puntRanks(cur):null;
+  const rows=D.roster.map(r=>{
+    const n=norm(r.name), here=maps[S.range].get(n), szn=maps.season.get(n), two=maps.w2.get(n), one=maps.w1.get(n);
+    const rank=here?(pr?pr.get(n):here.rank):null;
+    // hot / cold: last 2 weeks vs season, only with at least 3 games in the window
+    let hc=null;if(szn&&two&&two.g>=3){const d=szn.rank-two.rank;if(d>=40)hc="hot";else if(d<=-40)hc="cold"}
+    return {r,n,here,szn,two,one,rank,hc,team:(here||szn||{}).team||r.team};
+  });
+  // team strip: active players' category values in this range
+  const tv=CATS.map((_,i)=>rows.filter(x=>x.r.slot!=="IL"&&x.here).reduce((a,x)=>a+(x.here.cats[i]||0),0));
+  $("#teamCats").innerHTML=cells(tv,6.4);
+  const sorted=[...rows].sort(S.order==="rank"?(a,b)=>(a.rank??1e9)-(b.rank??1e9):(a,b)=>(SLOTS[a.r.slot]??9)-(SLOTS[b.r.slot]??9)||(a.rank??1e9)-(b.rank??1e9));
+  let html="",lastGroup=null;
+  for(const x of sorted){
+    if(S.order==="slot"){const g=x.r.slot==="IL"?"Injured list":x.r.slot==="BN"?"Bench":"Starters";if(g!==lastGroup){html+=`<div class="sect">${g}</div>`;lastGroup=g}}
+    const p=x.here, src=photo(x.r,x.team), lg=logo(x.team);
+    const ini=x.r.name.replace(/\./g,"").split(" ").slice(0,2).map(w=>w[0]).join("");
+    let d='<span class="d mu" title="No games in this range">–</span>';
+    if(S.range==="season"){if(x.szn&&x.two){const v=x.szn.rank-x.two.rank;d=v>0?`<span class="d up" title="Last 2 weeks vs season">▲ ${v}</span>`:v<0?`<span class="d dn" title="Last 2 weeks vs season">▼ ${-v}</span>`:'<span class="d mu">even</span>'}else if(x.szn)d='<span class="d mu" title="No games in the last 2 weeks">–</span>'}
+    else if(p){const v=x.szn?x.szn.rank-p.rank:0;d=v>0?`<span class="d up" title="vs season">▲ ${v}</span>`:v<0?`<span class="d dn" title="vs season">▼ ${-v}</span>`:'<span class="d mu">even</span>'}
+    const small=p&&S.range!=="season"&&p.g<=2?`<span class="small" title="Small sample">${p.g} GP</span>`:"";
+    const slot=x.r.slot.toUpperCase();
+    html+=`<div class="row${x.hc?" "+x.hc:""}">
+<div class="slot${slot==="BN"?" bn":slot==="IL"?" il":""}">${esc(slot==="UTIL"?"UT":slot)}</div>
+<div class="av">${x.hc?'<span class="fx"></span>'+(x.hc==="hot"?'<span class="fx"></span>':""):""}<div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini)}'))">`:esc(ini)}</div>${lg?`<div class="lg"><img src="${esc(lg)}" alt="${esc(x.team)}" loading="lazy" onerror="this.parentNode.remove()"></div>`:""}</div>
+<div class="who"><div class="nm"><b>${esc(x.r.name)}</b>${x.hc?`<span class="tag${x.hc==="cold"?" cold":""}">${x.hc==="hot"?"HOT":"COLD"}</span>`:""}</div>
+<div class="meta">${esc(x.team)} · ${esc((p||x.szn||{}).pos||"")} ${injTag((x.szn||p||{}).inj)} ${small}</div>
+<div class="others"><span>Szn ${x.szn?"#"+x.szn.rank:"–"}</span><span>2W ${x.two?"#"+x.two.rank:"–"}</span><span>1W ${x.one?"#"+x.one.rank:"–"}</span>${p?`<span>${p.g} GP · ${p.pts??"–"} pts</span>`:""}</div></div>
+<div class="rk"><div class="badge${x.rank&&x.rank<=25?" top":""}${x.rank?"":" none"}" aria-label="${x.rank?"Rank "+x.rank:"Not ranked"}">${x.rank?`<s>#</s><b>${x.rank}</b>`:"<b>–</b>"}</div>${d}</div>
+<div class="cats">${p?cells(p.cats,1.6):CATS.map(c=>`<div class="c"><i>${c}</i><em>–</em></div>`).join("")}</div>
+</div>`;
+  }
+  $("#list").innerHTML=html;
+  document.querySelectorAll("#range button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===S.range));
+  document.querySelectorAll("#order button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===S.order));
+  $("#chips").innerHTML=CATS.map((c,i)=>`<button data-c="${i}" aria-pressed="${S.punt.has(i)}">${c}</button>`).join("");
+  $("#puntBtn").setAttribute("aria-pressed",S.punt.size>0||$("#punt").classList.contains("open"));
+  $("#sub").textContent=`DURANT H2H · per game · ${RANGES[S.range]}${S.punt.size?" · punting "+[...S.punt].map(i=>CATS[i]).join(", "):""}`;
+  $("#foot").textContent=`Ranks updated ${D.updated?new Date(D.updated).toLocaleString([], {dateStyle:"medium",timeStyle:"short"}):"–"}.`;
+}
+$("#range").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(b){S.range=b.dataset.r;save();render()}});
+$("#order").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(b){S.order=b.dataset.o;save();render()}});
+$("#puntBtn").addEventListener("click",()=>{$("#punt").classList.toggle("open");render()});
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;const i=+b.dataset.c;S.punt.has(i)?S.punt.delete(i):S.punt.add(i);save();render()});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",render);
+document.addEventListener("click",e=>{if(e.target.closest("[data-t]"))render()});
+if(S.punt.size)$("#punt").classList.add("open");
+
+Promise.all(["rankings","roster","players","teams"].map(f=>fetch(`data/${f}.json`,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(f);return r.json()})))
+.then(([rk,ro,pl,tm])=>{D={ranks:rk.ranks,updated:rk.updated,roster:ro.roster,players:pl,teams:tm};if(ro.team)$("#teamName").textContent=ro.team;render()})
+.catch(()=>{$("#list").innerHTML='<div class="sect">Couldn\'t load the data files.</div>'});
 }
 </script>
 </body>
