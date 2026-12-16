@@ -52,7 +52,8 @@ def table(h):
 
 CATS = ["pV", "3V", "rV", "aV", "sV", "bV", "fg%V", "ft%V", "toV"]
 STATS = {"p/g": "pts", "3/g": "tpm", "r/g": "reb", "a/g": "ast", "s/g": "stl", "b/g": "blk",
-         "fg%": "fgp", "ft%": "ftp", "to/g": "to", "m/g": "min"}
+         "fg%": "fgp", "ft%": "ftp", "to/g": "to", "m/g": "min",
+         "fga/g": "fga", "fta/g": "fta"}
 
 def num(x):
     try:

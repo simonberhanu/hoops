@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "0 12 * * *"   # 12:00 UTC = 7 AM Toronto (8 AM during daylight time)
+    - cron: "0 12 * * *"    # full refresh: 12:00 UTC = 7 AM Toronto (8 AM during daylight time)
+    - cron: "30 */3 * * *"  # league, standings and live matchup only, every 3 hours
   workflow_dispatch:
 
 permissions:
@@ -25,14 +26,21 @@ jobs:
         with:
           python-version: "3.12"
       - name: Fetch DURANT H2H ranks
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && github.event.schedule != '30 */3 * * *'
         env:
           RANKINGS_URL: ${{ secrets.RANKINGS_URL }}
         run: python scripts/fetch_ranks.py data/rankings.json
-      - name: Fetch player photos and team logos
-        if: github.event_name != 'push'
+      - name: Fetch player photos, team logos and schedules
+        if: github.event_name != 'push' && github.event.schedule != '30 */3 * * *'
         run: python scripts/fetch_players.py data
-      - name: Commit updated ranks
+      - name: Fetch league rosters, standings and matchups
+        if: github.event_name != 'push'
+        env:
+          LEAGUE_URL: ${{ secrets.LEAGUE_URL }}
+        run: |
+          if [ -z "$LEAGUE_URL" ]; then echo "LEAGUE_URL secret not set, skipping"; exit 0; fi
+          python scripts/fetch_league.py data/league.json
+      - name: Commit updated data
         if: github.event_name != 'push'
         run: |
           if git diff --quiet data/; then echo "No changes"; exit 0; fi
