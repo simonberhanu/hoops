@@ -550,19 +550,50 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
 .pp .rks,.tstats{animation-delay:.05s}
 .skel{animation:sh 1.2s linear infinite}
 @media (prefers-reduced-motion: reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* ---------- search ---------- */
+.hbtns{display:flex;gap:2px}
+.srch{position:fixed;inset:0;z-index:25;background:var(--bg);display:flex;flex-direction:column;animation:fade .18s}
+.srch[hidden]{display:none}
+.srch.closing{animation:fadeout .2s forwards}
+.sbar{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}
+.sin{flex:1;display:flex;align-items:center;gap:8px;height:44px;padding:0 6px 0 12px;border-radius:12px;background:var(--sf);color:var(--mute)}
+.sin input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;font-size:17px;font-weight:500;outline:none;-webkit-appearance:none;appearance:none}
+.sin input::-webkit-search-cancel-button{display:none}
+.sx{width:30px;height:30px;border:0;border-radius:50%;background:var(--line);color:var(--ink);display:grid;place-items:center}
+.sx[hidden]{display:none}
+.sres{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.sh2{display:flex;justify-content:space-between;align-items:baseline;padding:16px 16px 6px}
+.sh2 b{font-size:13px;font-weight:800}.sh2 small{font-size:11px;color:var(--mute)}
+.slist{border-top:1px solid var(--line)}
+.sr{width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 16px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;color:var(--ink);animation:rowin .3s var(--ease) both}
+.sr:active{background:var(--sf);transform:scale(.985)}
+.sr .who b{font-size:15px;font-weight:600}
+.sr .meta{gap:5px;margin-top:2px}
+.sr .badge{height:34px;min-width:46px;padding-top:6px}.sr .badge b{font-size:18px}
+.sr mark{background:none;color:var(--acc);font-weight:800}
+.sideSearch{display:flex;align-items:center;gap:8px;width:100%;height:40px;margin:0 0 14px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--mute);font-size:13px;font-weight:500;text-align:left}
+.sideSearch kbd{margin-left:auto;font:inherit;font-size:11px;padding:1px 6px;border:1px solid var(--line);border-radius:5px}
+@media (min-width:900px){
+  .srch{inset:0;background:rgba(0,0,0,.4);align-items:center;padding-top:10vh;animation:fade .15s}
+  .srch>.sbar,.srch>.sres{width:600px;background:var(--bg)}
+  .srch>.sbar{border-radius:16px 16px 0 0;padding:12px 14px}
+  .srch>.sres{flex:none;max-height:60vh;border-radius:0 0 16px 16px;padding-bottom:8px}
+  #qcancel{display:none}
+}
 </style>
 </head>
 <body>
 <div class="app">
   <aside class="side">
     <a class="brand" href="#roster">BALL<b>hoops</b></a>
+    <button class="sideSearch" id="sideSearch" aria-label="Search players"></button>
     <nav id="sideNav"></nav>
     <div class="themes"></div>
   </aside>
   <main class="main">
     <div class="top">
       <a class="brand" href="#roster">BALL<b>hoops</b></a>
-      <button class="ib" id="themeBtn" aria-label="Theme"></button>
+      <div class="hbtns"><button class="ib" id="searchBtn" aria-label="Search players"></button><button class="ib" id="themeBtn" aria-label="Theme"></button></div>
     </div>
 
     <div class="ctl" id="rangeCtl">
@@ -628,6 +659,7 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
   </main>
 </div>
 <nav class="tabbar" id="tabbar"></nav>
+<div class="srch" id="srch" hidden role="dialog" aria-label="Search players"><div class="sbar"><label class="sin"><span id="qic"></span><input id="q" type="search" placeholder="Search players" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Player name"><button class="sx" id="qx" aria-label="Clear" hidden></button></label><button class="lnk" id="qcancel">Cancel</button></div><div class="sres" id="sres"></div></div>
 <div class="menu" id="menu" hidden><div class="scrim" data-mclose></div><div class="msheet" role="dialog" aria-modal="true" aria-label="Options"><div class="grab"></div><div id="menuBody"></div></div></div>
 <div class="sheet" id="sheet" hidden>
   <div class="scrim" data-close></div>
@@ -1154,8 +1186,51 @@ function drawLog(log,sz){
   $("#glog").innerHTML=`<div class="glw"><table class="glog"><thead><tr><th>Game</th>${C.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${l5.length?`<tr class="avg"><td>Last ${l5.length} avg</td>${C.map(c=>`<td>${avg(c)}</td>`).join("")}</tr>`:""}${rows}</tbody></table></div>${log.length>10?`<button class="btn more" id="glMore">${S.glAll?"Show last 10":"Show all "+log.length+" games"}</button>`:""}`;
 }
 
+/* ---------- player search ---------- */
+let SIDX=null;
+function searchIndex(){if(SIDX)return SIDX;const m=new Map();
+  for(const r of ["season","m1","w2","w1"])for(const p of D.ranks[r]||[]){const n=norm(p.name);if(!m.has(n))m.set(n,p.name)}
+  (D.league?D.league.teams:[]).forEach(t=>t.roster.forEach(x=>{const n=norm(x.name);if(!m.has(n))m.set(n,x.name)}));
+  return SIDX=[...m].map(([n,name])=>({n,name,w:n.split(" ")}))}
+function searchRun(q){const t=norm(q);if(!t)return [];const qs=t.split(" ");const c=ctx(S.range);
+  const out=[];for(const it of searchIndex()){let sc=null;
+    if(it.n.startsWith(t))sc=0;else if(it.w[it.w.length-1].startsWith(t))sc=1;
+    else if(qs.every(q=>it.w.some(w=>w.startsWith(q))))sc=2;else if(t.length>=3&&it.n.includes(t))sc=3;
+    if(sc==null)continue;const p=look(c.idx,it.name);out.push({...it,sc,rk:p?p.rank:1e4})}
+  return out.sort((a,b)=>a.sc-b.sc||a.rk-b.rk).slice(0,30)}
+function hl(name,q){const t=norm(q);if(!t)return esc(name);const qs=t.split(" ").filter(Boolean);
+  return name.split(" ").map(w=>{const n=norm(w);const m=qs.find(x=>n.startsWith(x));return m?`<mark>${esc(w.slice(0,m.length))}</mark>${esc(w.slice(m.length))}`:esc(w)}).join(" ")}
+function recent(){try{return JSON.parse(localStorage.getItem("hoops-recent")||"[]")}catch(e){return []}}
+function addRecent(n){try{localStorage.setItem("hoops-recent",JSON.stringify([n,...recent().filter(x=>x!==n)].slice(0,6)))}catch(e){}}
+function sRow(name,q){const c=ctx(S.range),p=look(c.idx,name),sz=look(ctx("season").idx,name),b=p||sz||{};const team=b.team||"";
+  const own=ownerOf(name),me=myTeam(),mine=own&&(own.id===-1||(me&&own.id===me.id));
+  const tag=mine?'<span class="otag me">YOU</span>':own?`<span class="otag" title="${esc(own.name)}">${esc(ownTag(own))}</span>`:'<span class="otag fa">FA</span>';
+  const src=photo(name,team),lg=logo(team),hc=hotcold(name);
+  return `<button class="sr" data-spl="${esc(name)}"><div class="av">${hc?'<span class="fx"></span>':""}<div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name))}'))">`:esc(ini(name))}</div>${lg?`<div class="lg"><img src="${esc(lg)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>`:""}</div><div class="who"><b>${hl(name,q)}</b><div class="meta">${tag}${esc(team)}${b.pos?" · "+esc(b.pos):""} ${injTag(b.inj)}${hc?` <span class="tag${hc==="cold"?" cold":""}">${hc==="hot"?"HOT":"COLD"}</span>`:""}</div></div><div class="badge${p&&p.rank<=25?" top":""}${p?"":" none"}">${p?`<s>#</s><b>${p.rank}</b>`:"<b>–</b>"}</div></button>`}
+function drawSearch(){const q=$("#q").value;$("#qx").hidden=!q;let h="";
+  if(!q.trim()){const rc=recent().filter(n=>look(ctx("season").idx,n)||ownerOf(n));
+    const cs=ctx("season"),cw=ctx("w2"),taken=rostered();
+    const trend=cw.list.filter(p=>p.g>=3&&p.rank<=150&&!taken.has(norm(p.name))).map(p=>{const s=look(cs.idx,p.name);return {p,d:s?s.rank-p.rank:0}}).sort((a,b)=>b.d-a.d).slice(0,5);
+    h=(rc.length?`<div class="sh2"><b>Recent</b><button class="lnk" data-rclear>Clear</button></div><div class="slist">${rc.map(n=>sRow(n,"")).join("")}</div>`:"")
+     +`<div class="sh2"><b>Trending free agents</b><small>last 2 weeks</small></div><div class="slist">${trend.map(x=>sRow(x.p.name,"")).join("")}</div>`}
+  else{const r=searchRun(q);h=r.length?`<div class="slist">${r.map(x=>sRow(x.name,q)).join("")}</div>`:`<div class="empty">No players match “${esc(q)}”.</div>`}
+  $("#sres").innerHTML=h}
+let srT=null;
+function openSearch(){const el=$("#srch");clearTimeout(srT);el.classList.remove("closing");el.hidden=false;document.body.classList.add("lock");drawSearch();$("#q").focus({preventScroll:true})}
+function closeSearch(){const el=$("#srch");if(el.hidden)return;$("#q").blur();el.classList.add("closing");document.body.classList.remove("lock");srT=setTimeout(()=>{el.hidden=true;el.classList.remove("closing")},200)}
+
+$("#searchBtn").innerHTML=ph("search",20);$("#qic").innerHTML=ph("search",18);$("#qx").innerHTML=ph("x",14,"b");
+$("#sideSearch").innerHTML=ph("search",16)+'<span>Search players</span><kbd>/</kbd>';
+$("#q").addEventListener("input",()=>drawSearch());
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter"){const f=$("#sres .sr");if(f)f.click()}});
 /* events */
 document.addEventListener("click",e=>{
+  if(e.target.closest("#searchBtn,#sideSearch")){openSearch();return}
+  if(e.target.closest("#qcancel")){closeSearch();return}
+  if(e.target.closest("#qx")){$("#q").value="";drawSearch();$("#q").focus();return}
+  if(e.target.closest("[data-rclear]")){try{localStorage.removeItem("hoops-recent")}catch(x){}drawSearch();return}
+  const spl=e.target.closest("[data-spl]");if(spl){addRecent(spl.dataset.spl);openPlayer(spl.dataset.spl);setTimeout(drawSearch,300);return}
+  if(e.target===$("#srch")){closeSearch();return}
   const nv=e.target.closest("a[data-v]");if(nv&&nv.dataset.v===S.view){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});return}
   const t=e.target.closest("[data-t]");if(t){setTheme(t.dataset.t);return}
   const r=e.target.closest("#range [data-r]");if(r){S.range=r.dataset.r;save();S.anim=true;render();return}
@@ -1182,7 +1257,8 @@ document.addEventListener("click",e=>{
   const tt=e.target.closest("[data-trt]");if(tt){S.trTeam=+tt.dataset.trt;S.get.clear();render();return}
   const f=e.target.closest("[data-hf]");if(f){const k=f.dataset.hf,v=f.dataset.hv;if(k==="need"){S.faNeed=v==="1";S.sort.fa=S.faNeed?{k:"fit",d:-1}:{k:"rank",d:1}}else S.hc[k]=k==="cat"||k==="min"?+v:v;save();S.anim=true;render();return}
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.menu){closeMenu();return}if(e.key==="Escape"&&(S.player||S.teamPg!=null)){closePlayer();return}
+document.addEventListener("keydown",e=>{if((e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))||(e.key==="k"&&(e.metaKey||e.ctrlKey))){e.preventDefault();openSearch();return}
+  if(e.key==="Escape"&&!$("#srch").hidden&&!(S.player||S.teamPg!=null)){closeSearch();return}if(e.key==="Escape"&&S.menu){closeMenu();return}if(e.key==="Escape"&&(S.player||S.teamPg!=null)){closePlayer();return}
   if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".row[data-pl]")){e.preventDefault();openPlayer(e.target.dataset.pl)}});
 $("#pp").addEventListener("scroll",()=>$("#pp").classList.toggle("scrolled",$("#pp").scrollTop>90),{passive:true});
 
@@ -1194,7 +1270,7 @@ const load=f=>fetch(`data/${f}.json`,{cache:"no-cache"}).then(r=>r.ok?r.json():n
 let loadedAt=0;
 function boot(first){return Promise.all(["rankings","roster","players","teams","league","schedule"].map(load)).then(([rk,ro,pl,tm,lg,sc])=>{
   if(!rk||!ro){if(first)$("#list").innerHTML='<div class="sect">Couldn\'t load the data files.</div>';return}
-  const y=window.scrollY;loadedAt=Date.now();SCHED=null;
+  const y=window.scrollY;loadedAt=Date.now();SCHED=null;SIDX=null;
   for(const r in rk.ranks)for(const p of rk.ranks[r]||[])if(p.cats)p.cats=SRC_ORD.map(i=>p.cats[i]);
   D={ranks:rk.ranks,updated:rk.updated,rosterFile:ro,players:pl||{},teams:tm||{},league:lg,schedule:sc||{}};
   if(first)route();else{render();window.scrollTo(0,y)}
