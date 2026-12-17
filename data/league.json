@@ -1,5 +1,5 @@
 {
- "updated": 1797500438412,
+ "updated": 1797511173015,
  "week": 8,
  "days": [
   "Mon 12/14",
@@ -525,11 +525,11 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Stephen Curry"
+     "name": "James Harden"
     },
     {
      "slot": "G",
-     "name": "James Harden"
+     "name": "Dyson Daniels"
     },
     {
      "slot": "F",
@@ -557,15 +557,15 @@
     },
     {
      "slot": "BN",
+     "name": "Stephen Curry"
+    },
+    {
+     "slot": "BN",
      "name": "Tristan da Silva"
     },
     {
      "slot": "BN",
      "name": "Ja'Kobi Gillespie"
-    },
-    {
-     "slot": "BN",
-     "name": "Dyson Daniels"
     },
     {
      "slot": "BN",
@@ -964,8 +964,8 @@
     },
     "9": {
      "played": 17,
-     "max": 30,
-     "left": 13
+     "max": 33,
+     "left": 16
     }
    },
    "totals": {
