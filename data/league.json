@@ -1,5 +1,5 @@
 {
- "updated": 1797521629134,
+ "updated": 1797532432977,
  "week": 8,
  "days": [
   "Mon 12/14",
@@ -277,19 +277,15 @@
     },
     {
      "slot": "F",
-     "name": "Zion Williamson"
+     "name": "Kelly Oubre Jr."
     },
     {
      "slot": "F",
-     "name": "Kelly Oubre Jr."
+     "name": "Toumani Camara"
     },
     {
      "slot": "C",
      "name": "Karl-Anthony Towns"
-    },
-    {
-     "slot": "Util",
-     "name": "Jakob Poeltl"
     },
     {
      "slot": "Util",
@@ -300,20 +296,24 @@
      "name": "Giannis Antetokounmpo"
     },
     {
+     "slot": "Util",
+     "name": "Morez Johnson Jr."
+    },
+    {
+     "slot": "BN",
+     "name": "Jakob Poeltl"
+    },
+    {
+     "slot": "BN",
+     "name": "Zion Williamson"
+    },
+    {
      "slot": "BN",
      "name": "AJ Dybantsa"
     },
     {
      "slot": "BN",
-     "name": "Toumani Camara"
-    },
-    {
-     "slot": "BN",
      "name": "Josh Giddey"
-    },
-    {
-     "slot": "BN",
-     "name": "Morez Johnson Jr."
     },
     {
      "slot": "IL",
@@ -863,8 +863,8 @@
    "games": {
     "2": {
      "played": 16,
-     "max": 31,
-     "left": 15
+     "max": 33,
+     "left": 17
     },
     "7": {
      "played": 18,
