@@ -497,12 +497,13 @@ body.lock{overflow:hidden}
 /* ---------- motion ---------- */
 :root{--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.5,.5,1)}
 button,a,.row,.srow,.mcard,.ach,.al,.pill,.ib,.lgt>button,.rkc,.pick{transition:transform .14s var(--ease),background-color .2s,color .2s,border-color .2s,box-shadow .2s,opacity .2s}
-button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:scale(.94)}
-.row:active,.srow:active,.lgt>button:active,.al:active,.mi:active{transform:scale(.985)}
-.mcard:active,.rkc:active{transform:scale(.97)}
+button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:scale(.95);opacity:.75}
+.mi:active,.sr:active,.lgt>button:active,.al:active,.tabbar a:active{opacity:1}
+.row:active,.srow:active,.lgt>button:active,.al:active,.mi:active,.sr:active{transform:none;background:var(--sf);transition:none}
+.mcard:active,.rkc:active{transform:scale(.98)}
 .tabbar a:active svg,.side nav a:active svg{transform:scale(.86)}
 .tabbar a svg,.side nav a svg{transition:transform .18s var(--ease)}
-.tabbar a[aria-current=page] svg{animation:pop .42s var(--spring)}
+
 @keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 /* sliding thumb for segmented controls */
 .seg{position:relative;isolation:isolate}
@@ -511,23 +512,16 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
 .seg.js button[aria-pressed=true]{background:transparent;box-shadow:none}
 .seg.icons .thumb{border-radius:8px}
 /* view and list entrances */
-.view.in-r{animation:inR .3s var(--ease)}
-.view.in-l{animation:inL .3s var(--ease)}
-.view.in-u{animation:inU .3s var(--ease)}
 @keyframes inR{from{opacity:0;transform:translateX(18px)}}
 @keyframes inL{from{opacity:0;transform:translateX(-18px)}}
 @keyframes inU{from{opacity:0;transform:translateY(10px)}}
-.stagger>*{animation:rowin .38s var(--ease) both}
-.stagger>*:nth-child(2){animation-delay:.03s}.stagger>*:nth-child(3){animation-delay:.06s}.stagger>*:nth-child(4){animation-delay:.09s}
-.stagger>*:nth-child(5){animation-delay:.12s}.stagger>*:nth-child(6){animation-delay:.15s}.stagger>*:nth-child(7){animation-delay:.18s}
-.stagger>*:nth-child(8){animation-delay:.21s}.stagger>*:nth-child(9){animation-delay:.24s}.stagger>*:nth-child(10){animation-delay:.27s}
-.stagger>*:nth-child(n+11){animation-delay:.3s}
-@keyframes rowin{from{opacity:0;transform:translateY(10px)}}
+.stagger>*{animation:rowin .26s var(--ease) both}
+.stagger>*:nth-child(2){animation-delay:.02s}.stagger>*:nth-child(3){animation-delay:.04s}.stagger>*:nth-child(4){animation-delay:.06s}.stagger>*:nth-child(5){animation-delay:.08s}.stagger>*:nth-child(n+6){animation-delay:.1s}
+@keyframes rowin{from{opacity:0;transform:translateY(6px)}}
 .cats.pulse .c{animation:cellin .4s var(--ease) both}
 .cats.pulse .c:nth-child(2){animation-delay:.02s}.cats.pulse .c:nth-child(3){animation-delay:.04s}.cats.pulse .c:nth-child(4){animation-delay:.06s}.cats.pulse .c:nth-child(5){animation-delay:.08s}.cats.pulse .c:nth-child(6){animation-delay:.1s}.cats.pulse .c:nth-child(7){animation-delay:.12s}.cats.pulse .c:nth-child(8){animation-delay:.14s}.cats.pulse .c:nth-child(9){animation-delay:.16s}
 @keyframes cellin{from{opacity:0;transform:scale(.8)}}
 .badge{transition:transform .2s var(--ease)}
-.stagger .badge{animation:badgein .45s var(--spring) both;animation-delay:inherit}
 @keyframes badgein{from{transform:scale(.6);opacity:0}}
 /* bars grow */
 .ob i{transform-origin:left;animation:growx .7s var(--ease) both}
@@ -546,8 +540,6 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
 @keyframes outD{to{transform:translateY(60px);opacity:0}}
 @keyframes outR{to{transform:translateX(60px);opacity:0}}
 @keyframes fadeout{to{opacity:0}}
-.pp .rks,.pp .hero,.thero,.tstats{animation:inU .35s var(--ease) both}
-.pp .rks,.tstats{animation-delay:.05s}
 .skel{animation:sh 1.2s linear infinite}
 @media (prefers-reduced-motion: reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 /* ---------- search ---------- */
@@ -566,12 +558,14 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
 .sh2 b{font-size:13px;font-weight:800}.sh2 small{font-size:11px;color:var(--mute)}
 .slist{border-top:1px solid var(--line)}
 .sr{width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 16px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;color:var(--ink);animation:rowin .3s var(--ease) both}
-.sr:active{background:var(--sf);transform:scale(.985)}
+.sr:active{background:var(--sf)}
 .sr .who b{font-size:15px;font-weight:600}
 .sr .meta{gap:5px;margin-top:2px}
 .sr .badge{height:34px;min-width:46px;padding-top:6px}.sr .badge b{font-size:18px}
 .sr mark{background:none;color:var(--acc);font-weight:800}
 .sideSearch{display:flex;align-items:center;gap:8px;width:100%;height:40px;margin:0 0 14px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--mute);font-size:13px;font-weight:500;text-align:left}
+.sideRow{display:flex;gap:6px;margin:0 0 14px}.sideRow .sideSearch{margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden}.sideRow .ib{height:40px;width:40px;border:1px solid var(--line);background:var(--bg);color:var(--mute)}
+[data-refresh].spin svg{animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){[data-refresh].spin svg{animation:none;opacity:.4}}
 .sideSearch kbd{margin-left:auto;font:inherit;font-size:11px;padding:1px 6px;border:1px solid var(--line);border-radius:5px}
 @media (min-width:900px){
   .srch{inset:0;background:rgba(0,0,0,.4);align-items:center;padding-top:10vh;animation:fade .15s}
@@ -580,20 +574,25 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
   .srch>.sres{flex:none;max-height:60vh;border-radius:0 0 16px 16px;padding-bottom:8px}
   #qcancel{display:none}
 }
+@media (max-width:899px){.pp{animation:none}.msheet{animation:none}.menu .scrim{animation:none}.app{overflow-x:clip}.sr{animation:none}}
+.app,.tabbar{will-change:auto}
+.sheet .scrim{background:rgba(0,0,0,.18)}
+@media (min-width:900px){.sheet .scrim{background:rgba(0,0,0,.45)}}
+.pp{box-shadow:-8px 0 24px rgba(0,0,0,.12)}
 </style>
 </head>
 <body>
 <div class="app">
   <aside class="side">
     <a class="brand" href="#roster">BALL<b>hoops</b></a>
-    <button class="sideSearch" id="sideSearch" aria-label="Search players"></button>
+    <div class="sideRow"><button class="sideSearch" id="sideSearch" aria-label="Search players"></button><button class="ib" data-refresh aria-label="Refresh and reset" title="Refresh data and reset"></button></div>
     <nav id="sideNav"></nav>
     <div class="themes"></div>
   </aside>
   <main class="main">
     <div class="top">
       <a class="brand" href="#roster">BALL<b>hoops</b></a>
-      <div class="hbtns"><button class="ib" id="searchBtn" aria-label="Search players"></button><button class="ib" id="themeBtn" aria-label="Theme"></button></div>
+      <div class="hbtns"><button class="ib" data-refresh aria-label="Refresh and reset"></button><button class="ib" id="searchBtn" aria-label="Search players"></button><button class="ib" id="themeBtn" aria-label="Theme"></button></div>
     </div>
 
     <div class="ctl" id="rangeCtl">
@@ -671,6 +670,7 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
 <script>
 {
 const PH={"team":{"r":"<path d=\"M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z\"/>","f":"<path d=\"M64.12,147.8a4,4,0,0,1-4,4.2H16a8,8,0,0,1-7.8-6.17,8.35,8.35,0,0,1,1.62-6.93A67.79,67.79,0,0,1,37,117.51a40,40,0,1,1,66.46-35.8,3.94,3.94,0,0,1-2.27,4.18A64.08,64.08,0,0,0,64,144C64,145.28,64,146.54,64.12,147.8Zm182-8.91A67.76,67.76,0,0,0,219,117.51a40,40,0,1,0-66.46-35.8,3.94,3.94,0,0,0,2.27,4.18A64.08,64.08,0,0,1,192,144c0,1.28,0,2.54-.12,3.8a4,4,0,0,0,4,4.2H240a8,8,0,0,0,7.8-6.17A8.33,8.33,0,0,0,246.17,138.89Zm-89,43.18a48,48,0,1,0-58.37,0A72.13,72.13,0,0,0,65.07,212,8,8,0,0,0,72,224H184a8,8,0,0,0,6.93-12A72.15,72.15,0,0,0,157.19,182.07Z\"/>","b":"<path d=\"M164.38,181.1a52,52,0,1,0-72.76,0,75.89,75.89,0,0,0-30,28.89,12,12,0,0,0,20.78,12,53,53,0,0,1,91.22,0,12,12,0,1,0,20.78-12A75.89,75.89,0,0,0,164.38,181.1ZM100,144a28,28,0,1,1,28,28A28,28,0,0,1,100,144Zm147.21,9.59a12,12,0,0,1-16.81-2.39c-8.33-11.09-19.85-19.59-29.33-21.64a12,12,0,0,1-1.82-22.91,20,20,0,1,0-24.78-28.3,12,12,0,1,1-21-11.6,44,44,0,1,1,73.28,48.35,92.18,92.18,0,0,1,22.85,21.69A12,12,0,0,1,247.21,153.59Zm-192.28-24c-9.48,2.05-21,10.55-29.33,21.65A12,12,0,0,1,6.41,136.79,92.37,92.37,0,0,1,29.26,115.1a44,44,0,1,1,73.28-48.35,12,12,0,1,1-21,11.6,20,20,0,1,0-24.78,28.3,12,12,0,0,1-1.82,22.91Z\"/>"},"players":{"r":"<path d=\"M256,136a8,8,0,0,1-8,8H232v16a8,8,0,0,1-16,0V144H200a8,8,0,0,1,0-16h16V112a8,8,0,0,1,16,0v16h16A8,8,0,0,1,256,136Zm-57.87,58.85a8,8,0,0,1-12.26,10.3C165.75,181.19,138.09,168,108,168s-57.75,13.19-77.87,37.15a8,8,0,0,1-12.25-10.3c14.94-17.78,33.52-30.41,54.17-37.17a68,68,0,1,1,71.9,0C164.6,164.44,183.18,177.07,198.13,194.85ZM108,152a52,52,0,1,0-52-52A52.06,52.06,0,0,0,108,152Z\"/>","f":"<path d=\"M256,136a8,8,0,0,1-8,8H232v16a8,8,0,0,1-16,0V144H200a8,8,0,0,1,0-16h16V112a8,8,0,0,1,16,0v16h16A8,8,0,0,1,256,136ZM144,157.68a68,68,0,1,0-71.9,0c-20.65,6.76-39.23,19.39-54.17,37.17A8,8,0,0,0,24,208H192a8,8,0,0,0,6.13-13.15C183.18,177.07,164.6,164.44,144,157.68Z\"/>","b":"<path d=\"M256,136a12,12,0,0,1-12,12h-8v8a12,12,0,0,1-24,0v-8h-8a12,12,0,0,1,0-24h8v-8a12,12,0,0,1,24,0v8h8A12,12,0,0,1,256,136Zm-54.81,56.28a12,12,0,1,1-18.38,15.44C169.12,191.42,145,172,108,172c-28.89,0-55.46,12.68-74.81,35.72a12,12,0,0,1-18.38-15.44A124.08,124.08,0,0,1,63.5,156.53a72,72,0,1,1,89,0A124,124,0,0,1,201.19,192.28ZM108,148a48,48,0,1,0-48-48A48.05,48.05,0,0,0,108,148Z\"/>"},"league":{"r":"<path d=\"M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8Zm144-8.9c0,35.52-29,64.64-64,64.9a64,64,0,0,1-64-64V56H192ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z\"/>","f":"<path d=\"M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z\"/>","b":"<path d=\"M232,60H212V48a12,12,0,0,0-12-12H56A12,12,0,0,0,44,48V60H24A20,20,0,0,0,4,80V96a44.05,44.05,0,0,0,44,44h.77A84.18,84.18,0,0,0,116,195.15V212H96a12,12,0,0,0,0,24h64a12,12,0,0,0,0-24H140V195.11c30.94-4.51,56.53-26.2,67-55.11h1a44.05,44.05,0,0,0,44-44V80A20,20,0,0,0,232,60ZM28,96V84H44v28c0,1.21,0,2.41.09,3.61A20,20,0,0,1,28,96Zm160,15.1c0,33.33-26.71,60.65-59.54,60.9A60,60,0,0,1,68,112V60H188ZM228,96a20,20,0,0,1-16.12,19.62c.08-1.5.12-3,.12-4.52V84h16Z\"/>"},"schedule":{"r":"<path d=\"M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132ZM96,172a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z\"/>","f":"<path d=\"M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM84,184a12,12,0,1,1,12-12A12,12,0,0,1,84,184Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,128,184Zm0-40a12,12,0,1,1,12-12A12,12,0,0,1,128,144Zm44,40a12,12,0,1,1,12-12A12,12,0,0,1,172,184Zm0-40a12,12,0,1,1,12-12A12,12,0,0,1,172,144Zm36-64H48V48H72v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24Z\"/>","b":"<path d=\"M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Zm92-76a16,16,0,1,1-16-16A16,16,0,0,1,144,128Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,192,128ZM96,176a16,16,0,1,1-16-16A16,16,0,0,1,96,176Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,144,176Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,192,176Z\"/>"},"matchup":{"r":"<path d=\"M216,32H152a8,8,0,0,0-6.34,3.12l-64,83.21L72,108.69a16,16,0,0,0-22.64,0l-12.69,12.7a16,16,0,0,0,0,22.63l20,20-28,28a16,16,0,0,0,0,22.63l12.69,12.68a16,16,0,0,0,22.62,0l28-28,20,20a16,16,0,0,0,22.64,0l12.69-12.7a16,16,0,0,0,0-22.63l-9.64-9.64,83.21-64A8,8,0,0,0,224,104V40A8,8,0,0,0,216,32ZM52.69,216,40,203.32l28-28L80.68,188Zm70.61-8L48,132.71,60.7,120,136,195.31ZM208,100.06l-81.74,62.88L115.32,152l50.34-50.34a8,8,0,0,0-11.32-11.31L104,140.68,93.07,129.74,155.94,48H208Z\"/>","f":"<path d=\"M216,32H152a8,8,0,0,0-6.34,3.12l-64,83.21L72,108.69a16,16,0,0,0-22.64,0l-8.69,8.7a16,16,0,0,0,0,22.63l22,22-32,32a16,16,0,0,0,0,22.63l8.69,8.68a16,16,0,0,0,22.62,0l32-32,22,22a16,16,0,0,0,22.64,0l8.69-8.7a16,16,0,0,0,0-22.63l-9.64-9.64,83.21-64A8,8,0,0,0,224,104V40A8,8,0,0,0,216,32Zm-8,68.06-81.74,62.88L115.32,152l50.34-50.34a8,8,0,0,0-11.32-11.31L104,140.68,93.07,129.74,155.94,48H208Z\"/>","b":"<path d=\"M216,28H152a12,12,0,0,0-9.33,4.45L79.5,110.51l-4.66-4.65a20,20,0,0,0-28.29,0L29.86,122.55a20,20,0,0,0,0,28.29h0L45,166,23.86,187.17a20,20,0,0,0,0,28.28l16.69,16.69a20,20,0,0,0,28.28,0L90,211l15.17,15.16a20,20,0,0,0,28.29,0l16.69-16.69a20,20,0,0,0,0-28.3l-4.65-4.65,78.06-63.17A12,12,0,0,0,228,104V40A12,12,0,0,0,216,28ZM54.69,212.34l-11-11L62,183l11,11Zm64.61-6L49.65,136.7l11.05-11,69.65,69.65ZM204,98.27l-75.58,61.17L121,152l47.51-47.5a12,12,0,0,0-17-17L104,135l-7.45-7.44L157.73,52H204Z\"/>"},"trade":{"r":"<path d=\"M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z\"/>","f":"<path d=\"M42.34,85.66a8,8,0,0,1,0-11.32l32-32A8,8,0,0,1,88,48V72H208a8,8,0,0,1,0,16H88v24a8,8,0,0,1-13.66,5.66Zm171.32,84.68-32-32A8,8,0,0,0,168,144v24H48a8,8,0,0,0,0,16H168v24a8,8,0,0,0,13.66,5.66l32-32A8,8,0,0,0,213.66,170.34Z\"/>","b":"<path d=\"M216.49,184.49l-32,32a12,12,0,0,1-17-17L179,188H48a12,12,0,0,1,0-24H179l-11.52-11.51a12,12,0,0,1,17-17l32,32A12,12,0,0,1,216.49,184.49Zm-145-64a12,12,0,0,0,17-17L77,92H208a12,12,0,0,0,0-24H77L88.49,56.49a12,12,0,0,0-17-17l-32,32a12,12,0,0,0,0,17Z\"/>"},"sun":{"r":"<path d=\"M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z\"/>","f":"<path d=\"M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm8,24a64,64,0,1,0,64,64A64.07,64.07,0,0,0,128,64ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z\"/>","b":"<path d=\"M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z\"/>"},"moon":{"r":"<path d=\"M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z\"/>","f":"<path d=\"M235.54,150.21a104.84,104.84,0,0,1-37,52.91A104,104,0,0,1,32,120,103.09,103.09,0,0,1,52.88,57.48a104.84,104.84,0,0,1,52.91-37,8,8,0,0,1,10,10,88.08,88.08,0,0,0,109.8,109.8,8,8,0,0,1,10,10Z\"/>","b":"<path d=\"M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z\"/>"},"system":{"r":"<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,16.37a86.4,86.4,0,0,1,16,3V212.67a86.4,86.4,0,0,1-16,3Zm32,9.26a87.81,87.81,0,0,1,16,10.54V195.83a87.81,87.81,0,0,1-16,10.54ZM40,128a88.11,88.11,0,0,1,80-87.63V215.63A88.11,88.11,0,0,1,40,128Zm160,50.54V77.46a87.82,87.82,0,0,1,0,101.08Z\"/>","f":"<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM40,128a88.1,88.1,0,0,1,88-88V216A88.1,88.1,0,0,1,40,128Z\"/>","b":"<path d=\"M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm12,24.87a83.53,83.53,0,0,1,24,7.25V203.88a83.53,83.53,0,0,1-24,7.25ZM44,128a84.12,84.12,0,0,1,72-83.13V211.13A84.12,84.12,0,0,1,44,128Zm144,58.71V69.29a83.81,83.81,0,0,1,0,117.42Z\"/>"},"filter":{"r":"<path d=\"M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z\"/>","f":"<path d=\"M32,80a8,8,0,0,1,8-8H77.17a28,28,0,0,1,53.66,0H216a8,8,0,0,1,0,16H130.83a28,28,0,0,1-53.66,0H40A8,8,0,0,1,32,80Zm184,88H194.83a28,28,0,0,0-53.66,0H40a8,8,0,0,0,0,16H141.17a28,28,0,0,0,53.66,0H216a8,8,0,0,0,0-16Z\"/>","b":"<path d=\"M40,92H70.06a36,36,0,0,0,67.88,0H216a12,12,0,0,0,0-24H137.94a36,36,0,0,0-67.88,0H40a12,12,0,0,0,0,24Zm64-24A12,12,0,1,1,92,80,12,12,0,0,1,104,68Zm112,96H201.94a36,36,0,0,0-67.88,0H40a12,12,0,0,0,0,24h94.06a36,36,0,0,0,67.88,0H216a12,12,0,0,0,0-24Zm-48,24a12,12,0,1,1,12-12A12,12,0,0,1,168,188Z\"/>"},"sort":{"r":"<path d=\"M117.66,170.34a8,8,0,0,1,0,11.32l-32,32a8,8,0,0,1-11.32,0l-32-32a8,8,0,0,1,11.32-11.32L72,188.69V48a8,8,0,0,1,16,0V188.69l18.34-18.35A8,8,0,0,1,117.66,170.34Zm96-96-32-32a8,8,0,0,0-11.32,0l-32,32a8,8,0,0,0,11.32,11.32L168,67.31V208a8,8,0,0,0,16,0V67.31l18.34,18.35a8,8,0,0,0,11.32-11.32Z\"/>","f":"<path d=\"M119.39,172.94a8,8,0,0,1-1.73,8.72l-32,32a8,8,0,0,1-11.32,0l-32-32A8,8,0,0,1,48,168H72V48a8,8,0,0,1,16,0V168h24A8,8,0,0,1,119.39,172.94Zm94.27-98.6-32-32a8,8,0,0,0-11.32,0l-32,32A8,8,0,0,0,144,88h24V208a8,8,0,0,0,16,0V88h24a8,8,0,0,0,5.66-13.66Z\"/>","b":"<path d=\"M120.49,167.51a12,12,0,0,1,0,17l-32,32a12,12,0,0,1-17,0l-32-32a12,12,0,1,1,17-17L68,179V48a12,12,0,0,1,24,0V179l11.51-11.52A12,12,0,0,1,120.49,167.51Zm96-96-32-32a12,12,0,0,0-17,0l-32,32a12,12,0,0,0,17,17L164,77V208a12,12,0,0,0,24,0V77l11.51,11.52a12,12,0,0,0,17-17Z\"/>"},"back":{"r":"<path d=\"M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z\"/>","f":"<path d=\"M168,48V208a8,8,0,0,1-13.66,5.66l-80-80a8,8,0,0,1,0-11.32l80-80A8,8,0,0,1,168,48Z\"/>","b":"<path d=\"M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z\"/>"},"next":{"r":"<path d=\"M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z\"/>","f":"<path d=\"M181.66,133.66l-80,80A8,8,0,0,1,88,208V48a8,8,0,0,1,13.66-5.66l80,80A8,8,0,0,1,181.66,133.66Z\"/>","b":"<path d=\"M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z\"/>"},"fire":{"r":"<path d=\"M183.89,153.34a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68ZM216,144a88,88,0,0,1-176,0c0-27.92,11-56.47,32.66-84.85a8,8,0,0,1,11.93-.89l24.12,23.41,22-60.41a8,8,0,0,1,12.63-3.41C165.21,36,216,84.55,216,144Zm-16,0c0-46.09-35.79-85.92-58.21-106.33L119.52,98.74a8,8,0,0,1-13.09,3L80.06,76.16C64.09,99.21,56,122,56,144a72,72,0,0,0,144,0Z\"/>","f":"<path d=\"M143.38,17.85a8,8,0,0,0-12.63,3.41l-22,60.41L84.59,58.26a8,8,0,0,0-11.93.89C51,87.53,40,116.08,40,144a88,88,0,0,0,176,0C216,84.55,165.21,36,143.38,17.85Zm40.51,135.49a57.6,57.6,0,0,1-46.56,46.55A7.65,7.65,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68Z\"/>","b":"<path d=\"M177.62,159.6a52,52,0,0,1-34,34,12.2,12.2,0,0,1-3.6.55,12,12,0,0,1-3.6-23.45,28,28,0,0,0,18.32-18.32,12,12,0,0,1,22.9,7.2ZM220,144a92,92,0,0,1-184,0c0-28.81,11.27-58.18,33.48-87.28a12,12,0,0,1,17.9-1.33L107.07,74.5,127,19.89a12,12,0,0,1,18.94-5.12C168.2,33.25,220,82.85,220,144Zm-24,0c0-41.71-30.61-78.39-52.52-99.29l-20.21,55.4a12,12,0,0,1-19.63,4.5L80.71,82.36C67,103.38,60,124.06,60,144a68,68,0,0,0,136,0Z\"/>"},"x":{"r":"<path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/>","f":"<path d=\"M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM181.66,170.34a8,8,0,0,1-11.32,11.32L128,139.31,85.66,181.66a8,8,0,0,1-11.32-11.32L116.69,128,74.34,85.66A8,8,0,0,1,85.66,74.34L128,116.69l42.34-42.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/>","b":"<path d=\"M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z\"/>"},"check":{"r":"<path d=\"M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z\"/>","f":"<path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM205.66,85.66l-96,96a8,8,0,0,1-11.32,0l-40-40a8,8,0,0,1,11.32-11.32L104,164.69l90.34-90.35a8,8,0,0,1,11.32,11.32Z\"/>","b":"<path d=\"M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z\"/>"},"search":{"r":"<path d=\"M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z\"/>","f":"<path d=\"M168,112a56,56,0,1,1-56-56A56,56,0,0,1,168,112Zm61.66,117.66a8,8,0,0,1-11.32,0l-50.06-50.07a88,88,0,1,1,11.32-11.31l50.06,50.06A8,8,0,0,1,229.66,229.66ZM112,184a72,72,0,1,0-72-72A72.08,72.08,0,0,0,112,184Z\"/>","b":"<path d=\"M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z\"/>"},"ball":{"r":"<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM60,72.17A87.2,87.2,0,0,1,79.63,120H40.37A87.54,87.54,0,0,1,60,72.17ZM136,120V40.37a87.59,87.59,0,0,1,48.68,20.37A103.06,103.06,0,0,0,160.3,120Zm-16,0H95.7A103.06,103.06,0,0,0,71.32,60.74,87.59,87.59,0,0,1,120,40.37ZM79.63,136A87.2,87.2,0,0,1,60,183.83,87.54,87.54,0,0,1,40.37,136Zm16.07,0H120v79.63a87.59,87.59,0,0,1-48.68-20.37A103.09,103.09,0,0,0,95.7,136Zm40.3,0h24.3a103.09,103.09,0,0,0,24.38,59.26A87.59,87.59,0,0,1,136,215.63Zm40.37,0h39.26A87.54,87.54,0,0,1,196,183.83,87.2,87.2,0,0,1,176.37,136Zm0-16A87.2,87.2,0,0,1,196,72.17,87.54,87.54,0,0,1,215.63,120Z\"/>","f":"<path d=\"M63.6,46.39a103.48,103.48,0,0,1,52-21.65,4,4,0,0,1,4.45,4V120H95.7A103.77,103.77,0,0,0,63.38,52.44,4,4,0,0,1,63.6,46.39ZM46,64.07a103.51,103.51,0,0,0-21.29,51.46,4,4,0,0,0,4,4.47H79.63A87.86,87.86,0,0,0,51.89,63.59,4,4,0,0,0,46,64.07ZM192.4,46.39a103.48,103.48,0,0,0-52-21.65,4,4,0,0,0-4.45,4V120h24.3a103.77,103.77,0,0,1,32.32-67.56A4,4,0,0,0,192.4,46.39Zm38.86,69.14A103.51,103.51,0,0,0,210,64.07a4,4,0,0,0-5.86-.48A87.86,87.86,0,0,0,176.37,120h50.91A4,4,0,0,0,231.26,115.53ZM24.74,140.47A103.51,103.51,0,0,0,46,191.93a4,4,0,0,0,5.86.48A87.86,87.86,0,0,0,79.63,136H28.72A4,4,0,0,0,24.74,140.47ZM210,191.93a103.51,103.51,0,0,0,21.29-51.46,4,4,0,0,0-4-4.47H176.37a87.86,87.86,0,0,0,27.74,56.41A4,4,0,0,0,210,191.93ZM63.6,209.61a103.48,103.48,0,0,0,52,21.65,4,4,0,0,0,4.45-4V136H95.7a103.77,103.77,0,0,1-32.32,67.56A4,4,0,0,0,63.6,209.61ZM160.3,136H136v91.28a4,4,0,0,0,4.45,4,103.48,103.48,0,0,0,52-21.65,4,4,0,0,0,.22-6.05A103.77,103.77,0,0,1,160.3,136Z\"/>","b":"<path d=\"M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20ZM60,177.28A83.59,83.59,0,0,1,44.87,140H75.14A83.1,83.1,0,0,1,60,177.28ZM44.87,116A83.59,83.59,0,0,1,60,78.72,83.1,83.1,0,0,1,75.14,116ZM116,211.13a83.63,83.63,0,0,1-39-16.46A106.94,106.94,0,0,0,99.34,140H116ZM116,116H99.34A106.94,106.94,0,0,0,77,61.33a83.63,83.63,0,0,1,39-16.46Zm80-37.28A83.59,83.59,0,0,1,211.13,116H180.86A83.1,83.1,0,0,1,196,78.72ZM140,211.13V140h16.66A106.94,106.94,0,0,0,179,194.67,83.63,83.63,0,0,1,140,211.13ZM156.66,116H140V44.87a83.63,83.63,0,0,1,39,16.46A106.94,106.94,0,0,0,156.66,116ZM196,177.28A83.1,83.1,0,0,1,180.86,140h30.27A83.59,83.59,0,0,1,196,177.28Z\"/>"},"clock":{"r":"<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z\"/>","f":"<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm56,112H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48a8,8,0,0,1,0,16Z\"/>","b":"<path d=\"M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Zm68-84a12,12,0,0,1-12,12H128a12,12,0,0,1-12-12V72a12,12,0,0,1,24,0v44h44A12,12,0,0,1,196,128Z\"/>"},"cal":{"r":"<path d=\"M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z\"/>","f":"<path d=\"M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,48H48V48H72v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24Z\"/>","b":"<path d=\"M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Z\"/>"},"info":{"r":"<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z\"/>","f":"<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-4,48a12,12,0,1,1-12,12A12,12,0,0,1,124,72Zm12,112a16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40a8,8,0,0,1,0,16Z\"/>","b":"<path d=\"M108,84a16,16,0,1,1,16,16A16,16,0,0,1,108,84Zm128,44A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-24,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128Zm-72,36.68V132a20,20,0,0,0-20-20,12,12,0,0,0-4,23.32V168a20,20,0,0,0,20,20,12,12,0,0,0,4-23.32Z\"/>"}};
+PH.refresh={r:'<path d="M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z"/>'};
 const ph=(n,s=20,w='r')=>`<svg width="${s}" height="${s}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${PH[n][w]}</svg>`;
 const CATS=["FG%","FT%","3PM","PTS","REB","AST","STL","BLK","TO"];
 /* data files list category values as PTS,3PM,REB,AST,STL,BLK,FG%,FT%,TO; the app shows them in standard fantasy order */
@@ -693,6 +693,7 @@ const fmt=v=>v==null?"–":(Math.abs(v)<.05?"0.0":(v>0?"+":"")+v.toFixed(1));
 const espn=t=>TEAM_MAP[t]||t;
 document.querySelectorAll(".brand").forEach(b=>b.innerHTML=b.innerHTML.replace("BALL",BALL));
 try{const p=JSON.parse(localStorage.getItem("hoops-view2")||"{}");if(RANGES[p.range])S.range=p.range;if(p.sort)for(const k in p.sort)if(S.sort[k]&&p.sort[k]&&p.sort[k].k)S.sort[k]=p.sort[k];(p.punt||[]).forEach(i=>S.punt.add(p.co?i:SRC_ORD.indexOf(i)));if(!p.co)for(const k in S.sort)if(/^c\d$/.test(S.sort[k].k))S.sort[k].k="c"+SRC_ORD.indexOf(+S.sort[k].k.slice(1));if(!p.co&&S.hc&&p.hc&&p.hc.cat>=0)p.hc.cat=SRC_ORD.indexOf(p.hc.cat);if(p.faNeed)S.faNeed=true;if(p.hc)Object.assign(S.hc,p.hc);if(p.pmode)S.pmode=p.pmode;if(S.sort.roster.k==="slot")S.sort.roster={k:"rank",d:1};if(!S.hc.pos)S.hc.pos="All"}catch(e){}
+if(/[?&]r=/.test(location.search))history.replaceState(null,"",location.pathname+location.hash);
 const save=()=>{try{localStorage.setItem("hoops-view2",JSON.stringify({co:1,range:S.range,sort:S.sort,punt:[...S.punt],faNeed:S.faNeed,hc:S.hc,pmode:S.pmode}))}catch(e){}};
 
 /* theme */
@@ -713,14 +714,29 @@ document.querySelector("#puntBtn").innerHTML=ph("filter",20);document.querySelec
 document.querySelector("#wkPrev").innerHTML=ph("back",18,"b");document.querySelector("#wkNext").innerHTML=ph("next",18,"b");document.querySelector(".pph .x").innerHTML=ph("back",20,"b");
 
 let shown=null;
+const scrollMem={};let tabAnims=[];
+function hardRefresh(b){document.querySelectorAll("[data-refresh]").forEach(x=>x.classList.add("spin"));
+  try{localStorage.removeItem("hoops-view2")}catch(e){}
+  const v=VIEWS.some(x=>x[0]===S.view)?S.view:"roster";
+  setTimeout(()=>location.replace(location.pathname+"?r="+Date.now()+"#"+v),120)}
+let tabDone=null;
 function showView(v){
-  S.view=v;VIEWS.forEach(([k])=>{$("#v-"+k).hidden=k!==S.view});
+  tabAnims.forEach(a=>a.cancel());tabAnims=[];if(tabDone){const f=tabDone;tabDone=null;f()}
+  const prev=shown,order=VIEWS.map(x=>x[0]);let ghost=null;
+  if(prev&&prev!==v)scrollMem[prev]=scrollY;
+  if(prev&&prev!==v&&isMobile()&&!calm()){ghost=$("#v-"+prev);const r=ghost.getBoundingClientRect();Object.assign(ghost.style,{position:"fixed",top:r.top+"px",left:r.left+"px",width:r.width+"px",zIndex:1,pointerEvents:"none"})}
+  S.view=v;VIEWS.forEach(([k])=>{const el=$("#v-"+k);el.hidden=k!==S.view&&el!==ghost});
   drawNav();
   const noctl=S.view==="schedule";$("#rangeCtl").style.display=noctl?"none":"";document.body.classList.toggle("noctl",noctl);
   if(noctl)$("#punt").classList.remove("open");
-  const order=VIEWS.map(x=>x[0]),a=order.indexOf(shown),b=order.indexOf(v);
-  if(shown!==v){S.anim=true;const el=$("#v-"+v);el.classList.remove("in-r","in-l","in-u");void el.offsetWidth;el.classList.add(shown==null?"in-u":b>a?"in-r":"in-l")}
-  render();if(shown!==v)window.scrollTo(0,0);shown=v}
+  render();if(shown!==v)window.scrollTo(0,scrollMem[v]||0);
+  if(ghost){const W=innerWidth,d=order.indexOf(v)>order.indexOf(prev)?1:-1,el=$("#v-"+v);
+    Object.assign(el.style,{position:"relative",zIndex:2,background:"var(--bg)",minHeight:"100vh",boxShadow:`${-d*8}px 0 24px rgba(0,0,0,.08)`});
+    tabAnims=[el.animate([{transform:`translateX(${d*W}px)`},{transform:"translateX(0)"}],{duration:380,easing:IOS}),
+      ghost.animate([{transform:"translateX(0)"},{transform:`translateX(${-d*W*.3}px)`,opacity:.6}],{duration:380,easing:IOS})];
+    const g=ghost,done=tabDone=()=>{g.hidden=g.id!=="v-"+S.view;g.removeAttribute("style");el.removeAttribute("style")};tabAnims[1].onfinish=()=>{if(tabDone===done){tabDone=null;done()}}}
+  else if(prev&&prev!==v&&!calm())$("#v-"+v).animate([{opacity:0},{opacity:1}],{duration:160});
+  shown=v}
 function route(){const h=decodeURIComponent(location.hash.slice(1));
   if(h.startsWith("p/")||h.startsWith("t/")){if(h[0]==="p"){S.player=h.slice(2);S.teamPg=null}else{S.teamPg=+h.slice(2);S.player=null}if(!shown)showView(S.view);openSheet();return}
   S.player=null;S.teamPg=null;closeSheet();closeMenu();
@@ -868,7 +884,7 @@ function syncSegs(root=document){root.querySelectorAll(".seg").forEach(seg=>{con
   if(!prev){th.classList.remove("go");th.style.width=pos.w+"px";th.style.transform=`translateX(${pos.x}px)`;SEGPOS.set(key,pos);return}
   th.classList.add("go");th.style.width=pos.w+"px";th.style.transform=`translateX(${pos.x}px)`;SEGPOS.set(key,pos)})}
 window.addEventListener("resize",()=>{SEGPOS.clear();document.querySelectorAll(".seg .thumb").forEach(t=>t.remove());syncSegs()});
-function slideView(c){const el=$("#v-"+S.view);el.classList.remove("in-r","in-l","in-u");void el.offsetWidth;el.classList.add(c)}
+function pageSlide(sel,d){if(calm())return;document.querySelectorAll(sel).forEach(el=>el.animate([{transform:`translateX(${d*40}px)`,opacity:0},{transform:"translateX(0)",opacity:1}],{duration:300,easing:IOS}))}
 function stagger(sel,root=document){root.querySelectorAll(sel).forEach(el=>{const cls=el.classList.contains("cats")?"pulse":"stagger";el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);clearTimeout(el._st);el._st=setTimeout(()=>el.classList.remove(cls),900)})}
 function render(){
   if(!D)return;CACHE={};
@@ -879,7 +895,7 @@ function render(){
   if((S.player||S.teamPg!=null)&&!$("#sheet").hidden)vSheet();
   if(S.menu)renderMenu();
   syncSegs();
-  if(S.anim){S.anim=false;stagger(".view:not([hidden]) .list,.view:not([hidden]) .lgw,#give,#get,#stream .list,#teamCats,.mcard .cats")}
+  if(S.anim){S.anim=false;stagger(".view:not([hidden]) .list,.view:not([hidden]) .lgw,#give,#get")}
   const up=[D.updated&&"ranks "+new Date(D.updated).toLocaleString([], {dateStyle:"medium",timeStyle:"short"}),D.league&&"league "+new Date(D.league.updated).toLocaleString([], {dateStyle:"medium",timeStyle:"short"})].filter(Boolean);
   $("#foot").textContent=`Updated ${up.join(" · ")}`;
 }
@@ -931,9 +947,6 @@ const SREG={};
 function sortBar(list,keys,defs=PSORT,left=""){const s=S.sort[list];if(!keys.includes(s.k))S.sort[list]={k:keys[0],d:defs[keys[0]][1]};const t=S.sort[list];SREG[list]={keys,defs};
   return `<span class="cnt">${left}</span><span class="tb">${S._extraTools||""}<button class="pill" data-sm="${list}" aria-label="Sort by ${defs[t.k][0]}, ${t.d>0?"ascending":"descending"}">${ph("sort",15)}<span>${defs[t.k][0]}</span><b>${t.d>0?"↑":"↓"}</b></button></span>`}
 function withTools(extra,fn){S._extraTools=extra;try{return fn()}finally{S._extraTools=""}}
-let mnT=null;
-function openMenu(m){const mn=$("#menu");clearTimeout(mnT);mn.classList.remove("closing");S.menu=m;renderMenu();mn.hidden=false}
-function closeMenu(){const mn=$("#menu");S.menu=null;if(mn.hidden||mn.classList.contains("closing"))return;mn.classList.add("closing");clearTimeout(mnT);mnT=setTimeout(()=>{mn.hidden=true;mn.classList.remove("closing")},220)}
 function renderMenu(){const m=S.menu;if(!m)return;let h="";
   if(m.type==="sort"){const {keys,defs}=SREG[m.list],s=S.sort[m.list];
     const main=keys.filter(k=>!/^c\d$/.test(k)),cats=keys.filter(k=>/^c\d$/.test(k));
@@ -1106,6 +1119,78 @@ function vMatchup(){
 <div class="sorts">${sortBar("opp",PKEYS,PSORT,esc(M.opp.name))}</div><div class="list">${rosterRows(M.opp.roster,"opp")}</div>`;
 }
 
+/* ---------- iOS-style navigation motion ---------- */
+const IOS="cubic-bezier(.32,.72,0,1)";
+const isMobile=()=>matchMedia("(max-width:899px)").matches;
+const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const PAR=.28; /* how far the page underneath shifts left when a page is pushed */
+let pushed=false,swipe=null,shAnims=[];
+function under(){return [document.querySelector(".app"),$("#tabbar")]}
+function setUnder(x,dim){under().forEach(el=>{el.style.transform=x?`translateX(${x}px)`:"";el.style.transition=""});$("#sheet .scrim").style.opacity=dim}
+function stopSheetAnims(){shAnims.forEach(a=>{try{a.cancel()}catch(e){}});shAnims=[]}
+function openSheet(){
+  const sh=$("#sheet"),pp=$("#pp");const was=!sh.hidden&&!sh.dataset.closing;
+  if(sh.dataset.closing){stopSheetAnims();delete sh.dataset.closing}
+  sh.hidden=false;document.body.classList.add("lock");
+  const key=S.player?"p"+S.player:"t"+S.teamPg;const fresh=!was||key!==sheetKey;
+  if(fresh){pp.scrollTop=0;pp.classList.remove("scrolled")}
+  sheetKey=key;vSheet();
+  const dir=S.navDir||1;S.navDir=1;
+  if(!fresh)return;
+  if(isMobile()&&!calm()){
+    const W=innerWidth;
+    if(!was){stopSheetAnims();pp.style.transform="";pushed=true;
+      shAnims=[pp.animate([{transform:`translateX(${W}px)`},{transform:"translateX(0)"}],{duration:420,easing:IOS}),
+        ...under().map(el=>el.animate([{transform:"translateX(0)"},{transform:`translateX(${-W*PAR}px)`}],{duration:420,easing:IOS})),
+        $("#sheet .scrim").animate([{opacity:0},{opacity:1}],{duration:420,easing:IOS})];
+      setUnder(-W*PAR,1)}
+    else $("#ppBody").animate([{transform:`translateX(${dir*W*.6}px)`,opacity:.3},{transform:"translateX(0)",opacity:1}],{duration:380,easing:IOS});
+  }else if(was)$("#ppBody").animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:220,easing:IOS});
+  if(!was)setTimeout(()=>$("#pp .x").focus({preventScroll:true}),60)}
+function closeSheet(){
+  const sh=$("#sheet"),pp=$("#pp");if(sh.hidden||sh.dataset.closing)return;
+  document.body.classList.remove("lock");
+  const done=()=>{stopSheetAnims();sh.hidden=true;delete sh.dataset.closing;pp.style.transform="";setUnder(0,"");pushed=false};
+  if(isMobile()&&!calm()&&pushed){
+    sh.dataset.closing=1;const W=innerWidth;const cur=swipe&&swipe.dx||parseFloat((pp.style.transform.match(/-?[\d.]+/)||[0])[0])||0;
+    const ms=Math.max(180,320*(1-cur/W));
+    stopSheetAnims();
+    shAnims=[pp.animate([{transform:`translateX(${cur}px)`},{transform:`translateX(${W}px)`}],{duration:ms,easing:IOS,fill:"forwards"}),
+      ...under().map(el=>el.animate([{transform:`translateX(${-W*PAR*(1-cur/W)}px)`},{transform:"translateX(0)"}],{duration:ms,easing:IOS,fill:"forwards"})),
+      $("#sheet .scrim").animate([{opacity:1-cur/W},{opacity:0}],{duration:ms,easing:IOS,fill:"forwards"})];
+    shAnims[0].onfinish=done;swipe=null}
+  else if(!isMobile()&&!calm()){sh.dataset.closing=1;sh.classList.add("closing");setTimeout(()=>{sh.classList.remove("closing");done()},230)}
+  else done()}
+/* swipe from the left edge to go back, like iOS */
+(()=>{const pp=$("#pp");
+  pp.addEventListener("touchstart",e=>{if(!isMobile()||calm()||!pushed)return;const t=e.touches[0];if(t.clientX>30)return;stopSheetAnims();swipe={x0:t.clientX,y0:t.clientY,t0:performance.now(),dx:0,lock:null}},{passive:true});
+  pp.addEventListener("touchmove",e=>{if(!swipe)return;const t=e.touches[0],dx=t.clientX-swipe.x0,dy=t.clientY-swipe.y0;
+    if(swipe.lock==null&&(Math.abs(dx)>6||Math.abs(dy)>6))swipe.lock=Math.abs(dx)>Math.abs(dy)?"x":"y";
+    if(swipe.lock==="y"){swipe=null;return}if(swipe.lock!=="x")return;
+    e.preventDefault();const W=innerWidth;swipe.dx=Math.max(0,dx);pp.style.transform=`translateX(${swipe.dx}px)`;setUnder(-W*PAR*(1-swipe.dx/W),1-swipe.dx/W)},{passive:false});
+  const end=()=>{if(!swipe)return;const W=innerWidth,v=swipe.dx/Math.max(1,performance.now()-swipe.t0);
+    if(swipe.dx>W*.33||(v>.45&&swipe.dx>40)){closePlayer()}
+    else{const cur=swipe.dx;swipe=null;const back=pp.animate([{transform:`translateX(${cur}px)`},{transform:"translateX(0)"}],{duration:260,easing:IOS});pp.style.transform="";
+      under().forEach(el=>el.animate([{transform:`translateX(${-W*PAR*(1-cur/W)}px)`},{transform:`translateX(${-W*PAR}px)`}],{duration:260,easing:IOS}));setUnder(-W*PAR,1)}};
+  pp.addEventListener("touchend",end);pp.addEventListener("touchcancel",end)})();
+
+/* bottom sheets: iOS spring in, drag down to dismiss */
+let mnT=null,mdrag=null;
+function openMenu(m){const mn=$("#menu"),ms=mn.querySelector(".msheet");clearTimeout(mnT);mn.classList.remove("closing");S.menu=m;renderMenu();const was=!mn.hidden;mn.hidden=false;
+  if(!was&&isMobile()&&!calm()){ms.style.transform="";ms.animate([{transform:"translateY(100%)"},{transform:"translateY(0)"}],{duration:440,easing:IOS});mn.querySelector(".scrim").animate([{opacity:0},{opacity:1}],{duration:300})}}
+function closeMenu(){const mn=$("#menu"),ms=mn.querySelector(".msheet");S.menu=null;if(mn.hidden||mn.dataset.closing)return;
+  const fin=()=>{mn.hidden=true;delete mn.dataset.closing;ms.style.transform="";mn.classList.remove("closing")};
+  if(isMobile()&&!calm()){mn.dataset.closing=1;const cur=mdrag&&mdrag.dy||0;mdrag=null;
+    ms.animate([{transform:`translateY(${cur}px)`},{transform:"translateY(100%)"}],{duration:260,easing:IOS,fill:"forwards"}).onfinish=fin;
+    mn.querySelector(".scrim").animate([{opacity:1},{opacity:0}],{duration:260,fill:"forwards"}).onfinish=()=>{}}
+  else if(!calm()){mn.dataset.closing=1;mn.classList.add("closing");mnT=setTimeout(fin,200)}else fin()}
+(()=>{const ms=document.querySelector("#menu .msheet");
+  ms.addEventListener("touchstart",e=>{if(!isMobile()||calm())return;if(ms.scrollTop>0&&!e.target.closest(".grab,.mh"))return;const t=e.touches[0];mdrag={y0:t.clientY,t0:performance.now(),dy:0,lock:null}},{passive:true});
+  ms.addEventListener("touchmove",e=>{if(!mdrag)return;const dy=e.touches[0].clientY-mdrag.y0;if(mdrag.lock==null&&Math.abs(dy)>6)mdrag.lock=dy>0?"down":"up";if(mdrag.lock!=="down"){if(mdrag.lock==="up")mdrag=null;return}
+    e.preventDefault();mdrag.dy=Math.max(0,dy);ms.style.transform=`translateY(${mdrag.dy}px)`},{passive:false});
+  const end=()=>{if(!mdrag)return;const v=mdrag.dy/Math.max(1,performance.now()-mdrag.t0);if(mdrag.dy>110||(v>.5&&mdrag.dy>30))closeMenu();else{const cur=mdrag.dy;mdrag=null;ms.style.transform="";ms.animate([{transform:`translateY(${cur}px)`},{transform:"translateY(0)"}],{duration:260,easing:IOS})}};
+  ms.addEventListener("touchend",end);ms.addEventListener("touchcancel",end)})();
+
 /* player page */
 const GL={};
 function parseLog(j){if(!j||!j.events)return [];const names=j.names||[],ev=j.events,out=[];
@@ -1117,12 +1202,9 @@ function parseLog(j){if(!j||!j.events)return [];const names=j.names||[],ev=j.eve
 function gameLog(id){if(!GL[id])GL[id]=fetch(`https://site.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/${id}/gamelog`).then(r=>r.ok?r.json():null).then(parseLog).catch(()=>{delete GL[id];return null});return GL[id]}
 function openPlayer(name){S.glAll=false;S.depth++;location.hash="p/"+encodeURIComponent(name)}
 function openTeam(id){S.depth++;location.hash="t/"+id}
-function closePlayer(){if(S.depth>0){S.depth--;history.back()}else location.hash=S.view}
+function closePlayer(){S.navDir=-1;if(S.depth>0){S.depth--;history.back()}else location.hash=S.view}
 let sheetKey=null;
 function vSheet(){if(S.player)vPlayer();else if(S.teamPg!=null)vTeam()}
-function openSheet(){const sh=$("#sheet");clearTimeout(shT);if(sh.classList.contains("closing")){sh.classList.remove("closing");sh.hidden=true}const was=!sh.hidden;sh.hidden=false;document.body.classList.add("lock");const key=S.player?"p"+S.player:"t"+S.teamPg;if(!was||key!==sheetKey){$("#pp").scrollTop=0;$("#pp").classList.remove("scrolled")}const fresh=!was||key!==sheetKey;sheetKey=key;vSheet();if(fresh){stagger(".pp .list,.pp .prof,.pp .hcs",$("#pp"));const pp=$("#pp");if(was){pp.style.animation="none";void pp.offsetWidth;pp.style.animation="inU .3s var(--ease)"}else pp.style.animation=""}if(!was)setTimeout(()=>$("#pp .x").focus({preventScroll:true}),50)}
-let shT=null;
-function closeSheet(){const sh=$("#sheet");if(sh.hidden||sh.classList.contains("closing"))return;sh.classList.add("closing");document.body.classList.remove("lock");clearTimeout(shT);shT=setTimeout(()=>{sh.hidden=true;sh.classList.remove("closing")},230)}
 const split=v=>{const m=/^(\d+)-(\d+)$/.exec(v||"");return m?[+m[1],+m[2]]:[0,0]};
 function vPlayer(){
   if(!D||!S.player)return;const name=S.player;S.ppTeam=null;
@@ -1220,12 +1302,14 @@ function openSearch(){const el=$("#srch");clearTimeout(srT);el.classList.remove(
 function closeSearch(){const el=$("#srch");if(el.hidden)return;$("#q").blur();el.classList.add("closing");document.body.classList.remove("lock");srT=setTimeout(()=>{el.hidden=true;el.classList.remove("closing")},200)}
 
 $("#searchBtn").innerHTML=ph("search",20);$("#qic").innerHTML=ph("search",18);$("#qx").innerHTML=ph("x",14,"b");
+document.querySelectorAll("[data-refresh]").forEach(b=>b.innerHTML=ph("refresh",19));
 $("#sideSearch").innerHTML=ph("search",16)+'<span>Search players</span><kbd>/</kbd>';
 $("#q").addEventListener("input",()=>drawSearch());
 $("#q").addEventListener("keydown",e=>{if(e.key==="Enter"){const f=$("#sres .sr");if(f)f.click()}});
 /* events */
 document.addEventListener("click",e=>{
   if(e.target.closest("#searchBtn,#sideSearch")){openSearch();return}
+  {const rb=e.target.closest("[data-refresh]");if(rb){hardRefresh(rb);return}}
   if(e.target.closest("#qcancel")){closeSearch();return}
   if(e.target.closest("#qx")){$("#q").value="";drawSearch();$("#q").focus();return}
   if(e.target.closest("[data-rclear]")){try{localStorage.removeItem("hoops-recent")}catch(x){}drawSearch();return}
@@ -1248,8 +1332,8 @@ document.addEventListener("click",e=>{
   const c=e.target.closest("#chips [data-c]");if(c){const i=+c.dataset.c;S.punt.has(i)?S.punt.delete(i):S.punt.add(i);save();S.anim=true;render();return}
   if(e.target.closest("#puntBtn")){$("#punt").classList.toggle("open");render();return}
   const tm=e.target.closest("[data-team]");if(tm){const id=+tm.dataset.team;S.open=S.open===id?null:id;render();return}
-  if(e.target.closest("#wkPrev")){S.wk--;S.anim=true;slideView("in-l");render();return}
-  if(e.target.closest("#wkNext")){S.wk++;S.anim=true;slideView("in-r");render();return}
+  if(e.target.closest("#wkPrev")){S.wk--;render();pageSlide("#sched,#stream",-1);return}
+  if(e.target.closest("#wkNext")){S.wk++;render();pageSlide("#sched,#stream",1);return}
   const pk=e.target.closest("[data-side]");if(pk){const set=pk.dataset.side==="give"?S.give:S.get;const n=pk.dataset.n;set.has(n)?set.delete(n):set.add(n);render();return}
   const pl=e.target.closest("[data-pl]");if(pl){openPlayer(pl.dataset.pl);return}
   const tp=e.target.closest("[data-tp]");if(tp){openTeam(+tp.dataset.tp);return}
