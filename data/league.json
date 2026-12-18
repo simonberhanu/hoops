@@ -1,5 +1,5 @@
 {
- "updated": 1797576297879,
+ "updated": 1797586806227,
  "week": 8,
  "days": [
   "Mon 12/14",
@@ -17,15 +17,15 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Josh Hart"
+     "name": "Brayden Burries"
     },
     {
      "slot": "G",
-     "name": "Christian Braun"
+     "name": "Kevin Porter Jr."
     },
     {
      "slot": "F",
-     "name": "Ace Bailey"
+     "name": "Josh Hart"
     },
     {
      "slot": "F",
@@ -33,7 +33,7 @@
     },
     {
      "slot": "C",
-     "name": "Jusuf Nurki\u0107"
+     "name": "Zach Edey"
     },
     {
      "slot": "Util",
@@ -45,23 +45,23 @@
     },
     {
      "slot": "Util",
-     "name": "Donovan Clingan"
-    },
-    {
-     "slot": "BN",
-     "name": "Brayden Burries"
-    },
-    {
-     "slot": "BN",
-     "name": "Kevin Porter Jr."
-    },
-    {
-     "slot": "BN",
      "name": "Aday Mara"
     },
     {
      "slot": "BN",
-     "name": "Zach Edey"
+     "name": "Jusuf Nurki\u0107"
+    },
+    {
+     "slot": "BN",
+     "name": "Ace Bailey"
+    },
+    {
+     "slot": "BN",
+     "name": "Christian Braun"
+    },
+    {
+     "slot": "BN",
+     "name": "Donovan Clingan"
     },
     {
      "slot": "IL",
@@ -85,7 +85,7 @@
     },
     {
      "slot": "G",
-     "name": "Nickeil Alexander-Walker"
+     "name": "Fred VanVleet"
     },
     {
      "slot": "F",
@@ -93,11 +93,11 @@
     },
     {
      "slot": "F",
-     "name": "Keegan Murray"
+     "name": "Collin Murray-Boyles"
     },
     {
      "slot": "C",
-     "name": "Collin Murray-Boyles"
+     "name": "Kel'el Ware"
     },
     {
      "slot": "Util",
@@ -109,19 +109,19 @@
     },
     {
      "slot": "Util",
-     "name": "Payton Pritchard"
-    },
-    {
-     "slot": "BN",
-     "name": "Fred VanVleet"
-    },
-    {
-     "slot": "BN",
      "name": "Dejounte Murray"
     },
     {
      "slot": "BN",
-     "name": "Kel'el Ware"
+     "name": "Keegan Murray"
+    },
+    {
+     "slot": "BN",
+     "name": "Payton Pritchard"
+    },
+    {
+     "slot": "BN",
+     "name": "Nickeil Alexander-Walker"
     },
     {
      "slot": "BN",
@@ -129,11 +129,11 @@
     },
     {
      "slot": "IL",
-     "name": "Jalen Johnson"
+     "name": "Anthony Edwards"
     },
     {
      "slot": "IL",
-     "name": "Anthony Edwards"
+     "name": "Jalen Johnson"
     }
    ],
    "record": "31-32-0",
@@ -149,10 +149,6 @@
     },
     {
      "slot": "G",
-     "name": "Coby White"
-    },
-    {
-     "slot": "F",
      "name": "Kyshawn George"
     },
     {
@@ -160,12 +156,20 @@
      "name": "RJ Barrett"
     },
     {
-     "slot": "C",
+     "slot": "F",
      "name": "Jaren Jackson Jr."
     },
     {
+     "slot": "C",
+     "name": "Maxime Raynaud"
+    },
+    {
      "slot": "Util",
-     "name": "Tyrese Haliburton"
+     "name": "Ayo Dosunmu"
+    },
+    {
+     "slot": "Util",
+     "name": "Jalen Green"
     },
     {
      "slot": "Util",
@@ -173,15 +177,7 @@
     },
     {
      "slot": "BN",
-     "name": "Ayo Dosunmu"
-    },
-    {
-     "slot": "BN",
-     "name": "Jalen Green"
-    },
-    {
-     "slot": "BN",
-     "name": "Maxime Raynaud"
+     "name": "Paolo Banchero"
     },
     {
      "slot": "BN",
@@ -189,15 +185,19 @@
     },
     {
      "slot": "BN",
+     "name": "Coby White"
+    },
+    {
+     "slot": "BN",
      "name": "Bones Hyland"
     },
     {
      "slot": "IL",
-     "name": "Jrue Holiday"
+     "name": "Tyrese Haliburton"
     },
     {
      "slot": "IL",
-     "name": "Paolo Banchero"
+     "name": "Jrue Holiday"
     }
    ],
    "record": "34-28-1",
@@ -213,7 +213,7 @@
     },
     {
      "slot": "G",
-     "name": "Tyrese Maxey"
+     "name": "Darryn Peterson"
     },
     {
      "slot": "F",
@@ -221,7 +221,7 @@
     },
     {
      "slot": "F",
-     "name": "Deni Avdija"
+     "name": "Matas Buzelis"
     },
     {
      "slot": "C",
@@ -229,31 +229,31 @@
     },
     {
      "slot": "Util",
-     "name": "Ivica Zubac"
-    },
-    {
-     "slot": "Util",
      "name": "Wendell Carter Jr."
     },
     {
      "slot": "Util",
-     "name": "Onyeka Okongwu"
-    },
-    {
-     "slot": "BN",
-     "name": "Darryn Peterson"
-    },
-    {
-     "slot": "BN",
-     "name": "Matas Buzelis"
-    },
-    {
-     "slot": "BN",
      "name": "Lauri Markkanen"
     },
     {
-     "slot": "BN",
+     "slot": "Util",
      "name": "Ajay Mitchell"
+    },
+    {
+     "slot": "BN",
+     "name": "Tyrese Maxey"
+    },
+    {
+     "slot": "BN",
+     "name": "Deni Avdija"
+    },
+    {
+     "slot": "BN",
+     "name": "Ivica Zubac"
+    },
+    {
+     "slot": "BN",
+     "name": "Onyeka Okongwu"
     },
     {
      "slot": "IL",
@@ -333,11 +333,11 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Kingston Flemings"
+     "name": "Daniss Jenkins"
     },
     {
      "slot": "G",
-     "name": "Jamal Murray"
+     "name": "Shai Gilgeous-Alexander"
     },
     {
      "slot": "F",
@@ -357,27 +357,27 @@
     },
     {
      "slot": "Util",
-     "name": "Kyrie Irving"
-    },
-    {
-     "slot": "Util",
-     "name": "Joel Embiid"
-    },
-    {
-     "slot": "BN",
-     "name": "Daniss Jenkins"
-    },
-    {
-     "slot": "BN",
      "name": "Zach LaVine"
     },
     {
-     "slot": "BN",
-     "name": "Shai Gilgeous-Alexander"
+     "slot": "Util",
+     "name": "Rui Hachimura"
     },
     {
      "slot": "BN",
-     "name": "Rui Hachimura"
+     "name": "Kingston Flemings"
+    },
+    {
+     "slot": "BN",
+     "name": "Jamal Murray"
+    },
+    {
+     "slot": "BN",
+     "name": "Kyrie Irving"
+    },
+    {
+     "slot": "BN",
+     "name": "Joel Embiid"
     },
     {
      "slot": "IL",
@@ -409,15 +409,11 @@
     },
     {
      "slot": "F",
-     "name": "Cameron Johnson"
+     "name": "Desmond Bane"
     },
     {
      "slot": "C",
      "name": "Victor Wembanyama"
-    },
-    {
-     "slot": "Util",
-     "name": "Jeremiah Fears"
     },
     {
      "slot": "Util",
@@ -428,8 +424,12 @@
      "name": "Domantas Sabonis"
     },
     {
+     "slot": "Util",
+     "name": "Darius Garland"
+    },
+    {
      "slot": "BN",
-     "name": "Desmond Bane"
+     "name": "Jeremiah Fears"
     },
     {
      "slot": "BN",
@@ -437,7 +437,7 @@
     },
     {
      "slot": "BN",
-     "name": "Darius Garland"
+     "name": "Cameron Johnson"
     },
     {
      "slot": "BN",
@@ -465,15 +465,15 @@
     },
     {
      "slot": "G",
-     "name": "Scoot Henderson"
+     "name": "Tyler Herro"
     },
     {
      "slot": "F",
-     "name": "Cooper Flagg"
+     "name": "Naz Reid"
     },
     {
      "slot": "F",
-     "name": "Jaylen Brown"
+     "name": "Paul George"
     },
     {
      "slot": "C",
@@ -493,27 +493,27 @@
     },
     {
      "slot": "BN",
-     "name": "Naz Reid"
+     "name": "Scoot Henderson"
     },
     {
      "slot": "BN",
-     "name": "Tyler Herro"
-    },
-    {
-     "slot": "BN",
-     "name": "Paul George"
+     "name": "Cooper Flagg"
     },
     {
      "slot": "BN",
      "name": "Derrick White"
     },
     {
-     "slot": "IL",
-     "name": "Isaiah Joe"
+     "slot": "BN",
+     "name": "Jaylen Brown"
     },
     {
      "slot": "IL",
      "name": "Paul Reed"
+    },
+    {
+     "slot": "IL",
+     "name": "Isaiah Joe"
     }
    ],
    "record": "32-31-0",
@@ -589,11 +589,11 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Aaron Wiggins"
+     "name": "Amen Thompson"
     },
     {
      "slot": "G",
-     "name": "VJ Edgecombe"
+     "name": "Immanuel Quickley"
     },
     {
      "slot": "F",
@@ -621,11 +621,11 @@
     },
     {
      "slot": "BN",
-     "name": "Amen Thompson"
+     "name": "VJ Edgecombe"
     },
     {
      "slot": "BN",
-     "name": "Immanuel Quickley"
+     "name": "Aaron Wiggins"
     },
     {
      "slot": "BN",
@@ -709,7 +709,7 @@
     },
     {
      "slot": "G",
-     "name": "Andrew Nembhard"
+     "name": "Dylan Harper"
     },
     {
      "slot": "F",
@@ -721,7 +721,7 @@
     },
     {
      "slot": "C",
-     "name": "Daniel Gafford"
+     "name": "Rudy Gobert"
     },
     {
      "slot": "Util",
@@ -737,15 +737,15 @@
     },
     {
      "slot": "BN",
-     "name": "Rudy Gobert"
+     "name": "Daniel Gafford"
+    },
+    {
+     "slot": "BN",
+     "name": "Andrew Nembhard"
     },
     {
      "slot": "BN",
      "name": "Buddy Hield"
-    },
-    {
-     "slot": "BN",
-     "name": "Dylan Harper"
     },
     {
      "slot": "BN",
@@ -767,8 +767,8 @@
    "games": {
     "1": {
      "played": 20,
-     "max": 33,
-     "left": 13
+     "max": 35,
+     "left": 15
     },
     "8": {
      "played": 22,
@@ -911,8 +911,8 @@
    "games": {
     "3": {
      "played": 17,
-     "max": 26,
-     "left": 9
+     "max": 32,
+     "left": 15
     },
     "11": {
      "played": 16,
@@ -1012,8 +1012,8 @@
     },
     "6": {
      "played": 21,
-     "max": 37,
-     "left": 16
+     "max": 39,
+     "left": 18
     }
    },
    "totals": {
