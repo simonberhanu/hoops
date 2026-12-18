@@ -1,5 +1,5 @@
 {
- "updated": 1797629293383,
+ "updated": 1797631326439,
  "week": 8,
  "days": [
   "Mon 12/14",
@@ -145,6 +145,10 @@
     },
     {
      "slot": "G",
+     "name": "Ayo Dosunmu"
+    },
+    {
+     "slot": "F",
      "name": "Kyshawn George"
     },
     {
@@ -152,16 +156,8 @@
      "name": "RJ Barrett"
     },
     {
-     "slot": "F",
-     "name": "Jaren Jackson Jr."
-    },
-    {
      "slot": "C",
-     "name": "Maxime Raynaud"
-    },
-    {
-     "slot": "Util",
-     "name": "Ayo Dosunmu"
+     "name": "Jaren Jackson Jr."
     },
     {
      "slot": "Util",
@@ -172,20 +168,24 @@
      "name": "Luka Don\u010di\u0107"
     },
     {
+     "slot": "Util",
+     "name": "Ryan Rollins"
+    },
+    {
+     "slot": "BN",
+     "name": "Bones Hyland"
+    },
+    {
+     "slot": "BN",
+     "name": "Maxime Raynaud"
+    },
+    {
      "slot": "BN",
      "name": "Paolo Banchero"
     },
     {
      "slot": "BN",
-     "name": "Ryan Rollins"
-    },
-    {
-     "slot": "BN",
      "name": "Coby White"
-    },
-    {
-     "slot": "BN",
-     "name": "Bones Hyland"
     },
     {
      "slot": "IL",
