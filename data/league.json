@@ -1,5 +1,5 @@
 {
- "updated": 1797607951074,
+ "updated": 1797619036629,
  "week": 8,
  "days": [
   "Mon 12/14",
@@ -213,7 +213,7 @@
     },
     {
      "slot": "G",
-     "name": "Darryn Peterson"
+     "name": "Klay Thompson"
     },
     {
      "slot": "F",
@@ -225,7 +225,7 @@
     },
     {
      "slot": "C",
-     "name": "P.J. Washington"
+     "name": "Ivica Zubac"
     },
     {
      "slot": "Util",
@@ -249,11 +249,15 @@
     },
     {
      "slot": "BN",
-     "name": "Ivica Zubac"
+     "name": "Onyeka Okongwu"
     },
     {
      "slot": "BN",
-     "name": "Onyeka Okongwu"
+     "name": "P.J. Washington"
+    },
+    {
+     "slot": "IL",
+     "name": "Darryn Peterson"
     },
     {
      "slot": "IL",
@@ -273,15 +277,15 @@
     },
     {
      "slot": "G",
-     "name": "Ja Morant"
+     "name": "Josh Giddey"
     },
     {
      "slot": "F",
-     "name": "Kelly Oubre Jr."
+     "name": "Zion Williamson"
     },
     {
      "slot": "F",
-     "name": "Toumani Camara"
+     "name": "AJ Dybantsa"
     },
     {
      "slot": "C",
@@ -297,23 +301,23 @@
     },
     {
      "slot": "Util",
-     "name": "Morez Johnson Jr."
-    },
-    {
-     "slot": "BN",
      "name": "Jakob Poeltl"
     },
     {
      "slot": "BN",
-     "name": "Zion Williamson"
+     "name": "Ja Morant"
     },
     {
      "slot": "BN",
-     "name": "AJ Dybantsa"
+     "name": "Kelly Oubre Jr."
     },
     {
      "slot": "BN",
-     "name": "Josh Giddey"
+     "name": "Morez Johnson Jr."
+    },
+    {
+     "slot": "BN",
+     "name": "Toumani Camara"
     },
     {
      "slot": "IL",
@@ -525,7 +529,7 @@
     },
     {
      "slot": "G",
-     "name": "Dyson Daniels"
+     "name": "Darius Acuff Jr."
     },
     {
      "slot": "F",
@@ -537,7 +541,7 @@
     },
     {
      "slot": "C",
-     "name": "Nikola Joki\u0107"
+     "name": "Isaiah Hartenstein"
     },
     {
      "slot": "Util",
@@ -549,23 +553,23 @@
     },
     {
      "slot": "Util",
-     "name": "Aaron Nesmith"
-    },
-    {
-     "slot": "BN",
-     "name": "Darius Acuff Jr."
-    },
-    {
-     "slot": "BN",
      "name": "Tristan da Silva"
     },
     {
      "slot": "BN",
-     "name": "Saddiq Bey"
+     "name": "Dyson Daniels"
     },
     {
      "slot": "BN",
-     "name": "Isaiah Hartenstein"
+     "name": "Nikola Joki\u0107"
+    },
+    {
+     "slot": "BN",
+     "name": "Aaron Nesmith"
+    },
+    {
+     "slot": "BN",
+     "name": "Saddiq Bey"
     },
     {
      "slot": "IL",
@@ -609,10 +613,18 @@
     },
     {
      "slot": "Util",
-     "name": "Neemias Queta"
+     "name": "Duncan Robinson"
     },
     {
      "slot": "Util",
+     "name": "Jamal Shead"
+    },
+    {
+     "slot": "BN",
+     "name": "Neemias Queta"
+    },
+    {
+     "slot": "BN",
      "name": "Jonathan Kuminga"
     },
     {
@@ -622,14 +634,6 @@
     {
      "slot": "BN",
      "name": "Aaron Wiggins"
-    },
-    {
-     "slot": "BN",
-     "name": "Duncan Robinson"
-    },
-    {
-     "slot": "BN",
-     "name": "Jamal Shead"
     },
     {
      "slot": "IL",
@@ -811,8 +815,8 @@
    "games": {
     "10": {
      "played": 18,
-     "max": 32,
-     "left": 14
+     "max": 33,
+     "left": 15
     },
     "12": {
      "played": 18,
@@ -955,13 +959,13 @@
    "games": {
     "4": {
      "played": 22,
-     "max": 38,
-     "left": 16
+     "max": 40,
+     "left": 18
     },
     "9": {
      "played": 20,
-     "max": 33,
-     "left": 13
+     "max": 35,
+     "left": 15
     }
    },
    "totals": {
@@ -1003,8 +1007,8 @@
    "games": {
     "5": {
      "played": 22,
-     "max": 33,
-     "left": 11
+     "max": 37,
+     "left": 15
     },
     "6": {
      "played": 21,
