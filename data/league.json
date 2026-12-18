@@ -1,5 +1,5 @@
 {
- "updated": 1797597666234,
+ "updated": 1797607951074,
  "week": 8,
  "days": [
   "Mon 12/14",
@@ -489,19 +489,15 @@
     },
     {
      "slot": "Util",
+     "name": "Derrick White"
+    },
+    {
+     "slot": "BN",
      "name": "Stephon Castle"
     },
     {
      "slot": "BN",
-     "name": "Scoot Henderson"
-    },
-    {
-     "slot": "BN",
      "name": "Cooper Flagg"
-    },
-    {
-     "slot": "BN",
-     "name": "Derrick White"
     },
     {
      "slot": "BN",
@@ -772,8 +768,8 @@
     },
     "8": {
      "played": 22,
-     "max": 41,
-     "left": 19
+     "max": 38,
+     "left": 16
     }
    },
    "totals": {
