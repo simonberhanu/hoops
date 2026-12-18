@@ -1,5 +1,5 @@
 {
- "updated": 1797619036629,
+ "updated": 1797629293383,
  "week": 8,
  "days": [
   "Mon 12/14",
@@ -49,19 +49,15 @@
     },
     {
      "slot": "BN",
-     "name": "Jusuf Nurki\u0107"
-    },
-    {
-     "slot": "BN",
-     "name": "Ace Bailey"
-    },
-    {
-     "slot": "BN",
      "name": "Christian Braun"
     },
     {
      "slot": "BN",
      "name": "Donovan Clingan"
+    },
+    {
+     "slot": "BN",
+     "name": "VJ Edgecombe"
     },
     {
      "slot": "IL",
@@ -473,11 +469,11 @@
     },
     {
      "slot": "F",
-     "name": "Naz Reid"
+     "name": "Paul George"
     },
     {
      "slot": "F",
-     "name": "Paul George"
+     "name": "Jalen Smith"
     },
     {
      "slot": "C",
@@ -489,15 +485,15 @@
     },
     {
      "slot": "Util",
-     "name": "Jalen Smith"
-    },
-    {
-     "slot": "Util",
      "name": "Derrick White"
     },
     {
-     "slot": "BN",
+     "slot": "Util",
      "name": "Stephon Castle"
+    },
+    {
+     "slot": "BN",
+     "name": "Naz Reid"
     },
     {
      "slot": "BN",
@@ -506,6 +502,10 @@
     {
      "slot": "BN",
      "name": "Jaylen Brown"
+    },
+    {
+     "slot": "BN",
+     "name": "Grayson Allen"
     },
     {
      "slot": "IL",
@@ -616,10 +616,6 @@
      "name": "Duncan Robinson"
     },
     {
-     "slot": "Util",
-     "name": "Jamal Shead"
-    },
-    {
      "slot": "BN",
      "name": "Neemias Queta"
     },
@@ -629,11 +625,15 @@
     },
     {
      "slot": "BN",
-     "name": "VJ Edgecombe"
+     "name": "Aaron Wiggins"
     },
     {
      "slot": "BN",
-     "name": "Aaron Wiggins"
+     "name": "Jusuf Nurki\u0107"
+    },
+    {
+     "slot": "BN",
+     "name": "Ace Bailey"
     },
     {
      "slot": "IL",
@@ -815,8 +815,8 @@
    "games": {
     "10": {
      "played": 18,
-     "max": 33,
-     "left": 15
+     "max": 31,
+     "left": 13
     },
     "12": {
      "played": 18,
