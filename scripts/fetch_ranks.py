@@ -2,7 +2,7 @@
 and past 2 weeks from the rankings page in $RANKINGS_URL, and write data/rankings.json."""
 import html, http.cookiejar, json, os, re, sys, time, urllib.parse, urllib.request
 
-URL = os.environ["RANKINGS_URL"]
+URL = os.environ.get("RANKINGS_URL", "")
 OUT = sys.argv[1] if len(sys.argv) > 1 else "data/rankings.json"
 RANGES = [("season", "FullSeason"), ("m1", "LastMonth"), ("w2", "LastTwoWeeks"), ("w1", "LastWeek")]
 WANT = {"ValueTransformationTypeControl": "duranth2h", "ValueDisplayType": "PerGame",
@@ -78,20 +78,38 @@ def parse(h):
         out.append(p)
     return out
 
-h = get()
-h = post(h, "ValueTransformationTypeControl", {"ValueTransformationTypeControl": "duranth2h"})
-h = post(h, "ValueDisplayType", WANT)
-ranks = {}
-for key, dv in RANGES:
-    h = post(h, "DateFilterControl", dict(WANT, DateFilterControl=dv))
-    f = fields(h)
-    got = {k: f.get(k) for k in list(WANT) + ["DateFilterControl"]}
-    if got != dict(WANT, DateFilterControl=dv):
-        sys.exit(f"Ranking settings did not stick for {key}: {got}")
-    ranks[key] = parse(h)
-    if len(ranks[key]) < 100:
-        sys.exit(f"Too few players for {key}: {len(ranks[key])}")
-    print(key, len(ranks[key]), "players; #1", ranks[key][0]["name"])
+def session():
+    """Open the rankings page set to DURANT H2H, per game, all players."""
+    h = get()
+    h = post(h, "ValueTransformationTypeControl", {"ValueTransformationTypeControl": "duranth2h"})
+    return post(h, "ValueDisplayType", WANT)
 
-with open(OUT, "w") as fh:
-    json.dump({"updated": int(time.time() * 1000), "ranks": ranks}, fh, separators=(",", ":"))
+def date_range(h, start, end):
+    """Ranks for games between start and end (YYYY-MM-DD), both included. Returns (page, players)."""
+    h = post(h, "DateFilterControl", dict(WANT, DateFilterControl="DateRange"))
+    h = post(h, "DateFilterControlEND", dict(WANT, DateFilterControl="DateRange",
+                                             DateFilterControlSTART=start, DateFilterControlEND=end))
+    return h, parse(h)
+
+def season_start(h):
+    m = re.search(r"name='DateFilterControlSTART'[^>]*value=\"([\d-]+)\"", h)
+    return m.group(1) if m else None
+
+def main():
+    h = session()
+    ranks = {}
+    for key, dv in RANGES:
+        h = post(h, "DateFilterControl", dict(WANT, DateFilterControl=dv))
+        f = fields(h)
+        got = {k: f.get(k) for k in list(WANT) + ["DateFilterControl"]}
+        if got != dict(WANT, DateFilterControl=dv):
+            sys.exit(f"Ranking settings did not stick for {key}: {got}")
+        ranks[key] = parse(h)
+        if len(ranks[key]) < 100:
+            sys.exit(f"Too few players for {key}: {len(ranks[key])}")
+        print(key, len(ranks[key]), "players; #1", ranks[key][0]["name"])
+    with open(OUT, "w") as fh:
+        json.dump({"updated": int(time.time() * 1000), "ranks": ranks}, fh, separators=(",", ":"))
+
+if __name__ == "__main__":
+    main()
