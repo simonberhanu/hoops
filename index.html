@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>hoops</title>
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0C0C0D" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="hoops">
@@ -28,13 +28,13 @@ try{const t=localStorage.getItem("hoops-theme");if(t==="light"||t==="dark")docum
   color-scheme:light;
 }
 :root[data-theme=dark]{
-  --bg:#000000;--sf:#151515;--ink:#FFFFFF;--mute:#9C9C9C;--line:#232323;--chip:#2A2A2A;--neu:#141414;
-  --acc:#FFFFFF;--pos:48,209,88;--neg:255,69,58;--bad:#FF453A;--good:#30D158;--shadow:0 1px 2px rgba(0,0,0,.6);color-scheme:dark;
+  --bg:#0C0C0D;--sf:#1A1A1C;--ink:#E6E6E8;--mute:#8C8C92;--line:#26262A;--chip:#2A2A2E;--neu:#17171A;
+  --acc:#E6E6E8;--pos:46,164,92;--neg:214,70,64;--bad:#EF4B42;--good:#3CB46C;--shadow:0 1px 2px rgba(0,0,0,.6);color-scheme:dark;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme=light]){
-    --bg:#000000;--sf:#151515;--ink:#FFFFFF;--mute:#9C9C9C;--line:#232323;--chip:#2A2A2A;--neu:#141414;
-    --acc:#FFFFFF;--pos:48,209,88;--neg:255,69,58;--bad:#FF453A;--good:#30D158;--shadow:0 1px 2px rgba(0,0,0,.6);color-scheme:dark;
+    --bg:#0C0C0D;--sf:#1A1A1C;--ink:#E6E6E8;--mute:#8C8C92;--line:#26262A;--chip:#2A2A2E;--neu:#17171A;
+    --acc:#E6E6E8;--pos:46,164,92;--neg:214,70,64;--bad:#EF4B42;--good:#3CB46C;--shadow:0 1px 2px rgba(0,0,0,.6);color-scheme:dark;
   }
 }
 *{box-sizing:border-box;min-width:0}
@@ -753,11 +753,11 @@ svg.trend{width:100%;height:auto;display:block;margin-top:8px;overflow:visible}
   --glass:rgba(250,250,252,.56);--glassGlow:rgba(255,255,255,.55);--rimA:rgba(255,255,255,.98);--rimB:rgba(255,255,255,.22);--glassRim:rgba(0,0,0,.06);
   --glassShadow:0 10px 28px rgba(0,0,0,.10),0 1px 4px rgba(0,0,0,.06);
   --lens:rgba(0,0,0,.065);--lensPress:rgba(255,255,255,.42);--tabInk:#1A1A1A}
-:root[data-theme=dark]{--sep:rgba(84,84,88,.65);--bar:22,22,22;--bgrgb:0,0,0;
+:root[data-theme=dark]{--sep:rgba(84,84,88,.65);--bar:22,22,22;--bgrgb:12,12,13;
   --glass:rgba(32,32,35,.55);--glassGlow:rgba(255,255,255,.07);--rimA:rgba(255,255,255,.38);--rimB:rgba(255,255,255,.06);--glassRim:rgba(255,255,255,.05);
   --glassShadow:0 10px 28px rgba(0,0,0,.55),0 1px 4px rgba(0,0,0,.3);
   --lens:rgba(255,255,255,.13);--lensPress:rgba(255,255,255,.2);--tabInk:#F5F5F5}
-@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--sep:rgba(84,84,88,.65);--bar:22,22,22;--bgrgb:0,0,0;
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--sep:rgba(84,84,88,.65);--bar:22,22,22;--bgrgb:12,12,13;
   --glass:rgba(32,32,35,.55);--glassGlow:rgba(255,255,255,.07);--rimA:rgba(255,255,255,.38);--rimB:rgba(255,255,255,.06);--glassRim:rgba(255,255,255,.05);
   --glassShadow:0 10px 28px rgba(0,0,0,.55),0 1px 4px rgba(0,0,0,.3);
   --lens:rgba(255,255,255,.13);--lensPress:rgba(255,255,255,.2);--tabInk:#F5F5F5}}
@@ -963,7 +963,7 @@ const THEMES=[["light","Light","sun"],["dark","Dark","moon"],["system","System",
 function theme(){let t="system";try{t=localStorage.getItem("hoops-theme")||"system"}catch(e){}return t}
 function setTheme(t){const apply=()=>{try{localStorage.setItem("hoops-theme",t)}catch(e){}if(t==="system")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;barColor();drawThemes();render()};
   if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.startViewTransition(apply);else apply()}
-function barColor(){const t=theme();document.querySelectorAll('meta[name=theme-color]').forEach(m=>{const sys=m.media.includes("dark")?"#000000":"#FFFFFF";m.content=t==="system"?sys:(t==="dark"?"#000000":"#FFFFFF")})}
+function barColor(){const t=theme();document.querySelectorAll('meta[name=theme-color]').forEach(m=>{const sys=m.media.includes("dark")?"#0C0C0D":"#FFFFFF";m.content=t==="system"?sys:(t==="dark"?"#0C0C0D":"#FFFFFF")})}
 function drawThemeBtn(){const t=theme();const b=document.querySelector("#themeBtn");if(b){b.innerHTML=ph(t==="light"?"sun":t==="dark"?"moon":"system",20);b.setAttribute("aria-label",`Theme: ${t}. Tap to change`)}}
 function drawThemes(){setTimeout(()=>syncSegs(),0);drawThemeBtn();const cur=theme();document.querySelectorAll(".themes").forEach(el=>{el.innerHTML=`<div class="seg icons" role="group" aria-label="Theme">${THEMES.map(([k,l,p])=>`<button data-t="${k}" aria-label="${l} theme" aria-pressed="${k===cur}">${ph(p,16)}</button>`).join("")}</div>`})}
 const isDark=()=>document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);
@@ -1116,7 +1116,7 @@ function ctx(range){
 }
 function photo(name,team){const n=norm(name);const pl=D.players[n]||D.players["~"+n.split(" ").pop()+"|"+espn(team)];return pl&&pl.photo}
 function logo(team){const t=D.teams[espn(team)];return t?(isDark()?t.logoDark:t.logo):null}
-function heat(v,scale){if(v==null)return "";const a=Math.min(1,Math.abs(v)/scale);if(a<.075)return "";const al=.22+.78*a,strong=al>.6,pos=v>0;return `background:rgba(var(${pos?"--pos":"--neg"}),${al.toFixed(2)});color:${strong?(pos?"var(--bg)":"#fff"):"var(--ink)"}`}
+function heat(v,scale){if(v==null)return "";const a=Math.min(1,Math.abs(v)/scale);if(a<.075)return "";const dk=isDark(),al=dk?.2+.6*a:.22+.78*a,strong=al>(dk?.5:.6),pos=v>0;return `background:rgba(var(${pos?"--pos":"--neg"}),${al.toFixed(2)});color:${strong?(dk?"#F2F2F2":(pos?"var(--bg)":"#fff")):"var(--ink)"}`}
 function avgTxt(p,i){if(!p)return "–";const v=p[AVG_KEY[i]];if(v==null)return "–";return i<2?(+v).toFixed(3).replace(/^0/,""):(+v).toFixed(1)}
 function cells(vals,scale,pl){return CATS.map((c,i)=>{const v=vals?vals[i]:null,off=S.punt.has(i);return `<div class="c${off?" off":""}${pl?" av2":""}" style="${off?"":heat(v,scale)}" title="${c} ${pl?avgTxt(pl,i)+" per game · ":""}value ${v==null?"–":fmt(v)}"><i>${c}</i><em>${pl?avgTxt(pl,i):fmt(v)}</em></div>`}).join("")}
 const ini=n=>n.replace(/\./g,"").split(" ").slice(0,2).map(w=>w[0]||"").join("");
