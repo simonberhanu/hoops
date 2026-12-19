@@ -1,8 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#000"/>
-  <circle cx="32" cy="32" r="21" fill="#FF2A1F"/>
-  <g fill="none" stroke="#000" stroke-width="3" stroke-linecap="round">
-    <path d="M11 32h42M32 11v42"/>
-    <path d="M17.2 17c5.2 4.4 8 9.4 8 15s-2.8 10.6-8 15M46.8 17c-5.2 4.4-8 9.4-8 15s2.8 10.6 8 15"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="g" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#241F42"/><stop offset="1" stop-color="#12101F"/></radialGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B4A8FF"/><stop offset="1" stop-color="#8A76FF"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#g)"/><circle cx="32" cy="32" r="21" fill="url(#b)"/>
+<g fill="none" stroke="#12101F" stroke-width="3" stroke-linecap="round">
+<path d="M11 32H53M32 11V53"/>
+<path d="M17.2 17c5.2 4.4 8 9.4 8 15s-2.8 10.6 -8 15M46.8 17c-5.2 4.4 -8 9.4 -8 15s2.8 10.6 8 15"/></g></svg>
