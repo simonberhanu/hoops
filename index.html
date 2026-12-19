@@ -1035,7 +1035,7 @@ function tradeHTML(c){
     const f=i<2?pct:num;const rb=before[i],ra=after[i];
     return `<tr class="${S.punt.has(i)?"off":""}"><td class="${win<0?"w":""}">${f(a)}</td><th>${lab}</th><td class="${win>0?"w":""}">${f(b)}</td><td class="yr">${ord(rb)}${ra!==rb?` <b class="${ra<rb?"up":"dn"}">→ ${ord(ra)}</b>`:""}</td></tr>`}).join("");
   const ico={inj:"info",warn:"info",up:"check",dn:"x",info:"team"};
-  return `<div class="tverd ${vcls}"><div><small>Verdict</small><b>${verdict}</b></div><div class="tvn"><small>Rest of season</small><div class="tvb"><span class="${d>0?"up":d<0?"dn":""}">${fmt(d)}</span></div><small>value: get ${rosR.toFixed(1)} vs give ${rosG.toFixed(1)}</small></div></div>
+  return `<div class="tverd ${vcls}"><div><small>Verdict</small><b>${verdict}</b></div>${!S.give.size||!S.get.size?"":`<div class="tvn"><small>Rest of season</small><div class="tvb"><span class="${d>0?"up":d<0?"dn":""}">${fmt(d)}</span></div><small>value: get ${rosR.toFixed(1)} vs give ${rosG.toFixed(1)}</small></div>`}</div>
 <div class="tcols">${col(G,"give","You give",me&&me.name)}${col(R,"get","You get",ot&&ot.name)}</div>
 ${G.length&&R.length?`<div class="tcmp"><table><thead><tr><th>Give</th><th></th><th>Get</th><th class="yr">Your rank</th></tr></thead><tbody>${rows}</tbody></table><p class="hint">Per-game averages. Your rank counts every roster for the rest of the season, adjusted for injuries.</p></div>`:""}
 ${why.length?`<ul class="twhy">${why.map(w=>`<li class="w-${w.t}">${ph(ico[w.t],15,"f")}<div><b>${w.h}</b><small>${w.s}</small></div></li>`).join("")}</ul>`:""}`;
