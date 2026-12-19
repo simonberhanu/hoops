@@ -1,5 +1,5 @@
 {
- "updated": 1797683686893,
+ "updated": 1797693978128,
  "week": 8,
  "days": [
   "Mon 12/14",
@@ -525,11 +525,11 @@
    "roster": [
     {
      "slot": "G",
-     "name": "James Harden"
+     "name": "Darius Acuff Jr."
     },
     {
      "slot": "G",
-     "name": "Darius Acuff Jr."
+     "name": "Dyson Daniels"
     },
     {
      "slot": "F",
@@ -537,11 +537,11 @@
     },
     {
      "slot": "F",
-     "name": "Julius Randle"
+     "name": "Tristan da Silva"
     },
     {
      "slot": "C",
-     "name": "Isaiah Hartenstein"
+     "name": "Nikola Joki\u0107"
     },
     {
      "slot": "Util",
@@ -557,15 +557,15 @@
     },
     {
      "slot": "BN",
-     "name": "Tristan da Silva"
+     "name": "Isaiah Hartenstein"
     },
     {
      "slot": "BN",
-     "name": "Dyson Daniels"
+     "name": "James Harden"
     },
     {
      "slot": "BN",
-     "name": "Nikola Joki\u0107"
+     "name": "Julius Randle"
     },
     {
      "slot": "BN",
@@ -960,8 +960,8 @@
     },
     "9": {
      "played": 28,
-     "max": 35,
-     "left": 7
+     "max": 36,
+     "left": 8
     }
    },
    "totals": {
