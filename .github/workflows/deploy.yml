@@ -52,6 +52,16 @@ jobs:
         run: |
           if [ -z "$LEAGUE_URL" ]; then echo "LEAGUE_URL secret not set, skipping"; exit 0; fi
           python scripts/fetch_score.py data/score.json
+      - name: Save history to the database and export rank trends
+        continue-on-error: true
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          RANKINGS_URL: ${{ secrets.RANKINGS_URL }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then echo "DATABASE_URL secret not set, skipping"; exit 0; fi
+          pip install -q "psycopg[binary]"
+          if [ "${{ github.event.schedule }}" = "35 * * * *" ]; then python scripts/save_history.py
+          else python scripts/save_history.py --backfill; fi
       - name: Commit updated data
         # hourly league-only runs deploy without committing, to keep history small
         if: github.event_name != 'push' && github.event.schedule != '35 * * * *'
