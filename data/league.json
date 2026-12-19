@@ -1,5 +1,5 @@
 {
- "updated": 1797672624630,
+ "updated": 1797683686893,
  "week": 8,
  "days": [
   "Mon 12/14",
@@ -461,19 +461,19 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Donovan Mitchell"
+     "name": "Cooper Flagg"
     },
     {
      "slot": "G",
-     "name": "Isaiah Joe"
-    },
-    {
-     "slot": "F",
-     "name": "Paul George"
+     "name": "Grayson Allen"
     },
     {
      "slot": "F",
      "name": "Jalen Smith"
+    },
+    {
+     "slot": "F",
+     "name": "Naz Reid"
     },
     {
      "slot": "C",
@@ -493,19 +493,19 @@
     },
     {
      "slot": "BN",
-     "name": "Cooper Flagg"
+     "name": "Donovan Mitchell"
     },
     {
      "slot": "BN",
-     "name": "Naz Reid"
+     "name": "Isaiah Joe"
+    },
+    {
+     "slot": "BN",
+     "name": "Paul George"
     },
     {
      "slot": "BN",
      "name": "Jaylen Brown"
-    },
-    {
-     "slot": "BN",
-     "name": "Grayson Allen"
     },
     {
      "slot": "IL",
