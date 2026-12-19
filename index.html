@@ -717,7 +717,6 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
 @media (max-width:899px){
   .pushing .chrome,.pushing .tabbar,.pushing .srchIsle{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   .pushing .chrome.edge{background:rgba(var(--bar),.97)}.pushing .tabbar,.pushing .srchIsle{background:rgba(var(--bar),.94)}
-  .ppx{will-change:transform;contain:paint}
 }
 @media (max-width:899px){
   .ppx{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -1489,7 +1488,7 @@ function openSheet(){
   const sh=$("#sheet"),pp=$("#pp");const was=!sh.hidden&&!sh.dataset.closing;
   if(sh.dataset.closing){stopSheetAnims();delete sh.dataset.closing}
   sh.hidden=false;document.body.classList.add("lock");
-  if(isMobile()){const ppx=$("#ppx");if(!was||sh.dataset.swiped){ppx.scrollLeft=ppx.clientWidth;if(sh.dataset.swiped&&!calm())setUnder(-ppx.clientWidth*PAR,1)}delete sh.dataset.swiped}
+  if(isMobile()){const ppx=$("#ppx");if(!was)delete sh.dataset.touched;if(!was||sh.dataset.swiped){const park=()=>{if(!sh.dataset.touched&&ppx.scrollLeft<ppx.clientWidth-1)ppx.scrollLeft=ppx.clientWidth};ppx.scrollLeft=ppx.clientWidth;requestAnimationFrame(park);setTimeout(park,450);if(sh.dataset.swiped&&!calm())setUnder(-ppx.clientWidth*PAR,1)}delete sh.dataset.swiped}
   const key=S.live?"live":S.player?"p"+S.player:"t"+S.teamPg;const fresh=!was||key!==sheetKey;
   if(fresh){pp.scrollTop=0;pp.classList.remove("scrolled")}
   sheetKey=key;vSheet();
@@ -1497,7 +1496,7 @@ function openSheet(){
   if(!fresh)return;
   if(isMobile()&&!calm()){
     const W=innerWidth;
-    if(!was){stopSheetAnims();const mv=$("#ppx");mv.style.transform="";pushed=true;document.body.classList.add("pushing");
+    if(!was){stopSheetAnims();const mv=isMobile()?$("#ppx"):pp;mv.style.transform="";pushed=true;document.body.classList.add("pushing");
       shAnims=[mv.animate([{transform:`translateX(${W}px)`},{transform:"translateX(0)"}],{duration:420,easing:IOS}),
         ...under().map(el=>el.animate([{transform:"translateX(0)"},{transform:`translateX(${-W*PAR}px)`}],{duration:420,easing:IOS})),
         $("#sheet .scrim").animate([{opacity:0},{opacity:1}],{duration:420,easing:IOS})];
@@ -1524,13 +1523,13 @@ function closeSheet(){
    tracks the finger, carries the flick and snaps; we only move the page underneath along with it and close once it settles in the empty slot */
 (()=>{const ppx=$("#ppx"),sh=$("#sheet");let touch=false,t=0;
   const live=()=>isMobile()&&!sh.hidden&&!sh.dataset.closing;
-  const settle=()=>{if(touch||!live())return;if(ppx.scrollLeft<2){sh.dataset.swiped=1;closePlayer()}};
-  let raf=0;const paint=()=>{raf=0;if(!live()||shAnims.some(a=>a.playState==="running"))return;const W=ppx.clientWidth||innerWidth,q=Math.max(0,Math.min(1,ppx.scrollLeft/W));
+  const settle=()=>{if(touch||!live()||!sh.dataset.touched)return;if(ppx.scrollLeft<2){delete sh.dataset.touched;sh.dataset.swiped=1;closePlayer()}};
+  let raf=0;const paint=()=>{raf=0;if(!live()||!sh.dataset.touched||shAnims.some(a=>a.playState==="running"))return;const W=ppx.clientWidth||innerWidth,q=Math.max(0,Math.min(1,ppx.scrollLeft/W));
     if(calm())$("#sheet .scrim").style.opacity=q;else setUnder(-W*PAR*q,q)};
   ppx.addEventListener("scroll",()=>{if(!live())return;if(!raf)raf=requestAnimationFrame(paint);
     clearTimeout(t);t=setTimeout(settle,120)},{passive:true});
   if("onscrollend" in window)ppx.addEventListener("scrollend",()=>{clearTimeout(t);settle()});
-  ppx.addEventListener("touchstart",()=>{touch=true;if(!sh.dataset.closing&&shAnims.some(a=>a.playState==="running"))stopSheetAnims()},{passive:true});
+  ppx.addEventListener("touchstart",()=>{touch=true;sh.dataset.touched=1;if(!sh.dataset.closing&&shAnims.some(a=>a.playState==="running"))stopSheetAnims()},{passive:true});
   const end=e=>{if(e.touches&&e.touches.length)return;touch=false;clearTimeout(t);t=setTimeout(settle,150)};
   ppx.addEventListener("touchend",end,{passive:true});ppx.addEventListener("touchcancel",end,{passive:true})})();
 
