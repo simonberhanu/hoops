@@ -564,7 +564,7 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
 .sr .badge{height:34px;min-width:46px;padding-top:6px}.sr .badge b{font-size:18px}
 .sr mark{background:none;color:var(--acc);font-weight:800}
 .sideSearch{display:flex;align-items:center;gap:8px;width:100%;height:40px;margin:0 0 14px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--mute);font-size:13px;font-weight:500;text-align:left}
-.sideRow{display:flex;gap:6px;margin:0 0 14px}.sideRow .sideSearch{margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden}.sideRow .ib{height:40px;width:40px;border:1px solid var(--line);background:var(--bg);color:var(--mute)}
+.sideTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px}.sideTop .brand{margin:0}.sideRow{display:flex;gap:6px}.sideRow .ib{height:36px;width:36px;border:1px solid var(--line);background:var(--bg);color:var(--mute)}.sideSearch svg{flex:none}.sideSearch span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 [data-refresh].spin svg{animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){[data-refresh].spin svg{animation:none;opacity:.4}}
 .sideSearch kbd{margin-left:auto;font:inherit;font-size:11px;padding:1px 6px;border:1px solid var(--line);border-radius:5px}
 @media (min-width:900px){
@@ -835,8 +835,8 @@ svg.trend{width:100%;height:auto;display:block;margin-top:8px;overflow:visible}
 <body>
 <div class="app">
   <aside class="side">
-    <a class="brand" href="#roster">BALL<b>hoops</b></a>
-    <div class="sideRow"><button class="sideSearch" id="sideSearch" aria-label="Search players"></button><button class="ib" data-refresh aria-label="Refresh and reset" title="Refresh data and reset"></button></div>
+    <div class="sideTop"><a class="brand" href="#roster">BALL<b>hoops</b></a><div class="sideRow"><button class="ib" data-refresh aria-label="Refresh and reset" title="Refresh data and reset"></button></div></div>
+    <button class="sideSearch" id="sideSearch" aria-label="Search players"></button>
     <nav id="sideNav"></nav>
     <div class="themes"></div>
   </aside>
