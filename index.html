@@ -846,6 +846,35 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
   .tabbar.mini a span{opacity:0;max-height:0}
   .tabbar.mini .lens{opacity:0;transition:opacity .15s}
 }
+
+/* ---------- clean pass (Dec 19): one section style, one type scale ---------- */
+.pp h3{font-size:15px;font-weight:700;margin:28px 0 12px;align-items:center;min-height:28px}
+.pp h3 small{font-size:12px}
+.pp .xcard{border:0;border-radius:0;padding:0;margin:28px 0 0;background:none}
+.pp .xch{min-height:28px;margin-bottom:12px}.pp .xch b{font-size:15px;font-weight:700}
+.pp .trc .tbig{margin-top:0}.pp .trk{font-size:30px;letter-spacing:-.03em}
+.pp .tleg{gap:16px;margin-top:10px}
+.pp .tleg button{min-height:28px;padding:0;border:0;background:none;color:var(--mute)}
+.pp .tleg button[aria-pressed=true]{background:none;color:var(--ink)}
+.pp .tleg button[aria-pressed=false] svg{opacity:.45}
+.pp .ttab summary{justify-content:flex-end}.pp .ttab summary span{display:none}.pp .ttab summary b{color:var(--mute)}
+.xrow{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:none;color:var(--mute);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.xrow b{color:var(--ink);font-weight:600}
+.pp .hero{gap:14px;padding:4px 0 20px}
+.pp .hero .av{width:72px;height:72px}.pp .hero .av .ph{font-size:22px}
+.pp .hero .av .lg{width:26px;height:26px}.pp .hero .av .lg img{width:20px;height:20px}
+.pp .hero h2{font-size:22px;letter-spacing:-.01em;line-height:1.15;margin-bottom:3px}
+.pp .hero .star{width:40px;height:40px;border-radius:50%;background:none;border:1px solid var(--line)}
+.pp .hero .star svg{width:18px;height:18px}.pp .hero .star.on{background:var(--ink);border-color:var(--ink)}
+.rks{gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.rkc{border:0;border-left:1px solid var(--line);border-radius:0;padding:10px 12px 11px;gap:3px;min-width:0}
+.rkc:first-child{border-left:0}
+.rkc[aria-pressed=true]{border-color:var(--line);box-shadow:none;background:var(--sf)}
+.rkc[aria-pressed=true] small:first-child{color:var(--ink)}
+.rkc .badge,.rkc .badge.top{background:none;color:var(--ink);padding:0;height:auto;min-width:0;justify-content:flex-start;margin:2px 0 1px}
+.rkc .badge b{font-size:20px}.rkc .badge s{font-size:13px;color:var(--mute);opacity:1}
+.pph .x:focus{outline:none}
+.pp .acts{margin-top:28px}.acts .btn{border-radius:14px;font-size:15px;font-weight:700}
 </style>
 </head>
 <body>
@@ -1805,7 +1834,7 @@ function vPlayer(){
   if(!base){$("#ppBody").innerHTML=`<div class="hero"><div><h2 id="ppName">${esc(name)}</h2><p class="sub">No ranking data for this player yet.</p></div></div>`;return}
   const own=ownerOf(real),me=myTeam();const mine=own&&(own.id===-1||(me&&own.id===me.id));
   const ownChip=mine?`<span class="own me">On your team</span>`:own?`<span class="own">${esc(own.name)}</span>`:`<span class="own fa">Free agent</span>`;
-  const rkc=(r,p,lab)=>`<button class="rkc" data-r="${r}" aria-pressed="${S.range===r}"><small>${lab}</small><div class="badge${p&&p.rank<=25?" top":""}${p?"":" none"}">${p?`<s>#</s><b>${p.rank}</b>`:"<b>–</b>"}</div><small>${p?`${p.g}GP · ${p.min!=null?Math.round(p.min)+"m":"–"}`:"No games"}</small></button>`;
+  const rkc=(r,p,lab)=>`<button class="rkc" data-r="${r}" aria-pressed="${S.range===r}"><small>${lab}</small><div class="badge${p&&p.rank<=25?" top":""}${p?"":" none"}">${p?`<s>#</s><b>${p.rank}</b>`:"<b>–</b>"}</div><small>${p?`${p.g} GP · ${p.min!=null?Math.round(p.min)+"m":"–"}`:"No games"}</small></button>`;
   const sw=catSwing(real);
   const hcs=sw&&(sw.hot.length||sw.cold.length)?`<div class="hcs">${sw.hot.map(i=>`<span class="hc hot">▲ ${CATS[i]} <span>${fmt(sw.d[i])}</span></span>`).join("")}${sw.cold.map(i=>`<span class="hc cold">▼ ${CATS[i]} <span>${fmt(sw.d[i])}</span></span>`).join("")}</div>`:`<p class="hint" style="margin:0">${two&&two.g>=3?"No big category swings over the last 2 weeks.":"Not enough games in the last 2 weeks to call a trend."}</p>`;
   const prof=`<div class="prof"><span></span>${CATS.map(c=>`<span class="hl">${c}</span>`).join("")}${[["Szn",sz],["1M",mo],["2W",two],["1W",one]].map(([l,p])=>`<span class="rl">${l}</span>${cells(p?p.cats:null,1.6,p)}`).join("")}</div>`;
@@ -1822,7 +1851,7 @@ function vPlayer(){
   $("#ppBody").innerHTML=`
 <div class="hero wst"><div class="av">${hc?'<span class="fx"></span>'+(hc==="hot"?'<span class="fx"></span>':""):""}<div class="ph">${src?`<img src="${esc(src)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(ini(real))}'))">`:esc(ini(real))}</div>${lg?`<div class="lg"><img src="${esc(lg)}" alt="${esc(team)}" onerror="this.parentNode.remove()"></div>`:""}</div>
 <div><h2 id="ppName">${esc(real)}</h2><div class="meta">${esc(team)} · ${esc(pos)} ${injTag(base.inj,real,team)} ${hc?`<span class="tag${hc==="cold"?" cold":""}">${hc==="hot"?"HOT":"COLD"}</span>`:""}</div>${ownChip}</div>${starBtn(real)}</div>
-${injCard(real,team)}<div class="rks">${rkc("season",sz,"Season")}${rkc("m1",mo,"Last month")}${rkc("w2",two,"2 weeks")}${rkc("w1",one,"Week")}</div>
+${injCard(real,team)}<div class="rks">${rkc("season",sz,"Season")}${rkc("m1",mo,"1M")}${rkc("w2",two,"2W")}${rkc("w1",one,"1W")}</div>
 ${trendCard(real)}${noteCard(real)}
 <h3><span>Hot categories</span><small>last 2 weeks vs season</small></h3>${hcs}
 <h3><span>Per game</span><small>color = fantasy value</small></h3>${prof}
@@ -2064,8 +2093,8 @@ function drawTrend(card){const el=card.querySelector(".tchart"),t=trendData(card
 function rerenderTrend(btn){const c=btn.closest(".trc");if(!c)return;const w=document.createElement("div");w.innerHTML=trendCard(c.dataset.trend);const n=w.firstElementChild;if(!n)return;const op=c.querySelector("details")&&c.querySelector("details").open;c.replaceWith(n);if(op)n.querySelector("details").open=true;drawTrend(n)}
 function drawTrends(root=document){root.querySelectorAll(".trc[data-trend]").forEach(drawTrend)}
 function noteCard(name){const n=ME.notes.get(name);
-  if(!signedIn())return `<button class="xcard xnote empty" data-signin="note"><b>${ph("note",16)} Note</b><span class="tsub">Sign in to keep notes on players</span></button>`;
-  return `<div class="xcard xnote"><div class="xch"><b>${ph("note",16)} Note</b><span class="tsub">${n?"synced · "+ago(n.updated_at):"only you see this"}</span></div><textarea id="noteTx" data-note="${esc(name)}" rows="2" placeholder="Add a note…" maxlength="2000">${esc(n?n.body:"")}</textarea></div>`}
+  if(!signedIn())return `<div class="xcard xnote"><div class="xch"><b>Note</b></div><button class="xrow" data-signin="note"><span>Sign in to keep notes on players</span><b>Sign in</b></button></div>`;
+  return `<div class="xcard xnote"><div class="xch"><b>Note</b><span class="tsub">${n?"synced · "+ago(n.updated_at):"only you see this"}</span></div><textarea id="noteTx" data-note="${esc(name)}" rows="2" placeholder="Add a note…" maxlength="2000">${esc(n?n.body:"")}</textarea></div>`}
 function starBtn(name){const on=isWatched(name);return `<button class="ib star${on?" on":""}" data-watch="${esc(name)}" aria-pressed="${on}" aria-label="${on?"Remove from":"Add to"} watchlist">${ph("star",22,on?"f":"r")}</button>`}
 
 /* Players › Movers */
