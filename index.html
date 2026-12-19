@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>hoops</title>
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151A21" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#12101F" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="hoops">
@@ -28,13 +28,13 @@ try{const t=localStorage.getItem("hoops-theme");if(t==="light"||t==="dark")docum
   color-scheme:light;
 }
 :root[data-theme=dark]{
-  --bg:#151A21;--sf:#1E252E;--ink:#FFFFFF;--mute:#94A0AF;--line:#2A323D;--chip:#2B3440;--neu:#1B2129;
-  --acc:#FFFFFF;--pos:48,209,88;--neg:255,69,58;--bad:#FF453A;--good:#30D158;--shadow:0 1px 2px rgba(0,0,0,.6);color-scheme:dark;
+  --bg:#12101F;--sf:#1C1930;--ink:#FFFFFF;--mute:#A19CC4;--line:#2B2745;--chip:#2A2645;--neu:#17142A;
+  --acc:#9D8CFF;--pos:48,209,88;--neg:255,69,58;--bad:#FF453A;--good:#30D158;--shadow:0 1px 2px rgba(0,0,0,.6);color-scheme:dark;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme=light]){
-    --bg:#151A21;--sf:#1E252E;--ink:#FFFFFF;--mute:#94A0AF;--line:#2A323D;--chip:#2B3440;--neu:#1B2129;
-    --acc:#FFFFFF;--pos:48,209,88;--neg:255,69,58;--bad:#FF453A;--good:#30D158;--shadow:0 1px 2px rgba(0,0,0,.6);color-scheme:dark;
+    --bg:#12101F;--sf:#1C1930;--ink:#FFFFFF;--mute:#A19CC4;--line:#2B2745;--chip:#2A2645;--neu:#17142A;
+    --acc:#9D8CFF;--pos:48,209,88;--neg:255,69,58;--bad:#FF453A;--good:#30D158;--shadow:0 1px 2px rgba(0,0,0,.6);color-scheme:dark;
   }
 }
 *{box-sizing:border-box;min-width:0}
@@ -769,12 +769,12 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
   --glass:rgba(250,250,252,.56);--glassGlow:rgba(255,255,255,.55);--rimA:rgba(255,255,255,.98);--rimB:rgba(255,255,255,.22);--glassRim:rgba(0,0,0,.06);
   --glassShadow:0 10px 28px rgba(0,0,0,.10),0 1px 4px rgba(0,0,0,.06);
   --lens:rgba(0,0,0,.065);--lensPress:rgba(255,255,255,.42);--tabInk:#1A1A1A}
-:root[data-theme=dark]{--sep:rgba(84,84,88,.65);--bar:21,26,33;--bgrgb:21,26,35;
-  --glass:rgba(44,54,66,.55);--glassGlow:rgba(255,255,255,.07);--rimA:rgba(255,255,255,.38);--rimB:rgba(255,255,255,.06);--glassRim:rgba(255,255,255,.05);
+:root[data-theme=dark]{--sep:rgba(84,84,88,.65);--bar:18,16,31;--bgrgb:18,16,31;
+  --glass:rgba(52,46,92,.55);--glassGlow:rgba(255,255,255,.07);--rimA:rgba(255,255,255,.38);--rimB:rgba(255,255,255,.06);--glassRim:rgba(255,255,255,.05);
   --glassShadow:0 10px 28px rgba(0,0,0,.55),0 1px 4px rgba(0,0,0,.3);
   --lens:rgba(255,255,255,.13);--lensPress:rgba(255,255,255,.2);--tabInk:#F5F5F5}
-@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--sep:rgba(84,84,88,.65);--bar:21,26,33;--bgrgb:21,26,35;
-  --glass:rgba(44,54,66,.55);--glassGlow:rgba(255,255,255,.07);--rimA:rgba(255,255,255,.38);--rimB:rgba(255,255,255,.06);--glassRim:rgba(255,255,255,.05);
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--sep:rgba(84,84,88,.65);--bar:18,16,31;--bgrgb:18,16,31;
+  --glass:rgba(52,46,92,.55);--glassGlow:rgba(255,255,255,.07);--rimA:rgba(255,255,255,.38);--rimB:rgba(255,255,255,.06);--glassRim:rgba(255,255,255,.05);
   --glassShadow:0 10px 28px rgba(0,0,0,.55),0 1px 4px rgba(0,0,0,.3);
   --lens:rgba(255,255,255,.13);--lensPress:rgba(255,255,255,.2);--tabInk:#F5F5F5}}
 .srchIsle,.bfade{display:none}
@@ -837,7 +837,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
   .tabbar a .if{display:none}
   .tabbar a[aria-current=page] .ir{display:none}.tabbar a[aria-current=page] .if{display:block}
   .tabbar a svg{width:25px;height:25px;transition:transform .25s cubic-bezier(.32,.72,0,1)!important}
-  .tabbar a[aria-current=page]{color:var(--ink)}
+  .tabbar a[aria-current=page]{color:var(--acc)}
   .tabbar a:active svg,.tabbar a.hov svg{transform:scale(1.12)!important}
   .tabbar a span{line-height:12px;max-height:12px;transition:opacity .2s,max-height .5s cubic-bezier(.32,.72,0,1)}
   /* minimized on scroll down: only the current tab's icon, in a small glass circle */
@@ -902,6 +902,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
   .mvr2 .mvd2{align-self:center;padding:4px 9px;border-radius:99px;font-size:13px}
   .mvd2.up{background:color-mix(in srgb,var(--good) 14%,transparent)}.mvd2.dn{background:color-mix(in srgb,var(--bad) 14%,transparent)}
 }
+.seg button[aria-pressed=true]{color:var(--acc)}
 </style>
 </head>
 <body>
@@ -1035,7 +1036,7 @@ const THEMES=[["light","Light","sun"],["dark","Dark","moon"],["system","System",
 function theme(){let t="system";try{t=localStorage.getItem("hoops-theme")||"system"}catch(e){}return t}
 function setTheme(t){const apply=()=>{try{localStorage.setItem("hoops-theme",t)}catch(e){}if(t==="system")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;barColor();drawThemes();render()};
   if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.startViewTransition(apply);else apply()}
-function barColor(){const t=theme();document.querySelectorAll('meta[name=theme-color]').forEach(m=>{const sys=m.media.includes("dark")?"#151A21":"#FFFFFF";m.content=t==="system"?sys:(t==="dark"?"#151A21":"#FFFFFF")})}
+function barColor(){const t=theme();document.querySelectorAll('meta[name=theme-color]').forEach(m=>{const sys=m.media.includes("dark")?"#12101F":"#FFFFFF";m.content=t==="system"?sys:(t==="dark"?"#12101F":"#FFFFFF")})}
 function drawThemeBtn(){const t=theme();const b=document.querySelector("#themeBtn");if(b){b.innerHTML=ph(t==="light"?"sun":t==="dark"?"moon":"system",20);b.setAttribute("aria-label",`Theme: ${t}. Tap to change`)}}
 function drawThemes(){setTimeout(()=>syncSegs(),0);drawThemeBtn();const cur=theme();document.querySelectorAll(".themes").forEach(el=>{el.innerHTML=`<div class="seg icons" role="group" aria-label="Theme">${THEMES.map(([k,l,p])=>`<button data-t="${k}" aria-label="${l} theme" aria-pressed="${k===cur}">${ph(p,16)}</button>`).join("")}</div>`})}
 const isDark=()=>document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);
