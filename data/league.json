@@ -1,5 +1,5 @@
 {
- "updated": 1797704960014,
+ "updated": 1797715473316,
  "week": 8,
  "days": [
   "Mon 12/14",
@@ -58,6 +58,10 @@
     {
      "slot": "BN",
      "name": "VJ Edgecombe"
+    },
+    {
+     "slot": "BN",
+     "name": "Tari Eason"
     },
     {
      "slot": "IL",
@@ -205,11 +209,11 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Klay Thompson"
+     "name": "Deni Avdija"
     },
     {
      "slot": "G",
-     "name": "Deni Avdija"
+     "name": "Quentin Grimes"
     },
     {
      "slot": "F",
@@ -217,7 +221,7 @@
     },
     {
      "slot": "F",
-     "name": "P.J. Washington"
+     "name": "Klay Thompson"
     },
     {
      "slot": "C",
@@ -233,7 +237,7 @@
     },
     {
      "slot": "Util",
-     "name": "Ajay Mitchell"
+     "name": "Goga Bitadze"
     },
     {
      "slot": "BN",
@@ -545,14 +549,18 @@
     },
     {
      "slot": "Util",
-     "name": "Dillon Brooks"
-    },
-    {
-     "slot": "Util",
      "name": "Mikal Bridges"
     },
     {
      "slot": "Util",
+     "name": "DeMar DeRozan"
+    },
+    {
+     "slot": "Util",
+     "name": "Isaac Okoro"
+    },
+    {
+     "slot": "BN",
      "name": "Stephen Curry"
     },
     {
@@ -568,8 +576,8 @@
      "name": "Julius Randle"
     },
     {
-     "slot": "BN",
-     "name": "Saddiq Bey"
+     "slot": "IL",
+     "name": "Dillon Brooks"
     },
     {
      "slot": "IL",
@@ -768,8 +776,8 @@
     },
     "8": {
      "played": 30,
-     "max": 38,
-     "left": 8
+     "max": 37,
+     "left": 7
     }
    },
    "totals": {
@@ -811,8 +819,8 @@
    "games": {
     "10": {
      "played": 26,
-     "max": 33,
-     "left": 7
+     "max": 34,
+     "left": 8
     },
     "12": {
      "played": 26,
@@ -907,8 +915,8 @@
    "games": {
     "3": {
      "played": 25,
-     "max": 33,
-     "left": 8
+     "max": 32,
+     "left": 7
     },
     "11": {
      "played": 23,
@@ -955,8 +963,8 @@
    "games": {
     "4": {
      "played": 29,
-     "max": 39,
-     "left": 10
+     "max": 41,
+     "left": 12
     },
     "9": {
      "played": 28,
