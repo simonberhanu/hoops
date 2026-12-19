@@ -33,6 +33,11 @@ jobs:
       - name: Fetch player photos, team logos and schedules
         if: github.event_name != 'push' && github.event.schedule != '35 * * * *'
         run: python scripts/fetch_players.py data
+      - name: Fetch injury list
+        continue-on-error: true
+        env:
+          RANKINGS_URL: ${{ secrets.RANKINGS_URL }}
+        run: python scripts/fetch_injuries.py data/injuries.json
       - name: Fetch league rosters, standings and matchups
         continue-on-error: true
         env:
