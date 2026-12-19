@@ -40,6 +40,13 @@ jobs:
         run: |
           if [ -z "$LEAGUE_URL" ]; then echo "LEAGUE_URL secret not set, skipping"; exit 0; fi
           python scripts/fetch_league.py data/league.json
+      - name: Fetch this week's lineups and stat lines for the scoreboard
+        continue-on-error: true
+        env:
+          LEAGUE_URL: ${{ secrets.LEAGUE_URL }}
+        run: |
+          if [ -z "$LEAGUE_URL" ]; then echo "LEAGUE_URL secret not set, skipping"; exit 0; fi
+          python scripts/fetch_score.py data/score.json
       - name: Commit updated data
         # hourly league-only runs deploy without committing, to keep history small
         if: github.event_name != 'push' && github.event.schedule != '35 * * * *'

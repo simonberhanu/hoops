@@ -31,7 +31,12 @@ for t in get(f"{API}/teams")["sports"][0]["leagues"][0]["teams"]:
         me = next(c for c in comp["competitors"] if c["team"]["abbreviation"] == t["abbreviation"])
         opp = next(c for c in comp["competitors"] if c is not me)
         day = datetime.datetime.fromisoformat(e["date"].replace("Z", "+00:00")).astimezone(ET).date().isoformat()
-        games.append([day, opp["team"]["abbreviation"], me["homeAway"] == "home"])
+        res = ""
+        if comp.get("status", {}).get("type", {}).get("completed"):
+            sc = lambda c: str(int(float((c.get("score") or {}).get("value") or 0)))
+            res = ("W " if me.get("winner") else "L ") + sc(me) + "-" + sc(opp)
+        # [ET date, opponent, home?, tip-off (UTC), game id, final result]
+        games.append([day, opp["team"]["abbreviation"], me["homeAway"] == "home", e["date"], e["id"], res])
     schedule[t["abbreviation"]] = games
     for a in get(f"{API}/teams/{t['id']}/roster").get("athletes", []):
         players[norm(a["displayName"])] = {"id": a["id"], "name": a["displayName"], "team": t["abbreviation"],
