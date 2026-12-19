@@ -1,5 +1,5 @@
 {
- "updated": 1797693978128,
+ "updated": 1797704960014,
  "week": 8,
  "days": [
   "Mon 12/14",
@@ -269,19 +269,19 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Devin Vassell"
-    },
-    {
-     "slot": "G",
      "name": "Josh Giddey"
     },
     {
-     "slot": "F",
-     "name": "Zion Williamson"
+     "slot": "G",
+     "name": "Ja Morant"
     },
     {
      "slot": "F",
-     "name": "AJ Dybantsa"
+     "name": "Morez Johnson Jr."
+    },
+    {
+     "slot": "F",
+     "name": "Toumani Camara"
     },
     {
      "slot": "C",
@@ -301,19 +301,19 @@
     },
     {
      "slot": "BN",
-     "name": "Ja Morant"
+     "name": "Zion Williamson"
+    },
+    {
+     "slot": "BN",
+     "name": "AJ Dybantsa"
+    },
+    {
+     "slot": "BN",
+     "name": "Devin Vassell"
     },
     {
      "slot": "BN",
      "name": "Kelly Oubre Jr."
-    },
-    {
-     "slot": "BN",
-     "name": "Morez Johnson Jr."
-    },
-    {
-     "slot": "BN",
-     "name": "Toumani Camara"
     },
     {
      "slot": "IL",
