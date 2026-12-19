@@ -1018,7 +1018,7 @@ function pagerInit(){const pg=pagesEl();
     if(!pgTarget){lensTo(p,false);const n=tabs[Math.max(0,Math.min(tabs.length-1,Math.round(p)))];if(n!==pgNear&&isTab(S.view)){pgNear=n;setTabUI(n)}}
     clearTimeout(pgSettleT);pgSettleT=setTimeout(settle,120)},{passive:true,capture:true});
   if("onscrollend" in window)pg.addEventListener("scrollend",e=>{if(e.target===pg){clearTimeout(pgSettleT);settle()}});
-  pg.addEventListener("touchstart",e=>{pgTouch=true;pgTarget=null;if(!e.target.closest("#v-trade,#v-matchup"))swiping(true)},{passive:true});
+  pg.addEventListener("touchstart",()=>{pgTouch=true;pgTarget=null},{passive:true});
   const tEnd=e=>{if(e.touches&&e.touches.length)return;pgTouch=false;clearTimeout(pgSettleT);pgSettleT=setTimeout(()=>{settle();if(!pgTouch&&!pgTarget&&performance.now()-pgLast>100)swiping(false)},150)};
   pg.addEventListener("touchend",tEnd,{passive:true});pg.addEventListener("touchcancel",tEnd,{passive:true});
   /* slide a finger along the tab bar to move the glass highlight, like iOS */
