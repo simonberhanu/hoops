@@ -694,16 +694,27 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
 .twhy li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--sf)}
 .twhy li svg{flex:none;margin-top:1px}.twhy li b{display:block;font-size:13px;font-weight:700}.twhy li small{display:block;font-size:12px;color:var(--mute);margin-top:1px}
 .twhy li.w-inj svg,.twhy li.w-dn svg{color:rgb(var(--neg))}.twhy li.w-up svg{color:rgb(var(--pos))}.twhy li.w-warn svg{color:#D97706}.twhy li.w-info svg{color:var(--mute)}
-/* ---------- mobile: native paging between tabs + Liquid Glass tab bar ---------- */
-:root{--sep:rgba(60,60,67,.29);--bar:249,249,249;
-  --glass:rgba(255,255,255,.58);--glassEdge:rgba(255,255,255,.75);--glassRim:rgba(0,0,0,.07);--glassShadow:0 12px 32px -8px rgba(0,0,0,.22),0 2px 8px rgba(0,0,0,.06);
-  --lens:rgba(0,0,0,.075);--lensPress:rgba(255,255,255,.7);--tabInk:rgba(0,0,0,.82)}
-:root[data-theme=dark]{--sep:rgba(84,84,88,.65);--bar:22,22,22;
-  --glass:rgba(40,40,44,.52);--glassEdge:rgba(255,255,255,.2);--glassRim:rgba(255,255,255,.07);--glassShadow:0 12px 32px -6px rgba(0,0,0,.6),0 2px 8px rgba(0,0,0,.3);
-  --lens:rgba(255,255,255,.14);--lensPress:rgba(255,255,255,.24);--tabInk:rgba(255,255,255,.86)}
-@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--sep:rgba(84,84,88,.65);--bar:22,22,22;
-  --glass:rgba(40,40,44,.52);--glassEdge:rgba(255,255,255,.2);--glassRim:rgba(255,255,255,.07);--glassShadow:0 12px 32px -6px rgba(0,0,0,.6),0 2px 8px rgba(0,0,0,.3);
-  --lens:rgba(255,255,255,.14);--lensPress:rgba(255,255,255,.24);--tabInk:rgba(255,255,255,.86)}}
+/* ---------- mobile: native paging between tabs + Liquid Glass tab bar (iOS 26 geometry: 62pt capsule, 21pt from the sides and bottom, search on its own glass circle) ---------- */
+:root{--sep:rgba(60,60,67,.29);--bar:249,249,249;--bgrgb:255,255,255;
+  --glass:rgba(250,250,252,.56);--glassGlow:rgba(255,255,255,.55);--rimA:rgba(255,255,255,.98);--rimB:rgba(255,255,255,.22);--glassRim:rgba(0,0,0,.06);
+  --glassShadow:0 10px 28px rgba(0,0,0,.10),0 1px 4px rgba(0,0,0,.06);
+  --lens:rgba(0,0,0,.065);--lensPress:rgba(255,255,255,.42);--tabInk:#1A1A1A}
+:root[data-theme=dark]{--sep:rgba(84,84,88,.65);--bar:22,22,22;--bgrgb:0,0,0;
+  --glass:rgba(32,32,35,.55);--glassGlow:rgba(255,255,255,.07);--rimA:rgba(255,255,255,.38);--rimB:rgba(255,255,255,.06);--glassRim:rgba(255,255,255,.05);
+  --glassShadow:0 10px 28px rgba(0,0,0,.55),0 1px 4px rgba(0,0,0,.3);
+  --lens:rgba(255,255,255,.13);--lensPress:rgba(255,255,255,.2);--tabInk:#F5F5F5}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--sep:rgba(84,84,88,.65);--bar:22,22,22;--bgrgb:0,0,0;
+  --glass:rgba(32,32,35,.55);--glassGlow:rgba(255,255,255,.07);--rimA:rgba(255,255,255,.38);--rimB:rgba(255,255,255,.06);--glassRim:rgba(255,255,255,.05);
+  --glassShadow:0 10px 28px rgba(0,0,0,.55),0 1px 4px rgba(0,0,0,.3);
+  --lens:rgba(255,255,255,.13);--lensPress:rgba(255,255,255,.2);--tabInk:#F5F5F5}}
+.srchIsle,.bfade{display:none}
+.ppx{display:contents}.ppgap{display:none}
+@media (max-width:899px){
+  .ppx{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .ppx::-webkit-scrollbar{display:none}
+  .ppgap{display:block;flex:0 0 100%;scroll-snap-align:start}
+  .ppx>.pp{position:relative;inset:auto;flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overscroll-behavior:auto;overscroll-behavior-y:contain;overflow-x:hidden}
+}
 @media (max-width:899px){
   html,body{height:100%;overflow:hidden;overscroll-behavior:none}
   .app{position:fixed;inset:0;overflow:hidden}
@@ -711,6 +722,7 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
   .chrome{position:fixed;top:0;left:0;right:0;z-index:4;padding:env(safe-area-inset-top) calc(16px + env(safe-area-inset-right)) 4px calc(16px + env(safe-area-inset-left));background:var(--bg);transition:background-color .2s,box-shadow .2s}
   .chrome.edge{background:rgba(var(--bar),.8);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);box-shadow:0 .5px 0 var(--sep)}
   .chrome>.top{position:static;margin:0;padding:6px 0;background:transparent}
+  .chrome #searchBtn{display:none}
   .chrome #rangeCtl{margin:0 0 6px;max-height:64px;transition:max-height .42s cubic-bezier(.32,.72,0,1),opacity .2s,margin .42s cubic-bezier(.32,.72,0,1)}
   body.noctl .chrome #rangeCtl{max-height:0;opacity:0;margin:0;overflow:hidden;pointer-events:none}
   .chrome .punt{margin:0 0 8px}
@@ -718,26 +730,42 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
   .pages{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .pages::-webkit-scrollbar{display:none}
   .pages>.view{flex:0 0 100%;width:100%;height:100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;background:var(--bg);
-    padding:var(--hdrFull,150px) calc(16px + env(safe-area-inset-right)) calc(112px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+    padding:var(--hdrFull,150px) calc(16px + env(safe-area-inset-right)) 104px calc(16px + env(safe-area-inset-left))}
   .pages>#v-schedule{padding-top:var(--hdrMin,70px)}
   /* pushed pages (matchup, trade) slide over the current tab */
   .pages>#v-matchup,.pages>#v-trade{position:fixed;inset:0;z-index:3;box-shadow:-12px 0 32px rgba(0,0,0,.08)}
-  /* Liquid Glass tab bar: a floating rounded capsule with a glass highlight that slides with the pages */
-  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);gap:0;left:calc(18px + env(safe-area-inset-left));right:calc(18px + env(safe-area-inset-right));bottom:max(12px,calc(env(safe-area-inset-bottom) - 10px));height:62px;padding:4px;border:0;border-radius:31px;
-    background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.9);backdrop-filter:blur(18px) saturate(1.9);
-    box-shadow:inset 0 1px .5px var(--glassEdge),inset 0 0 0 .5px var(--glassRim),inset 0 -1px 1px rgba(255,255,255,.08),var(--glassShadow);isolation:isolate}
-  .tabbar::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
-    background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 46%),radial-gradient(120% 90% at 50% 120%,rgba(255,255,255,.12),transparent 60%)}
-  .tabbar .lens{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:27px;background:var(--lens);z-index:0;pointer-events:none;will-change:transform;transform-origin:50% 50%}
-  .tabbar.press .lens{scale:1.1 1.08;background:var(--lensPress);box-shadow:inset 0 1px .5px var(--glassEdge),0 4px 14px rgba(0,0,0,.12)}
-  .tabbar a{position:relative;z-index:1;min-height:0;height:54px;justify-content:center;padding:0;gap:1px;color:var(--tabInk);font-size:10px;font-weight:600;letter-spacing:.01em;-webkit-tap-highlight-color:transparent;transition:color .2s}
+  /* soft scroll-edge fade under the floating bar */
+  .bfade{display:block;position:fixed;left:0;right:0;bottom:0;height:112px;z-index:4;pointer-events:none;background:linear-gradient(to top,rgba(var(--bgrgb),.62),rgba(var(--bgrgb),.28) 55%,rgba(var(--bgrgb),0))}
+  /* Liquid Glass: translucent body, bright rim that catches light at the corners, inner glow at the thick edge, soft float shadow */
+  .tabbar,.srchIsle{position:fixed;bottom:21px;height:62px;z-index:5;border:0;border-radius:31px;background:var(--glass);
+    -webkit-backdrop-filter:blur(10px) saturate(1.9) brightness(1.04);backdrop-filter:blur(10px) saturate(1.9) brightness(1.04);
+    box-shadow:var(--glassShadow),inset 0 0 0 .5px var(--glassRim),inset 0 0 10px var(--glassGlow);isolation:isolate;-webkit-tap-highlight-color:transparent}
+  .tabbar::after,.srchIsle::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
+    background:linear-gradient(140deg,var(--rimA),var(--rimB) 32%,var(--rimB) 68%,var(--rimA));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  .tabbar::before{display:none}
+  .tabbar{display:flex;gap:0;left:calc(21px + env(safe-area-inset-left));right:calc(92px + env(safe-area-inset-right));padding:4px;
+    transition:right .5s cubic-bezier(.32,.72,0,1)}
+  .srchIsle{right:calc(21px + env(safe-area-inset-right));width:62px;padding:0;display:grid;place-items:center;color:var(--tabInk);transition:transform .25s cubic-bezier(.32,.72,0,1)}
+  .srchIsle svg{width:25px;height:25px}
+  .srchIsle:active{transform:scale(1.08)}
+  .tabbar .lens{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:27px;background:var(--lens);z-index:0;pointer-events:none;will-change:transform;transform-origin:50% 50%;opacity:1}
+  .tabbar.press .lens{scale:1.14 1.22;background:var(--lensPress);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.55),inset 0 1px 1px rgba(255,255,255,.85),0 6px 18px rgba(0,0,0,.14)}
+  .tabbar a{position:relative;z-index:1;flex:1 1 0;min-width:0;min-height:0;height:54px;overflow:hidden;justify-content:center;padding:0;gap:2px;color:var(--tabInk);
+    font:500 10px/12px -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;letter-spacing:.01em;-webkit-tap-highlight-color:transparent;
+    transition:color .2s,flex-grow .5s cubic-bezier(.32,.72,0,1),opacity .25s}
   .tabbar a i{display:block;line-height:0;font-style:normal}
   .tabbar a .if{display:none}
   .tabbar a[aria-current=page] .ir{display:none}.tabbar a[aria-current=page] .if{display:block}
   .tabbar a svg{width:25px;height:25px;transition:transform .25s cubic-bezier(.32,.72,0,1)!important}
   .tabbar a[aria-current=page]{color:var(--ink)}
   .tabbar a:active svg,.tabbar a.hov svg{transform:scale(1.12)!important}
-  .tabbar a span{line-height:12px}
+  .tabbar a span{line-height:12px;max-height:12px;transition:opacity .2s,max-height .5s cubic-bezier(.32,.72,0,1)}
+  /* minimized on scroll down: only the current tab's icon, in a small glass circle */
+  .tabbar.mini{right:calc(100% - 83px - env(safe-area-inset-left))}
+  .tabbar.mini a:not([aria-current]){flex-grow:0;opacity:0;pointer-events:none}
+  .tabbar.mini a span{opacity:0;max-height:0}
+  .tabbar.mini .lens{opacity:0;transition:opacity .15s}
 }
 </style>
 </head>
@@ -822,14 +850,17 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
   </main>
 </div>
 <nav class="tabbar" id="tabbar"></nav>
+<div class="bfade" aria-hidden="true"></div><button class="srchIsle" id="srchIsle" aria-label="Search players"></button>
 <div class="srch" id="srch" hidden role="dialog" aria-label="Search players"><div class="sbar"><label class="sin"><span id="qic"></span><input id="q" type="search" placeholder="Search players" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Player name"><button class="sx" id="qx" aria-label="Clear" hidden></button></label><button class="lnk" id="qcancel">Cancel</button></div><div class="sres" id="sres"></div></div>
 <div class="menu" id="menu" hidden><div class="scrim" data-mclose></div><div class="msheet" role="dialog" aria-modal="true" aria-label="Options"><div class="grab"></div><div id="menuBody"></div></div></div>
 <div class="sheet" id="sheet" hidden>
   <div class="scrim" data-close></div>
+  <div class="ppx" id="ppx"><div class="ppgap" aria-hidden="true"></div>
   <article class="pp" id="pp" role="dialog" aria-modal="true" aria-labelledby="ppName">
     <header class="pph"><button class="x" data-close aria-label="Close"></button><span class="t" id="ppTitle"></span></header>
     <div id="ppBody"></div>
   </article>
+  </div>
 </div>
 <script>
 {
@@ -908,7 +939,11 @@ function headerMetrics(){if(!PAGER())return;const top=$("#chrome .top"),ctl=$("#
   root.style.setProperty("--hdrMin",min+"px");root.style.setProperty("--hdrFull",(min+ch+ph2)+"px")}
 function edgeState(){if(!PAGER())return;const el=pageEl(S.view);if(el)$("#chrome").classList.toggle("edge",el.scrollTop>2)}
 /* highlight a tab and set the header for it, without re-rendering anything */
-function setTabUI(k){document.querySelectorAll("#tabbar a").forEach(a=>{if(a.dataset.v===k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+/* iOS 26 tab bar minimizes while you scroll down and comes back when you scroll up, reach the top, or change tabs */
+function tbMini(on){const tb=$("#tabbar");if(tb&&tb.classList.contains("mini")!==!!on)tb.classList.toggle("mini",!!on)}
+function miniOnScroll(el){const y=el.scrollTop,max=el.scrollHeight-el.clientHeight,ly=el._ly==null?y:el._ly;el._ly=y;
+  if(y<40){tbMini(false);return}if(y<0||y>max)return;const dy=y-ly;if(dy>3)tbMini(true);else if(dy<-6)tbMini(false)}
+function setTabUI(k){if(k!==pgNear||!isTab(S.view))tbMini(false);document.querySelectorAll("#tabbar a").forEach(a=>{if(a.dataset.v===k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   const noctl=k==="schedule";document.body.classList.toggle("noctl",noctl);if(noctl)$("#punt").classList.remove("open");
   const el=pageEl(isTab(S.view)?k:S.view);if(el)$("#chrome").classList.toggle("edge",el.scrollTop>2)}
 function lensTo(p,anim){const l=$("#tabbar .lens");if(!l)return;l.style.transition=anim&&!calm()?"transform .42s cubic-bezier(.32,.72,0,1),scale .25s,background-color .25s":"scale .25s,background-color .25s";l.style.transform=`translateX(${p*100}%)`}
@@ -966,7 +1001,7 @@ function pagerInit(){const pg=pagesEl();
   /* page order = tab order */
   TABS().forEach(k=>pg.appendChild(pageEl(k)));VIEWS.filter(v=>v[3]).forEach(([k])=>pg.appendChild(pageEl(k)));
   pg.addEventListener("scroll",e=>{if(!PAGER())return;
-    if(e.target!==pg){if(e.target===pageEl(S.view))edgeState();return}
+    if(e.target!==pg){if(e.target===pageEl(S.view)){edgeState();miniOnScroll(e.target)}return}
     pgLast=performance.now();const tabs=TABS(),p=pg.scrollLeft/pageW();
     if(!pgTarget){lensTo(p,false);const n=tabs[Math.max(0,Math.min(tabs.length-1,Math.round(p)))];if(n!==pgNear&&isTab(S.view)){pgNear=n;setTabUI(n)}}
     clearTimeout(pgSettleT);pgSettleT=setTimeout(settle,120)},{passive:true,capture:true});
@@ -976,7 +1011,7 @@ function pagerInit(){const pg=pagesEl();
   pg.addEventListener("touchend",tEnd,{passive:true});pg.addEventListener("touchcancel",tEnd,{passive:true});
   /* slide a finger along the tab bar to move the glass highlight, like iOS */
   const tb=$("#tabbar");let tt=null;
-  tb.addEventListener("touchstart",e=>{if(!PAGER())return;tt={x:e.touches[0].clientX,moved:false,i:null};tb.classList.add("press")},{passive:true});
+  tb.addEventListener("touchstart",e=>{if(!PAGER()||tb.classList.contains("mini"))return;tt={x:e.touches[0].clientX,moved:false,i:null};tb.classList.add("press")},{passive:true});
   tb.addEventListener("touchmove",e=>{if(!tt)return;const x=e.touches[0].clientX;if(!tt.moved&&Math.abs(x-tt.x)<8)return;tt.moved=true;
     const r=tb.getBoundingClientRect(),n=TABS().length,w=(r.width-8)/n,f=(x-r.left-4)/w;
     tt.i=Math.max(0,Math.min(n-1,Math.floor(f)));lensTo(Math.max(0,Math.min(n-1,f-.5)),false);
@@ -1433,13 +1468,14 @@ const isMobile=()=>matchMedia("(max-width:899px)").matches;
 const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 const PAR=.28; /* how far the page underneath shifts left when a page is pushed */
 let pushed=false,swipe=null,shAnims=[];
-function under(){return [document.querySelector(".app"),$("#tabbar")]}
+function under(){return [document.querySelector(".app"),$("#tabbar"),$("#srchIsle")]}
 function setUnder(x,dim){under().forEach(el=>{el.style.transform=x?`translateX(${x}px)`:"";el.style.transition=""});$("#sheet .scrim").style.opacity=dim}
 function stopSheetAnims(){shAnims.forEach(a=>{try{a.cancel()}catch(e){}});shAnims=[]}
 function openSheet(){
   const sh=$("#sheet"),pp=$("#pp");const was=!sh.hidden&&!sh.dataset.closing;
   if(sh.dataset.closing){stopSheetAnims();delete sh.dataset.closing}
   sh.hidden=false;document.body.classList.add("lock");
+  if(isMobile()){const ppx=$("#ppx");if(!was||sh.dataset.swiped){ppx.scrollLeft=ppx.clientWidth;if(sh.dataset.swiped&&!calm())setUnder(-ppx.clientWidth*PAR,1)}delete sh.dataset.swiped}
   const key=S.live?"live":S.player?"p"+S.player:"t"+S.teamPg;const fresh=!was||key!==sheetKey;
   if(fresh){pp.scrollTop=0;pp.classList.remove("scrolled")}
   sheetKey=key;vSheet();
@@ -1459,6 +1495,7 @@ function closeSheet(){
   const sh=$("#sheet"),pp=$("#pp");if(sh.hidden||sh.dataset.closing)return;
   document.body.classList.remove("lock");
   const done=()=>{stopSheetAnims();sh.hidden=true;delete sh.dataset.closing;pp.style.transform="";setUnder(0,"");pushed=false};
+  if(sh.dataset.swiped){delete sh.dataset.swiped;done();return}
   if(isMobile()&&!calm()&&pushed){
     sh.dataset.closing=1;const W=innerWidth;const cur=swipe&&swipe.dx||parseFloat((pp.style.transform.match(/-?[\d.]+/)||[0])[0])||0;
     const ms=Math.max(180,320*(1-cur/W));
@@ -1469,18 +1506,18 @@ function closeSheet(){
     shAnims[0].onfinish=done;swipe=null}
   else if(!isMobile()&&!calm()){sh.dataset.closing=1;sh.classList.add("closing");setTimeout(()=>{sh.classList.remove("closing");done()},230)}
   else done()}
-/* swipe from the left edge to go back, like iOS */
-(()=>{const pp=$("#pp");
-  pp.addEventListener("touchstart",e=>{if(!isMobile()||calm()||!pushed)return;const t=e.touches[0];if(t.clientX>30)return;stopSheetAnims();swipe={x0:t.clientX,y0:t.clientY,t0:performance.now(),dx:0,lock:null}},{passive:true});
-  pp.addEventListener("touchmove",e=>{if(!swipe)return;const t=e.touches[0],dx=t.clientX-swipe.x0,dy=t.clientY-swipe.y0;
-    if(swipe.lock==null&&(Math.abs(dx)>6||Math.abs(dy)>6))swipe.lock=Math.abs(dx)>Math.abs(dy)?"x":"y";
-    if(swipe.lock==="y"){swipe=null;return}if(swipe.lock!=="x")return;
-    e.preventDefault();const W=innerWidth;swipe.dx=Math.max(0,dx);pp.style.transform=`translateX(${swipe.dx}px)`;setUnder(-W*PAR*(1-swipe.dx/W),1-swipe.dx/W)},{passive:false});
-  const end=()=>{if(!swipe)return;const W=innerWidth,v=swipe.dx/Math.max(1,performance.now()-swipe.t0);
-    if(swipe.dx>W*.33||(v>.45&&swipe.dx>40)){closePlayer()}
-    else{const cur=swipe.dx;swipe=null;const back=pp.animate([{transform:`translateX(${cur}px)`},{transform:"translateX(0)"}],{duration:260,easing:IOS});pp.style.transform="";
-      under().forEach(el=>el.animate([{transform:`translateX(${-W*PAR*(1-cur/W)}px)`},{transform:`translateX(${-W*PAR}px)`}],{duration:260,easing:IOS}));setUnder(-W*PAR,1)}};
-  pp.addEventListener("touchend",end);pp.addEventListener("touchcancel",end)})();
+/* swipe back out of a pushed page: the page sits in a native horizontal scroller next to an empty slot, so the phone itself
+   tracks the finger, carries the flick and snaps; we only move the page underneath along with it and close once it settles in the empty slot */
+(()=>{const ppx=$("#ppx"),sh=$("#sheet");let touch=false,t=0;
+  const live=()=>isMobile()&&!sh.hidden&&!sh.dataset.closing;
+  const settle=()=>{if(touch||!live())return;if(ppx.scrollLeft<2){sh.dataset.swiped=1;closePlayer()}};
+  ppx.addEventListener("scroll",()=>{if(!live())return;const W=ppx.clientWidth||innerWidth,q=Math.max(0,Math.min(1,ppx.scrollLeft/W));
+    if(!shAnims.some(a=>a.playState==="running")){if(calm())$("#sheet .scrim").style.opacity=q;else setUnder(-W*PAR*q,q)}
+    clearTimeout(t);t=setTimeout(settle,120)},{passive:true});
+  if("onscrollend" in window)ppx.addEventListener("scrollend",()=>{clearTimeout(t);settle()});
+  ppx.addEventListener("touchstart",()=>{touch=true;if(!sh.dataset.closing&&shAnims.some(a=>a.playState==="running"))stopSheetAnims()},{passive:true});
+  const end=e=>{if(e.touches&&e.touches.length)return;touch=false;clearTimeout(t);t=setTimeout(settle,150)};
+  ppx.addEventListener("touchend",end,{passive:true});ppx.addEventListener("touchcancel",end,{passive:true})})();
 
 /* bottom sheets: iOS spring in, drag down to dismiss */
 let mnT=null,mdrag=null;
@@ -1791,21 +1828,21 @@ let srT=null;
 function openSearch(){const el=$("#srch");clearTimeout(srT);el.classList.remove("closing");el.hidden=false;document.body.classList.add("lock");drawSearch();$("#q").focus({preventScroll:true})}
 function closeSearch(){const el=$("#srch");if(el.hidden)return;$("#q").blur();el.classList.add("closing");document.body.classList.remove("lock");srT=setTimeout(()=>{el.hidden=true;el.classList.remove("closing")},200)}
 
-$("#searchBtn").innerHTML=ph("search",20);$("#qic").innerHTML=ph("search",18);$("#qx").innerHTML=ph("x",14,"b");
+$("#searchBtn").innerHTML=ph("search",20);$("#srchIsle").innerHTML=ph("search",25);$("#qic").innerHTML=ph("search",18);$("#qx").innerHTML=ph("x",14,"b");
 document.querySelectorAll("[data-refresh]").forEach(b=>b.innerHTML=ph("refresh",19));
 $("#sideSearch").innerHTML=ph("search",16)+'<span>Search players</span><kbd>/</kbd>';
 $("#q").addEventListener("input",()=>drawSearch());
 $("#q").addEventListener("keydown",e=>{if(e.key==="Enter"){const f=$("#sres .sr");if(f)f.click()}});
 /* events */
 document.addEventListener("click",e=>{
-  if(e.target.closest("#searchBtn,#sideSearch")){openSearch();return}
+  if(e.target.closest("#searchBtn,#sideSearch,#srchIsle")){openSearch();return}
   {const rb=e.target.closest("[data-refresh]");if(rb){hardRefresh(rb);return}}
   if(e.target.closest("#qcancel")){closeSearch();return}
   if(e.target.closest("#qx")){$("#q").value="";drawSearch();$("#q").focus();return}
   if(e.target.closest("[data-rclear]")){try{localStorage.removeItem("hoops-recent")}catch(x){}drawSearch();return}
   const spl=e.target.closest("[data-spl]");if(spl){addRecent(spl.dataset.spl);openPlayer(spl.dataset.spl);setTimeout(drawSearch,300);return}
   if(e.target===$("#srch")){closeSearch();return}
-  const nv=e.target.closest("a[data-v]");if(nv&&Date.now()-tbDragAt<600){e.preventDefault();return}if(nv&&nv.dataset.v===S.view){e.preventDefault();if(PAGER())pageEl(S.view).scrollTo({top:0,behavior:calm()?"auto":"smooth"});else window.scrollTo({top:0,behavior:"smooth"});return}
+  const nv=e.target.closest("a[data-v]");if(nv&&Date.now()-tbDragAt<600){e.preventDefault();return}if(nv&&nv.closest("#tabbar.mini")){e.preventDefault();tbMini(false);return}if(nv&&nv.dataset.v===S.view){e.preventDefault();if(PAGER())pageEl(S.view).scrollTo({top:0,behavior:calm()?"auto":"smooth"});else window.scrollTo({top:0,behavior:"smooth"});return}
   const t=e.target.closest("[data-t]");if(t){setTheme(t.dataset.t);return}
   const r=e.target.closest("#range [data-r]");if(r){S.range=r.dataset.r;save();S.anim=true;render();return}
   const sk=e.target.closest("[data-sk]");if(sk){const l=sk.dataset.sk,k=sk.dataset.sv,cur=S.sort[l];const defs=(SREG[l]||{}).defs||PSORT;S.sort[l]=cur.k===k?{k,d:-cur.d}:{k,d:(defs[k]||[0,-1])[1]};save();closeMenu();S.anim=true;render();return}
