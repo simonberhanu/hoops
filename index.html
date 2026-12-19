@@ -875,6 +875,33 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .rkc .badge b{font-size:20px}.rkc .badge s{font-size:13px;color:var(--mute);opacity:1}
 .pph .x:focus{outline:none}
 .pp .acts{margin-top:28px}.acts .btn{border-radius:14px;font-size:15px;font-weight:700}
+
+/* movers v2 (Dec 19) */
+.spk{overflow:visible}.spk circle{fill:currentColor}
+.mvl{display:flex;align-items:center;gap:12px;min-width:0}
+.sorts .mvd{padding:2px;border-radius:10px;background:var(--sf)}
+.sorts .mvd button{min-height:32px;border:0;border-radius:8px;padding:0 11px;background:none;color:var(--mute);font-size:12px}
+.sorts .mvd button[aria-pressed=true]{background:var(--chip);color:var(--ink);border:0}
+.mvc{display:none}.mvc2{font-size:12px;font-weight:600;color:var(--mute);padding:0 16px 8px}
+.mvhd{display:none}
+.mvr2{display:grid;grid-template-columns:42px minmax(0,1fr) 72px 58px;grid-template-areas:"av who sp rk" "av who sp mv";align-items:center;column-gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s}
+.mvr2:active{background:var(--sf)}@media (hover:hover){.mvr2:hover{background:var(--sf)}}
+.mvr2 .av{grid-area:av}.mvr2 .who{grid-area:who;min-width:0}.mvr2 .mvs{grid-area:sp;justify-self:center}.mvr2 .mvrk{grid-area:rk;text-align:right;align-self:end}.mvr2 .mvd2{grid-area:mv;justify-self:end;align-self:start}
+.mvr2 .nm{display:flex;gap:6px;align-items:center;min-width:0}.mvr2 .nm b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mvr2 .meta{font-size:12px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mvrk .then{display:none}.mvrk b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.mvd2{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.mvs.up,.mvd2.up{color:var(--good)}.mvs.dn,.mvd2.dn{color:var(--bad)}
+@media (min-width:900px){
+  .mvc{display:inline}.mvc2{display:none}
+  .mvhd{display:grid;grid-template-columns:44px minmax(200px,1fr) 120px 170px 80px;column-gap:16px;padding:10px 16px 8px;border-bottom:1px solid var(--line);font-size:11px;font-weight:600;color:var(--mute)}
+  .mvhd span:nth-child(n+3){text-align:right}
+  .mvr2{grid-template-columns:44px minmax(200px,1fr) 120px 170px 80px;grid-template-areas:"av who sp rk mv";column-gap:16px;padding:10px 16px}
+  .mvr2 .was{display:none}.mvr2 .mvs{justify-self:end}.mvr2 .mvrk{align-self:center;font-variant-numeric:tabular-nums}
+  .mvrk .then{display:inline;font-size:13px;color:var(--mute);margin-right:6px}.mvrk b{font-size:15px}
+  .mvr2 .mvd2{align-self:center;padding:4px 9px;border-radius:99px;font-size:13px}
+  .mvd2.up{background:color-mix(in srgb,var(--good) 14%,transparent)}.mvd2.dn{background:color-mix(in srgb,var(--bad) 14%,transparent)}
+}
 </style>
 </head>
 <body>
@@ -989,7 +1016,7 @@ const TEAM_MAP={GSW:"GS",NOR:"NO",NOP:"NO",NYK:"NY",PHO:"PHX",SAS:"SA",UTA:"UTAH
 const ALIAS={"cameron johnson":"cam johnson","alex sarr":"alexandre sarr","nic claxton":"nicolas claxton","herbert jones":"herb jones","luguentz dort":"lu dort","ronald holland":"ron holland","jimmy butler":"jimmy butler"};
 const VIEWS=[["roster","Team","team"],["players","Players","players"],["schedule","Week","schedule"],["league","League","league"],["matchup","Matchup","matchup",1],["trade","Trade","trade",1]];
 const BALL='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2v20M5.2 4.7c2.6 2.2 4 4.6 4 7.3s-1.4 5.1-4 7.3M18.8 4.7c-2.6 2.2-4 4.6-4 7.3s1.4 5.1 4 7.3"/></svg>';
-const S={view:"roster",range:"season",punt:new Set(),faPos:"All",faNeed:false,wk:0,open:null,give:new Set(),get:new Set(),trTeam:null,player:null,teamPg:null,pmode:"avail",menu:null,depth:0,glAll:false,hc:{mode:"hot",win:"w2",avail:"all",pos:"All",cat:-1,min:3},mv:{days:7,avail:"all",pos:"All",top:0},
+const S={view:"roster",range:"season",punt:new Set(),faPos:"All",faNeed:false,wk:0,open:null,give:new Set(),get:new Set(),trTeam:null,player:null,teamPg:null,pmode:"avail",menu:null,depth:0,glAll:false,hc:{mode:"hot",win:"w2",avail:"all",pos:"All",cat:-1,min:3},mv:{v:2,days:7,avail:"all",pos:"All",top:200},
   sort:{roster:{k:"rank",d:1},fa:{k:"rank",d:1},league:{k:"place",d:1},team:{k:"rank",d:1},opp:{k:"rank",d:1},trade:{k:"rank",d:1},sched:{k:"games",d:-1},hc:{k:"trend",d:-1},mv:{k:"move",d:-1}}};
 let D=null;
 const $=s=>document.querySelector(s);
@@ -999,7 +1026,7 @@ const norm=s=>{const n=norm0(s);return ALIAS[n]||n};
 const fmt=v=>v==null?"–":(Math.abs(v)<.05?"0.0":(v>0?"+":"")+v.toFixed(1));
 const espn=t=>TEAM_MAP[t]||t;
 document.querySelectorAll(".brand").forEach(b=>b.innerHTML=b.innerHTML.replace("BALL",BALL));
-try{const p=JSON.parse(localStorage.getItem("hoops-view2")||"{}");if(p.mv&&typeof p.mv==="object")Object.assign(S.mv,p.mv);if(RANGES[p.range])S.range=p.range;if(p.sort)for(const k in p.sort)if(S.sort[k]&&p.sort[k]&&p.sort[k].k)S.sort[k]=p.sort[k];(p.punt||[]).forEach(i=>S.punt.add(p.co?i:SRC_ORD.indexOf(i)));if(!p.co)for(const k in S.sort)if(/^c\d$/.test(S.sort[k].k))S.sort[k].k="c"+SRC_ORD.indexOf(+S.sort[k].k.slice(1));if(!p.co&&S.hc&&p.hc&&p.hc.cat>=0)p.hc.cat=SRC_ORD.indexOf(p.hc.cat);if(p.faNeed)S.faNeed=true;if(p.hc)Object.assign(S.hc,p.hc);if(p.pmode)S.pmode=p.pmode;if(S.sort.roster.k==="slot")S.sort.roster={k:"rank",d:1};if(!S.hc.pos)S.hc.pos="All"}catch(e){}
+try{const p=JSON.parse(localStorage.getItem("hoops-view2")||"{}");if(p.mv&&typeof p.mv==="object"&&p.mv.v===2)Object.assign(S.mv,p.mv);if(RANGES[p.range])S.range=p.range;if(p.sort)for(const k in p.sort)if(S.sort[k]&&p.sort[k]&&p.sort[k].k)S.sort[k]=p.sort[k];(p.punt||[]).forEach(i=>S.punt.add(p.co?i:SRC_ORD.indexOf(i)));if(!p.co)for(const k in S.sort)if(/^c\d$/.test(S.sort[k].k))S.sort[k].k="c"+SRC_ORD.indexOf(+S.sort[k].k.slice(1));if(!p.co&&S.hc&&p.hc&&p.hc.cat>=0)p.hc.cat=SRC_ORD.indexOf(p.hc.cat);if(p.faNeed)S.faNeed=true;if(p.hc)Object.assign(S.hc,p.hc);if(p.pmode)S.pmode=p.pmode;if(S.sort.roster.k==="slot")S.sort.roster={k:"rank",d:1};if(!S.hc.pos)S.hc.pos="All"}catch(e){}
 if(/[?&]r=/.test(location.search))history.replaceState(null,"",location.pathname+location.hash);
 const save=()=>{try{localStorage.setItem("hoops-view2",JSON.stringify({co:1,range:S.range,sort:S.sort,punt:[...S.punt],faNeed:S.faNeed,hc:S.hc,mv:S.mv,pmode:S.pmode}))}catch(e){}};
 
@@ -1411,7 +1438,7 @@ function renderMenu(){const m=S.menu;if(!m)return;let h="";if(XMENU[m.type]){$("
     h=`<div class="mh"><b>Sort</b><small>Tap the selected option again to reverse</small></div>${main.map(it).join("")}${cats.length?`<div class="ms">Category</div><div class="mg">${cats.map(k=>{const on=s.k===k;return `<button data-sk="${m.list}" data-sv="${k}" aria-pressed="${on}">${defs[k][0]}${on?(s.d>0?" ↑":" ↓"):""}</button>`}).join("")}</div>`:""}`}
   if(m.type==="filter"){const H=S.hc,mode=S.pmode;
     if(mode==="movers"){const M=S.mv,g=(lab,k,opts)=>`<div class="ms">${lab}</div><div class="mg">${opts.map(([v,l])=>`<button data-mvf="${k}" data-mvv="${v}" aria-pressed="${String(M[k])===String(v)}">${l}</button>`).join("")}</div>`;
-      $("#menuBody").innerHTML=`<div class="mh"><b>Filter</b><button class="lnk" data-mvreset>Reset</button></div>`+g("Position","pos",["All","PG","SG","SF","PF","C"].map(x=>[x,x]))+g("Moved over","days",[[7,"Last week"],[14,"Last 2 weeks"],[30,"Last month"]])+g("Players","avail",[["all","All"],["avail","Available"],["mine","My team"],["others","Other teams"]])+g("Rank now","top",[[0,"Any"],[50,"Top 50"],[100,"Top 100"],[150,"Top 150"]])+`<button class="btn done" data-mclose>Done</button>`;return}
+      $("#menuBody").innerHTML=`<div class="mh"><b>Filter</b><button class="lnk" data-mvreset>Reset</button></div>`+g("Position","pos",["All","PG","SG","SF","PF","C"].map(x=>[x,x]))+g("Moved over","days",[[7,"Last week"],[14,"Last 2 weeks"],[30,"Last month"]])+g("Players","avail",[["all","All"],["avail","Available"],["mine","My team"],["others","Other teams"]])+g("Rank now","top",[[50,"Top 50"],[100,"Top 100"],[200,"Top 200"],[0,"Any"]])+`<button class="btn done" data-mclose>Done</button>`;return}
     const grp=(lab,k,opts,cur)=>`<div class="ms">${lab}</div><div class="mg">${opts.map(([v,l])=>`<button data-hf="${k}" data-hv="${v}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join("")}</div>`;
     h=`<div class="mh"><b>Filter</b><button class="lnk" data-hreset>Reset</button></div>`
       +grp("Position","pos",["All","PG","SG","SF","PF","C"].map(x=>[x,x]),H.pos)
@@ -1419,7 +1446,7 @@ function renderMenu(){const m=S.menu;if(!m)return;let h="";if(XMENU[m.type]){$("
         :grp("Window","win",[["m1","Last month"],["w2","Last 2 weeks"],["w1","Last week"]],H.win)+grp("Players","avail",[["all","All"],["avail","Available"],["mine","My team"],["others","Other teams"]],H.avail)+grp("Category","cat",[[-1,"Any"],...CATS.map((c,i)=>[i,c])],H.cat)+grp("Sample","min",[[3,"3+ games"],[5,"5+ games"],[1,"Any"]],H.min))
       +`<button class="btn done" data-mclose>Done</button>`}
   $("#menuBody").innerHTML=h}
-function filterCount(){const H=S.hc;if(S.pmode==="movers"){const M=S.mv;return (M.pos!=="All")+(M.days!==7)+(M.avail!=="all")+(M.top>0)}return S.pmode==="avail"?(H.pos!=="All")+(S.faNeed?1:0):(H.pos!=="All")+(H.win!=="w2")+(H.avail!=="all")+(H.cat>=0)+(H.min!==3)}
+function filterCount(){const H=S.hc;if(S.pmode==="movers"){const M=S.mv;return (M.pos!=="All")+(M.days!==7)+(M.avail!=="all")+(M.top!==200)}return S.pmode==="avail"?(H.pos!=="All")+(S.faNeed?1:0):(H.pos!=="All")+(H.win!=="w2")+(H.avail!=="all")+(H.cat>=0)+(H.min!==3)}
 const filterPill=()=>{const n=filterCount();return `<button class="pill${n?" on":""}" data-fm aria-label="Filter">${ph("filter",15)}<span>Filter</span>${n?`<i>${n}</i>`:""}</button>`};
 function minDelta(name){const a=look(ctx("season").idx,name),b=look(ctx("w2").idx,name);if(!a||!b||b.g<3||a.min==null||b.min==null)return null;return b.min-a.min}
 function minChip(name){const d=minDelta(name);return d!=null&&Math.abs(d)>=3?`<span class="mdelta ${d>0?"up":"dn"}" title="Minutes per game, last 2 weeks vs season">${ph("clock",11,"f")}${d>0?"+":""}${d.toFixed(1)}</span>`:""}
@@ -2043,7 +2070,7 @@ function trendSVG(a,W=320,H=140,ghost){const pts=a.map((r,i)=>r==null?null:[i,r]
   if(top<step)g+=`<text x="${W}" y="${y(top)+3}" text-anchor="end" class="tl">#${top}</text>`;
   const L=pts[pts.length-1],best=pts.reduce((b,p)=>p[1]<b[1]?p:b,pts[0]);
   return `<svg viewBox="0 0 ${W} ${H}" class="trend" role="img" aria-label="Rank over time">${g}${ghost?`<path d="${line(ghost)}" class="tgh"/>`:""}<path d="${line(a)}" class="tln"/><circle cx="${x(best[0])}" cy="${y(best[1])}" r="3.5" class="tbest"/><circle cx="${x(L[0])}" cy="${y(L[1])}" r="5" class="tnow"/></svg>`}
-function spark(a,W=56,H=24){const v=(a||[]).filter(r=>r!=null);if(v.length<2)return"";const mx=Math.max(...v),mn=Math.min(...v);let d="";a.forEach((r,i)=>{if(r==null)return;d+=(d?"L":"M")+(i/(a.length-1)*W).toFixed(1)+","+(2+(r-mn)/((mx-mn)||1)*(H-4)).toFixed(1)});return `<svg width="${W}" height="${H}" class="spk" aria-hidden="true"><path d="${d}"/></svg>`}
+function spark(a,W=56,H=24){const v=(a||[]).filter(r=>r!=null);if(v.length<2)return"";const mx=Math.max(...v),mn=Math.min(...v);let d="";a.forEach((r,i)=>{if(r==null)return;d+=(d?"L":"M")+(i/(a.length-1)*W).toFixed(1)+","+(2+(r-mn)/((mx-mn)||1)*(H-4)).toFixed(1)});const li=a.length-1,lv=a[li];return `<svg width="${W}" height="${H}" class="spk" aria-hidden="true"><path d="${d}"/>${lv!=null?`<circle cx="${W}" cy="${(2+(lv-mn)/((mx-mn)||1)*(H-4)).toFixed(1)}" r="2.4"/>`:""}</svg>`}
 const TRR={w2:["2W",14],m1:["1M",30],season:["Season",0]};
 const trDay=(h,i,long)=>{const d=h.days[i];return !long&&i===h.days.length-1?"Today":new Date(d+"T12:00").toLocaleDateString([], {month:"short",day:"numeric"})};
 function trendData(name){const h=HX();if(!h)return null;const all=series(name,"season");if(!all||all.filter(r=>r!=null).length<2)return null;
@@ -2098,7 +2125,7 @@ function noteCard(name){const n=ME.notes.get(name);
 function starBtn(name){const on=isWatched(name);return `<button class="ib star${on?" on":""}" data-watch="${esc(name)}" aria-pressed="${on}" aria-label="${on?"Remove from":"Add to"} watchlist">${ph("star",22,on?"f":"r")}</button>`}
 
 /* Players › Movers */
-const MVSORT={move:["Biggest move",-1],now:["Rank now",1],then:["Rank before",1],games:["Games left",-1],name:["Name",1]};
+const MVSORT={move:["Move",-1],now:["Rank now",1],then:["Rank before",1],games:["Games left",-1],name:["Name",1]};
 function moverItems(){const h=HX();if(!h||!h.players)return[];const M=S.mv,dir=S.mvDir,cs=ctx("season"),taken=rostered(),mine=new Set(rosterOf(myTeam()).map(r=>norm(r.name)));
   const out=[];for(const name in h.players){const a=h.players[name].season;if(!a||!a.length)continue;const now=a[a.length-1];if(now==null)continue;
     let j=a.length-1-M.days,then=null;for(;j>=0&&then==null;j--)then=a[j];if(then==null)continue;const delta=then-now;
@@ -2108,16 +2135,17 @@ function moverItems(){const h=HX();if(!h||!h.players)return[];const M=S.mv,dir=S
     out.push({name,now,then,delta,p,isMine,own,a})}
   const ss=S.sort.mv,v=x=>ss.k==="move"?Math.abs(x.delta):ss.k==="now"?x.now:ss.k==="then"?x.then:ss.k==="games"?(x.p?gamesLeft(x.p.team):0):pval("name",x.name);
   out.sort((a,b)=>{const x=v(a),y=v(b);return (typeof x==="string"?x.localeCompare(y):x-y)*ss.d||Math.abs(b.delta)-Math.abs(a.delta)});return out}
-function vMovers(){const h=HX();S.mvDir=S.mvDir||"up";const M=S.mv,ago=({7:"a week ago",14:"2 weeks ago",30:"a month ago"})[M.days]||M.days+" days ago";
-  const dirT=`<button data-mv="up" aria-pressed="${S.mvDir==="up"}" aria-label="Rising">${ph("tup",14,"b")}</button><button data-mv="down" aria-pressed="${S.mvDir==="down"}" aria-label="Falling">${ph("tdn",14,"b")}</button>`;
+function vMovers(){const h=HX();S.mvDir=S.mvDir||"up";const M=S.mv,win=({7:"1W",14:"2W",30:"1M"})[M.days]||M.days+"d",ago=({7:"Week ago",14:"2 weeks ago",30:"Month ago"})[M.days]||"Before";
+  const sw=`<div class="seg sm mvd" role="group" aria-label="Direction"><button data-mv="up" aria-pressed="${S.mvDir==="up"}">▲ Rising</button><button data-mv="down" aria-pressed="${S.mvDir==="down"}">▼ Falling</button></div>`;
   if(!h){$("#plTools").innerHTML="";$("#plList").innerHTML='<div class="empty">Rank history is still filling in.</div>';return}
-  const items=moverItems();
-  $("#plTools").innerHTML=withTools(dirT+filterPill(),()=>sortBar("mv",Object.keys(MVSORT),MVSORT,`${items.length} ${S.mvDir==="up"?"rising":"falling"} · ${({7:"1W",14:"2W",30:"1M"})[M.days]||M.days+"d"}`));
-  $("#plList").innerHTML=items.length?items.slice(0,60).map(m=>{const tag=m.isMine?'<span class="otag me">YOU</span>':m.own?"":'<span class="otag fa">FA</span>';
-    const a=m.a.slice(-Math.max(21,M.days+1)),up=m.delta>0,src=m.p?photo(m.name,m.p.team):null;
-    return `<div class="mvr" data-pl="${esc(m.name)}" role="button" tabindex="0"><div class="av"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(m.name))}'))">`:esc(ini(m.name))}</div></div>
-<div class="who"><div class="nm"><b>${esc(m.name)}</b>${tag}</div><div class="meta">#${m.then} ${ago}${m.p&&m.p.pos?" · "+esc(m.p.pos):""}</div></div><span class="${up?"up":"dn"}">${spark(a)}</span>
-<div class="mvk"><b>#${m.now}</b><span class="${up?"up":"dn"}">${up?"▲":"▼"} ${Math.abs(m.delta)}</span></div></div>`}).join(""):'<div class="empty">No players match these filters.</div>'}
+  const items=moverItems(),cnt=`${items.length} player${items.length===1?"":"s"}${M.top?" · Top "+M.top:""} · ${win}`;
+  $("#plTools").innerHTML=withTools(filterPill(),()=>sortBar("mv",Object.keys(MVSORT),MVSORT,"")).replace('<span class="cnt"></span>',`<div class="mvl">${sw}<span class="cnt mvc">${cnt}</span></div>`);
+  const up=S.mvDir==="up";
+  $("#plList").innerHTML=items.length?`<div class="mvc2">${cnt}</div><div class="mvhd" aria-hidden="true"><span></span><span>Player</span><span>Trend · ${win}</span><span>${ago} → Now</span><span>Move</span></div>`+items.slice(0,60).map(m=>{const tag=m.isMine?'<span class="otag me">YOU</span>':m.own?"":'<span class="otag fa">FA</span>';
+    const team=m.p?m.p.team:"",a=m.a.slice(-Math.max(15,M.days+1)),src=photo(m.name,team),lg=logo(team);
+    return `<div class="mvr2" data-pl="${esc(m.name)}" role="button" tabindex="0" aria-label="Open ${esc(m.name)}"><div class="av"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(m.name))}'))">`:esc(ini(m.name))}</div>${lg?`<div class="lg"><img src="${esc(lg)}" alt="${esc(team)}" loading="lazy" onerror="this.parentNode.remove()"></div>`:""}</div>
+<div class="who"><div class="nm"><b>${esc(m.name)}</b>${tag}</div><div class="meta">${esc([team,m.p&&m.p.pos].filter(Boolean).join(" · "))}<span class="was"> · was #${m.then}</span> ${m.p?injTag(m.p.inj,m.name,team):""}</div></div>
+<span class="mvs ${up?"up":"dn"}">${spark(a,72,24)}</span><div class="mvrk"><span class="then">#${m.then} →</span><b>#${m.now}</b></div><span class="mvd2 ${up?"up":"dn"}">${up?"▲":"▼"} ${Math.abs(m.delta)}</span></div>`}).join(""):'<div class="empty">No players match these filters.</div>'}
 
 /* Team › season so far + watchlist */
 const CATK=["FG%","FT%","3PM","PTS","REB","AST","STL","BLK","TO"];
@@ -2207,7 +2235,7 @@ function xclick(e){
   const trl=e.target.closest("[data-trl=w]");if(trl){S.trW2=!trendW2();rerenderTrend(trl);return true}
   const mv=e.target.closest("[data-mv]");if(mv){S.mvDir=mv.dataset.mv;S.anim=true;render();return true}
   const mf=e.target.closest("[data-mvf]");if(mf){const k=mf.dataset.mvf,v=mf.dataset.mvv;S.mv[k]=k==="days"||k==="top"?+v:v;save();S.anim=true;render();renderMenu();return true}
-  if(e.target.closest("[data-mvreset]")){Object.assign(S.mv,{days:7,avail:"all",pos:"All",top:0});save();render();renderMenu();return true}
+  if(e.target.closest("[data-mvreset]")){Object.assign(S.mv,{days:7,avail:"all",pos:"All",top:200});save();render();renderMenu();return true}
   const tl=e.target.closest("[data-tlog]");if(tl){logTrade(tl.dataset.tlog);return true}
   const ts=e.target.closest("[data-tst]");if(ts){openMenu({type:"tstat",id:+ts.dataset.tst});return true}
   const tv=e.target.closest("[data-tsv]");if(tv){setTradeStatus(+tv.dataset.tid,tv.dataset.tsv);return true}
