@@ -2080,7 +2080,7 @@ const ALERTS=[["injury","aid","Injuries","Your players and watchlist"],["minutes
 function acctMenu(m){
   if(!signedIn()){const up=ME.signupOpen;
     return `<div class="mh"><b>${up?"Create your account":"Sign in"}</b><small>${m.then==="note"?"Notes":m.then==="trade"?"Your trade history":m.then==="watch"?"Your watchlist":"Watchlist, notes and trades"} sync across your devices</small></div>
-<form class="acf" id="acForm"><input id="acEmail" type="email" autocomplete="email" placeholder="Email" required><input id="acPw" type="password" autocomplete="${up?"new-password":"current-password"}" placeholder="Password (8+ characters)" minlength="8" required>
+<form class="acf" id="acForm" novalidate><input id="acEmail" type="email" autocomplete="email" placeholder="Email" required><input id="acPw" type="password" autocomplete="${up?"new-password":"current-password"}" placeholder="Password (8+ characters)" minlength="8" required>
 ${ME.err?`<p class="aerr">${esc(ME.err)}</p>`:""}<button class="btn done" type="submit"${ME.busy?" disabled":""}>${ME.busy?"…":up?"Create account":"Sign in"}</button></form>`}
   const P=ME.push,on=k=>!!(P&&P.sub&&P.prefs&&P.prefs[k]);
   const can=PUSH_OK()&&(standalone()||!/iP(hone|ad|od)/.test(navigator.userAgent));
@@ -2092,14 +2092,17 @@ async function openAcct(then){ME.err="";openMenu({type:"acct",then});
   if(!signedIn()){if(ME.signupOpen==null){try{ME.signupOpen=(await api("/auth/status")).signupOpen}catch(e){ME.signupOpen=false}renderMenu()}}
   else{ME.push=await pushState();renderMenu()}}
 document.addEventListener("submit",async e=>{if(e.target.id!=="acForm")return;e.preventDefault();
-  ME.err="";ME.busy=true;renderMenu();const email=$("#acEmail")?$("#acEmail").value:"",password=$("#acPw")?$("#acPw").value:"";
+  const email=$("#acEmail")?$("#acEmail").value:"",password=$("#acPw")?$("#acPw").value:"";
   const vals={email,password};
+  if(!/^\S+@\S+\.\S+$/.test(email.trim())||password.length<8){ME.busy=false;ME.err=password.length<8?"Use a password with at least 8 characters.":"Enter a valid email.";renderMenu();const f=$("#acEmail");if(f)f.value=email;return}
+  vals.email=email.trim();
+  ME.err="";ME.busy=true;renderMenu();
   try{const j=await api(ME.signupOpen?"/auth/sign-up":"/auth/sign-in",{method:"POST",body:vals});ME.token=j.token;ME.user=j.user;ME.signupOpen=false;meSave();ME.busy=false;const then=S.menu&&S.menu.then;
     await meLoad();drawAcct();if(then==="watch"&&S.player&&!isWatched(S.player))toggleWatch(S.player);
     ME.push=await pushState();renderMenu();toast("Signed in")}
   catch(x){ME.busy=false;ME.err=x.message;renderMenu();const f=$("#acEmail");if(f)f.value=vals.email}});
 function xclick(e){
-  if(e.target.closest("#acctBtn,#acctSide")){openAcct();return true}
+  if(e.target.closest("#acctBtn,#acctSide"))return false;
   const si=e.target.closest("[data-signin]");if(si){openAcct(si.dataset.signin);return true}
   if(e.target.closest("[data-signout]")){api("/auth/sign-out",{method:"POST",body:{}}).catch(()=>{});meReset();closeMenu();drawAcct();render();toast("Signed out");return true}
   const pf=e.target.closest("[data-pref]");if(pf){if(!pf.disabled)setPref(pf.dataset.pref);return true}
@@ -2116,8 +2119,9 @@ document.addEventListener("click",e=>{if(xclick(e))e.stopPropagation()},true);
 document.addEventListener("focusout",e=>{if(e.target.id==="noteTx")saveNote(e.target.dataset.note,e.target.value)});
 document.addEventListener("input",e=>{if(e.target.id==="noteTx"){e.target.style.height="auto";e.target.style.height=e.target.scrollHeight+"px"}});
 const XMENU={acct:acctMenu,tstat:m=>{const t=ME.trades.find(x=>x.id===m.id);if(!t)return"";return `<div class="mh"><b>Trade status</b><small>${t.give.map(esc).join(" + ")} ⇄ ${t.get.map(esc).join(" + ")}</small></div>${Object.entries(ST_LAB).map(([k,l])=>`<button class="mi" data-tsv="${k}" data-tid="${t.id}" aria-pressed="${t.status===k}"><span>${l}</span>${t.status===k?"<b>✓</b>":""}</button>`).join("")}<button class="mi del" data-tsv="delete" data-tid="${t.id}"><span>${ph("trash",16)} Delete</span></button>`}};
-(()=>{const hb=$(".top .hbtns");if(hb&&!$("#acctBtn")){const b=document.createElement("button");b.className="ib acct";b.id="acctBtn";hb.appendChild(b)}
+(()=>{const hb=$(".top .hbtns");if(hb&&!$("#acctBtn")){const b=document.createElement("button");b.className="ib acct";b.id="acctBtn";b.type="button";b.setAttribute("aria-label","Account and alerts");hb.appendChild(b)}
   const sr=$(".side .sideRow");if(sr&&!$("#acctSide")){const b=document.createElement("button");b.className="ib acct";b.id="acctSide";b.setAttribute("aria-label","Account and alerts");b.innerHTML=ph("user",20);sr.appendChild(b)}
+  ["#acctBtn","#acctSide"].forEach(q=>{const x=$(q);if(x)x.addEventListener("click",e=>{e.stopPropagation();openAcct()})});
   drawAcct();meLoad()})();
 
 const load=f=>fetch(`data/${f}.json`,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
