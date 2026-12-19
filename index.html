@@ -140,7 +140,7 @@ svg{display:block}
   .side .themes{margin-top:auto}
   .side .brand{flex:none;padding:0 6px}
   .main{padding:28px 32px 40px}
-  .main>.top{display:none}
+  .chrome>.top{display:none}
   .team h1{font-size:34px}
   .list{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
   .row{grid-template-columns:40px 44px minmax(200px,1.1fr) 64px minmax(430px,2fr);row-gap:0;padding:10px 16px}
@@ -241,8 +241,8 @@ input[type=search],select{width:100%;min-height:42px;border-radius:10px;border:1
 /* iPhone ergonomics: controls live in a bottom dock within thumb reach */
 @media (max-width:899px){
   .main{padding-top:calc(10px + env(safe-area-inset-top));padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px + env(safe-area-inset-right))}
-  .main>.top{position:sticky;top:0;z-index:4;background:var(--bg);margin:0 -16px 10px;padding:calc(6px + env(safe-area-inset-top)) 16px 8px;margin-top:calc(-10px - env(safe-area-inset-top))}
-  .main>.top .brand b{font-size:22px}
+  .chrome>.top{position:sticky;top:0;z-index:4;background:var(--bg);margin:0 -16px 10px;padding:calc(6px + env(safe-area-inset-top)) 16px 8px;margin-top:calc(-10px - env(safe-area-inset-top))}
+  .chrome>.top .brand b{font-size:22px}
   .tabbar{padding:2px 4px max(6px,env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px)}
   .tabbar a{min-height:50px;font-size:10.5px}
   .tabbar a[aria-current=page] svg{stroke-width:2.4}
@@ -411,7 +411,7 @@ body.lock{overflow:hidden}
 /* ---------- redesign ---------- */
 .ib{flex:none;width:40px;height:40px;border-radius:12px;border:0;background:var(--sf);color:var(--ink);display:grid;place-items:center;text-decoration:none}
 .ib[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.main>.top .ib{background:transparent}
+.chrome>.top .ib{background:transparent}
 #rangeCtl{flex-wrap:nowrap;margin-bottom:12px}
 #rangeCtl .seg.range{flex:1}
 .punt p{font-weight:700;color:var(--ink)}
@@ -694,6 +694,36 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
 .twhy li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--sf)}
 .twhy li svg{flex:none;margin-top:1px}.twhy li b{display:block;font-size:13px;font-weight:700}.twhy li small{display:block;font-size:12px;color:var(--mute);margin-top:1px}
 .twhy li.w-inj svg,.twhy li.w-dn svg{color:rgb(var(--neg))}.twhy li.w-up svg{color:rgb(var(--pos))}.twhy li.w-warn svg{color:#D97706}.twhy li.w-info svg{color:var(--mute)}
+/* ---------- mobile: native-style paging between tabs ---------- */
+:root{--sep:rgba(60,60,67,.29);--bar:249,249,249}
+:root[data-theme=dark]{--sep:rgba(84,84,88,.65);--bar:22,22,22}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--sep:rgba(84,84,88,.65);--bar:22,22,22}}
+@media (max-width:899px){
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  .app{position:fixed;inset:0;overflow:hidden}
+  .main{padding:0!important}
+  .chrome{position:fixed;top:0;left:0;right:0;z-index:4;padding:env(safe-area-inset-top) calc(16px + env(safe-area-inset-right)) 4px calc(16px + env(safe-area-inset-left));background:var(--bg);transition:background-color .2s,box-shadow .2s}
+  .chrome.edge{background:rgba(var(--bar),.8);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);box-shadow:0 .5px 0 var(--sep)}
+  .chrome>.top{position:static;margin:0;padding:6px 0;background:transparent}
+  .chrome #rangeCtl{margin:0 0 6px;max-height:64px;transition:max-height .42s cubic-bezier(.32,.72,0,1),opacity .2s,margin .42s cubic-bezier(.32,.72,0,1)}
+  body.noctl .chrome #rangeCtl{max-height:0;opacity:0;margin:0;overflow:hidden;pointer-events:none}
+  .chrome .punt{margin:0 0 8px}
+  .pages{position:fixed;inset:0;overflow:hidden}
+  .pages>.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;background:var(--bg);
+    padding:var(--hdrFull,150px) calc(16px + env(safe-area-inset-right)) calc(100px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+  .pages>#v-schedule{padding-top:var(--hdrMin,70px)}
+  .pages>.view.peek{will-change:transform}
+  .pages>.view:not(.peek){transform:none}
+  /* iOS tab bar */
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0 calc(8px + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(8px + env(safe-area-inset-left));height:calc(50px + env(safe-area-inset-bottom));
+    background:rgba(var(--bar),.8);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border-top:0;box-shadow:0 -.5px 0 var(--sep);transition:background-color .25s,box-shadow .25s}
+  .tabbar.end{background:rgba(var(--bar),0);box-shadow:0 -.5px 0 transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .tabbar a{min-height:0;height:50px;justify-content:flex-start;padding-top:6px;gap:2px;color:#8E8E93;font-size:10px;font-weight:500;letter-spacing:.01em;-webkit-tap-highlight-color:transparent}
+  .tabbar a svg{width:26px;height:26px;transition:none!important}
+  .tabbar a[aria-current=page]{color:var(--ink)}
+  .tabbar a:active svg{transform:none!important}
+  .tabbar a span{line-height:12px}
+}
 </style>
 </head>
 <body>
@@ -705,6 +735,7 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
     <div class="themes"></div>
   </aside>
   <main class="main">
+    <div class="chrome" id="chrome">
     <div class="top">
       <a class="brand" href="#roster">BALL<b>hoops</b></a>
       <div class="hbtns"><button class="ib" data-refresh aria-label="Refresh and reset"></button><button class="ib" id="searchBtn" aria-label="Search players"></button><button class="ib" id="themeBtn" aria-label="Theme"></button></div>
@@ -720,6 +751,8 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
       <p>Punt categories</p>
       <div class="chips" id="chips"></div>
     </div>
+    </div>
+    <div class="pages" id="pages">
 
     <section class="view" id="v-roster">
       <div class="ph1"><div><h2 id="teamName">Team</h2><p class="sub" id="rosterSub"></p></div><a class="ib" href="#trade" aria-label="Trade check"></a></div>
@@ -769,6 +802,7 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
       </div>
     </section>
 
+    </div>
     <p class="foot" id="foot"></p>
   </main>
 </div>
@@ -834,24 +868,74 @@ function hardRefresh(b){document.querySelectorAll("[data-refresh]").forEach(x=>x
   try{localStorage.removeItem("hoops-view2")}catch(e){}
   const v=VIEWS.some(x=>x[0]===S.view)?S.view:"roster";
   setTimeout(()=>location.replace(location.pathname+"?r="+Date.now()+"#"+v),120)}
-let tabDone=null;
+/* ---------- mobile pager: every tab is its own page with its own scroll; pages slide side by side ---------- */
+const PAGER=()=>isMobile();
+const TABS=()=>VIEWS.filter(v=>!v[3]).map(v=>v[0]);
+const VIEWFN=()=>({roster:vRoster,players:vPlayers,league:vLeague,schedule:vSchedule,matchup:vMatchup,trade:vTrade});
+const dirty=new Set();
+function renderView(k){if(!D)return;const f=VIEWFN()[k];if(f){const sv=S.view;f();S.view=sv}dirty.delete(k)}
+let pagerDone=null,skipAnim=false;
+function pageEl(k){return $("#v-"+k)}
+function settlePages(){if(pagerDone){const f=pagerDone;pagerDone=null;f()}tabAnims.forEach(a=>a.cancel());tabAnims=[]}
+function headerMetrics(){if(!PAGER())return;const top=$("#chrome .top"),ctl=$("#rangeCtl"),pu=$("#punt"),root=document.documentElement;
+  const min=top.getBoundingClientRect().bottom+6;const ch=ctl.scrollHeight+10,ph2=pu.classList.contains("open")?pu.scrollHeight+12:0;
+  root.style.setProperty("--hdrMin",min+"px");root.style.setProperty("--hdrFull",(min+ch+ph2)+"px")}
+function edgeState(){if(!PAGER())return;const el=pageEl(S.view);if(!el)return;
+  $("#chrome").classList.toggle("edge",el.scrollTop>2);
+  $("#tabbar").classList.toggle("end",el.scrollTop+el.clientHeight>=el.scrollHeight-2)}
 function showView(v){
-  tabAnims.forEach(a=>a.cancel());tabAnims=[];if(tabDone){const f=tabDone;tabDone=null;f()}
-  const prev=shown,order=VIEWS.map(x=>x[0]);let ghost=null;
-  if(prev&&prev!==v)scrollMem[prev]=scrollY;
-  if(prev&&prev!==v&&isMobile()&&!calm()){ghost=$("#v-"+prev);const r=ghost.getBoundingClientRect();Object.assign(ghost.style,{position:"fixed",top:r.top+"px",left:r.left+"px",width:r.width+"px",zIndex:1,pointerEvents:"none"})}
-  S.view=v;VIEWS.forEach(([k])=>{const el=$("#v-"+k);el.hidden=k!==S.view&&el!==ghost});
-  drawNav();
-  const noctl=S.view==="schedule";$("#rangeCtl").style.display=noctl?"none":"";document.body.classList.toggle("noctl",noctl);
+  settlePages();
+  const prev=shown;const order=VIEWS.map(x=>x[0]);
+  if(!PAGER()&&prev&&prev!==v)scrollMem[prev]=scrollY;
+  S.view=v;
+  const noctl=S.view==="schedule";document.body.classList.toggle("noctl",noctl);
+  if(!PAGER())$("#rangeCtl").style.display=noctl?"none":"";else $("#rangeCtl").style.display="";
   if(noctl)$("#punt").classList.remove("open");
-  render();if(shown!==v)window.scrollTo(0,scrollMem[v]||0);
-  if(ghost){const W=innerWidth,d=order.indexOf(v)>order.indexOf(prev)?1:-1,el=$("#v-"+v);
-    Object.assign(el.style,{position:"relative",zIndex:2,background:"var(--bg)",minHeight:"100vh",boxShadow:`${-d*8}px 0 24px rgba(0,0,0,.08)`});
-    tabAnims=[el.animate([{transform:`translateX(${d*W}px)`},{transform:"translateX(0)"}],{duration:380,easing:IOS}),
-      ghost.animate([{transform:"translateX(0)"},{transform:`translateX(${-d*W*.3}px)`,opacity:.6}],{duration:380,easing:IOS})];
-    const g=ghost,done=tabDone=()=>{g.hidden=g.id!=="v-"+S.view;g.removeAttribute("style");el.removeAttribute("style")};tabAnims[1].onfinish=()=>{if(tabDone===done){tabDone=null;done()}}}
-  else if(prev&&prev!==v&&!calm())$("#v-"+v).animate([{opacity:0},{opacity:1}],{duration:160});
-  shown=v}
+  drawNav();
+  const animate=PAGER()&&prev&&prev!==v&&!calm()&&!skipAnim;skipAnim=false;
+  const a=prev?pageEl(prev):null,b=pageEl(v);
+  VIEWS.forEach(([k])=>{const el=pageEl(k);el.hidden=k!==v&&!(animate&&k===prev)});
+  render();dirty.delete(v);
+  b.appendChild($("#foot"));
+  if(!PAGER()){if(shown!==v)window.scrollTo(0,scrollMem[v]||0);if(prev&&prev!==v&&!calm())b.animate([{opacity:0},{opacity:1}],{duration:160})}
+  else if(animate){const W=innerWidth,d=order.indexOf(v)>order.indexOf(prev)?1:-1;
+    a.classList.add("peek");b.classList.add("peek");
+    tabAnims=[a.animate([{transform:"translateX(0)"},{transform:`translateX(${-d*W}px)`}],{duration:420,easing:IOS,fill:"forwards"}),
+      b.animate([{transform:`translateX(${d*W}px)`},{transform:"translateX(0)"}],{duration:420,easing:IOS,fill:"forwards"})];
+    const done=pagerDone=()=>{a.classList.remove("peek");b.classList.remove("peek");a.hidden=a.id!=="v-"+S.view;a.getAnimations().forEach(x=>x.cancel());b.getAnimations().forEach(x=>x.cancel())};
+    tabAnims[1].onfinish=()=>{if(pagerDone===done){pagerDone=null;done()}}}
+  shown=v;requestAnimationFrame(edgeState)}
+/* finger-following swipe between tabs */
+let sw2=null;
+function hScroller(el,stop){for(;el&&el!==stop;el=el.parentElement){if(el.scrollWidth>el.clientWidth+2){const o=getComputedStyle(el).overflowX;if(o==="auto"||o==="scroll")return true}if(el.matches&&el.matches("input,textarea,select,.seg,[data-noswipe]"))return true}return false}
+function pagerInit(){const pages=$("#pages");
+  pages.addEventListener("scroll",e=>{if(e.target===pageEl(S.view))edgeState()},{passive:true,capture:true});
+  pages.addEventListener("touchstart",e=>{if(!PAGER()||calm()||e.touches.length>1||!TABS().includes(S.view))return;
+    if(hScroller(e.target,pages)){sw2=null;return}
+    settlePages();const t=e.touches[0];sw2={x:t.clientX,y:t.clientY,t:performance.now(),lock:0,dx:0,v:0,lt:performance.now(),lx:t.clientX}},{passive:true});
+  pages.addEventListener("touchmove",e=>{if(!sw2)return;const t=e.touches[0],dx=t.clientX-sw2.x,dy=t.clientY-sw2.y;
+    if(!sw2.lock){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(Math.abs(dx)>Math.abs(dy)*1.2){sw2.lock=1;const tabs=TABS(),i=tabs.indexOf(S.view);
+        sw2.prev=i>0?tabs[i-1]:null;sw2.next=i<tabs.length-1?tabs[i+1]:null;sw2.cur=pageEl(S.view);
+        for(const k of [sw2.prev,sw2.next])if(k){if(dirty.has(k))renderView(k);const el=pageEl(k);el.hidden=false;el.classList.add("peek")}}
+      else{sw2=null;return}}
+    e.preventDefault();const now=performance.now();sw2.v=(t.clientX-sw2.lx)/Math.max(1,now-sw2.lt);sw2.lx=t.clientX;sw2.lt=now;
+    const W=innerWidth;let x=dx;if((x>0&&!sw2.prev)||(x<0&&!sw2.next))x=x*.25;sw2.dx=x;
+    sw2.cur.style.transform=`translateX(${x}px)`;
+    if(sw2.prev)pageEl(sw2.prev).style.transform=`translateX(${x-W}px)`;
+    if(sw2.next)pageEl(sw2.next).style.transform=`translateX(${x+W}px)`},{passive:false});
+  const end=()=>{if(!sw2)return;const s=sw2;sw2=null;if(!s.lock)return;const W=innerWidth;
+    let go=0;if((s.dx<-W*.3||s.v<-.45)&&s.next&&s.dx<0)go=1;else if((s.dx>W*.3||s.v>.45)&&s.prev&&s.dx>0)go=-1;
+    const tgt=go===1?s.next:go===-1?s.prev:null;const rem=go?W-Math.abs(s.dx):Math.abs(s.dx);
+    const ms=Math.max(180,Math.min(380,rem/Math.max(.9,Math.abs(s.v))));
+    const els=[[s.cur,s.dx,go?-go*W:0]];if(s.prev)els.push([pageEl(s.prev),s.dx-W,go===-1?0:-W]);if(s.next)els.push([pageEl(s.next),s.dx+W,go===1?0:W]);
+    const anims=els.map(([el,from,to])=>{el.style.transform="";return el.animate([{transform:`translateX(${from}px)`},{transform:`translateX(${to}px)`}],{duration:ms,easing:"cubic-bezier(.2,.8,.2,1)",fill:"forwards"})});
+    tabAnims=anims;
+    const done=pagerDone=()=>{for(const [el] of els){el.getAnimations().forEach(x=>x.cancel());el.classList.remove("peek");el.style.transform=""}
+      if(tgt){skipAnim=true;history.replaceState(null,"","#"+tgt);showView(tgt)}else for(const [el] of els)el.hidden=el!==pageEl(S.view)};
+    anims[0].onfinish=()=>{if(pagerDone===done){pagerDone=null;done()}}};
+  pages.addEventListener("touchend",end);pages.addEventListener("touchcancel",end);
+  new ResizeObserver(headerMetrics).observe($("#chrome"));addEventListener("resize",headerMetrics);
+  if(document.fonts)document.fonts.ready.then(headerMetrics);headerMetrics()}
 function route(){const h=decodeURIComponent(location.hash.slice(1));
   if(h==="live"){S.live=true;S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();liveTick();return}
   S.live=false;
@@ -1053,13 +1137,14 @@ function syncSegs(root=document){root.querySelectorAll(".seg").forEach(seg=>{con
   th.classList.add("go");th.style.width=pos.w+"px";th.style.transform=`translateX(${pos.x}px)`;SEGPOS.set(key,pos)})}
 window.addEventListener("resize",()=>{SEGPOS.clear();document.querySelectorAll(".seg .thumb").forEach(t=>t.remove());syncSegs()});
 function pageSlide(sel,d){if(calm())return;document.querySelectorAll(sel).forEach(el=>el.animate([{transform:`translateX(${d*40}px)`,opacity:0},{transform:"translateX(0)",opacity:1}],{duration:300,easing:IOS}))}
-function stagger(sel,root=document){root.querySelectorAll(sel).forEach(el=>{const cls=el.classList.contains("cats")?"pulse":"stagger";el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);clearTimeout(el._st);el._st=setTimeout(()=>el.classList.remove(cls),900)})}
+function stagger(sel,root=document){if(isMobile())return;root.querySelectorAll(sel).forEach(el=>{const cls=el.classList.contains("cats")?"pulse":"stagger";el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);clearTimeout(el._st);el._st=setTimeout(()=>el.classList.remove(cls),900)})}
 function render(){
   if(!D)return;CACHE={};
   document.querySelectorAll("#range button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===S.range));
   $("#chips").innerHTML=CATS.map((c,i)=>`<button data-c="${i}" aria-pressed="${S.punt.has(i)}">${c}</button>`).join("");
   $("#puntBtn").setAttribute("aria-pressed",S.punt.size>0||$("#punt").classList.contains("open"));
   ({roster:vRoster,players:vPlayers,league:vLeague,schedule:vSchedule,matchup:vMatchup,trade:vTrade})[S.view]();
+  VIEWS.forEach(([k])=>{if(k!==S.view)dirty.add(k)});
   if((S.player||S.teamPg!=null)&&!$("#sheet").hidden)vSheet();
   if(S.menu)renderMenu();
   syncSegs();
@@ -1667,7 +1752,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-rclear]")){try{localStorage.removeItem("hoops-recent")}catch(x){}drawSearch();return}
   const spl=e.target.closest("[data-spl]");if(spl){addRecent(spl.dataset.spl);openPlayer(spl.dataset.spl);setTimeout(drawSearch,300);return}
   if(e.target===$("#srch")){closeSearch();return}
-  const nv=e.target.closest("a[data-v]");if(nv&&nv.dataset.v===S.view){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});return}
+  const nv=e.target.closest("a[data-v]");if(nv&&nv.dataset.v===S.view){e.preventDefault();if(PAGER())pageEl(S.view).scrollTo({top:0,behavior:calm()?"auto":"smooth"});else window.scrollTo({top:0,behavior:"smooth"});return}
   const t=e.target.closest("[data-t]");if(t){setTheme(t.dataset.t);return}
   const r=e.target.closest("#range [data-r]");if(r){S.range=r.dataset.r;save();S.anim=true;render();return}
   const sk=e.target.closest("[data-sk]");if(sk){const l=sk.dataset.sk,k=sk.dataset.sv,cur=S.sort[l];const defs=(SREG[l]||{}).defs||PSORT;S.sort[l]=cur.k===k?{k,d:-cur.d}:{k,d:(defs[k]||[0,-1])[1]};save();closeMenu();S.anim=true;render();return}
@@ -1682,7 +1767,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#glMore")){S.glAll=!S.glAll;vPlayer();return}
   const ta=e.target.closest("[data-trade]");if(ta){const n=ta.dataset.trade,t=+ta.dataset.tm;if(t===-2)S.give.add(n);else{S.trTeam=t;S.get.clear();S.get.add(n)}S.player=null;S.teamPg=null;S.depth=0;history.replaceState(null,"","#trade");closeSheet();showView("trade");return}
   const c=e.target.closest("#chips [data-c]");if(c){const i=+c.dataset.c;S.punt.has(i)?S.punt.delete(i):S.punt.add(i);save();S.anim=true;render();return}
-  if(e.target.closest("#puntBtn")){$("#punt").classList.toggle("open");render();return}
+  if(e.target.closest("#puntBtn")){$("#punt").classList.toggle("open");render();headerMetrics();return}
   const tm=e.target.closest("[data-team]");if(tm){const id=+tm.dataset.team;S.open=S.open===id?null:id;render();return}
   if(e.target.closest("#wkPrev")){S.wk--;render();pageSlide("#sched,#stream",-1);return}
   if(e.target.closest("#wkNext")){S.wk++;render();pageSlide("#sched,#stream",1);return}
@@ -1715,6 +1800,7 @@ function boot(first){return Promise.all(["rankings","roster","players","teams","
   if(first)route();else{render();window.scrollTo(0,y)}
   liveTick();
 })}
+pagerInit();
 boot(true);
 /* a home-screen app can sit suspended for days: refresh the data when it comes back */
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-loadedAt>15*60e3)boot(false)});
