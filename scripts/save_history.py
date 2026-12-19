@@ -5,7 +5,7 @@ missing past days of ranks, and export data/history.json (rank trends and movers
 
 --backfill also fetches season-to-date and two-week ranks for every past day that the
 database doesn't have yet (needs $RANKINGS_URL). Safe to run any number of times."""
-import datetime as dt, json, os, sys, time
+import datetime as dt, html, json, os, re, sys, time
 from zoneinfo import ZoneInfo
 
 import psycopg
@@ -119,6 +119,126 @@ def backfill(cur, limit_days=200):
         print("backfilled", d)
 
 
+CAT_KEYS = ["fgp", "ftp", "tpm", "pts", "reb", "ast", "stl", "blk", "to"]
+
+
+def num(v):
+    try:
+        return float(str(v).replace(",", ""))
+    except (TypeError, ValueError):
+        return None
+
+
+def cat(tot, k):
+    """A category total; percentages come from made/attempted when present, so rounding can't fake a tie."""
+    if k in ("fgp", "ftp"):
+        try:
+            made, att = (float(x) for x in str(tot.get(k[:2] + "ma") or "").split("/"))
+            return made / att if att else None
+        except ValueError:
+            pass
+    return num(tot.get(k))
+
+
+def score(mine, theirs):
+    """Category wins, losses and ties from two totals dicts (TO: lower wins)."""
+    w = l = t = 0
+    for k in CAT_KEYS:
+        a, b = cat(mine, k), cat(theirs, k)
+        if a is None or b is None:
+            continue
+        if abs(a - b) < 1e-9:
+            t += 1
+        elif (a < b) == (k == "to"):
+            w += 1
+        else:
+            l += 1
+    return w, l, t
+
+
+def week_totals(lines):
+    tot = {k: 0 for k in ["fgm", "fga", "ftm", "fta", "tpm", "pts", "reb", "ast", "stl", "blk", "to"]}
+    for ln in lines:
+        for k in tot:
+            tot[k] += ln.get(k) or 0
+    return {"fgma": f"{tot['fgm']}/{tot['fga']}", "fgp": f"{tot['fgm'] / tot['fga']:.3f}" if tot["fga"] else "",
+            "ftma": f"{tot['ftm']}/{tot['fta']}", "ftp": f"{tot['ftm'] / tot['fta']:.3f}" if tot["fta"] else "",
+            **{k: str(tot[k]) for k in ["tpm", "pts", "reb", "ast", "stl", "blk", "to"]}}
+
+
+def backfill_weeks(cur):
+    """Past weekly results for my team, rebuilt from the public day-by-day team pages."""
+    if not os.environ.get("LEAGUE_URL"):
+        print("LEAGUE_URL not set, skipping week backfill")
+        return
+    league, roster = load("league.json"), load("roster.json")
+    if not league or not roster or not league.get("week"):
+        return
+    me = next((t for t in league["teams"] if t["name"].lower() == (roster.get("team") or "").lower()), None)
+    if not me:
+        return
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import fetch_score as fs
+    names = {t["name"].lower(): t["id"] for t in league["teams"]}
+    week_now = league["week"]
+    monday_now = TODAY - dt.timedelta(days=TODAY.weekday())
+    cur.execute("select week from matchup_week where season=%s and team_id=%s and final", (SEASON, me["id"]))
+    have = {r[0] for r in cur.fetchall()}
+    if all(wk in have for wk in range(1, week_now)):
+        return
+    # Weeks aren't always 7 days (the first one, holiday weeks), so read each Monday's week label.
+    weeks = {}
+    monday = dt.date(SEASON, 10, 1)
+    monday -= dt.timedelta(days=monday.weekday())
+    while monday < monday_now:
+        page = html.unescape(re.sub(r"<[^>]+>", " ", fs.get(f"{fs.BASE}/{me['id']}/team?date={(monday + dt.timedelta(days=2)).isoformat()}")))
+        m = re.search(r"Week\s+(\d+)\s+vs\s+([^<\u2022]+)", page)
+        if m and int(m.group(1)) < week_now:
+            w = weeks.setdefault(int(m.group(1)), {"opp": names.get(m.group(2).strip().lower()), "mondays": []})
+            w["mondays"].append(monday)
+        monday += dt.timedelta(days=7)
+    for wk, info in sorted(weeks.items()):
+        opp = info["opp"]
+        if wk in have:
+            continue
+        if not opp:
+            print("week", wk, "opponent not found")
+            continue
+        totals = {}
+        for tid in (me["id"], opp):
+            lines = []
+            for d in [mo + dt.timedelta(days=k) for mo in info["mondays"] for k in range(7)]:
+                day = d.isoformat()
+                for r in fs.day_page(tid, day):
+                    if r["line"] and r["slot"] not in ("BN", "IL", "IL+"):
+                        lines.append(r["line"])
+            totals[tid] = week_totals(lines)
+        for a, b in ((me["id"], opp), (opp, me["id"])):
+            w, l, t = score(totals[a], totals[b])
+            cur.execute("""insert into matchup_week (season, week, team_id, opp_id, cats, opp_cats, won, lost, tied, final)
+                values (%s,%s,%s,%s,%s,%s,%s,%s,%s,true) on conflict (season, week, team_id) do update set
+                opp_id=excluded.opp_id, cats=excluded.cats, opp_cats=excluded.opp_cats, won=excluded.won,
+                lost=excluded.lost, tied=excluded.tied, final=true, updated_at=now()""",
+                        (SEASON, wk, a, b, Jsonb(totals[a]), Jsonb(totals[b]), w, l, t))
+        cur.connection.commit()
+        w, l, t = score(totals[me["id"]], totals[opp])
+        print(f"week {wk}: {w}-{l}-{t}")
+
+
+def export_weeks(cur):
+    """Every team's weekly results: [week, won, lost, tied, opp_id, final, category results]."""
+    cur.execute("""select team_id, week, won, lost, tied, opp_id, final, cats, opp_cats from matchup_week
+        where season=%s order by team_id, week""", (SEASON,))
+    out = {}
+    for tid, wk, w, l, t, opp, final, cats, opp_cats in cur.fetchall():
+        res = []
+        for k in CAT_KEYS:
+            a, b = cat(cats or {}, k), cat(opp_cats or {}, k)
+            res.append(None if a is None or b is None else 0 if abs(a - b) < 1e-9 else 1 if (a < b) == (k == "to") else -1)
+        out.setdefault(str(tid), []).append([wk, w, l, t, opp, final, res])
+    return out
+
+
 def export(cur, out):
     """Daily season and two-week rank series for every player ranked in the top 400 lately
     or on a roster, plus the biggest movers over the past 7 days."""
@@ -159,7 +279,8 @@ def export(cur, out):
 
     with open(out, "w") as fh:
         json.dump({"updated": int(time.time() * 1000), "days": [d.isoformat() for d in days],
-                   "players": players, "movers": {"season": moved("season"), "w2": moved("w2")}},
+                   "players": players, "movers": {"season": moved("season"), "w2": moved("w2")},
+                   "weeks": export_weeks(cur)},
                   fh, separators=(",", ":"))
     print("history exported:", len(players), "players,", len(days), "days")
 
@@ -175,6 +296,11 @@ def main():
         if "--backfill" in sys.argv:
             backfill(cur)
             conn.commit()
+            try:
+                backfill_weeks(cur)
+            except Exception as e:  # a page layout change shouldn't stop the rest
+                conn.rollback()
+                print("week backfill failed:", e)
         export(cur, os.path.join(DATA, "history.json"))
 
 

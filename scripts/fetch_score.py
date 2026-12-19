@@ -4,7 +4,7 @@ team and this week's opponent, read from the league's public team pages
 import datetime, html, json, os, re, sys, time, urllib.request
 from zoneinfo import ZoneInfo
 
-BASE = os.environ["LEAGUE_URL"].rstrip("/")
+BASE = os.environ.get("LEAGUE_URL", "").rstrip("/")
 OUT = sys.argv[1] if len(sys.argv) > 1 else "data/score.json"
 DATA = os.path.dirname(OUT) or "."
 ET = ZoneInfo("America/New_York")
@@ -52,25 +52,29 @@ def day_page(tid, day):
         rows.append({"slot": tds[0], "name": name, "nba": nba, "pos": pos, "status": status, "line": line})
     return rows
 
-league = json.load(open(f"{DATA}/league.json"))
-mine = (json.load(open(f"{DATA}/roster.json")).get("team") or "").lower()
-me = next((t for t in league["teams"] if t["name"].lower() == mine), None)
-if not me:
-    sys.exit("My team is not in league.json")
-m = next((x for x in league["matchups"] if me["id"] in (x["a"], x["b"])), None)
-if not m:
-    sys.exit("No matchup this week")
-opp_id = m["b"] if m["a"] == me["id"] else m["a"]
-names = {t["id"]: t["name"] for t in league["teams"]}
+def main():
+    league = json.load(open(f"{DATA}/league.json"))
+    mine = (json.load(open(f"{DATA}/roster.json")).get("team") or "").lower()
+    me = next((t for t in league["teams"] if t["name"].lower() == mine), None)
+    if not me:
+        sys.exit("My team is not in league.json")
+    m = next((x for x in league["matchups"] if me["id"] in (x["a"], x["b"])), None)
+    if not m:
+        sys.exit("No matchup this week")
+    opp_id = m["b"] if m["a"] == me["id"] else m["a"]
+    names = {t["id"]: t["name"] for t in league["teams"]}
 
-today = datetime.datetime.now(ET).date()
-monday = today - datetime.timedelta(days=today.weekday())
-days = [(monday + datetime.timedelta(days=k)).isoformat() for k in range(7)]
-teams = {}
-for tid in (me["id"], opp_id):
-    teams[tid] = {"id": tid, "name": names[tid],
-                  "days": {d: day_page(tid, d) for d in days if d <= today.isoformat()}}
+    today = datetime.datetime.now(ET).date()
+    monday = today - datetime.timedelta(days=today.weekday())
+    days = [(monday + datetime.timedelta(days=k)).isoformat() for k in range(7)]
+    teams = {}
+    for tid in (me["id"], opp_id):
+        teams[tid] = {"id": tid, "name": names[tid],
+                      "days": {d: day_page(tid, d) for d in days if d <= today.isoformat()}}
 
-json.dump({"updated": int(time.time() * 1000), "week": league.get("week"), "today": today.isoformat(),
-           "days": days, "me": me["id"], "opp": opp_id, "teams": teams}, open(OUT, "w"), separators=(",", ":"))
-print("score:", names[me["id"]], "vs", names[opp_id], "-", sum(len(t["days"]) for t in teams.values()), "team-days")
+    json.dump({"updated": int(time.time() * 1000), "week": league.get("week"), "today": today.isoformat(),
+               "days": days, "me": me["id"], "opp": opp_id, "teams": teams}, open(OUT, "w"), separators=(",", ":"))
+    print("score:", names[me["id"]], "vs", names[opp_id], "-", sum(len(t["days"]) for t in teams.values()), "team-days")
+
+if __name__ == "__main__":
+    main()
