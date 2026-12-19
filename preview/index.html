@@ -710,6 +710,11 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
 .srchIsle,.bfade{display:none}
 .ppx{display:contents}.ppgap{display:none}
 @media (max-width:899px){
+  /* only the current tab is painted; its neighbours appear the moment a finger touches the pages */
+  .pages:not(.swiping)>.view:not(.cur):not(.nb):not(#v-trade):not(#v-matchup),body.lock .pages>.view:not(.cur):not(#v-trade):not(#v-matchup){visibility:hidden}
+  .pages>.view:not(.cur) .fx,.pages>.view:not(.cur) .tag:before,body.lock .pages .fx,body.lock .pages .tag:before{animation-play-state:paused}
+}
+@media (max-width:899px){
   .pushing .chrome,.pushing .tabbar,.pushing .srchIsle{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   .pushing .chrome.edge{background:rgba(var(--bar),.97)}.pushing .tabbar,.pushing .srchIsle{background:rgba(var(--bar),.94)}
   .ppx{will-change:transform;contain:paint}
@@ -948,13 +953,15 @@ function edgeState(){if(!PAGER())return;const el=pageEl(S.view);if(el)$("#chrome
 function tbMini(on){const tb=$("#tabbar");if(tb&&tb.classList.contains("mini")!==!!on)tb.classList.toggle("mini",!!on)}
 function miniOnScroll(el){const y=el.scrollTop,max=el.scrollHeight-el.clientHeight,ly=el._ly==null?y:el._ly;el._ly=y;
   if(y<40){tbMini(false);return}if(y<0||y>max)return;const dy=y-ly;if(dy>3)tbMini(true);else if(dy<-6)tbMini(false)}
+function markCur(k){const ts=TABS(),i=ts.indexOf(k);ts.forEach((t,j)=>{const el=pageEl(t);el.classList.toggle("cur",j===i);el.classList.toggle("nb",Math.abs(j-i)===1)})}
+function swiping(on){pagesEl().classList.toggle("swiping",!!on)}
 function setTabUI(k){if(k!==pgNear||!isTab(S.view))tbMini(false);document.querySelectorAll("#tabbar a").forEach(a=>{if(a.dataset.v===k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   const noctl=k==="schedule";document.body.classList.toggle("noctl",noctl);if(noctl)$("#punt").classList.remove("open");
   const el=pageEl(isTab(S.view)?k:S.view);if(el)$("#chrome").classList.toggle("edge",el.scrollTop>2)}
 function lensTo(p,anim){const l=$("#tabbar .lens");if(!l)return;l.style.transition=anim&&!calm()?"transform .42s cubic-bezier(.32,.72,0,1),scale .25s,background-color .25s":"scale .25s,background-color .25s";l.style.transform=`translateX(${p*100}%)`}
 function scrollToTab(k,smooth){const pg=pagesEl(),i=TABS().indexOf(k),x=i*pageW();
   if(Math.abs(pg.scrollLeft-x)<1){pgTarget=null;lensTo(i,smooth);return}
-  if(smooth&&!calm()){pgTarget=k;lensTo(i,true);pg.scrollTo({left:x,behavior:"smooth"})}else{pgTarget=null;pg.scrollTo({left:x,behavior:"auto"});lensTo(i,false)}}
+  if(smooth&&!calm()){pgTarget=k;swiping(true);lensTo(i,true);pg.scrollTo({left:x,behavior:"smooth"})}else{pgTarget=null;pg.scrollTo({left:x,behavior:"auto"});lensTo(i,false)}}
 function stopOv(){ovAnims.forEach(a=>{try{a.cancel()}catch(e){}});ovAnims=[]}
 function showView(v){
   const prev=shown;
@@ -973,7 +980,7 @@ function showView(v){
     const ov=prev&&!isTab(prev)?pageEl(prev):null;
     TABS().forEach(k=>pageEl(k).hidden=false);
     if(!prev)render();else if(dirty.has(v)){renderView(v);syncSegs()}
-    const swap=v!==tabK;tabK=v;drawNav();setTabUI(v);
+    const swap=v!==tabK;tabK=v;drawNav();setTabUI(v);markCur(v);
     pageEl(v).appendChild($("#foot"));
     if(ov){stopOv();if(swap)scrollToTab(v,false);
       if(calm())ov.hidden=true;
@@ -986,7 +993,7 @@ function showView(v){
     TABS().forEach(k=>pageEl(k).hidden=false);
     const el=pageEl(v);el.hidden=false;
     if(prev!==v)el.scrollTop=0;
-    render();drawNav();setTabUI(tabK);el.appendChild($("#foot"));
+    render();drawNav();setTabUI(tabK);markCur(tabK);el.appendChild($("#foot"));
     if(!prev)scrollToTab(tabK,false);
     else if(prev!==v&&!calm()){
       ovAnims=[el.animate([{transform:`translateX(${W}px)`},{transform:"translateX(0)"}],{duration:420,easing:IOS}),
@@ -998,6 +1005,7 @@ function showView(v){
 function settle(){if(pgTouch||!PAGER())return;const pg=pagesEl(),W=pageW(),p=pg.scrollLeft/W,i=Math.round(p);
   if(Math.abs(p-i)>.02)return;
   const tabs=TABS(),k=tabs[Math.max(0,Math.min(tabs.length-1,i))];pgTarget=null;lensTo(i,false);
+  if(isTab(S.view))markCur(k);swiping(false);
   if(!isTab(S.view)||k===S.view)return;
   S.view=tabK=k;shown=k;history.replaceState(null,"","#"+k);drawNav();setTabUI(k);
   if(dirty.has(k)){renderView(k);syncSegs()}
@@ -1011,8 +1019,8 @@ function pagerInit(){const pg=pagesEl();
     if(!pgTarget){lensTo(p,false);const n=tabs[Math.max(0,Math.min(tabs.length-1,Math.round(p)))];if(n!==pgNear&&isTab(S.view)){pgNear=n;setTabUI(n)}}
     clearTimeout(pgSettleT);pgSettleT=setTimeout(settle,120)},{passive:true,capture:true});
   if("onscrollend" in window)pg.addEventListener("scrollend",e=>{if(e.target===pg){clearTimeout(pgSettleT);settle()}});
-  pg.addEventListener("touchstart",()=>{pgTouch=true;pgTarget=null},{passive:true});
-  const tEnd=e=>{if(e.touches&&e.touches.length)return;pgTouch=false;clearTimeout(pgSettleT);pgSettleT=setTimeout(settle,150)};
+  pg.addEventListener("touchstart",e=>{pgTouch=true;pgTarget=null;if(!e.target.closest("#v-trade,#v-matchup"))swiping(true)},{passive:true});
+  const tEnd=e=>{if(e.touches&&e.touches.length)return;pgTouch=false;clearTimeout(pgSettleT);pgSettleT=setTimeout(()=>{settle();if(!pgTouch&&!pgTarget&&performance.now()-pgLast>100)swiping(false)},150)};
   pg.addEventListener("touchend",tEnd,{passive:true});pg.addEventListener("touchcancel",tEnd,{passive:true});
   /* slide a finger along the tab bar to move the glass highlight, like iOS */
   const tb=$("#tabbar");let tt=null;
@@ -1517,8 +1525,9 @@ function closeSheet(){
 (()=>{const ppx=$("#ppx"),sh=$("#sheet");let touch=false,t=0;
   const live=()=>isMobile()&&!sh.hidden&&!sh.dataset.closing;
   const settle=()=>{if(touch||!live())return;if(ppx.scrollLeft<2){sh.dataset.swiped=1;closePlayer()}};
-  ppx.addEventListener("scroll",()=>{if(!live())return;const W=ppx.clientWidth||innerWidth,q=Math.max(0,Math.min(1,ppx.scrollLeft/W));
-    if(!shAnims.some(a=>a.playState==="running")){if(calm())$("#sheet .scrim").style.opacity=q;else setUnder(-W*PAR*q,q)}
+  let raf=0;const paint=()=>{raf=0;if(!live()||shAnims.some(a=>a.playState==="running"))return;const W=ppx.clientWidth||innerWidth,q=Math.max(0,Math.min(1,ppx.scrollLeft/W));
+    if(calm())$("#sheet .scrim").style.opacity=q;else setUnder(-W*PAR*q,q)};
+  ppx.addEventListener("scroll",()=>{if(!live())return;if(!raf)raf=requestAnimationFrame(paint);
     clearTimeout(t);t=setTimeout(settle,120)},{passive:true});
   if("onscrollend" in window)ppx.addEventListener("scrollend",()=>{clearTimeout(t);settle()});
   ppx.addEventListener("touchstart",()=>{touch=true;if(!sh.dataset.closing&&shAnims.some(a=>a.playState==="running"))stopSheetAnims()},{passive:true});
