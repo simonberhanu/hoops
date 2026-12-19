@@ -81,3 +81,30 @@ create table alert (
   created_at timestamptz not null default now(),
   sent_at timestamptz
 );
+
+-- Server-only settings (push keys). No API access.
+create table app_config (key text primary key, value text not null);
+
+-- Access: the hoops API (a Neon Function) uses the owner role and filters by user.
+-- Row-level security is on everywhere; only the "your data" tables allow the
+-- authenticated role, and only for its own rows.
+alter table watchlist alter column user_id set default auth.user_id();
+alter table player_note alter column user_id set default auth.user_id();
+alter table trade_log alter column user_id set default auth.user_id();
+alter table push_subscription alter column user_id set default auth.user_id();
+alter table watchlist enable row level security;
+alter table player_note enable row level security;
+alter table trade_log enable row level security;
+alter table push_subscription enable row level security;
+create policy own_rows on watchlist for all to authenticated using (user_id = auth.user_id()) with check (user_id = auth.user_id());
+create policy own_rows on player_note for all to authenticated using (user_id = auth.user_id()) with check (user_id = auth.user_id());
+create policy own_rows on trade_log for all to authenticated using (user_id = auth.user_id()) with check (user_id = auth.user_id());
+create policy own_rows on push_subscription for all to authenticated using (user_id = auth.user_id()) with check (user_id = auth.user_id());
+grant select, insert, update, delete on watchlist, player_note, trade_log, push_subscription to authenticated;
+alter table rank_daily enable row level security;
+alter table roster_daily enable row level security;
+alter table standings_daily enable row level security;
+alter table matchup_week enable row level security;
+alter table injury_daily enable row level security;
+alter table alert enable row level security;
+alter table app_config enable row level security;

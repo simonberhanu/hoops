@@ -1,0 +1,159 @@
+"""Find new alerts (injuries, minutes jumps, hot free agents, rank drops) for my team and
+everyone's watchlist, and send them as web push notifications to the devices saved in
+the database ($DATABASE_URL). The push keys are created on the first run and kept in the
+database, so there's nothing to configure.
+
+  python scripts/send_alerts.py"""
+import base64, datetime as dt, json, os, re, sys, unicodedata
+from urllib.parse import quote
+
+import psycopg
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import ec
+from pywebpush import WebPushException, webpush
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data")
+APP = "https://simonberhanu.github.io/hoops/"
+MAX_PER_RUN = 6
+OUT_CODES = {"OUT", "INJ", "O", "SUSP"}
+
+
+def load(name):
+    try:
+        with open(os.path.join(DATA, name)) as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+def norm(s):
+    s = unicodedata.normalize("NFD", s or "").encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"[^a-z ]", "", s)
+    return " ".join(w for w in s.split() if w not in ("jr", "sr", "ii", "iii", "iv"))
+
+
+def keys(cur):
+    cur.execute("select key, value from app_config where key in ('vapid_private','vapid_public')")
+    k = dict(cur.fetchall())
+    if "vapid_private" not in k:
+        priv = ec.generate_private_key(ec.SECP256R1())
+        der = priv.private_bytes(serialization.Encoding.DER, serialization.PrivateFormat.PKCS8,
+                                 serialization.NoEncryption())
+        pem = base64.urlsafe_b64encode(der).decode().rstrip("=")  # the form pywebpush reads
+        pub = priv.public_key().public_bytes(serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
+        k = {"vapid_private": pem, "vapid_public": base64.urlsafe_b64encode(pub).decode().rstrip("=")}
+        cur.executemany("insert into app_config (key, value) values (%s,%s) on conflict (key) do nothing", list(k.items()))
+        cur.connection.commit()
+        print("created push keys")
+    return k
+
+
+def find(cur):
+    """Yield (kind, player, title, body, dedupe_key)."""
+    ranks, league, roster = load("rankings.json"), load("league.json"), load("roster.json")
+    if not ranks:
+        return
+    R = {w: {norm(p["name"]): p for p in ranks["ranks"].get(w, [])} for w in ("season", "w2")}
+    me = None
+    if league and roster:
+        me = next((t for t in league["teams"] if t["name"].lower() == (roster.get("team") or "").lower()), None)
+    mine = [r["name"] for r in (me["roster"] if me else roster.get("roster", []) if roster else [])]
+    taken = {norm(r["name"]) for t in (league or {}).get("teams", []) for r in t.get("roster", [])}
+    cur.execute("select distinct player from watchlist")
+    watch = [r[0] for r in cur.fetchall()]
+    follow = list(dict.fromkeys(mine + watch))
+    week = dt.date.today().isocalendar()
+    wk = f"{week[0]}-{week[1]}"
+
+    # injuries: a new or changed status since the previous day we have
+    cur.execute("select max(day) from injury_daily")
+    today = cur.fetchone()[0]
+    cur.execute("select max(day) from injury_daily where day < %s", (today,))
+    prev = cur.fetchone()[0]
+    if today and prev:
+        cur.execute("select player, code, status from injury_daily where day=%s and player = any(%s)", (today, follow))
+        now = {p: (c, s) for p, c, s in cur.fetchall()}
+        cur.execute("select player, code from injury_daily where day=%s and player = any(%s)", (prev, follow))
+        before = dict(cur.fetchall())
+        for p, (code, status) in now.items():
+            if before.get(p) == code:
+                continue
+            whose = "Your player" if p in mine else "On your watchlist:"
+            yield ("injury", p, f"{p}: {status or code}", f"{whose} {p} is listed {status or code}.", f"injury:{p}:{code}:{today}")
+        for p in mine:
+            if p in before and p not in now and before[p] in OUT_CODES:
+                yield ("injury", p, f"{p} is back", f"{p} is off the injury list.", f"injury:{p}:back:{today}")
+
+    # minutes: 2-week minutes vs season, my players, once a week
+    for p in mine:
+        s, t = R["season"].get(norm(p)), R["w2"].get(norm(p))
+        if not s or not t or (t.get("g") or 0) < 3 or s.get("min") is None or t.get("min") is None:
+            continue
+        d = t["min"] - s["min"]
+        if abs(d) >= 3:
+            yield ("minutes", p, f"{p}: {'+' if d > 0 else ''}{d:.1f} min",
+                   f"{t['min']:.0f} minutes a game over 2 weeks vs {s['min']:.0f} for the season.", f"minutes:{p}:{wk}:{'up' if d > 0 else 'dn'}")
+
+    # hot free agents: top 100 over 2 weeks, ranked far lower for the season
+    hot = []
+    for n, t in R["w2"].items():
+        s, p = R["season"].get(n), t["name"]
+        if n in taken or t["rank"] > 100 or (t.get("g") or 0) < 4 or not s or s["rank"] - t["rank"] < 60:
+            continue
+        hot.append((t["rank"], p, s["rank"]))
+    for r, p, sr in sorted(hot)[:3]:
+        yield ("hot_fa", p, f"Free agent heating up: {p}", f"#{r} over the last 2 weeks (#{sr} for the season).", f"hot_fa:{p}:{wk}")
+
+    # rank drops: my players down 25+ in season rank over 7 days
+    cur.execute("""select a.player, a.rank, b.rank from rank_daily a join rank_daily b
+        on b.player=a.player and b.win='season' and b.day=a.day-7
+        where a.win='season' and a.day=(select max(day) from rank_daily where win='season') and a.player = any(%s)""", (mine,))
+    for p, now, then in cur.fetchall():
+        if now - then >= 25:
+            yield ("rank", p, f"{p} fell to #{now}", f"Down {now - then} spots in a week (#{then} → #{now}).", f"rank:{p}:{wk}")
+
+
+def main():
+    url = os.environ.get("DATABASE_URL")
+    if not url:
+        print("DATABASE_URL not set, skipping")
+        return
+    with psycopg.connect(url) as conn, conn.cursor() as cur:
+        k = keys(cur)
+        new = []
+        for kind, player, title, body, key in find(cur):
+            cur.execute("""insert into alert (kind, player, title, body, dedupe_key) values (%s,%s,%s,%s,%s)
+                on conflict (dedupe_key) do nothing returning id""", (kind, player, title, body, key))
+            row = cur.fetchone()
+            if row:
+                new.append((row[0], kind, player, title, body))
+        conn.commit()
+        print(len(new), "new alerts")
+        cur.execute("select endpoint, keys, prefs from push_subscription")
+        subs = cur.fetchall()
+        if not subs:
+            return
+        sent = 0
+        for aid, kind, player, title, body in new[:MAX_PER_RUN]:
+            data = json.dumps({"title": title, "body": body, "tag": f"{kind}:{player}",
+                               "url": APP + "#p/" + quote(player or "")})
+            for endpoint, sk, prefs in subs:
+                if not (prefs or {}).get(kind):
+                    continue
+                try:
+                    webpush({"endpoint": endpoint, "keys": sk}, data, vapid_private_key=k["vapid_private"],
+                            vapid_claims={"sub": "https://simonberhanu.github.io"}, ttl=6 * 3600)
+                    sent += 1
+                except WebPushException as e:
+                    code = e.response.status_code if e.response is not None else None
+                    if code in (404, 410):  # the device unsubscribed
+                        cur.execute("delete from push_subscription where endpoint=%s", (endpoint,))
+                    print("push failed:", code)
+            cur.execute("update alert set sent_at=now() where id=%s", (aid,))
+        conn.commit()
+        print(sent, "notifications sent")
+
+
+if __name__ == "__main__":
+    main()

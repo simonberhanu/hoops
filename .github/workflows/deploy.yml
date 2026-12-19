@@ -57,11 +57,19 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           RANKINGS_URL: ${{ secrets.RANKINGS_URL }}
+          LEAGUE_URL: ${{ secrets.LEAGUE_URL }}
         run: |
           if [ -z "$DATABASE_URL" ]; then echo "DATABASE_URL secret not set, skipping"; exit 0; fi
-          pip install -q "psycopg[binary]"
+          pip install -q "psycopg[binary]" pywebpush
           if [ "${{ github.event.schedule }}" = "35 * * * *" ]; then python scripts/save_history.py
           else python scripts/save_history.py --backfill; fi
+      - name: Send alerts to your devices
+        continue-on-error: true
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then echo "DATABASE_URL secret not set, skipping"; exit 0; fi
+          python scripts/send_alerts.py
       - name: Commit updated data
         # hourly league-only runs deploy without committing, to keep history small
         if: github.event_name != 'push' && github.event.schedule != '35 * * * *'
