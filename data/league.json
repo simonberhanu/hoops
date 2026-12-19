@@ -1,5 +1,5 @@
 {
- "updated": 1797662290948,
+ "updated": 1797672624630,
  "week": 8,
  "days": [
   "Mon 12/14",
@@ -25,15 +25,15 @@
     },
     {
      "slot": "F",
-     "name": "Josh Hart"
-    },
-    {
-     "slot": "F",
      "name": "Alperen \u015eeng\u00fcn"
     },
     {
+     "slot": "F",
+     "name": "Christian Braun"
+    },
+    {
      "slot": "C",
-     "name": "Zach Edey"
+     "name": "Donovan Clingan"
     },
     {
      "slot": "Util",
@@ -49,11 +49,11 @@
     },
     {
      "slot": "BN",
-     "name": "Christian Braun"
+     "name": "Josh Hart"
     },
     {
      "slot": "BN",
-     "name": "Donovan Clingan"
+     "name": "Zach Edey"
     },
     {
      "slot": "BN",
@@ -77,11 +77,11 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Mikel Brown Jr."
+     "name": "Nickeil Alexander-Walker"
     },
     {
      "slot": "G",
-     "name": "Fred VanVleet"
+     "name": "Jalen Suggs"
     },
     {
      "slot": "F",
@@ -89,19 +89,19 @@
     },
     {
      "slot": "F",
-     "name": "Collin Murray-Boyles"
+     "name": "Keegan Murray"
     },
     {
      "slot": "C",
-     "name": "Kel'el Ware"
+     "name": "Collin Murray-Boyles"
     },
     {
      "slot": "Util",
-     "name": "Jalen Suggs"
+     "name": "Fred VanVleet"
     },
     {
      "slot": "Util",
-     "name": "Dejounte Murray"
+     "name": "Khaman Maluach"
     },
     {
      "slot": "Util",
@@ -109,15 +109,15 @@
     },
     {
      "slot": "BN",
-     "name": "Khaman Maluach"
+     "name": "Mikel Brown Jr."
     },
     {
      "slot": "BN",
-     "name": "Keegan Murray"
+     "name": "Dejounte Murray"
     },
     {
      "slot": "BN",
-     "name": "Nickeil Alexander-Walker"
+     "name": "Kel'el Ware"
     },
     {
      "slot": "BN",
@@ -141,35 +141,43 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Jalen Brunson"
+     "name": "Coby White"
     },
     {
      "slot": "G",
-     "name": "Ayo Dosunmu"
-    },
-    {
-     "slot": "F",
-     "name": "Kyshawn George"
+     "name": "Luka Don\u010di\u0107"
     },
     {
      "slot": "F",
      "name": "RJ Barrett"
     },
     {
+     "slot": "F",
+     "name": "Paolo Banchero"
+    },
+    {
      "slot": "C",
-     "name": "Jaren Jackson Jr."
+     "name": "Maxime Raynaud"
+    },
+    {
+     "slot": "Util",
+     "name": "Jalen Brunson"
+    },
+    {
+     "slot": "Util",
+     "name": "Ayo Dosunmu"
     },
     {
      "slot": "Util",
      "name": "Jalen Green"
     },
     {
-     "slot": "Util",
-     "name": "Luka Don\u010di\u0107"
+     "slot": "BN",
+     "name": "Kyshawn George"
     },
     {
-     "slot": "Util",
-     "name": "Bones Hyland"
+     "slot": "BN",
+     "name": "Jaren Jackson Jr."
     },
     {
      "slot": "BN",
@@ -177,15 +185,7 @@
     },
     {
      "slot": "BN",
-     "name": "Maxime Raynaud"
-    },
-    {
-     "slot": "BN",
-     "name": "Paolo Banchero"
-    },
-    {
-     "slot": "BN",
-     "name": "Coby White"
+     "name": "Bones Hyland"
     },
     {
      "slot": "IL",
@@ -205,23 +205,23 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Kevin Durant"
-    },
-    {
-     "slot": "G",
      "name": "Klay Thompson"
     },
     {
-     "slot": "F",
-     "name": "Cedric Coward"
+     "slot": "G",
+     "name": "Deni Avdija"
     },
     {
      "slot": "F",
      "name": "Matas Buzelis"
     },
     {
+     "slot": "F",
+     "name": "P.J. Washington"
+    },
+    {
      "slot": "C",
-     "name": "Ivica Zubac"
+     "name": "Onyeka Okongwu"
     },
     {
      "slot": "Util",
@@ -237,19 +237,19 @@
     },
     {
      "slot": "BN",
+     "name": "Cedric Coward"
+    },
+    {
+     "slot": "BN",
+     "name": "Kevin Durant"
+    },
+    {
+     "slot": "BN",
+     "name": "Ivica Zubac"
+    },
+    {
+     "slot": "BN",
      "name": "Tyrese Maxey"
-    },
-    {
-     "slot": "BN",
-     "name": "Deni Avdija"
-    },
-    {
-     "slot": "BN",
-     "name": "Onyeka Okongwu"
-    },
-    {
-     "slot": "BN",
-     "name": "P.J. Washington"
     },
     {
      "slot": "IL",
@@ -333,11 +333,11 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Daniss Jenkins"
+     "name": "Kingston Flemings"
     },
     {
      "slot": "G",
-     "name": "Shai Gilgeous-Alexander"
+     "name": "Jamal Murray"
     },
     {
      "slot": "F",
@@ -353,10 +353,6 @@
     },
     {
      "slot": "Util",
-     "name": "John Collins"
-    },
-    {
-     "slot": "Util",
      "name": "Zach LaVine"
     },
     {
@@ -364,16 +360,20 @@
      "name": "Rui Hachimura"
     },
     {
-     "slot": "BN",
-     "name": "Kingston Flemings"
-    },
-    {
-     "slot": "BN",
-     "name": "Jamal Murray"
-    },
-    {
-     "slot": "BN",
+     "slot": "Util",
      "name": "Kyrie Irving"
+    },
+    {
+     "slot": "BN",
+     "name": "Daniss Jenkins"
+    },
+    {
+     "slot": "BN",
+     "name": "Shai Gilgeous-Alexander"
+    },
+    {
+     "slot": "BN",
+     "name": "John Collins"
     },
     {
      "slot": "BN",
@@ -405,15 +405,19 @@
     },
     {
      "slot": "F",
-     "name": "Miles Bridges"
+     "name": "Desmond Bane"
     },
     {
      "slot": "F",
-     "name": "Desmond Bane"
+     "name": "Cameron Johnson"
     },
     {
      "slot": "C",
      "name": "Victor Wembanyama"
+    },
+    {
+     "slot": "Util",
+     "name": "Jeremiah Fears"
     },
     {
      "slot": "Util",
@@ -424,12 +428,8 @@
      "name": "Domantas Sabonis"
     },
     {
-     "slot": "Util",
-     "name": "Darius Garland"
-    },
-    {
      "slot": "BN",
-     "name": "Jeremiah Fears"
+     "name": "Miles Bridges"
     },
     {
      "slot": "BN",
@@ -437,7 +437,7 @@
     },
     {
      "slot": "BN",
-     "name": "Cameron Johnson"
+     "name": "Darius Garland"
     },
     {
      "slot": "BN",
@@ -816,8 +816,8 @@
     },
     "12": {
      "played": 26,
-     "max": 30,
-     "left": 4
+     "max": 31,
+     "left": 5
     }
    },
    "totals": {
@@ -859,13 +859,13 @@
    "games": {
     "2": {
      "played": 25,
-     "max": 34,
-     "left": 9
+     "max": 35,
+     "left": 10
     },
     "7": {
      "played": 27,
-     "max": 38,
-     "left": 11
+     "max": 39,
+     "left": 12
     }
    },
    "totals": {
@@ -907,8 +907,8 @@
    "games": {
     "3": {
      "played": 25,
-     "max": 32,
-     "left": 7
+     "max": 33,
+     "left": 8
     },
     "11": {
      "played": 23,
@@ -955,8 +955,8 @@
    "games": {
     "4": {
      "played": 29,
-     "max": 38,
-     "left": 9
+     "max": 39,
+     "left": 10
     },
     "9": {
      "played": 28,
@@ -1003,8 +1003,8 @@
    "games": {
     "5": {
      "played": 30,
-     "max": 36,
-     "left": 6
+     "max": 37,
+     "left": 7
     },
     "6": {
      "played": 27,
