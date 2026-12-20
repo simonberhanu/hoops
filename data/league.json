@@ -1,5 +1,5 @@
 {
- "updated": 1797748830897,
+ "updated": 1797758957806,
  "week": 8,
  "days": [
   "Mon 12/14",
@@ -81,11 +81,11 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Nickeil Alexander-Walker"
+     "name": "Fred VanVleet"
     },
     {
      "slot": "G",
-     "name": "Jalen Suggs"
+     "name": "Nickeil Alexander-Walker"
     },
     {
      "slot": "F",
@@ -93,15 +93,11 @@
     },
     {
      "slot": "F",
-     "name": "Keegan Murray"
-    },
-    {
-     "slot": "C",
      "name": "Collin Murray-Boyles"
     },
     {
-     "slot": "Util",
-     "name": "Fred VanVleet"
+     "slot": "C",
+     "name": "Kel'el Ware"
     },
     {
      "slot": "Util",
@@ -112,16 +108,20 @@
      "name": "Payton Pritchard"
     },
     {
-     "slot": "BN",
+     "slot": "Util",
      "name": "Mikel Brown Jr."
     },
     {
      "slot": "BN",
-     "name": "Dejounte Murray"
+     "name": "Keegan Murray"
     },
     {
      "slot": "BN",
-     "name": "Kel'el Ware"
+     "name": "Jalen Suggs"
+    },
+    {
+     "slot": "BN",
+     "name": "Dejounte Murray"
     },
     {
      "slot": "BN",
@@ -145,15 +145,19 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Coby White"
+     "name": "Luka Don\u010di\u0107"
     },
     {
      "slot": "G",
-     "name": "Luka Don\u010di\u0107"
+     "name": "Kyshawn George"
     },
     {
      "slot": "F",
      "name": "RJ Barrett"
+    },
+    {
+     "slot": "F",
+     "name": "Jaren Jackson Jr."
     },
     {
      "slot": "C",
@@ -169,7 +173,7 @@
     },
     {
      "slot": "Util",
-     "name": "Jrue Holiday"
+     "name": "Ryan Rollins"
     },
     {
      "slot": "BN",
@@ -177,27 +181,23 @@
     },
     {
      "slot": "BN",
-     "name": "Kyshawn George"
-    },
-    {
-     "slot": "BN",
-     "name": "Jaren Jackson Jr."
-    },
-    {
-     "slot": "BN",
-     "name": "Ryan Rollins"
+     "name": "Coby White"
     },
     {
      "slot": "BN",
      "name": "Bones Hyland"
     },
     {
-     "slot": "IL",
-     "name": "Paolo Banchero"
+     "slot": "BN",
+     "name": "Jrue Holiday"
     },
     {
      "slot": "IL",
      "name": "Tyrese Haliburton"
+    },
+    {
+     "slot": "IL",
+     "name": "Paolo Banchero"
     }
    ],
    "record": "34-28-1",
@@ -209,11 +209,11 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Deni Avdija"
+     "name": "Cedric Coward"
     },
     {
      "slot": "G",
-     "name": "Quentin Grimes"
+     "name": "Kevin Durant"
     },
     {
      "slot": "F",
@@ -229,10 +229,6 @@
     },
     {
      "slot": "Util",
-     "name": "Wendell Carter Jr."
-    },
-    {
-     "slot": "Util",
      "name": "Lauri Markkanen"
     },
     {
@@ -240,16 +236,20 @@
      "name": "Goga Bitadze"
     },
     {
-     "slot": "BN",
-     "name": "Cedric Coward"
-    },
-    {
-     "slot": "BN",
-     "name": "Kevin Durant"
-    },
-    {
-     "slot": "BN",
+     "slot": "Util",
      "name": "Ivica Zubac"
+    },
+    {
+     "slot": "BN",
+     "name": "Deni Avdija"
+    },
+    {
+     "slot": "BN",
+     "name": "Quentin Grimes"
+    },
+    {
+     "slot": "BN",
+     "name": "Wendell Carter Jr."
     },
     {
      "slot": "BN",
@@ -341,7 +341,7 @@
     },
     {
      "slot": "G",
-     "name": "Jamal Murray"
+     "name": "Daniss Jenkins"
     },
     {
      "slot": "F",
@@ -349,7 +349,7 @@
     },
     {
      "slot": "F",
-     "name": "Rui Hachimura"
+     "name": "John Collins"
     },
     {
      "slot": "C",
@@ -361,23 +361,23 @@
     },
     {
      "slot": "Util",
-     "name": "Kyrie Irving"
-    },
-    {
-     "slot": "Util",
      "name": "Nic Claxton"
     },
     {
-     "slot": "BN",
-     "name": "Daniss Jenkins"
-    },
-    {
-     "slot": "BN",
+     "slot": "Util",
      "name": "Shai Gilgeous-Alexander"
     },
     {
      "slot": "BN",
-     "name": "John Collins"
+     "name": "Jamal Murray"
+    },
+    {
+     "slot": "BN",
+     "name": "Rui Hachimura"
+    },
+    {
+     "slot": "BN",
+     "name": "Kyrie Irving"
     },
     {
      "slot": "BN",
@@ -405,15 +405,15 @@
     },
     {
      "slot": "G",
-     "name": "Anthony Black"
+     "name": "Darius Garland"
     },
     {
      "slot": "F",
-     "name": "Desmond Bane"
+     "name": "Miles Bridges"
     },
     {
      "slot": "F",
-     "name": "Cameron Johnson"
+     "name": "Brandon Ingram"
     },
     {
      "slot": "C",
@@ -425,27 +425,27 @@
     },
     {
      "slot": "Util",
-     "name": "Austin Reaves"
-    },
-    {
-     "slot": "Util",
      "name": "Domantas Sabonis"
     },
     {
-     "slot": "BN",
-     "name": "Miles Bridges"
-    },
-    {
-     "slot": "BN",
+     "slot": "Util",
      "name": "Alex Sarr"
     },
     {
      "slot": "BN",
-     "name": "Darius Garland"
+     "name": "Anthony Black"
     },
     {
      "slot": "BN",
-     "name": "Brandon Ingram"
+     "name": "Desmond Bane"
+    },
+    {
+     "slot": "BN",
+     "name": "Cameron Johnson"
+    },
+    {
+     "slot": "BN",
+     "name": "Austin Reaves"
     },
     {
      "slot": "IL",
@@ -465,19 +465,19 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Cooper Flagg"
-    },
-    {
-     "slot": "G",
      "name": "Grayson Allen"
     },
     {
-     "slot": "F",
-     "name": "Jalen Smith"
+     "slot": "G",
+     "name": "Donovan Mitchell"
     },
     {
      "slot": "F",
-     "name": "Naz Reid"
+     "name": "Isaiah Joe"
+    },
+    {
+     "slot": "F",
+     "name": "Paul George"
     },
     {
      "slot": "C",
@@ -497,15 +497,15 @@
     },
     {
      "slot": "BN",
-     "name": "Donovan Mitchell"
+     "name": "Cooper Flagg"
     },
     {
      "slot": "BN",
-     "name": "Isaiah Joe"
+     "name": "Jalen Smith"
     },
     {
      "slot": "BN",
-     "name": "Paul George"
+     "name": "Naz Reid"
     },
     {
      "slot": "BN",
@@ -729,15 +729,19 @@
     },
     {
      "slot": "Util",
-     "name": "Jaden McDaniels"
-    },
-    {
-     "slot": "Util",
      "name": "Evan Mobley"
     },
     {
      "slot": "Util",
      "name": "Jalen Duren"
+    },
+    {
+     "slot": "Util",
+     "name": "Andrew Nembhard"
+    },
+    {
+     "slot": "BN",
+     "name": "Jaden McDaniels"
     },
     {
      "slot": "BN",
@@ -746,10 +750,6 @@
     {
      "slot": "BN",
      "name": "Rudy Gobert"
-    },
-    {
-     "slot": "BN",
-     "name": "Andrew Nembhard"
     },
     {
      "slot": "BN",
