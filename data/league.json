@@ -1,5 +1,5 @@
 {
- "updated": 1797770201520,
+ "updated": 1797780602795,
  "week": 8,
  "days": [
   "Mon 12/14",
@@ -21,7 +21,7 @@
     },
     {
      "slot": "G",
-     "name": "Kevin Porter Jr."
+     "name": "Tari Eason"
     },
     {
      "slot": "F",
@@ -33,7 +33,7 @@
     },
     {
      "slot": "C",
-     "name": "Donovan Clingan"
+     "name": "Zach Edey"
     },
     {
      "slot": "Util",
@@ -49,19 +49,19 @@
     },
     {
      "slot": "BN",
+     "name": "Kevin Porter Jr."
+    },
+    {
+     "slot": "BN",
+     "name": "Donovan Clingan"
+    },
+    {
+     "slot": "BN",
      "name": "Josh Hart"
     },
     {
      "slot": "BN",
-     "name": "Zach Edey"
-    },
-    {
-     "slot": "BN",
      "name": "VJ Edgecombe"
-    },
-    {
-     "slot": "BN",
-     "name": "Tari Eason"
     },
     {
      "slot": "IL",
@@ -767,8 +767,8 @@
    "games": {
     "1": {
      "played": 32,
-     "max": 36,
-     "left": 4
+     "max": 38,
+     "left": 6
     },
     "8": {
      "played": 35,
