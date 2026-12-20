@@ -137,7 +137,7 @@ def main():
         sent = 0
         for aid, kind, player, title, body in new[:MAX_PER_RUN]:
             data = json.dumps({"title": title, "body": body, "tag": f"{kind}:{player}",
-                               "url": APP + "#p/" + quote(player or "")})
+                               "url": APP + "#a/" + str(aid)})
             for endpoint, sk, prefs in subs:
                 if not (prefs or {}).get(kind):
                     continue
