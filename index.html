@@ -103,9 +103,11 @@ svg{display:block}
 .av .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.35);transform-origin:50% 20%}
 .av .lg{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
 .av .lg img{width:15px;height:15px;object-fit:contain}
-.av .fx{position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--hot)}
-.hot .fx{animation:ripple 1.6s ease-out infinite}.hot .fx+.fx{animation-delay:.8s}
-.cold .fx{border-color:var(--cold);animation:breathe 3.2s ease-in-out infinite}
+/* hot / cold: glowing gradient ring (Dec 20) */
+.av .fx{position:absolute;inset:-3.5px;border-radius:50%;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2.5px));pointer-events:none}
+.fx.hot{background:conic-gradient(from 210deg,#FF3B5C,#FF7A2F,#FFB020,#FF7A2F,#FF3B5C);filter:drop-shadow(0 0 5px rgba(255,90,50,.7));animation:fxspin 8s linear infinite;will-change:transform}
+.fx.cold{background:conic-gradient(from 210deg,#5AA9FF,#8FD3FF,#9D8CFF,#5AA9FF);filter:drop-shadow(0 0 4px rgba(110,170,255,.55));animation:fxcool 4s ease-in-out infinite}
+@keyframes fxspin{to{transform:rotate(360deg)}}@keyframes fxcool{0%,100%{opacity:.7}50%{opacity:1}}
 .cold .ph{filter:grayscale(.6);opacity:.85}
 .who{display:flex;flex-direction:column;gap:2px}
 .nm{display:flex;align-items:center;gap:6px}
@@ -113,9 +115,8 @@ svg{display:block}
 .meta{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mute);flex-wrap:wrap}
 .inj{font-size:10px;font-weight:700;color:var(--hot)}.inj.q{color:#F59E0B}
 .small{font-size:10px;font-weight:600;color:var(--mute);border:1px dashed var(--line);border-radius:4px;padding:0 4px}
-.tag{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:800;letter-spacing:.08em;color:var(--hot)}
-.tag:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;animation:blink 1.2s ease-in-out infinite}
-.tag.cold{color:var(--cold)}.tag.cold:before{animation:breathe 3.2s ease-in-out infinite}
+.tag{flex:none;display:inline-flex;align-items:center;padding:3px 8px;border-radius:99px;background:linear-gradient(90deg,#FF3B5C,#FF8A2F);color:#fff;font-size:9px;font-weight:800;letter-spacing:.08em;line-height:1.1}
+.tag.cold{background:linear-gradient(90deg,#4F9BFF,#9D8CFF)}
 .rk{display:flex;flex-direction:column;align-items:center;gap:3px}
 .badge{min-width:52px;height:40px;padding:7px 6px 0;border-radius:10px;background:var(--sf);display:flex;align-items:baseline;justify-content:center;gap:1px}
 .badge.top{background:var(--acc);color:var(--bg)}
@@ -343,7 +344,7 @@ body.lock{overflow:hidden}
 .hero .av .ph{font-size:28px}
 .hero .av .lg{width:32px;height:32px;right:-2px;bottom:-2px}
 .hero .av .lg img{width:24px;height:24px}
-.hero .av .fx{inset:-5px;border-width:3px}
+.hero .av .fx{inset:-5px;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3.5px))}
 .hero h2{font-size:26px;margin-bottom:4px}
 .hero .meta{font-size:13px}
 .own{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 10px;border-radius:999px;background:var(--sf);font-size:12px;font-weight:600}
@@ -1300,7 +1301,7 @@ function row(name,slot,opt={}){
   const gl=opt.gw?`<span class="gw" title="Games left this week">${gamesLeft(team)}G</span>`:"";
   const sw=opt.lite?null:catSwing(name),hcat=sw&&sw.hot.length?`<span class="hcat" title="Hot categories, last 2 weeks vs season">${ph("fire",11,"f")}${sw.hot.slice(0,2).map(i=>CATS[i]).join(" ")}</span>`:"";
   return `<div class="row${hc?" "+hc:""}${opt.cls?" "+opt.cls:""}" data-pl="${esc(name)}" role="button" tabindex="0" aria-label="Open ${esc(name)}">
-<div class="av">${hc?'<span class="fx"></span>'+(hc==="hot"?'<span class="fx"></span>':""):""}<div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name))}'))">`:esc(ini(name))}</div>${lg?`<div class="lg"><img src="${esc(lg)}" alt="${esc(team)}" loading="lazy" onerror="this.parentNode.remove()"></div>`:""}</div>
+<div class="av">${hc?`<span class="fx ${hc}"></span>`:""}<div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name))}'))">`:esc(ini(name))}</div>${lg?`<div class="lg"><img src="${esc(lg)}" alt="${esc(team)}" loading="lazy" onerror="this.parentNode.remove()"></div>`:""}</div>
 <div class="who"><div class="nm"><b>${esc(name)}</b>${hc?`<span class="tag${hc==="cold"?" cold":""}">${hc==="hot"?"HOT":"COLD"}</span>`:""}</div>
 <div class="meta">${opt.extra||""}${esc((p||sz||{}).pos||"")} ${injTag((sz||p||{}).inj,name,(sz||p||{}).team)} ${small} ${gl} ${hcat} ${minChip(name)}${opt.tag||""}</div>
 <div class="others"><span>Szn ${sz?"#"+sz.rank:"–"}</span><span>1M ${(()=>{const m=look(ctx("m1").idx,name);return m?"#"+m.rank:"–"})()}</span><span>2W ${two?"#"+two.rank:"–"}</span><span>1W ${one?"#"+one.rank:"–"}</span>${p?`<span>${p.g} GP · ${p.pts??"–"} pts</span>`:""}</div></div>
@@ -1929,7 +1930,7 @@ function vPlayer(){
   const dayHead=`<div class="wkr"><span></span>${weekDays(0).map(d=>`<span class="dy${ymd(d)===today?" today":""}">${d.toLocaleDateString([], {weekday:"short"}).slice(0,2)}</span>`).join("")}</div>`;
   const trade=own&&!mine?`<button class="btn" data-trade="${esc(real)}" data-tm="${own.id}">Check a trade for ${esc(real.split(" ")[0])}</button>`:mine&&D.league?`<button class="btn" data-trade="${esc(real)}" data-tm="-2">Check a trade sending ${esc(real.split(" ")[0])} away</button>`:"";
   $("#ppBody").innerHTML=`
-<div class="hero wst"><div class="av">${hc?'<span class="fx"></span>'+(hc==="hot"?'<span class="fx"></span>':""):""}<div class="ph">${src?`<img src="${esc(src)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(ini(real))}'))">`:esc(ini(real))}</div>${lg?`<div class="lg"><img src="${esc(lg)}" alt="${esc(team)}" onerror="this.parentNode.remove()"></div>`:""}</div>
+<div class="hero wst"><div class="av">${hc?`<span class="fx ${hc}"></span>`:""}<div class="ph">${src?`<img src="${esc(src)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(ini(real))}'))">`:esc(ini(real))}</div>${lg?`<div class="lg"><img src="${esc(lg)}" alt="${esc(team)}" onerror="this.parentNode.remove()"></div>`:""}</div>
 <div><h2 id="ppName">${esc(real)}</h2><div class="meta">${esc(team)} · ${esc(pos)} ${injTag(base.inj,real,team)} ${hc?`<span class="tag${hc==="cold"?" cold":""}">${hc==="hot"?"HOT":"COLD"}</span>`:""}</div>${ownChip}</div>${starBtn(real)}</div>
 ${injCard(real,team)}<div class="rks">${rkc("season",sz,"Season")}${rkc("m1",mo,"1M")}${rkc("w2",two,"2W")}${rkc("w1",one,"1W")}</div>
 ${trendCard(real)}${noteCard(real)}
@@ -2019,7 +2020,7 @@ function sRow(name,q){const c=ctx(S.range),p=look(c.idx,name),sz=look(ctx("seaso
   const own=ownerOf(name),me=myTeam(),mine=own&&(own.id===-1||(me&&own.id===me.id));
   const tag=mine?'<span class="otag me">YOU</span>':own?`<span class="otag" title="${esc(own.name)}">${esc(ownTag(own))}</span>`:'<span class="otag fa">FA</span>';
   const src=photo(name,team),lg=logo(team),hc=hotcold(name);
-  return `<button class="sr" data-spl="${esc(name)}"><div class="av">${hc?'<span class="fx"></span>':""}<div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name))}'))">`:esc(ini(name))}</div>${lg?`<div class="lg"><img src="${esc(lg)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>`:""}</div><div class="who"><b>${hl(name,q)}</b><div class="meta">${tag}${esc(team)}${b.pos?" · "+esc(b.pos):""} ${injTag(b.inj,name,team)}${hc?` <span class="tag${hc==="cold"?" cold":""}">${hc==="hot"?"HOT":"COLD"}</span>`:""}</div></div><div class="badge${p&&p.rank<=25?" top":""}${p?"":" none"}">${p?`<s>#</s><b>${p.rank}</b>`:"<b>–</b>"}</div></button>`}
+  return `<button class="sr" data-spl="${esc(name)}"><div class="av">${hc?`<span class="fx ${hc}"></span>`:""}<div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name))}'))">`:esc(ini(name))}</div>${lg?`<div class="lg"><img src="${esc(lg)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>`:""}</div><div class="who"><b>${hl(name,q)}</b><div class="meta">${tag}${esc(team)}${b.pos?" · "+esc(b.pos):""} ${injTag(b.inj,name,team)}${hc?` <span class="tag${hc==="cold"?" cold":""}">${hc==="hot"?"HOT":"COLD"}</span>`:""}</div></div><div class="badge${p&&p.rank<=25?" top":""}${p?"":" none"}">${p?`<s>#</s><b>${p.rank}</b>`:"<b>–</b>"}</div></button>`}
 function drawSearch(){const q=$("#q").value;$("#qx").hidden=!q;let h="";
   if(!q.trim()){const rc=recent().filter(n=>look(ctx("season").idx,n)||ownerOf(n));
     const cs=ctx("season"),cw=ctx("w2"),taken=rostered();
