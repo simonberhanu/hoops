@@ -936,6 +936,10 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .alstrip{margin-top:20px;grid-template-columns:repeat(3,minmax(0,1fr))}.alstrip .rkc{cursor:default}
 .alstrip b.up{color:var(--good)}.alstrip b.dn{color:var(--bad)}
 /* home: minimal (Dec 20) */
+@media (max-width:899px){#list .row{padding:10px 16px;row-gap:8px;grid-template-columns:38px minmax(0,1fr) 52px}
+#list .av{width:38px;height:38px}}
+#list .badge{min-width:46px;height:34px;padding-top:6px}#list .badge b{font-size:19px}#list .badge s{font-size:12px}
+#list .d.mu{display:none}
 #teamCats:empty,#alerts:empty{display:none}
 #rosterSub a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:2px}
 #rosterSub a svg{opacity:.6}
@@ -2202,7 +2206,7 @@ function seasonCard(){const h=HX(),t=myTeam();if(!h||!h.weeks||!t)return"";const
   const fin=ws.filter(w=>w[5]),won=CATK.map((_,i)=>fin.filter(w=>w[6]&&w[6][i]===1).length),n=fin.length;
   const opp=id=>{const o=D.league&&D.league.teams.find(x=>x.id===id);return o?o.name:""};
   return `<div class="xcard"><div class="xch"><b>Season so far</b><span class="tsub">${esc(t.record||"")}${t.place?" · "+ord(t.place):""}</span></div>
-<div class="wks" style="--n:${Math.min(ws.length,10)}">${ws.slice(-10).map(w=>{const live=!w[5],cls=w[1]>w[2]?"w":w[1]<w[2]?"l":"t";return `<div class="wkb${live?" live":""}" title="Week ${w[0]} vs ${esc(opp(w[4]))}: ${w[1]}-${w[2]}-${w[3]}${live?" (in progress)":""}"><div class="bx ${cls}">${w[1]==null?"–":`${w[1]}-${w[2]}${w[3]?"-"+w[3]:""}`}</div><small>W${w[0]}${live?" · live":""}</small></div>`}).join("")}</div>
+<div class="wks" style="--n:${Math.min(ws.length,10)}">${ws.slice(-10).map(w=>{const live=!w[5];if(live&&w[1]==null){const M=matchCalc();w=M?[w[0],M.live[0],M.live[1],M.live[2]||0,w[4],w[5],w[6]]:[w[0],0,0,0,w[4]]}const cls=w[1]>w[2]?"w":w[1]<w[2]?"l":"t";return `<div class="wkb${live?" live":""}" title="Week ${w[0]} vs ${esc(opp(w[4]))}: ${w[1]}-${w[2]}-${w[3]}${live?" (in progress)":""}"><div class="bx ${cls}">${w[1]}-${w[2]}${w[3]?"-"+w[3]:""}</div><small>W${w[0]}${live?" · live":""}</small></div>`}).join("")}</div>
 ${n?`<div class="xch" style="margin-top:12px"><b class="s">Categories won</b><span class="tsub">${n} week${n>1?"s":""}</span></div><div class="cwg">${CATK.map((c,i)=>{const r=won[i]/n,cls=r>=.6?"hi":r<=.3?"lo":"";return `<div class="cw"><div class="bx ${cls}">${won[i]}/${n}</div><small>${c}</small></div>`}).join("")}</div>`:""}</div>`}
 function watchCard(){if(!signedIn()||!ME.watch.size)return"";const c=ctx("season"),owner=new Map();(D.league?D.league.teams:[]).forEach(t=>t.roster.forEach(r=>owner.set(norm(r.name),t)));const me=myTeam();
   const items=[...ME.watch.keys()].map(n=>{const p=look(c.idx,n),a=series(n,"season")||[],v=a.filter(x=>x!=null),wk=v.length>7?v[v.length-8]:null;return {n,p,d:p&&wk!=null?wk-p.rank:null}}).sort((a,b)=>(a.p?a.p.rank:1e4)-(b.p?b.p.rank:1e4));
