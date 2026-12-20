@@ -108,3 +108,14 @@ alter table matchup_week enable row level security;
 alter table injury_daily enable row level security;
 alter table alert enable row level security;
 alter table app_config enable row level security;
+
+-- Which alerts each user has read (Dec 20).
+create table alert_read (
+  user_id text not null default auth.user_id(),
+  alert_id bigint not null references alert(id) on delete cascade,
+  read_at timestamptz not null default now(),
+  primary key (user_id, alert_id)
+);
+alter table alert_read enable row level security;
+create policy own_rows on alert_read for all to authenticated using (user_id = auth.user_id()) with check (user_id = auth.user_id());
+grant select, insert, update, delete on alert_read to authenticated;

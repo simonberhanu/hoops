@@ -121,6 +121,18 @@ async function route(req) {
     return json(req, { user: { email: user.email, name: user.name }, watch, notes, trades });
   }
 
+  if (path === "/alerts" && m === "GET") {
+    const alerts = await q(`select a.id, a.kind, a.player, a.title, a.body, a.created_at, (r.alert_id is not null) as read
+      from alert a left join alert_read r on r.alert_id=a.id and r.user_id=$1 order by a.id desc limit 200`, [uid]);
+    return json(req, { alerts });
+  }
+  if (path === "/alerts/read" && m === "POST") {
+    const ids = Array.isArray(body && body.ids) ? body.ids.map(Number).filter((n) => Number.isInteger(n) && n > 0).slice(0, 500) : [];
+    if (body && body.all) await q("insert into alert_read (user_id, alert_id) select $1, id from alert on conflict do nothing", [uid]);
+    else if (ids.length) await q("insert into alert_read (user_id, alert_id) select $1, unnest($2::bigint[]) on conflict do nothing", [uid, ids]);
+    return json(req, { ok: true });
+  }
+
   let mm;
   if ((mm = path.match(/^\/watch\/(.+)$/))) {
     const player = clean(decodeURIComponent(mm[1]));
