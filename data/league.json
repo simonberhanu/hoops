@@ -1,5 +1,5 @@
 {
- "updated": 1797780602795,
+ "updated": 1797792029070,
  "week": 8,
  "days": [
   "Mon 12/14",
@@ -185,11 +185,11 @@
     },
     {
      "slot": "BN",
-     "name": "Bones Hyland"
+     "name": "Jrue Holiday"
     },
     {
      "slot": "BN",
-     "name": "Jrue Holiday"
+     "name": "Keaton Wagler"
     },
     {
      "slot": "IL",
@@ -273,23 +273,23 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Josh Giddey"
-    },
-    {
-     "slot": "G",
      "name": "Ja Morant"
     },
     {
-     "slot": "F",
-     "name": "Morez Johnson Jr."
+     "slot": "G",
+     "name": "Devin Vassell"
     },
     {
      "slot": "F",
-     "name": "Toumani Camara"
+     "name": "Kelly Oubre Jr."
+    },
+    {
+     "slot": "F",
+     "name": "AJ Dybantsa"
     },
     {
      "slot": "C",
-     "name": "Karl-Anthony Towns"
+     "name": "Zion Williamson"
     },
     {
      "slot": "Util",
@@ -305,19 +305,19 @@
     },
     {
      "slot": "BN",
-     "name": "Zion Williamson"
+     "name": "Karl-Anthony Towns"
     },
     {
      "slot": "BN",
-     "name": "AJ Dybantsa"
+     "name": "Toumani Camara"
     },
     {
      "slot": "BN",
-     "name": "Devin Vassell"
+     "name": "Josh Giddey"
     },
     {
      "slot": "BN",
-     "name": "Kelly Oubre Jr."
+     "name": "Morez Johnson Jr."
     },
     {
      "slot": "IL",
@@ -361,11 +361,11 @@
     },
     {
      "slot": "Util",
-     "name": "Nic Claxton"
+     "name": "Shai Gilgeous-Alexander"
     },
     {
      "slot": "Util",
-     "name": "Shai Gilgeous-Alexander"
+     "name": "Jared McCain"
     },
     {
      "slot": "BN",
@@ -413,7 +413,7 @@
     },
     {
      "slot": "F",
-     "name": "Brandon Ingram"
+     "name": "Duncan Robinson"
     },
     {
      "slot": "C",
@@ -433,15 +433,15 @@
     },
     {
      "slot": "BN",
+     "name": "Brandon Ingram"
+    },
+    {
+     "slot": "BN",
      "name": "Anthony Black"
     },
     {
      "slot": "BN",
      "name": "Desmond Bane"
-    },
-    {
-     "slot": "BN",
-     "name": "Cameron Johnson"
     },
     {
      "slot": "BN",
@@ -820,8 +820,8 @@
     },
     "12": {
      "played": 28,
-     "max": 34,
-     "left": 6
+     "max": 33,
+     "left": 5
     }
    },
    "totals": {
@@ -1007,13 +1007,13 @@
    "games": {
     "5": {
      "played": 34,
-     "max": 37,
-     "left": 3
+     "max": 41,
+     "left": 7
     },
     "6": {
      "played": 32,
-     "max": 39,
-     "left": 7
+     "max": 40,
+     "left": 8
     }
    },
    "totals": {
