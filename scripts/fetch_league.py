@@ -61,6 +61,15 @@ for w, a, b in links:
                                B["id"]: {"played": int(gp.group(4)), "max": int(gp.group(5)), "left": int(gp.group(6))}} if gp else None,
                      "totals": totals})
 
+# the matchup page sometimes leaves out records: keep the last known ones
+try:
+    prev = {t["id"]: t for t in json.load(open(OUT)).get("teams", [])}
+except Exception:
+    prev = {}
+for T in teams.values():
+    if "record" not in T and T["id"] in prev and "record" in prev[T["id"]]:
+        T["record"], T["place"] = prev[T["id"]]["record"], prev[T["id"]].get("place")
+
 json.dump({"updated": int(time.time() * 1000), "week": week, "days": [f"{d} {md}" for d, md in days],
            "teams": list(teams.values()), "matchups": matchups}, open(OUT, "w"), indent=1)
 print("week", week, "-", len(teams), "teams,", len(matchups), "matchups")
