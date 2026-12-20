@@ -905,6 +905,14 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .seg button[aria-pressed=true]{color:var(--acc)}
 .cats.c10{grid-template-columns:repeat(10,minmax(0,1fr))}
 .c.tp{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}
+/* home: minimal (Dec 20) */
+#teamCats:empty,#alerts:empty{display:none}
+#rosterSub a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:2px}
+#rosterSub a svg{opacity:.6}
+.dropt{font-size:11px;font-weight:600;color:var(--mute)}
+.hsect{display:flex;align-items:center;gap:6px;padding:18px 16px 8px;font-size:15px;font-weight:700}
+.hsect span{font-size:12px;font-weight:600;color:var(--mute)}
+.outg .row .cats,.outg .row .badge{opacity:.45}
 </style>
 </head>
 <body>
@@ -1191,11 +1199,11 @@ function ctx(range){
 }
 function photo(name,team){const n=norm(name);const pl=D.players[n]||D.players["~"+n.split(" ").pop()+"|"+espn(team)];return pl&&pl.photo}
 function logo(team){const t=D.teams[espn(team)];return t?(isDark()?t.logoDark:t.logo):null}
-function heat(v,scale){if(v==null)return "";const a=Math.min(1,Math.abs(v)/scale);if(a<.075)return "";const al=.22+.78*a,strong=al>.6,pos=v>0;return `background:rgba(var(${pos?"--pos":"--neg"}),${al.toFixed(2)});color:${strong?(pos?"var(--bg)":"#fff"):"var(--ink)"}`}
+function heat(v,scale,floor){if(v==null)return "";const a=Math.min(1,Math.abs(v)/scale);if(a<(floor||.075))return "";const al=.22+.78*a,strong=al>.6,pos=v>0;return `background:rgba(var(${pos?"--pos":"--neg"}),${al.toFixed(2)});color:${strong?(pos?"var(--bg)":"#fff"):"var(--ink)"}`}
 function avgTxt(p,i){if(!p)return "–";const v=p[AVG_KEY[i]];if(v==null)return "–";return i<2?(+v).toFixed(3).replace(/^0/,""):(+v).toFixed(1)}
 function tpTxt(p){return p&&p.tpp!=null?p.tpp.toFixed(3).replace(/^0/,""):"–"}
 function tpCell(pl){return `<div class="c tp${pl?" av2":""}" title="3P% ${tpTxt(pl)}${pl&&pl.tpa!=null?" on "+pl.tpa.toFixed(1)+" 3PA per game":""} · not a league category"><i>3P%</i><em>${tpTxt(pl)}</em></div>`}
-function cells(vals,scale,pl){const o=CATS.map((c,i)=>{const v=vals?vals[i]:null,off=S.punt.has(i);return `<div class="c${off?" off":""}${pl?" av2":""}" style="${off?"":heat(v,scale)}" title="${c} ${pl?avgTxt(pl,i)+" per game · ":""}value ${v==null?"–":fmt(v)}"><i>${c}</i><em>${pl?avgTxt(pl,i):fmt(v)}</em></div>`});o.splice(2,0,tpCell(pl));return o.join("")}
+function cells(vals,scale,pl,floor){const o=CATS.map((c,i)=>{const v=vals?vals[i]:null,off=S.punt.has(i);return `<div class="c${off?" off":""}${pl?" av2":""}" style="${off?"":heat(v,scale,floor)}" title="${c} ${pl?avgTxt(pl,i)+" per game · ":""}value ${v==null?"–":fmt(v)}"><i>${c}</i><em>${pl?avgTxt(pl,i):fmt(v)}</em></div>`});o.splice(2,0,tpCell(pl));return o.join("")}
 const ini=n=>n.replace(/\./g,"").split(" ").slice(0,2).map(w=>w[0]||"").join("");
 function hotcold(name){const sz=look(ctx("season").idx,name),tw=look(ctx("w2").idx,name);if(!sz||!tw||tw.g<3)return null;const d=sz.rank-tw.rank;return d>=40?"hot":d<=-40?"cold":null}
 function sumCats(players){return CATS.map((_,i)=>players.reduce((a,p)=>a+((p&&p.cats[i])||0),0))}
@@ -1255,15 +1263,20 @@ function row(name,slot,opt={}){
   else if(p)d=`<span class="d mu">${p.g} GP</span>`;
   const small=p&&RG!=="season"&&p.g<=2?`<span class="small" title="Small sample: ${p.g} games">${p.g}GP</span>`:"";
   const gl=opt.gw?`<span class="gw" title="Games left this week">${gamesLeft(team)}G</span>`:"";
-  const sw=catSwing(name),hcat=sw&&sw.hot.length?`<span class="hcat" title="Hot categories, last 2 weeks vs season">${ph("fire",11,"f")}${sw.hot.slice(0,2).map(i=>CATS[i]).join(" ")}</span>`:"";
+  const sw=opt.lite?null:catSwing(name),hcat=sw&&sw.hot.length?`<span class="hcat" title="Hot categories, last 2 weeks vs season">${ph("fire",11,"f")}${sw.hot.slice(0,2).map(i=>CATS[i]).join(" ")}</span>`:"";
   return `<div class="row${hc?" "+hc:""}${opt.cls?" "+opt.cls:""}" data-pl="${esc(name)}" role="button" tabindex="0" aria-label="Open ${esc(name)}">
 <div class="av">${hc?'<span class="fx"></span>'+(hc==="hot"?'<span class="fx"></span>':""):""}<div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name))}'))">`:esc(ini(name))}</div>${lg?`<div class="lg"><img src="${esc(lg)}" alt="${esc(team)}" loading="lazy" onerror="this.parentNode.remove()"></div>`:""}</div>
 <div class="who"><div class="nm"><b>${esc(name)}</b>${hc?`<span class="tag${hc==="cold"?" cold":""}">${hc==="hot"?"HOT":"COLD"}</span>`:""}</div>
-<div class="meta">${opt.extra||""}${esc((p||sz||{}).pos||"")} ${injTag((sz||p||{}).inj,name,(sz||p||{}).team)} ${small} ${gl} ${hcat} ${minChip(name)}</div>
+<div class="meta">${opt.extra||""}${esc((p||sz||{}).pos||"")} ${injTag((sz||p||{}).inj,name,(sz||p||{}).team)} ${small} ${gl} ${hcat} ${minChip(name)}${opt.tag||""}</div>
 <div class="others"><span>Szn ${sz?"#"+sz.rank:"–"}</span><span>1M ${(()=>{const m=look(ctx("m1").idx,name);return m?"#"+m.rank:"–"})()}</span><span>2W ${two?"#"+two.rank:"–"}</span><span>1W ${one?"#"+one.rank:"–"}</span>${p?`<span>${p.g} GP · ${p.pts??"–"} pts</span>`:""}</div></div>
 <div class="rk"><div class="badge${rank&&rank<=25?" top":""}${rank?"":" none"}" aria-label="${rank?"Rank "+rank:"Not ranked"}">${rank?`<s>#</s><b>${rank}</b>`:"<b>–</b>"}</div>${d}</div>
-<div class="cats c10">${cells(p?p.cats:null,1.6,p)}</div></div>`;
+<div class="cats c10">${cells(p?p.cats:null,1.6,p,opt.lite?.3:0)}</div></div>`;
 }
+function longOut(r){if(/^IL/.test(r.slot||""))return true;const sz=look(ctx("season").idx,r.name),I=injInfo(r.name,(sz||{}).team||"",(sz||{}).inj);return !!I&&I.kind==="out"&&I.miss>=3}
+function homeRows(roster){const sorted=sortItems(roster,"roster",r=>r.name,r=>r.slot),drop=new Set(dropCands(roster).map(x=>x.r.name));
+  const on=sorted.filter(r=>!longOut(r)),out=sorted.filter(longOut);
+  const r1=r=>row(r.name,r.slot,{lite:1,tag:drop.has(r.name)?'<span class="dropt">Drop?</span>':""});
+  return on.map(r1).join("")+(out.length?`<div class="hsect">Out <span>${out.length}</span></div><div class="outg">${out.map(r1).join("")}</div>`:"")}
 function rosterRows(roster,list){
   const s=S.sort[list];const sorted=sortItems(roster,list,r=>r.name,r=>r.slot);
   let html="",last=null;
@@ -1424,7 +1437,7 @@ function vTeam(){
   $("#ppBody").innerHTML=`
 <div class="thero${isMe?" me":""}"><div class="pl">${t.place||"–"}</div><div><h2 id="ppName">${esc(t.name)}</h2><div class="meta">${esc(t.record||"")} · ${t.place?ord(t.place)+" place":""}${opp?` · this week vs <a href="#t/${opp.id}" style="color:inherit">${esc(opp.name)}</a>`:""}</div>${isMe?'<span class="own me">Your team</span>':""}</div></div>
 <div class="tstats"><div><b>${ord(powerRank)}</b><small>Power</small></div><div><b>#${L.avg.get(t.id)??"–"}</b><small>Top-10 avg</small></div><div><b>${strong.length}</b><small>Top-3 cats</small></div><div><b>${weak.length}</b><small>Bottom-3 cats</small></div></div>
-<h3><span>Category ranks</span><small>${RANGES[S.range]} · among ${L.n} teams</small></h3><div class="cats rk9">${rankCells(rk,L.n)}</div>
+${isMe?seasonCard():""}<h3><span>Category ranks</span><small>${RANGES[S.range]} · among ${L.n} teams</small></h3><div class="cats rk9">${rankCells(rk,L.n)}</div>
 <p class="sw">${strong.length?`Strong in <b>${strong.map(i=>CATS[i]).join(", ")}</b>. `:""}${weak.length?`Weak in <b>${weak.map(i=>CATS[i]).join(", ")}</b>.`:""}${!strong.length&&!weak.length?"Balanced: no top-3 or bottom-3 categories.":""}</p>
 <div class="sorts">${sortBar("team",PKEYS,PSORT,t.roster.length+" players")}</div>
 <div class="list">${rosterRows(t.roster,"team")}</div>
@@ -1504,12 +1517,12 @@ function muCardHTML(){const M=matchCalc();if(M)M.live2=anyLive()&&(sbTeams()||[]
 function vRoster(){
   const t=myTeam(),roster=rosterOf(t);
   $("#teamName").textContent=t?t.name:(D.rosterFile.team||"My team");
-  $("#rosterSub").textContent=t&&t.record?`${t.record} · ${ord(t.place)}`:"";
+  $("#rosterSub").innerHTML=t&&t.record?`<a href="#t/${t.id}">${esc(t.record)} · ${ord(t.place)}${ph("next",12,"b")}</a>`:"";
   const M=matchCalc();
   $("#muCard").innerHTML=muCardHTML();
   const tr=teamTrend(roster);
   const L=D.league&&t?leagueStats():null,rk=L?L.ranks.get(t.id):null,tv=teamCats(roster);
-  $("#teamCats").innerHTML=CATS.map((c,i)=>{const off=S.punt.has(i),a=tr[i]>=1.5?'<b class="ar">▲</b>':tr[i]<=-1.5?'<b class="ar">▼</b>':"";
+  $("#teamCats").innerHTML="";if(0)CATS.map((c,i)=>{const off=S.punt.has(i),a=tr[i]>=1.5?'<b class="ar">▲</b>':tr[i]<=-1.5?'<b class="ar">▼</b>':"";
     const style=off?"":rk?heat((L.n+1)/2-rk[i],(L.n-1)/2):heat(tv[i],6.4);
     return `<div class="c${off?" off":""}" style="${style}" title="${c}: ${rk?ord(rk[i])+" of "+L.n:fmt(tv[i])}${a?", trending "+(a.includes("▲")?"up":"down"):""}"><i>${c}${a}</i><em>${rk?ord(rk[i]):fmt(tv[i])}</em></div>`}).join("");
   // alerts: minutes changes + drop candidates
@@ -1517,10 +1530,10 @@ function vRoster(){
   roster.filter(r=>!/^IL/.test(r.slot)).forEach(r=>{const d=minDelta(r.name);if(d!=null&&Math.abs(d)>=3)al.push({s:Math.abs(d),h:`<button class="ach" data-pl="${esc(r.name)}" title="Minutes per game, last 2 weeks vs season"><span class="ai ${d>0?"up":"dn"}">${ph("clock",14,"f")}</span><b>${esc(shortName(r.name))}</b><span class="${d>0?"up":"dn"}">${d>0?"+":""}${d.toFixed(1)} min</span></button>`})});
   al.sort((a,b)=>b.s-a.s);
   dropCands(roster).forEach(x=>al.push({h:`<button class="ach" data-pl="${esc(x.r.name)}" title="Drop candidate: lowest value on your roster"><span class="ai drop">${ph("x",14,"b")}</span><b>${esc(shortName(x.r.name))}</b><span class="dn">Drop?</span></button>`}));
-  $("#alerts").innerHTML=al.length?`<div class="alc">${al.map(a=>a.h).join("")}</div>`:"";
-  $("#xTeam").innerHTML=seasonCard()+watchCard();
+  $("#alerts").innerHTML=0&&al.length?`<div class="alc">${al.map(a=>a.h).join("")}</div>`:"";
+  $("#xTeam").innerHTML=watchCard();
   $("#rosterSort").innerHTML=sortBar("roster",PKEYS,PSORT,`${roster.length} players`);
-  $("#list").innerHTML=rosterRows(roster,"roster");
+  $("#list").innerHTML=homeRows(roster);
 }
 
 /* ---------- players (available, hot, cold) ---------- */
