@@ -104,10 +104,13 @@ svg{display:block}
 .av .lg{position:absolute;z-index:2;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
 .av .lg img{width:15px;height:15px;object-fit:contain}
 /* hot / cold: glowing gradient ring (Dec 20) */
-.av .fx{position:absolute;inset:-4px;border-radius:50%;pointer-events:none}
-.av .fx+.ph{box-shadow:0 0 0 1.5px var(--bg)}
-.fx.hot{background:conic-gradient(from 210deg,#FF3B5C,#FF7A2F,#FFB020,#FF7A2F,#FF3B5C);box-shadow:0 0 10px 1px rgba(255,95,45,.55);animation:fxspin 8s linear infinite;will-change:transform}
-.fx.cold{background:conic-gradient(from 210deg,#5AA9FF,#8FD3FF,#9D8CFF,#5AA9FF);box-shadow:0 0 9px rgba(110,170,255,.45);animation:fxcool 4s ease-in-out infinite}
+/* the ring is masked to a thin band, so it can never cover the photo even if Safari paints it on top;
+   the glow comes from the photo's shadow (a mask would clip a glow on the ring itself) */
+.av .fx{position:absolute;z-index:0;inset:-4.5px;border-radius:50%;pointer-events:none;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2.5px))}
+.av .fx~.ph{z-index:1}
+.av .fx.hot+.ph{box-shadow:0 0 14px 2px rgba(255,95,45,.45)}.av .fx.cold+.ph{box-shadow:0 0 12px 1px rgba(110,170,255,.38)}
+.fx.hot{background:conic-gradient(from 210deg,#FF3B5C,#FF7A2F,#FFB020,#FF7A2F,#FF3B5C);animation:fxspin 8s linear infinite;will-change:transform}
+.fx.cold{background:conic-gradient(from 210deg,#5AA9FF,#8FD3FF,#9D8CFF,#5AA9FF);animation:fxcool 4s ease-in-out infinite}
 @keyframes fxspin{to{transform:rotate(360deg)}}@keyframes fxcool{0%,100%{opacity:.7}50%{opacity:1}}
 .cold .ph{filter:grayscale(.6);opacity:.85}
 .who{display:flex;flex-direction:column;gap:2px}
@@ -345,7 +348,7 @@ body.lock{overflow:hidden}
 .hero .av .ph{font-size:28px}
 .hero .av .lg{width:32px;height:32px;right:-2px;bottom:-2px}
 .hero .av .lg img{width:24px;height:24px}
-.hero .av .fx{inset:-4.5px}.hero .av .fx+.ph{box-shadow:0 0 0 2px var(--bg)}
+.hero .av .fx{inset:-5px}
 .hero .av:has(.fx){margin-left:6px}
 .hero h2{font-size:26px;margin-bottom:4px}
 .hero .meta{font-size:13px}
