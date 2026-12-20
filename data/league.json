@@ -1,5 +1,5 @@
 {
- "updated": 1797758957806,
+ "updated": 1797770201520,
  "week": 8,
  "days": [
   "Mon 12/14",
@@ -541,43 +541,39 @@
     },
     {
      "slot": "F",
-     "name": "Tristan da Silva"
+     "name": "Dillon Brooks"
     },
     {
      "slot": "C",
-     "name": "Nikola Joki\u0107"
-    },
-    {
-     "slot": "Util",
-     "name": "Mikal Bridges"
-    },
-    {
-     "slot": "Util",
-     "name": "DeMar DeRozan"
-    },
-    {
-     "slot": "Util",
-     "name": "Isaac Okoro"
-    },
-    {
-     "slot": "BN",
-     "name": "Stephen Curry"
-    },
-    {
-     "slot": "BN",
      "name": "Isaiah Hartenstein"
     },
     {
-     "slot": "BN",
+     "slot": "Util",
+     "name": "Stephen Curry"
+    },
+    {
+     "slot": "Util",
      "name": "James Harden"
     },
     {
-     "slot": "BN",
+     "slot": "Util",
      "name": "Julius Randle"
     },
     {
-     "slot": "IL",
-     "name": "Dillon Brooks"
+     "slot": "BN",
+     "name": "Tristan da Silva"
+    },
+    {
+     "slot": "BN",
+     "name": "DeMar DeRozan"
+    },
+    {
+     "slot": "BN",
+     "name": "Mikal Bridges"
+    },
+    {
+     "slot": "BN",
+     "name": "Nikola Joki\u0107"
     },
     {
      "slot": "IL",
@@ -968,8 +964,8 @@
     },
     "9": {
      "played": 34,
-     "max": 36,
-     "left": 2
+     "max": 40,
+     "left": 6
     }
    },
    "totals": {
