@@ -1,5 +1,5 @@
 {
- "updated": 1797857295421,
+ "updated": 1797867755712,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -22,13 +22,8 @@
     },
     {
      "slot": "G",
-     "name": "Tari Eason",
-     "el": "G,F"
-    },
-    {
-     "slot": "F",
-     "name": "Alperen \u015eeng\u00fcn",
-     "el": "F,C"
+     "name": "Kevin Porter Jr.",
+     "el": "G"
     },
     {
      "slot": "F",
@@ -36,12 +31,12 @@
      "el": "G,F"
     },
     {
-     "slot": "C",
-     "name": "Zach Edey",
-     "el": "C"
+     "slot": "F",
+     "name": "Josh Hart",
+     "el": "G,F"
     },
     {
-     "slot": "Util",
+     "slot": "C",
      "name": "Walker Kessler",
      "el": "C"
     },
@@ -52,28 +47,33 @@
     },
     {
      "slot": "Util",
-     "name": "Aday Mara",
-     "el": "C"
-    },
-    {
-     "slot": "BN",
-     "name": "Kevin Porter Jr.",
-     "el": "G"
-    },
-    {
-     "slot": "BN",
      "name": "Donovan Clingan",
      "el": "C"
     },
     {
+     "slot": "Util",
+     "name": "VJ Edgecombe",
+     "el": "G"
+    },
+    {
      "slot": "BN",
-     "name": "Josh Hart",
+     "name": "Zach Edey",
+     "el": "C"
+    },
+    {
+     "slot": "BN",
+     "name": "Tari Eason",
      "el": "G,F"
     },
     {
      "slot": "BN",
-     "name": "VJ Edgecombe",
-     "el": "G"
+     "name": "Alperen \u015eeng\u00fcn",
+     "el": "F,C"
+    },
+    {
+     "slot": "BN",
+     "name": "Aday Mara",
+     "el": "C"
     },
     {
      "slot": "IL",
@@ -344,7 +344,7 @@
     },
     {
      "slot": "F",
-     "name": "AJ Dybantsa",
+     "name": "Toumani Camara",
      "el": "F"
     },
     {
@@ -354,13 +354,13 @@
     },
     {
      "slot": "Util",
-     "name": "Anthony Davis",
+     "name": "Giannis Antetokounmpo",
      "el": "F,C"
     },
     {
      "slot": "Util",
-     "name": "Giannis Antetokounmpo",
-     "el": "F,C"
+     "name": "Josh Giddey",
+     "el": "G"
     },
     {
      "slot": "Util",
@@ -369,13 +369,13 @@
     },
     {
      "slot": "BN",
-     "name": "Toumani Camara",
+     "name": "AJ Dybantsa",
      "el": "F"
     },
     {
      "slot": "BN",
-     "name": "Josh Giddey",
-     "el": "G"
+     "name": "Anthony Davis",
+     "el": "F,C"
     },
     {
      "slot": "BN",
@@ -384,6 +384,11 @@
     },
     {
      "slot": "BN",
+     "name": "Cameron Boozer",
+     "el": "F,C"
+    },
+    {
+     "slot": "IL",
      "name": "Anthony Edwards",
      "el": "G"
     },
@@ -391,11 +396,6 @@
      "slot": "IL",
      "name": "Damian Lillard",
      "el": "G"
-    },
-    {
-     "slot": "IL",
-     "name": "Cameron Boozer",
-     "el": "F,C"
     }
    ],
    "record": "42-30-0",
@@ -407,12 +407,12 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Kingston Flemings",
+     "name": "Daniss Jenkins",
      "el": "G"
     },
     {
      "slot": "G",
-     "name": "Daniss Jenkins",
+     "name": "Jamal Murray",
      "el": "G"
     },
     {
@@ -422,8 +422,8 @@
     },
     {
      "slot": "F",
-     "name": "John Collins",
-     "el": "F,C"
+     "name": "Rui Hachimura",
+     "el": "F"
     },
     {
      "slot": "C",
@@ -437,33 +437,33 @@
     },
     {
      "slot": "Util",
-     "name": "Shai Gilgeous-Alexander",
-     "el": "G"
-    },
-    {
-     "slot": "Util",
      "name": "Jared McCain",
      "el": "G"
     },
     {
+     "slot": "Util",
+     "name": "Joel Embiid",
+     "el": "C"
+    },
+    {
      "slot": "BN",
-     "name": "Jamal Murray",
+     "name": "Shai Gilgeous-Alexander",
      "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Rui Hachimura",
-     "el": "F"
+     "name": "Kingston Flemings",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "John Collins",
+     "el": "F,C"
     },
     {
      "slot": "BN",
      "name": "Kyrie Irving",
      "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Joel Embiid",
-     "el": "C"
     },
     {
      "slot": "IL",
@@ -568,18 +568,18 @@
     },
     {
      "slot": "G",
-     "name": "Derrick White",
-     "el": "G"
-    },
-    {
-     "slot": "F",
-     "name": "Isaiah Joe",
+     "name": "Jaylen Brown",
      "el": "G,F"
     },
     {
      "slot": "F",
-     "name": "Paul George",
-     "el": "F"
+     "name": "Grayson Allen",
+     "el": "G,F"
+    },
+    {
+     "slot": "F",
+     "name": "Naz Reid",
+     "el": "F,C"
     },
     {
      "slot": "C",
@@ -603,22 +603,22 @@
     },
     {
      "slot": "BN",
-     "name": "Grayson Allen",
+     "name": "Derrick White",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Isaiah Joe",
      "el": "G,F"
+    },
+    {
+     "slot": "BN",
+     "name": "Paul George",
+     "el": "F"
     },
     {
      "slot": "BN",
      "name": "Cooper Flagg",
-     "el": "G,F"
-    },
-    {
-     "slot": "BN",
-     "name": "Naz Reid",
-     "el": "F,C"
-    },
-    {
-     "slot": "BN",
-     "name": "Jaylen Brown",
      "el": "G,F"
     },
     {
@@ -646,8 +646,8 @@
     },
     {
      "slot": "G",
-     "name": "Dyson Daniels",
-     "el": "G,F"
+     "name": "James Harden",
+     "el": "G"
     },
     {
      "slot": "F",
@@ -656,23 +656,13 @@
     },
     {
      "slot": "F",
-     "name": "Dillon Brooks",
+     "name": "Tristan da Silva",
      "el": "F"
     },
     {
      "slot": "C",
-     "name": "Isaiah Hartenstein",
+     "name": "Nikola Joki\u0107",
      "el": "C"
-    },
-    {
-     "slot": "Util",
-     "name": "Stephen Curry",
-     "el": "G"
-    },
-    {
-     "slot": "Util",
-     "name": "James Harden",
-     "el": "G"
     },
     {
      "slot": "Util",
@@ -680,23 +670,33 @@
      "el": "F"
     },
     {
-     "slot": "BN",
-     "name": "Tristan da Silva",
-     "el": "F"
-    },
-    {
-     "slot": "BN",
+     "slot": "Util",
      "name": "DeMar DeRozan",
      "el": "F"
     },
     {
-     "slot": "BN",
+     "slot": "Util",
      "name": "Mikal Bridges",
      "el": "F"
     },
     {
      "slot": "BN",
-     "name": "Nikola Joki\u0107",
+     "name": "Dyson Daniels",
+     "el": "G,F"
+    },
+    {
+     "slot": "BN",
+     "name": "Stephen Curry",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Dillon Brooks",
+     "el": "F"
+    },
+    {
+     "slot": "BN",
+     "name": "Isaiah Hartenstein",
      "el": "C"
     },
     {
@@ -889,14 +889,14 @@
      "el": "G"
     },
     {
-     "slot": "BN",
-     "name": "Jalen Duren",
-     "el": "C"
+     "slot": "Util",
+     "name": "Jaden McDaniels",
+     "el": "F"
     },
     {
      "slot": "BN",
-     "name": "Jaden McDaniels",
-     "el": "F"
+     "name": "Jalen Duren",
+     "el": "C"
     },
     {
      "slot": "BN",
@@ -929,8 +929,8 @@
    "games": {
     "1": {
      "played": 0,
-     "max": 27,
-     "left": 27
+     "max": 34,
+     "left": 34
     },
     "10": {
      "played": 0,
@@ -982,8 +982,8 @@
     },
     "8": {
      "played": 0,
-     "max": 27,
-     "left": 27
+     "max": 31,
+     "left": 31
     }
    },
    "totals": {
@@ -1030,8 +1030,8 @@
     },
     "12": {
      "played": 0,
-     "max": 24,
-     "left": 24
+     "max": 28,
+     "left": 28
     }
    },
    "totals": {
@@ -1078,8 +1078,8 @@
     },
     "5": {
      "played": 0,
-     "max": 30,
-     "left": 30
+     "max": 29,
+     "left": 29
     }
    },
    "totals": {
@@ -1121,8 +1121,8 @@
    "games": {
     "6": {
      "played": 0,
-     "max": 29,
-     "left": 29
+     "max": 36,
+     "left": 36
     },
     "7": {
      "played": 0,
@@ -1169,8 +1169,8 @@
    "games": {
     "9": {
      "played": 0,
-     "max": 24,
-     "left": 24
+     "max": 29,
+     "left": 29
     },
     "11": {
      "played": 0,
