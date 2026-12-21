@@ -2287,11 +2287,13 @@ function irCard(name,team){const I=irInfo(name,team);if(!I||I.yc==="P")return ""
   const gm=I.games.map(x=>`<div class="gm ${x.s}${x.now?" now":""}"><span class="d">${{p:"✓",m:"✕",o:"✕",r:"✓",q:"?",u:"",x:"·"}[x.s]}</span><small>${x.now&&x.g[0]===etDay()?"Tonight":IRWD(x.g[0])}<br>${+x.g[0].slice(8)}</small><em>${esc((x.g[2]?"":"@")+x.g[1])}</em></div>`).join("");
   const exact=I.out&&I.ret&&!I.ofs?((D.schedule||{})[espn(team||e.t)]||[]).filter(g=>!g[5]&&g[0]>=etDay()&&g[0]<I.ret).length:null;
   const exp=I.ofs?"Season":exact!=null?String(exact):I.miss&&I.maybe?`${I.miss}–${I.miss+I.maybe}`:I.miss?`${I.miss}${I.miss>=3&&I.ret?"+":""}`:I.maybe?`0–${I.maybe}`:"0";
+  // long injuries: no game-by-game breakdown, just the fantasy summary
+  const irDetail=()=>`<div class="tl">${br}${ix0>0?`<div class="dv" style="left:${ix0/N*100}%"></div>`:""}${gm}</div>
+<div class="ijlg"><span><i class="p"></i>Played</span><span><i class="m"></i>Sat</span><span><i class="o"></i>Out</span><span><i class="q"></i>Questionable</span><span><i class="r"></i>Back</span></div>
+${W.length?`<ul class="ij2w">${W.map(w=>`<li><i>${w[0]}</i><span>${w[1]}</span></li>`).join("")}</ul>`:""}`;
   return `<div class="ij2 k-${K[0]}"><div class="ij2h"><span class="ij2k">${K[1]}</span><span class="ij2c">${pill}</span>${e.d?`<small>reported ${esc(IRMD(e.d))}</small>`:""}</div>
 <div class="ij2t"><b>${esc(part)} · ${stt}</b><span>${sub}</span></div>
-<div class="tl">${br}${ix0>0?`<div class="dv" style="left:${ix0/N*100}%"></div>`:""}${gm}</div>
-<div class="ijlg"><span><i class="p"></i>Played</span><span><i class="m"></i>Sat</span><span><i class="o"></i>Out</span><span><i class="q"></i>Questionable</span><span><i class="r"></i>Back</span></div>
-${W.length?`<ul class="ij2w">${W.map(w=>`<li><i>${w[0]}</i><span>${w[1]}</span></li>`).join("")}</ul>`:""}
+${long?"":irDetail()}
 ${long?`<div class="ij2g"><div><small>Misses</small><b>${F.miss!=null?F.miss+" g":"Season"}</b></div><div><small>Back</small><b>${F.late?"After playoffs":F.inPo?`Playoffs · wk ${F.wk}`:`Week ${F.wk}`}</b></div><div><small>Games after</small><b>${F.late?"0":F.reg+F.pof}${F.pof&&!F.late?`<em class="ij2po">${F.pof} playoff</em>`:""}</b></div></div>
 ${F.call?`<div class="ij2v ${F.call[0]==="Hold"?"hold":"drop"}"><b>${F.call[0]}</b><span>${esc(F.call[1])}</span></div>`:""}`
 :`<div class="ij2g"><div><small>Expected to miss</small><b>${exp}${I.ofs?"":" g"}</b></div><div><small>This week</small><b>${I.wkG?(I.wkQ?`${I.wkO}–${I.wkO+I.wkQ}`:I.wkO)+" of "+I.wkG:"–"}</b></div><div><small>Rest of season</small><b>${I.left?Math.max(0,Math.round((1-I.lost/I.left)*100)):0}%</b></div></div>`}</div>`}
