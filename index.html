@@ -627,12 +627,14 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
 .lvp.bn{opacity:.55}
 .lvt{display:flex;align-items:center;gap:11px}
 .lvp .av{width:40px;height:40px;flex:none}.lvp .av .ph{font-size:13px}
-.lvp.live .av .ph{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--hot)}
+.lvp.live{box-shadow:inset 3px 0 0 var(--hot);background:linear-gradient(90deg,rgba(var(--hotrgb),.07),transparent 55%)}
 .lvn{flex:1}.lvn b{font-size:15px;font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lvn .sub{display:flex;gap:7px;align-items:center;font-size:12px;color:var(--mute);margin-top:1px;white-space:nowrap;overflow:hidden}
-.lvn .slot{font-size:10px;font-weight:700;border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--mute)}
-.lvn .st{font-weight:700;display:flex;align-items:center;gap:5px;color:var(--ink)}.lvn .st.live,.lvn .st.out{color:var(--hot)}.lvn .st.pre,.lvn .st.none{color:var(--mute)}
-.lvn .st .ld{width:6px;height:6px}
+.lvn .lvslot{flex:none;min-width:32px;text-align:center;font-size:10px;font-weight:700;letter-spacing:.02em;line-height:18px;border:1px solid var(--line);border-radius:5px;padding:0 4px;color:var(--mute)}
+.lvn .lvst{flex:none;font-weight:700;display:flex;align-items:center;gap:5px;color:var(--ink)}.lvn .lvst.live,.lvn .lvst.out{color:var(--hot)}.lvn .lvst.pre,.lvn .lvst.none{color:var(--mute)}
+.lvn .lvst.fin{color:var(--ink)}
+.lvn .lvst .ld{width:6px;height:6px}
+.lvn .lvgm{min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--mute);font-weight:500}.lvn .lvst+.lvgm:before{content:"·";margin-right:7px;color:var(--mute)}
 .lvp .mn{text-align:right;line-height:1;flex:none}.lvp .mn b{font-size:20px;font-weight:800;letter-spacing:-.03em;display:block}.lvp .mn span{font-size:10px;color:var(--mute);font-weight:600}.lvp .mn.dim{color:var(--mute)}
 .lvc{display:grid;grid-template-columns:1.25fr 1.15fr repeat(7,1fr);gap:3px;margin-top:10px}
 .lvc .c{background:var(--sf);border-radius:7px;height:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
@@ -1886,14 +1888,14 @@ function sbCellsHTML(l,name,week){if(!l)return "";const f=!week&&LV.flash[name]&
   const C=[["FG",`${l.fgm}/${l.fga}`,"fgm"],["FT",`${l.ftm}/${l.fta}`,"ftm"],["3PM",l.tpm,"tpm"],["PTS",l.pts,"pts"],["REB",l.reb,"reb"],["AST",l.ast,"ast"],["STL",l.stl,"stl"],["BLK",l.blk,"blk"],["TO",l.to,"to"]];
   return `<div class="lvc">${C.map(([lab,v,k])=>`<div class="c${f&&f.has(k)?" fl":""}"><i>${lab}</i><em${String(v).length>4?' class="sm"':""}>${v}</em></div>`).join("")}</div>`}
 function sbRow(p,week){const name=p.name,src=p.pi&&p.pi.photo,st=gStatus(p.g,p.ab),w=week?p.wk:null;
-  let status;if(p.dnp)status=`<span class="st out">${esc(p.dnp)}</span>`;
-  else if(!p.g&&p.status&&!LV.games)status=`<span class="st">${esc(p.status)}</span>`;
-  else status=`<span class="st ${st.cls}">${st.cls==="live"?'<i class="ld"></i>':""}${esc(st.t)}</span><span class="g">${esc(st.s)}</span>`;
+  let status;if(p.dnp)status=`<span class="lvst out">${esc(p.dnp)}</span>`;
+  else if(!p.g&&p.status&&!LV.games)status=`<span class="lvst">${esc(p.status)}</span>`;
+  else status=`<span class="lvst ${st.cls}">${st.cls==="live"?'<i class="ld"></i>':""}${esc(st.t)}</span>${st.s?`<span class="lvgm">${esc(st.s)}</span>`:""}`;
   const line=week?w:p.line;
   const right=week?(w&&w.gp?`<div class="mn"><b>${w.gp}</b><span>GP</span></div>`:'<div class="mn dim">–</div>'):line?`<div class="mn"><b>${esc(String(line.min).replace(/:\d\d$/,""))}</b><span>MIN</span></div>`:'<div class="mn dim">–</div>';
   const live=!week&&st.cls==="live"&&!p.dnp;
   return `<div class="lvp${live?" live":""}${p.active?"":" bn"}" data-pl="${esc(name)}"><div class="lvt"><div class="av"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:""}${esc(ini(name))}</div></div>
-<div class="lvn"><b>${esc(name)}</b><div class="sub"><span class="slot">${esc(p.slot)}</span>${week?`<span class="g">${esc(p.ab||"")}</span>`:status}</div></div>${right}</div>${sbCellsHTML(line,name,week)}</div>`}
+<div class="lvn"><b>${esc(name)}</b><div class="sub"><span class="lvslot">${esc(p.slot)}</span>${week?`<span class="lvgm">${esc(p.ab||"")}</span>`:status}</div></div>${right}</div>${sbCellsHTML(line,name,week)}</div>`}
 function vLive(){const T=sbTeams();$("#ppTitle").textContent="Scoreboard";
   if(!T||!T[0]||!T[1]){$("#ppBody").innerHTML='<div class="hero"><div><h2 id="ppName">Scoreboard</h2><p class="sub">No matchup data yet. It fills in at the next hourly refresh.</p></div></div>';return}
   const [A,B]=T,M=matchCalc();
