@@ -2911,7 +2911,7 @@ async function pushOn(prefs){const perm=await Notification.requestPermission();i
   let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(key)});
   const j=sub.toJSON();await api("/push",{method:"POST",body:{endpoint:j.endpoint,keys:j.keys,prefs}});ME.push={sub,prefs}}
 // alert settings: window + trigger thresholds per alert type (one set per user, saved by the API)
-const AL_EDIT=true,RET_EDIT=false; // RET_EDIT: turn on once the API saves prefs.ret / th.ret
+const AL_EDIT=true,RET_EDIT=true; // RET_EDIT: turn on once the API saves prefs.ret / th.ret
 const MWL={g3:"last 3 games",w1:"last week",w2:"last 2 weeks"},ALDEF={ret:3,inj:"all",min:3,fa:100,rk:25,min_win:"g3"};
 const ALOPT={injury:[["inj","filter","Which statuses",[["all","Any"],["out","Out only"]]]],
   ret:[["ret","cal","Games away",[[1,"1 game"],[3,"3 games"],[5,"5 games"]]]],
