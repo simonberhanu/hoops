@@ -1,5 +1,5 @@
 {
- "updated": 1797846638223,
+ "updated": 1797857295421,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -724,23 +724,18 @@
     },
     {
      "slot": "F",
-     "name": "Yaxel Lendeborg",
+     "name": "Ace Bailey",
      "el": "F"
     },
     {
      "slot": "F",
-     "name": "Ace Bailey",
+     "name": "OG Anunoby",
      "el": "F"
     },
     {
      "slot": "C",
      "name": "Bam Adebayo",
      "el": "F,C"
-    },
-    {
-     "slot": "Util",
-     "name": "Trae Young",
-     "el": "G"
     },
     {
      "slot": "Util",
@@ -753,19 +748,24 @@
      "el": "F"
     },
     {
+     "slot": "Util",
+     "name": "Jonathan Kuminga",
+     "el": "F"
+    },
+    {
      "slot": "BN",
-     "name": "OG Anunoby",
+     "name": "Trae Young",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Yaxel Lendeborg",
      "el": "F"
     },
     {
      "slot": "BN",
      "name": "Neemias Queta",
      "el": "C"
-    },
-    {
-     "slot": "BN",
-     "name": "Jonathan Kuminga",
-     "el": "F"
     },
     {
      "slot": "IL",
