@@ -1,14 +1,14 @@
 {
- "updated": 1797836797388,
- "week": 8,
+ "updated": 1797846638223,
+ "week": 9,
  "days": [
-  "Mon 12/14",
-  "Tue 12/15",
-  "Wed 12/16",
-  "Thu 12/17",
-  "Fri 12/18",
-  "Sat 12/19",
-  "Sun 12/20"
+  "Mon 12/21",
+  "Tue 12/22",
+  "Wed 12/23",
+  "Thu 12/24",
+  "Fri 12/25",
+  "Sat 12/26",
+  "Sun 12/27"
  ],
  "teams": [
   {
@@ -86,8 +86,8 @@
      "el": "F"
     }
    ],
-   "record": "36-27-0",
-   "place": 3
+   "record": "40-32-0",
+   "place": 5
   },
   {
    "id": 2,
@@ -95,12 +95,12 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Fred VanVleet",
+     "name": "Jalen Suggs",
      "el": "G"
     },
     {
      "slot": "G",
-     "name": "Nickeil Alexander-Walker",
+     "name": "Dejounte Murray",
      "el": "G"
     },
     {
@@ -110,18 +110,13 @@
     },
     {
      "slot": "F",
-     "name": "Collin Murray-Boyles",
+     "name": "Karl-Anthony Towns",
      "el": "F,C"
     },
     {
      "slot": "C",
      "name": "Kel'el Ware",
      "el": "C"
-    },
-    {
-     "slot": "Util",
-     "name": "Payton Pritchard",
-     "el": "G"
     },
     {
      "slot": "Util",
@@ -134,24 +129,34 @@
      "el": "G"
     },
     {
+     "slot": "Util",
+     "name": "Aaron Gordon",
+     "el": "F,C"
+    },
+    {
      "slot": "BN",
-     "name": "Jalen Suggs",
+     "name": "Payton Pritchard",
      "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Dejounte Murray",
+     "name": "Fred VanVleet",
      "el": "G"
     },
     {
      "slot": "BN",
+     "name": "Nickeil Alexander-Walker",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Collin Murray-Boyles",
+     "el": "F,C"
+    },
+    {
+     "slot": "IL",
      "name": "Kawhi Leonard",
      "el": "G,F"
-    },
-    {
-     "slot": "BN",
-     "name": "Karl-Anthony Towns",
-     "el": "F,C"
     },
     {
      "slot": "IL",
@@ -159,8 +164,8 @@
      "el": "F"
     }
    ],
-   "record": "31-32-0",
-   "place": 8
+   "record": "33-39-0",
+   "place": 9
   },
   {
    "id": 3,
@@ -173,18 +178,18 @@
     },
     {
      "slot": "G",
-     "name": "Kyshawn George",
-     "el": "G,F"
-    },
-    {
-     "slot": "F",
-     "name": "RJ Barrett",
-     "el": "G,F"
+     "name": "Coby White",
+     "el": "G"
     },
     {
      "slot": "F",
      "name": "Jaren Jackson Jr.",
      "el": "F,C"
+    },
+    {
+     "slot": "F",
+     "name": "Jalen Green",
+     "el": "G,F"
     },
     {
      "slot": "C",
@@ -193,7 +198,7 @@
     },
     {
      "slot": "Util",
-     "name": "Jalen Green",
+     "name": "RJ Barrett",
      "el": "G,F"
     },
     {
@@ -203,11 +208,6 @@
     },
     {
      "slot": "Util",
-     "name": "Keaton Wagler",
-     "el": "G"
-    },
-    {
-     "slot": "BN",
      "name": "Ayo Dosunmu",
      "el": "G"
     },
@@ -218,8 +218,13 @@
     },
     {
      "slot": "BN",
-     "name": "Coby White",
+     "name": "Keaton Wagler",
      "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Kyshawn George",
+     "el": "G,F"
     },
     {
      "slot": "BN",
@@ -237,8 +242,8 @@
      "el": "F"
     }
    ],
-   "record": "34-28-1",
-   "place": 5
+   "record": "41-30-1",
+   "place": 3
   },
   {
    "id": 4,
@@ -251,8 +256,8 @@
     },
     {
      "slot": "G",
-     "name": "Kevin Durant",
-     "el": "G,F"
+     "name": "Tyrese Maxey",
+     "el": "G"
     },
     {
      "slot": "F",
@@ -266,16 +271,6 @@
     },
     {
      "slot": "C",
-     "name": "Onyeka Okongwu",
-     "el": "C"
-    },
-    {
-     "slot": "Util",
-     "name": "Lauri Markkanen",
-     "el": "F"
-    },
-    {
-     "slot": "Util",
      "name": "Ivica Zubac",
      "el": "C"
     },
@@ -285,24 +280,34 @@
      "el": "C"
     },
     {
-     "slot": "BN",
+     "slot": "Util",
      "name": "Matas Buzelis",
      "el": "F"
     },
     {
-     "slot": "BN",
+     "slot": "Util",
      "name": "Deni Avdija",
      "el": "G,F"
     },
     {
      "slot": "BN",
-     "name": "Quentin Grimes",
+     "name": "Kevin Durant",
      "el": "G,F"
     },
     {
      "slot": "BN",
-     "name": "Tyrese Maxey",
-     "el": "G"
+     "name": "Onyeka Okongwu",
+     "el": "C"
+    },
+    {
+     "slot": "BN",
+     "name": "Lauri Markkanen",
+     "el": "F"
+    },
+    {
+     "slot": "BN",
+     "name": "Quentin Grimes",
+     "el": "G,F"
     },
     {
      "slot": "IL",
@@ -315,7 +320,7 @@
      "el": "G"
     }
    ],
-   "record": "35-28-0",
+   "record": "40-32-0",
    "place": 4
   },
   {
@@ -393,7 +398,7 @@
      "el": "F,C"
     }
    ],
-   "record": "36-27-0",
+   "record": "42-30-0",
    "place": 2
   },
   {
@@ -471,17 +476,42 @@
      "el": "C"
     }
    ],
-   "record": "32-30-1",
-   "place": 6
+   "record": "35-36-1",
+   "place": 7
   },
   {
    "id": 7,
    "name": "The Big 3 Dream Team",
    "roster": [
     {
+     "slot": "G",
+     "name": "Darius Garland",
+     "el": "G"
+    },
+    {
+     "slot": "G",
+     "name": "Brandon Ingram",
+     "el": "G,F"
+    },
+    {
      "slot": "F",
      "name": "Miles Bridges",
      "el": "F"
+    },
+    {
+     "slot": "F",
+     "name": "Anthony Black",
+     "el": "G,F"
+    },
+    {
+     "slot": "C",
+     "name": "Victor Wembanyama",
+     "el": "C"
+    },
+    {
+     "slot": "Util",
+     "name": "Jeremiah Fears",
+     "el": "G"
     },
     {
      "slot": "Util",
@@ -490,18 +520,8 @@
     },
     {
      "slot": "Util",
-     "name": "Alex Sarr",
-     "el": "C"
-    },
-    {
-     "slot": "BN",
-     "name": "Darius Garland",
-     "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Victor Wembanyama",
-     "el": "C"
+     "name": "Desmond Bane",
+     "el": "G,F"
     },
     {
      "slot": "BN",
@@ -515,23 +535,8 @@
     },
     {
      "slot": "BN",
-     "name": "Jeremiah Fears",
-     "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Brandon Ingram",
-     "el": "G,F"
-    },
-    {
-     "slot": "BN",
-     "name": "Anthony Black",
-     "el": "G,F"
-    },
-    {
-     "slot": "BN",
-     "name": "Desmond Bane",
-     "el": "G,F"
+     "name": "Alex Sarr",
+     "el": "C"
     },
     {
      "slot": "BN",
@@ -549,7 +554,7 @@
      "el": "F"
     }
    ],
-   "record": "36-26-1",
+   "record": "43-28-1",
    "place": 1
   },
   {
@@ -627,8 +632,8 @@
      "el": "F,C"
     }
    ],
-   "record": "32-31-0",
-   "place": 7
+   "record": "37-35-0",
+   "place": 6
   },
   {
    "id": 9,
@@ -700,8 +705,8 @@
      "el": "G,F"
     }
    ],
-   "record": "30-33-0",
-   "place": 9
+   "record": "34-38-0",
+   "place": 8
   },
   {
    "id": 10,
@@ -773,8 +778,8 @@
      "el": "F"
     }
    ],
-   "record": "23-38-2",
-   "place": 12
+   "record": "28-42-2",
+   "place": 10
   },
   {
    "id": 11,
@@ -841,8 +846,8 @@
      "el": "F"
     }
    ],
-   "record": "25-37-1",
-   "place": 10
+   "record": "27-44-1",
+   "place": 12
   },
   {
    "id": 12,
@@ -909,327 +914,301 @@
      "el": "G,F"
     }
    ],
-   "record": "25-38-0",
+   "record": "29-43-0",
    "place": 11
   }
  ],
  "matchups": [
   {
    "a": 1,
-   "b": 8,
+   "b": 10,
    "score": [
-    4,
-    5
+    0,
+    0
    ],
    "games": {
     "1": {
-     "played": 38,
-     "max": 38,
-     "left": 0
+     "played": 0,
+     "max": 27,
+     "left": 27
     },
-    "8": {
-     "played": 42,
-     "max": 42,
-     "left": 0
+    "10": {
+     "played": 0,
+     "max": 26,
+     "left": 26
     }
    },
    "totals": {
     "1": {
-     "fgma": "166/326",
-     "fgp": ".509",
-     "ftma": "76/103",
-     "ftp": ".738",
-     "tpm": "28",
-     "pts": "436",
-     "reb": "247",
-     "ast": "131",
-     "stl": "40",
-     "blk": "41",
-     "to": "62"
+     "fgma": "-/-",
+     "fgp": "-",
+     "ftma": "-/-",
+     "ftp": "-",
+     "tpm": "-",
+     "pts": "-",
+     "reb": "-",
+     "ast": "-",
+     "stl": "-",
+     "blk": "-",
+     "to": "-"
     },
-    "8": {
-     "fgma": "228/531",
-     "fgp": ".429",
-     "ftma": "130/152",
-     "ftp": ".855",
-     "tpm": "75",
-     "pts": "661",
-     "reb": "204",
-     "ast": "204",
-     "stl": "64",
-     "blk": "25",
-     "to": "112"
-    }
-   }
-  },
-  {
-   "a": 10,
-   "b": 12,
-   "score": [
-    5,
-    4
-   ],
-   "games": {
     "10": {
-     "played": 35,
-     "max": 35,
-     "left": 0
-    },
-    "12": {
-     "played": 33,
-     "max": 33,
-     "left": 0
-    }
-   },
-   "totals": {
-    "10": {
-     "fgma": "184/405",
-     "fgp": ".454",
-     "ftma": "114/150",
-     "ftp": ".760",
-     "tpm": "62",
-     "pts": "544",
-     "reb": "186",
-     "ast": "140",
-     "stl": "25",
-     "blk": "16",
-     "to": "76"
-    },
-    "12": {
-     "fgma": "175/357",
-     "fgp": ".490",
-     "ftma": "66/100",
-     "ftp": ".660",
-     "tpm": "39",
-     "pts": "455",
-     "reb": "228",
-     "ast": "137",
-     "stl": "24",
-     "blk": "23",
-     "to": "63"
+     "fgma": "-/-",
+     "fgp": "-",
+     "ftma": "-/-",
+     "ftp": "-",
+     "tpm": "-",
+     "pts": "-",
+     "reb": "-",
+     "ast": "-",
+     "stl": "-",
+     "blk": "-",
+     "to": "-"
     }
    }
   },
   {
    "a": 2,
-   "b": 7,
+   "b": 8,
    "score": [
-    2,
-    7
+    0,
+    0
    ],
    "games": {
     "2": {
-     "played": 35,
-     "max": 35,
-     "left": 0
+     "played": 0,
+     "max": 32,
+     "left": 32
     },
-    "7": {
-     "played": 34,
-     "max": 34,
-     "left": 0
+    "8": {
+     "played": 0,
+     "max": 27,
+     "left": 27
     }
    },
    "totals": {
     "2": {
-     "fgma": "201/449",
-     "fgp": ".448",
-     "ftma": "85/103",
-     "ftp": ".825",
-     "tpm": "78",
-     "pts": "565",
-     "reb": "153",
-     "ast": "120",
-     "stl": "42",
-     "blk": "20",
-     "to": "75"
+     "fgma": "-/-",
+     "fgp": "-",
+     "ftma": "-/-",
+     "ftp": "-",
+     "tpm": "-",
+     "pts": "-",
+     "reb": "-",
+     "ast": "-",
+     "stl": "-",
+     "blk": "-",
+     "to": "-"
     },
-    "7": {
-     "fgma": "222/463",
-     "fgp": ".479",
-     "ftma": "106/129",
-     "ftp": ".822",
-     "tpm": "83",
-     "pts": "633",
-     "reb": "209",
-     "ast": "127",
-     "stl": "36",
-     "blk": "28",
-     "to": "70"
+    "8": {
+     "fgma": "-/-",
+     "fgp": "-",
+     "ftma": "-/-",
+     "ftp": "-",
+     "tpm": "-",
+     "pts": "-",
+     "reb": "-",
+     "ast": "-",
+     "stl": "-",
+     "blk": "-",
+     "to": "-"
     }
    }
   },
   {
    "a": 3,
-   "b": 11,
+   "b": 12,
    "score": [
-    7,
-    2
+    0,
+    0
    ],
    "games": {
     "3": {
-     "played": 35,
-     "max": 35,
-     "left": 0
+     "played": 0,
+     "max": 27,
+     "left": 27
     },
-    "11": {
-     "played": 30,
-     "max": 30,
-     "left": 0
+    "12": {
+     "played": 0,
+     "max": 24,
+     "left": 24
     }
    },
    "totals": {
     "3": {
-     "fgma": "205/456",
-     "fgp": ".450",
-     "ftma": "113/138",
-     "ftp": ".819",
-     "tpm": "62",
-     "pts": "585",
-     "reb": "139",
-     "ast": "128",
-     "stl": "35",
-     "blk": "14",
-     "to": "74"
+     "fgma": "-/-",
+     "fgp": "-",
+     "ftma": "-/-",
+     "ftp": "-",
+     "tpm": "-",
+     "pts": "-",
+     "reb": "-",
+     "ast": "-",
+     "stl": "-",
+     "blk": "-",
+     "to": "-"
     },
-    "11": {
-     "fgma": "157/325",
-     "fgp": ".483",
-     "ftma": "98/125",
-     "ftp": ".784",
-     "tpm": "45",
-     "pts": "457",
-     "reb": "105",
-     "ast": "86",
-     "stl": "22",
-     "blk": "13",
-     "to": "49"
+    "12": {
+     "fgma": "-/-",
+     "fgp": "-",
+     "ftma": "-/-",
+     "ftp": "-",
+     "tpm": "-",
+     "pts": "-",
+     "reb": "-",
+     "ast": "-",
+     "stl": "-",
+     "blk": "-",
+     "to": "-"
     }
    }
   },
   {
    "a": 4,
-   "b": 9,
+   "b": 5,
    "score": [
-    5,
-    4
+    0,
+    0
    ],
    "games": {
     "4": {
-     "played": 42,
-     "max": 42,
-     "left": 0
+     "played": 0,
+     "max": 35,
+     "left": 35
     },
-    "9": {
-     "played": 41,
-     "max": 41,
-     "left": 0
+    "5": {
+     "played": 0,
+     "max": 30,
+     "left": 30
     }
    },
    "totals": {
     "4": {
-     "fgma": "232/484",
-     "fgp": ".479",
-     "ftma": "112/144",
-     "ftp": ".778",
-     "tpm": "82",
-     "pts": "658",
-     "reb": "221",
-     "ast": "102",
-     "stl": "28",
-     "blk": "27",
-     "to": "67"
+     "fgma": "-/-",
+     "fgp": "-",
+     "ftma": "-/-",
+     "ftp": "-",
+     "tpm": "-",
+     "pts": "-",
+     "reb": "-",
+     "ast": "-",
+     "stl": "-",
+     "blk": "-",
+     "to": "-"
     },
-    "9": {
-     "fgma": "232/507",
-     "fgp": ".458",
-     "ftma": "131/159",
-     "ftp": ".824",
-     "tpm": "77",
-     "pts": "672",
-     "reb": "198",
-     "ast": "186",
-     "stl": "40",
-     "blk": "10",
-     "to": "82"
+    "5": {
+     "fgma": "-/-",
+     "fgp": "-",
+     "ftma": "-/-",
+     "ftp": "-",
+     "tpm": "-",
+     "pts": "-",
+     "reb": "-",
+     "ast": "-",
+     "stl": "-",
+     "blk": "-",
+     "to": "-"
     }
    }
   },
   {
-   "a": 5,
-   "b": 6,
+   "a": 6,
+   "b": 7,
    "score": [
-    6,
-    3
+    0,
+    0
    ],
    "games": {
-    "5": {
-     "played": 41,
-     "max": 41,
-     "left": 0
-    },
     "6": {
-     "played": 40,
-     "max": 40,
-     "left": 0
+     "played": 0,
+     "max": 29,
+     "left": 29
+    },
+    "7": {
+     "played": 0,
+     "max": 38,
+     "left": 38
     }
    },
    "totals": {
-    "5": {
-     "fgma": "261/516",
-     "fgp": ".506",
-     "ftma": "140/191",
-     "ftp": ".733",
-     "tpm": "61",
-     "pts": "723",
-     "reb": "277",
-     "ast": "145",
-     "stl": "39",
-     "blk": "29",
-     "to": "78"
-    },
     "6": {
-     "fgma": "225/481",
-     "fgp": ".468",
-     "ftma": "115/131",
-     "ftp": ".878",
-     "tpm": "73",
-     "pts": "638",
-     "reb": "154",
-     "ast": "122",
-     "stl": "35",
-     "blk": "19",
-     "to": "71"
+     "fgma": "-/-",
+     "fgp": "-",
+     "ftma": "-/-",
+     "ftp": "-",
+     "tpm": "-",
+     "pts": "-",
+     "reb": "-",
+     "ast": "-",
+     "stl": "-",
+     "blk": "-",
+     "to": "-"
+    },
+    "7": {
+     "fgma": "-/-",
+     "fgp": "-",
+     "ftma": "-/-",
+     "ftp": "-",
+     "tpm": "-",
+     "pts": "-",
+     "reb": "-",
+     "ast": "-",
+     "stl": "-",
+     "blk": "-",
+     "to": "-"
+    }
+   }
+  },
+  {
+   "a": 9,
+   "b": 11,
+   "score": [
+    0,
+    0
+   ],
+   "games": {
+    "9": {
+     "played": 0,
+     "max": 24,
+     "left": 24
+    },
+    "11": {
+     "played": 0,
+     "max": 18,
+     "left": 18
+    }
+   },
+   "totals": {
+    "9": {
+     "fgma": "-/-",
+     "fgp": "-",
+     "ftma": "-/-",
+     "ftp": "-",
+     "tpm": "-",
+     "pts": "-",
+     "reb": "-",
+     "ast": "-",
+     "stl": "-",
+     "blk": "-",
+     "to": "-"
+    },
+    "11": {
+     "fgma": "-/-",
+     "fgp": "-",
+     "ftma": "-/-",
+     "ftp": "-",
+     "tpm": "-",
+     "pts": "-",
+     "reb": "-",
+     "ast": "-",
+     "stl": "-",
+     "blk": "-",
+     "to": "-"
     }
    }
   }
  ],
  "sched": {
-  "9": [
-   [
-    1,
-    10
-   ],
-   [
-    2,
-    8
-   ],
-   [
-    3,
-    12
-   ],
-   [
-    4,
-    5
-   ],
-   [
-    6,
-    7
-   ],
-   [
-    9,
-    11
-   ]
-  ],
   "10": [
    [
     1,
@@ -1254,6 +1233,32 @@
    [
     9,
     12
+   ]
+  ],
+  "11": [
+   [
+    1,
+    6
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    5,
+    12
+   ],
+   [
+    7,
+    11
    ]
   ]
  }
