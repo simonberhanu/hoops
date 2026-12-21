@@ -42,6 +42,9 @@ jobs:
         env:
           RANKINGS_URL: ${{ secrets.RANKINGS_URL }}
         run: python scripts/fetch_injuries.py data/injuries.json
+      - name: Fetch injury report reasons
+        continue-on-error: true
+        run: python scripts/fetch_inj_report.py data
       - name: Fetch league rosters, standings and matchups
         continue-on-error: true
         env:

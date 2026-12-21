@@ -1,0 +1,59 @@
+"""Write data/injreport.json from the public NBA injury report on site.api.espn.com.
+
+For every listed player: status, body part, side, listed return date and a reason
+(injury, injury management, rest, illness, personal). The reason is classified from the
+report's wording; none of that wording is stored. Recent team games and back-to-back
+history come from data/schedule.json and the box score cache data/box3.json
+(a player listed in a box score played that game)."""
+import datetime, json, os, re, sys, time, urllib.request
+
+OUT = sys.argv[1] if len(sys.argv) > 1 else "data"
+URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+req = urllib.request.Request(URL, headers={"User-Agent": "hoops"})
+rep = json.load(urllib.request.urlopen(req, timeout=30))
+sched = json.load(open(f"{OUT}/schedule.json"))
+box = json.load(open(f"{OUT}/box3.json")) if os.path.exists(f"{OUT}/box3.json") else {}
+played = {eid: set(v[1]) for eid, v in box.items()}
+
+def reason(i):
+    d = i.get("details") or {}
+    ty = (d.get("type") or "").lower()
+    txt = " ".join([i.get("shortComment") or "", i.get("longComment") or ""]).lower()
+    if re.search(r"injury management|load management|maintenance", txt):
+        return "mgmt"
+    if ty == "rest" or (ty in ("not injury related", "") and re.search(r"\brest(ing|ed)?\b", txt)):
+        return "rest"
+    if ty == "illness" or re.search(r"\billness\b", ty):
+        return "ill"
+    if ty in ("personal", "not injury related"):
+        return "pers"
+    return "inj"
+
+def history(team, pid):
+    games = [g for g in sched.get(team, []) if g[5] and g[4] in played]
+    gp = [[g[0], int(pid in played[g[4]])] for g in games[-8:]]
+    b2b = []
+    for a, b in zip(games, games[1:]):
+        if (datetime.date.fromisoformat(b[0]) - datetime.date.fromisoformat(a[0])).days == 1:
+            b2b.append([b[0], int(pid in played[a[4]]), int(pid in played[b[4]])])
+    return gp, b2b[-6:]
+
+out = {}
+for t in rep.get("injuries", []):
+    for i in t.get("injuries", []):
+        a = i.get("athlete") or {}
+        m = re.search(r"/id/(\d+)", json.dumps(a.get("links") or []))
+        team = ((a.get("team") or {}).get("abbreviation") or "").upper()
+        if not m:
+            continue
+        d = i.get("details") or {}
+        gp, b2b = history(team, m.group(1)) if team in sched else ([], [])
+        out[m.group(1)] = {
+            "n": a.get("displayName"), "t": team, "st": i.get("status"), "d": (i.get("date") or "")[:10],
+            "fs": ((d.get("fantasyStatus") or {}).get("abbreviation")), "ty": d.get("type"),
+            "dt": d.get("detail"), "sd": d.get("side"), "ret": d.get("returnDate"),
+            "why": reason(i), "gp": gp, "b2b": b2b}
+if not out:
+    sys.exit("No injuries parsed")
+json.dump({"updated": int(time.time() * 1000), "p": out}, open(f"{OUT}/injreport.json", "w"), separators=(",", ":"))
+print(len(out), "players on the injury report")

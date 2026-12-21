@@ -1033,6 +1033,37 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 #rosterSort .pill{min-height:32px;border:0;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
 #teamCats:empty,#alerts:empty,#offers:empty,#xTeam:empty{display:none}
 @media (min-width:900px){.wls{margin:6px 0 0;padding:0;flex-wrap:wrap}}
+
+/* injury report v2 (Dec 21) */
+.inj.r{color:var(--acc)}
+.ij2{border-radius:18px;padding:14px 14px 12px;margin:14px 0 6px;background:linear-gradient(150deg,rgba(var(--k),.16),rgba(var(--k),.04) 70%);border:1px solid rgba(var(--k),.22)}
+.ij2.k-inj{--k:var(--hotrgb)}.ij2.k-mg{--k:245,158,11}.ij2.k-rest{--k:157,140,255}
+.ij2h{display:flex;align-items:center;gap:7px}
+.ij2k{font-size:12px;font-weight:800;letter-spacing:.02em;color:rgb(var(--k));text-transform:uppercase}
+.ij2c{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:rgba(var(--k),.16);color:rgb(var(--k));white-space:nowrap}
+.ij2h small{margin-left:auto;font-size:11px;color:var(--mute);white-space:nowrap}
+.ij2t{margin-top:8px}.ij2t b{display:block;font-size:20px;font-weight:800;letter-spacing:-.01em}.ij2t span{display:block;font-size:13px;color:var(--mute);margin-top:2px}.ij2t span em{font-style:normal;color:var(--ink);font-weight:700}
+.ij2 .tl{display:flex;margin:14px -4px 4px;position:relative}
+.ij2 .gm{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;padding-top:16px}
+.ij2 .gm small{white-space:nowrap;font-size:9.5px;color:var(--mute);font-weight:600;line-height:1.1;text-align:center}
+.ij2 .gm em{font-style:normal;font-size:10px;font-weight:700;color:var(--ink);opacity:.85;white-space:nowrap}
+.ij2 .gm .d{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--mute)}
+.ij2 .gm.p .d{background:rgba(var(--pos),.9);color:#0c1a14}
+.ij2 .gm.m .d{background:rgba(var(--neg),.9);color:#2a0a14}
+.ij2 .gm.o .d{background:transparent;box-shadow:inset 0 0 0 2px rgba(var(--neg),.95);color:var(--bad)}
+.ij2 .gm.r .d{background:transparent;box-shadow:inset 0 0 0 2px rgba(var(--pos),.95);color:var(--good)}
+.ij2 .gm.q .d{background:transparent;box-shadow:inset 0 0 0 2px #F59E0B;color:#F59E0B}
+.ij2 .gm.now small{color:var(--ink);font-weight:800}
+.ij2 .b2b{position:absolute;top:0;height:11px;border:1.5px solid rgba(var(--k),.7);border-bottom:0;border-radius:6px 6px 0 0}
+.ij2 .b2b span{position:absolute;top:-7px;left:50%;transform:translateX(-50%);font-size:8.5px;font-weight:900;letter-spacing:.06em;color:rgb(var(--k));background:var(--bg);padding:0 4px;border-radius:4px}
+.ij2 .dv{position:absolute;top:14px;bottom:0;width:0;border-left:1px dashed var(--line)}
+.ijlg{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:10px;color:var(--mute)}.ijlg span{display:inline-flex;align-items:center;gap:4px}.ijlg i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.ijlg .p{background:rgba(var(--pos),.9)}.ijlg .m{background:rgba(var(--neg),.9)}.ijlg .o{box-shadow:inset 0 0 0 1.5px var(--bad)}.ijlg .q{box-shadow:inset 0 0 0 1.5px #F59E0B}.ijlg .r{box-shadow:inset 0 0 0 1.5px var(--good)}
+.ij2w{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.ij2w li{display:flex;gap:8px;font-size:12.5px;line-height:1.35;color:var(--ink)}
+.ij2w li i{flex:none;min-width:30px;height:18px;padding:0 5px;border-radius:99px;display:grid;place-items:center;background:rgba(var(--k),.16);color:rgb(var(--k));font-style:normal;font-size:9.5px;font-weight:900;margin-top:1px;letter-spacing:.02em}
+.ij2g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.ij2g div{background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:10px;padding:7px 9px}.ij2g small{display:block;font-size:10px;color:var(--mute);font-weight:600}.ij2g b{font-size:15px;font-weight:800}
 </style>
 </head>
 <body>
@@ -1848,11 +1879,72 @@ function injInfo(name,team,code){const e=injIdx().get(norm(name));code=(e&&e.cod
   return {kind,lab,code,status:st,miss,left:n,avail:n?Math.max(0,(n-miss)/n):1,back,wkLeft:wkLeft.length,wkMiss:kind==="out"?wkMiss:0,since:e&&e.since}}
 const backTxt=b=>b?new Date(b[3]||b[0]+"T12:00:00").toLocaleDateString([], {month:"short",day:"numeric"}):"";
 function injTag(s,name,team){
+  const R=name&&D.injreport?irInfo(name,team):null;
+  if(R&&R.why==="mgmt")return `<span class="inj q">MGMT${R.b2bWith(R.next[0])?" · B2B":""}</span>`;
+  if(R&&(R.why==="rest"||R.why==="pers"))return `<span class="inj r">${R.why==="rest"?"REST":"PERSONAL"}</span>`;
+  if(R)return R.out?`<span class="inj">OUT${R.ofs?" · Season":R.ret?`<em> · ${esc(IRMD(R.ret))}</em>`:""}</span>`:`<span class="inj q">${/doubt/i.test(R.st)?"DOUBTFUL":"GTD"}</span>`;
   const I=name?injInfo(name,team,s):null;
   if(!I){if(!s||/^(Off|IN$)/.test(s))return "";const out=/^INJ/.test(s);return `<span class="inj${out?"":" q"}">${out?"OUT":esc(s)}</span>`}
   if(I.kind==="q")return `<span class="inj q">${esc(I.lab)}</span>`;
   return `<span class="inj">OUT${I.lab!=="1g"?" "+esc(I.lab):""}${I.back?`<em> · ${esc(backTxt(I.back))}</em>`:""}</span>`}
-function injCard(name,team){const I=injInfo(name,team);if(!I)return "";
+
+/* ---------- injury report v2 (Dec 21): reason, back-to-backs, game strip ---------- */
+const IRWD=d=>new Date(d+"T12:00:00").toLocaleDateString([], {weekday:"short"});
+const IRMD=d=>new Date(d+"T12:00:00").toLocaleDateString([], {month:"short",day:"numeric"});
+const irNext1=(a,b)=>(new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5===1;
+function irEntry(name,team){const R=D.injreport;if(!R||!R.p)return null;const id=espnId(name,team);return id&&R.p[id]||null}
+function irInfo(name,team){const e=irEntry(name,team);if(!e)return null;
+  const st=e.st||"",out=/^out/i.test(st),dtd=/day|question|doubt/i.test(st)||e.fs==="GTD";if(!out&&!dtd)return null;
+  const all=(D.schedule||{})[espn(team||e.t)]||[],today=etDay();
+  const past=all.filter(g=>g[5]).slice(-4),next=all.filter(g=>!g[5]&&g[0]>=today).slice(0,3);if(!next.length)return null;
+  const gp=new Map((e.gp||[]).map(x=>[x[0],x[1]])),ret=e.ret&&e.ret>today?e.ret:null,ofs=e.fs==="OFS";
+  const b2bWith=g=>{const i=all.indexOf(g);return (all[i-1]&&irNext1(all[i-1][0],g[0]))?2:(all[i+1]&&irNext1(g[0],all[i+1][0]))?1:0};
+  const soft=/^(soreness|spasms|not specified|tightness|inflammation|rest)$/i.test(e.dt||"")||!e.dt;
+  let why=e.why,likely=false;if(why==="inj"&&dtd&&soft&&b2bWith(next[0])){why="mgmt";likely=true}
+  const st0=out?(ofs||!ret||ret>next[0][0]?"o":"q"):"q";
+  let backSet=false;const states=next.map((g,i)=>{if(i===0)return st0;
+    if(ofs)return "o";if(out&&ret&&g[0]<ret)return "o";if(out&&!ret)return "o";
+    if(!backSet&&(ret?g[0]>=ret:true)){backSet=true;return why==="mgmt"&&dtd&&i===1&&b2bWith(next[0])===1?"q":"r"}return "u"});
+  if(states[0]==="q"&&why==="mgmt"&&b2bWith(next[0])===1&&states[1]==="r")states[1]="q";
+  const games=[...past.map(g=>({g,s:gp.has(g[0])?(gp.get(g[0])?"p":"m"):"x"})),...next.map((g,i)=>({g,s:states[i],now:i===0}))];
+  // back-to-back history: second nights after playing the first night
+  const h=(e.b2b||[]).filter(x=>x[1]).slice(-5),hs=h.filter(x=>!x[2]).length;
+  const retG=ret?all.find(g=>g[0]>=ret):null,tonight=next[0][0]===today;
+  const opp=g=>(g[2]?"vs ":"@")+g[1],tm=(D.teams[espn(team||e.t)]||{}).name?"The "+D.teams[espn(team||e.t)].name.split(" ").pop():(team||e.t);
+  const miss=states.filter(x=>x==="o").length,maybe=states.filter(x=>x==="q").length;
+  const wk=weekDays(0).map(ymd),wkG=next.filter(g=>wk.includes(g[0])).length,wkO=next.filter((g,i)=>wk.includes(g[0])&&states[i]==="o").length,wkQ=next.filter((g,i)=>wk.includes(g[0])&&states[i]==="q").length;
+  const left=all.filter(g=>!g[5]&&g[0]>=today),lost=ofs?left.length:ret&&out?Math.max(left.filter(g=>g[0]<ret).length,miss)+maybe*.5:miss+maybe*.5;
+  return {e,st,out,dtd,ofs,why,likely,games,next,states,ret,retG,tonight,h,hs,b2bWith,opp,tm,miss,maybe,wkG,wkO,wkQ,left:left.length,lost}}
+function irCard(name,team){const I=irInfo(name,team);if(!I)return "";const {e}=I;
+  const K={inj:["inj","Injury"],mgmt:["mg","Injury management"],rest:["rest","Rest"],ill:["rest","Illness"],pers:["rest","Personal"]}[I.why]||["inj","Injury"];
+  const n0=I.next[0],b0=I.b2bWith(n0),pill=I.likely?"Likely":b0?"Back-to-back":I.ofs?"Season":I.out?"Out":"Day to day";
+  const part=I.why==="rest"?"Rest":I.why==="ill"?"Illness":I.why==="pers"?"Personal":[e.sd,e.ty&&!/not injury/i.test(e.ty)?e.ty.toLowerCase():"injury"].filter(Boolean).join(" ").replace(/^./,c=>c.toUpperCase());
+  const stt=I.ofs?"out for the season":I.out?(I.tonight?"out tonight":"out"):/doubt/i.test(I.st)?"doubtful":"day to day";
+  const gday=g=>`${g[0]===etDay()?"tonight":IRWD(g[0])} ${I.opp(g)}`;
+  const sub=I.ofs?`Not expected back this season`:I.retG&&I.retG!==n0?`Listed to return <em>${esc(IRWD(I.retG[0])+(I.retG[0]>I.next[I.next.length-1][0]?", "+IRMD(I.retG[0]):"")+" "+I.opp(I.retG))}</em>${I.b2bWith(I.retG)===2?", the second night of a back-to-back":I.b2bWith(I.retG)===1?", the first night of a back-to-back":""}`
+    :`${I.out?"Listed out for":"Listed for"} <em>${esc(gday(n0))}</em>${b0===1?", the first night of a back-to-back":b0===2?", the second night of a back-to-back":""}`;
+  // why bullets (derived, never the report's own words)
+  const W=[];const bpair=I.next.findIndex((g,i)=>I.next[i+1]&&irNext1(g[0],I.next[i+1][0]));
+  const hist=I.h.length?[`${I.hs}/${I.h.length}`,I.h.length===1?`${I.hs?"Sat":"Played"} the second night of his last back-to-back`:I.hs?`Sat ${I.hs} of his last ${I.h.length} second nights of back-to-backs`:`Played both nights of his last ${I.h.length} back-to-backs`]:null;
+  const pair=bpair>=0?[I.next[bpair],I.next[bpair+1]]:null;
+  const up=pair?(I.why==="mgmt"?["B2B",`${esc(I.tm)} play ${IRWD(pair[0][0])} and ${IRWD(pair[1][0])}: expect him to sit one of them`]
+    :I.retG&&I.retG[0]===pair[1][0]?["B2B",`His return game is the second night of a back-to-back, so ${esc(I.next[bpair+2]?IRWD(I.next[bpair+2][0])+" "+I.opp(I.next[bpair+2]):"the game after")} is the safer bet`]
+    :!I.ofs?["B2B",`Back-to-back ${IRWD(pair[0][0])} and ${IRWD(pair[1][0])}: watch for a rest night`]:null):null;
+  const g4=(e.gp||[]).slice(-4),m4=g4.filter(x=>!x[1]).length,lastP=g4.length&&g4[g4.length-1][1];
+  const rec=I.why==="mgmt"&&lastP?["✓",`Played ${IRWD(g4[g4.length-1][0])}, so this looks like planned rest, not a setback`]:g4.length&&m4?[`${m4}/${g4.length}`,`Missed ${m4} of the last ${g4.length} games`]:null;
+  const note=I.why==="mgmt"&&!I.likely?["!","Listed as being managed, not a new injury"]:I.likely?["?",`Minor ${esc((e.dt||"issue").toLowerCase())} on a back-to-back, so likely managed rest`]:I.why==="rest"?["!","Not injury related: usually back next game"]:I.why==="ill"?["!","Illness: usually a short absence"]:null;
+  (I.why==="mgmt"?[hist,up,rec,note]:[rec,up,hist,note]).forEach(x=>{if(x&&W.length<3)W.push(x)});
+  const N=I.games.length,ix0=I.games.findIndex(x=>x.now);
+  const br=I.games.map((x,i)=>i<N-1&&irNext1(x.g[0],I.games[i+1].g[0])?`<div class="b2b" style="left:calc(${(i+.5)/N*100}% - 2px);width:calc(${100/N}% + 4px)"><span>B2B</span></div>`:"").join("");
+  const gm=I.games.map(x=>`<div class="gm ${x.s}${x.now?" now":""}"><span class="d">${{p:"✓",m:"✕",o:"✕",r:"✓",q:"?",u:"",x:"·"}[x.s]}</span><small>${x.now&&x.g[0]===etDay()?"Tonight":IRWD(x.g[0])}<br>${+x.g[0].slice(8)}</small><em>${esc((x.g[2]?"":"@")+x.g[1])}</em></div>`).join("");
+  const exp=I.ofs?"Season":I.miss&&I.maybe?`${I.miss}–${I.miss+I.maybe}`:I.miss?`${I.miss}${I.miss>=3&&I.ret?"+":""}`:I.maybe?`0–${I.maybe}`:"0";
+  return `<div class="ij2 k-${K[0]}"><div class="ij2h"><span class="ij2k">${K[1]}</span><span class="ij2c">${pill}</span>${e.d?`<small>reported ${esc(IRMD(e.d))}</small>`:""}</div>
+<div class="ij2t"><b>${esc(part)} · ${stt}</b><span>${sub}</span></div>
+<div class="tl">${br}${ix0>0?`<div class="dv" style="left:${ix0/N*100}%"></div>`:""}${gm}</div>
+<div class="ijlg"><span><i class="p"></i>Played</span><span><i class="m"></i>Sat</span><span><i class="o"></i>Out</span><span><i class="q"></i>Unsure</span><span><i class="r"></i>Back</span></div>
+${W.length?`<ul class="ij2w">${W.map(w=>`<li><i>${w[0]}</i><span>${w[1]}</span></li>`).join("")}</ul>`:""}
+<div class="ij2g"><div><small>Expected to miss</small><b>${exp}${I.ofs?"":" g"}</b></div><div><small>This week</small><b>${I.wkG?(I.wkQ?`${I.wkO}–${I.wkO+I.wkQ}`:I.wkO)+" of "+I.wkG:"–"}</b></div><div><small>Rest of season</small><b>${I.left?Math.max(0,Math.round((1-I.lost/I.left)*100)):0}%</b></div></div></div>`}
+function injCard(name,team){if(D.injreport&&D.injreport.p){return irCard(name,team)}const I=injInfo(name,team);if(!I)return "";
   const head=I.kind==="q"?(I.lab==="Doubtful"?"Doubtful":"Game-time decision"):I.lab==="Season"?"Out for the season":I.lab==="Indef."?"Out indefinitely":"Out";
   const est=I.kind==="q"?"May miss the next game":I.lab==="Season"||I.lab==="Indef."?`Misses the rest of the schedule (${I.left} games)`:`Expected to miss ~${Math.ceil(I.miss)} game${Math.ceil(I.miss)>1?"s":""}`;
   return `<div class="injc ${I.kind}"><div class="ih">${ph("info",18,"f")}<b>${esc(head)}</b>${I.since?`<small>updated ${esc(/^\d/.test(I.since)&&/[hd]$/.test(I.since)?I.since+" ago":I.since)}</small>`:""}</div>
@@ -2522,12 +2614,12 @@ ${name?`<div class="acts"><button class="btn" data-pl="${esc(name)}">Open ${esc(
 }
 const load=f=>fetch(`data/${f}.json`,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
 let loadedAt=0;
-function boot(first){return Promise.all(["rankings","roster","players","teams","league","schedule","score","injuries","history","threes"].map(load)).then(([rk,ro,pl,tm,lg,sc,scr,ij,hx,th])=>{
+function boot(first){return Promise.all(["rankings","roster","players","teams","league","schedule","score","injuries","history","threes","injreport"].map(load)).then(([rk,ro,pl,tm,lg,sc,scr,ij,hx,th,ir])=>{
   if(!rk||!ro){if(first)$("#list").innerHTML='<div class="sect">Couldn\'t load the data files.</div>';return}
   const y=window.scrollY;loadedAt=Date.now();SCHED=null;SIDX=null;
   for(const r in rk.ranks)for(const p of rk.ranks[r]||[])if(p.cats)p.cats=SRC_ORD.map(i=>p.cats[i]);
   if(th&&th.p&&pl)for(const r in rk.ranks)for(const p of rk.ranks[r]||[]){const n=norm(p.name),e=pl[n]||pl["~"+n.split(" ").pop()+"|"+espn(p.team||"")],t=e&&th.p[e.id]&&th.p[e.id][r];if(t&&t[2]){p.tpp=t[1]?t[0]/t[1]:null;p.tpa=t[1]/t[2]}}
-  D={ranks:rk.ranks,updated:rk.updated,rosterFile:ro,players:pl||{},teams:tm||{},league:lg,schedule:sc||{},score:scr,injuries:ij,history:hx};INJ=null;
+  D={ranks:rk.ranks,updated:rk.updated,rosterFile:ro,players:pl||{},teams:tm||{},league:lg,schedule:sc||{},score:scr,injuries:ij,history:hx,injreport:ir};INJ=null;
   if(first)route();else{render();window.scrollTo(0,y)}
   liveTick();
 })}
