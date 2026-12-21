@@ -1064,6 +1064,31 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .ij2w li i{flex:none;min-width:30px;height:18px;padding:0 5px;border-radius:99px;display:grid;place-items:center;background:rgba(var(--k),.16);color:rgb(var(--k));font-style:normal;font-size:9.5px;font-weight:900;margin-top:1px;letter-spacing:.02em}
 .ij2g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
 .ij2g div{background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:10px;padding:7px 9px}.ij2g small{display:block;font-size:10px;color:var(--mute);font-weight:600}.ij2g b{font-size:15px;font-weight:800}
+
+/* trade ideas: sell high / buy low (Dec 21) */
+.tdx{margin:16px 0 18px}
+.tdx-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;min-height:32px}.tdx-hd b{font-size:15px;font-weight:700}.tdx-hd small{font-size:12px;color:var(--mute);font-weight:600;margin-left:7px}
+.tdx-tg{min-height:32px;padding:0 12px;border-radius:99px;border:0;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.tdx-seg{display:flex;gap:6px;margin:0 0 10px;overflow-x:auto;scrollbar-width:none}.tdx-seg::-webkit-scrollbar{display:none}
+.tdx-seg button{flex:none;min-height:32px;padding:0 12px;border-radius:99px;border:0;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--mute);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.tdx-seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.tdx-seg button span{opacity:.6;margin-left:5px;font-weight:600}
+.tdx-c{border-radius:18px;background:var(--sf);padding:12px;margin-bottom:10px}
+.tdx-r{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;cursor:pointer}
+.tdx-r .av{width:40px;height:40px}
+.tdx-r b{display:block;font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdx-r small{display:block;font-size:11.5px;color:var(--mute);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdx-r .rk{text-align:right;white-space:nowrap}.tdx-r .rk em{display:block;font-style:normal;font-size:14px;font-weight:800}.tdx-r .rk span{display:block;font-size:11.5px;font-weight:600;opacity:.75}
+.tdx-r .rk em.up{color:var(--good)}.tdx-r .rk em.dn{color:var(--bad)}
+.tdx-r .lab{display:inline-block;font-size:9.5px;font-weight:900;letter-spacing:.06em;padding:2px 6px;border-radius:5px;margin-right:6px;vertical-align:1px}
+.tdx-r.sell .lab{background:rgba(var(--neg),.16);color:var(--bad)}.tdx-r.buy .lab{background:rgba(var(--pos),.16);color:var(--good)}
+.tdx-x{display:flex;align-items:center;gap:8px;margin:7px 0 7px 14px;color:var(--mute);font-size:11px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tdx-x i{flex:none;width:12px;height:18px;border-left:1.5px dashed var(--line)}
+.tdx-f{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.tdx-f .qp{flex:none}.tdx-f small{flex:1;font-size:11.5px;color:var(--mute);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdx-f button{flex:none;min-height:34px;padding:0 13px;border-radius:99px;border:0;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.tdx-f button:active,.tdx-seg button:active,.tdx-tg:active{transform:scale(.96)}
+.tdx-l .tdx-r{padding:10px 2px;border-bottom:1px solid var(--line)}.tdx-l .tdx-r:last-child{border-bottom:0}
+#trRes{scroll-margin-top:calc(130px + env(safe-area-inset-top))}
+.tdx-n{font-size:11.5px;color:var(--mute);margin:4px 2px 0;line-height:1.4}
 </style>
 </head>
 <body>
@@ -1133,6 +1158,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 
     <section class="view" id="v-trade" hidden>
       <h2>Trade check</h2><p class="sub">Value and category change</p>
+      <div id="trIdeas"></div>
       <div class="res" id="trRes"></div>
       <div class="sorts" id="trSort"></div>
       <div class="tr">
@@ -1468,9 +1494,43 @@ function vTrade(){
   const sv=a=>a.reduce((s,p)=>s+(p?(S.punt.size?p.cats.reduce((x,v,i)=>x+(S.punt.has(i)?0:v||0),0)/9:p.value||0):0),0);
   $("#giveSum").textContent=S.give.size?`${S.give.size} · ${fmt(sv(G))}`:"";$("#getSum").textContent=S.get.size?`${S.get.size} · ${fmt(sv(R))}`:"";
   $("#trLog").innerHTML=tradeLog();
+  $("#trIdeas").innerHTML=ideasHTML();
   if(!S.give.size&&!S.get.size){$("#trRes").innerHTML=`<div class="trempty">${ph("trade",22)}<div><b>Build a trade</b><p>Pick who you'd give from your team and who you'd get from theirs. The breakdown shows up here.</p></div></div>`;return}
   $("#trRes").innerHTML=tradeHTML(c);
 }
+
+/* ---------- trade ideas: sell high / buy low (Dec 21) ---------- */
+const f3=v=>v==null?"–":v.toFixed(3).replace(/^0/,"");
+function tradeIdeas(){const me=myTeam();if(!D.league||!me)return null;
+  const cs=ctx("season"),cm=ctx("m1"),cw=ctx("w2"),owner=new Map();D.league.teams.forEach(t=>t.roster.forEach(r=>owner.set(norm(r.name),t)));
+  const info=n=>{const s=look(cs.idx,n),w=look(cw.idx,n),m=look(cm.idx,n);if(!s||!w||s.g<10||w.g<3)return null;const tv=s.value*.7+(m?m.value:s.value)*.3;return {name:n,s,w,m,tv,d:w.value-tv,t:owner.get(norm(n))}};
+  const sell=me.roster.map(r=>info(r.name)).filter(x=>x&&x.d>.08&&x.w.rank<=x.s.rank-20&&x.w.min-x.s.min<5).sort((a,b)=>b.d-a.d);
+  sell.forEach(x=>{const fg=x.w.fgp-x.s.fgp,mi=Math.abs(x.w.min-x.s.min)<1.5;
+    x.why=fg>=.03?`Shooting ${f3(x.w.fgp)} vs ${f3(x.s.fgp)}${mi?", same minutes":x.w.min-x.s.min>=2?", minutes up to "+Math.round(x.w.min):""}`:x.w.tpm-x.s.tpm>=.8?`3PM ${x.w.tpm.toFixed(1)} vs ${x.s.tpm.toFixed(1)}`:`Same ${Math.round(x.w.min)} minutes, production spiked`});
+  const buy=D.league.teams.filter(t=>t.id!==me.id).flatMap(t=>t.roster.map(r=>info(r.name))).filter(x=>{if(!x||x.d>-.1||x.s.rank>120||x.w.rank<x.s.rank+25||x.s.min-x.w.min>=4)return false;const I=injInfo(x.name,x.s.team,x.s.inj);return !(I&&I.kind==="out")}).sort((a,b)=>a.d-b.d);
+  buy.forEach(x=>{const fg=x.s.fgp-x.w.fgp;x.why=fg>=.04?`Shooting ${f3(x.w.fgp)} vs ${f3(x.s.fgp)}, ${x.w.min-x.s.min>=2?"minutes up to "+Math.round(x.w.min):"still "+Math.round(x.w.min)+" min"}`:`Same ${Math.round(x.w.min)} minutes, cold stretch`});
+  const used=new Set(),ideas=[];
+  for(const a of sell){let best=null;for(const b of buy){if(used.has(b.t.id)||b.tv<=a.tv||b.w.rank<a.w.rank+25)continue;const v=quickVerdict([a.name],[b.name]);if(v&&v.d>0&&v.cls==="up"&&(!best||v.d>best.v.d))best={a,b,v}}
+    if(best){used.add(best.b.t.id);ideas.push(best)}if(ideas.length>=4)break}
+  return {sell,buy,ideas}}
+function ideasHTML(){const T=tradeIdeas();if(!T||(!T.sell.length&&!T.buy.length))return "";
+  const busy=S.give.size||S.get.size,open=S.idOpen!=null?S.idOpen:!busy,tab=S.idTab||"ideas";
+  const head=`<div class="tdx-hd"><div><b>Trade ideas</b><small>Sell high · buy low</small></div>${busy||S.idOpen!=null?`<button class="tdx-tg" data-idopen aria-expanded="${open}">${open?"Hide":"Show"}</button>`:""}</div>`;
+  if(!open)return `<div class="tdx">${head}</div>`;
+  const av=n=>{const p=look(ctx("season").idx,n),src=p&&photo(n,p.team);return `<div class="av"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(n))}'))">`:esc(ini(n))}</div></div>`};
+  const row=(x,kind,sub)=>`<div class="tdx-r ${kind}" data-pl="${esc(x.name)}" role="button" tabindex="0">${av(x.name)}<div><b><span class="lab">${kind==="sell"?"SELL":"BUY"}</span>${esc(x.name)}</b><small>${esc(sub||x.why)}</small></div><div class="rk"><em class="${kind==="sell"?"up":"dn"}">2W #${x.w.rank}</em><span>Szn #${x.s.rank}</span></div></div>`;
+  const seg=`<div class="tdx-seg" role="group" aria-label="Trade ideas">${[["ideas","Ideas",T.ideas.length],["sell","Sell high",T.sell.length],["buy","Buy low",T.buy.length]].map(([k,l,n])=>`<button data-idtab="${k}" aria-pressed="${tab===k}">${l}<span>${n}</span></button>`).join("")}</div>`;
+  let body="";
+  if(tab==="ideas")body=T.ideas.length?T.ideas.map((x,i)=>`<div class="tdx-c">${row(x.a,"sell")}<div class="tdx-x"><i></i>for · from ${esc(x.b.t.name)}</div>${row(x.b,"buy")}<div class="tdx-f"><span class="qp up">${x.v.lab} ${fmt(x.v.d)}</span><small>They get 2W #${x.a.w.rank} for #${x.b.w.rank}</small><button data-idea="${i}">Check ›</button></div></div>`).join(""):`<p class="tdx-n">No pairing gains value right now. Check the Sell high and Buy low lists.</p>`;
+  else if(tab==="sell")body=T.sell.length?`<div class="tdx-l">${T.sell.map(x=>row(x,"sell")).join("")}</div>`:`<p class="tdx-n">None of your players is running hot without a minutes jump.</p>`;
+  else body=T.buy.length?`<div class="tdx-l">${T.buy.slice(0,15).map(x=>row(x,"buy",x.t.name+" · "+x.why)).join("")}</div>`:`<p class="tdx-n">No buy-low targets right now.</p>`;
+  S._ideas=T.ideas;
+  return `<div class="tdx">${head}${seg}${body}<p class="tdx-n">Sell high: your players ranked far better over 2 weeks than their season, without a minutes jump to back it up. Buy low: players on other teams ranked far worse lately, with their minutes intact. Verdicts use rest-of-season value.</p></div>`}
+function ideaClick(e){
+  const t=e.target.closest("[data-idtab]");if(t){S.idTab=t.dataset.idtab;render();return true}
+  if(e.target.closest("[data-idopen]")){const busy=S.give.size||S.get.size;S.idOpen=!(S.idOpen!=null?S.idOpen:!busy);render();return true}
+  const i=e.target.closest("[data-idea]");if(i){const x=(S._ideas||[])[+i.dataset.idea];if(!x)return true;S.trTeam=x.b.t.id;S.give=new Set([x.a.name]);S.get=new Set([x.b.name]);S.idOpen=false;render();const r=$("#trRes");if(r)r.scrollIntoView({behavior:"smooth",block:"start"});return true}
+  return false}
 /* rest-of-season view of a player: per-game value and the games he's expected to play */
 function rosOf(name,c){const p=look(c.idx,name);if(!p)return {name,p:null,w:1,left:0,plays:0,vpg:0,ros:0};
   const I=injInfo(name,p.team,p.inj),left=teamLeft(p.team).length,w=I?I.avail:1;
@@ -2533,6 +2593,7 @@ function xclick(e){
   const mv=e.target.closest("[data-mv]");if(mv){S.mvDir=mv.dataset.mv;S.anim=true;render();return true}
   const mf=e.target.closest("[data-mvf]");if(mf){const k=mf.dataset.mvf,v=mf.dataset.mvv;S.mv[k]=k==="days"||k==="top"?+v:v;save();S.anim=true;render();renderMenu();return true}
   if(e.target.closest("[data-mvreset]")){Object.assign(S.mv,{days:7,avail:"all",pos:"All",top:200});save();render();renderMenu();return true}
+  if(ideaClick(e))return true;
   if(qaClick(e))return true;
   const tl=e.target.closest("[data-tlog]");if(tl){logTrade(tl.dataset.tlog);return true}
   const ts=e.target.closest("[data-tst]");if(ts){openMenu({type:"tstat",id:+ts.dataset.tst});return true}
