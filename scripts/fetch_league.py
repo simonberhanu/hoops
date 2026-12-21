@@ -70,6 +70,17 @@ for T in teams.values():
     if "record" not in T and T["id"] in prev and "record" in prev[T["id"]]:
         T["record"], T["place"] = prev[T["id"]]["record"], prev[T["id"]].get("place")
 
+# pairings for the next two weeks, for matchup prep
+sched = {}
+for w in (week + 1, week + 2):
+    try:
+        pairs = sorted(set(re.findall(rf"matchup\?week={w}&(?:amp;)?mid1=(\d+)&(?:amp;)?mid2=(\d+)",
+                                      get(f"{BASE}?matchup_week={w}"))))
+        if pairs:
+            sched[str(w)] = [[int(a), int(b)] for a, b in pairs]
+    except Exception as e:
+        print("no pairings for week", w, e)
+
 json.dump({"updated": int(time.time() * 1000), "week": week, "days": [f"{d} {md}" for d, md in days],
-           "teams": list(teams.values()), "matchups": matchups}, open(OUT, "w"), indent=1)
+           "teams": list(teams.values()), "matchups": matchups, "sched": sched}, open(OUT, "w"), indent=1)
 print("week", week, "-", len(teams), "teams,", len(matchups), "matchups")
