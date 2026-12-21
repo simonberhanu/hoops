@@ -954,6 +954,34 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .hsect span{font-size:12px;font-weight:600;color:var(--mute)}
 .outg .row .cats,.outg .row .badge{opacity:.45}
 .av:has(.fx) .lg{border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+/* trade offers quick add (Dec 21) */
+.qhd{display:flex;align-items:center;justify-content:space-between;margin:18px 0 4px}.qhd b{font-size:15px;font-weight:700}.qhd small{font-size:12px;color:var(--mute);margin-left:6px;font-weight:600}
+.qnew{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 14px;border-radius:99px;border:0;background:var(--acc);color:var(--bg);font:inherit;font-size:13px;font-weight:700;cursor:pointer}.qnew span{font-size:16px;line-height:1}
+.qrow{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:11px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.qrow.done{opacity:.55}.qrow:active{background:var(--sf)}
+.qi{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--chip)}.qi.in{color:var(--good)}.qi.out{color:var(--acc)}
+.qt{min-width:0}.qt b{display:block;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qt small{display:block;font-size:11.5px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qv{display:flex;flex-direction:column;align-items:flex-end;gap:3px}.qv>span:last-child{font-size:10.5px;color:var(--mute);white-space:nowrap}
+.qp{font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.qp.up{background:rgba(var(--pos),.16);color:var(--good)}.qp.dn{background:rgba(var(--neg),.16);color:var(--bad)}.qp.q,.qp.wait{background:var(--chip);color:var(--mute)}
+.msheet:has(.qa){max-height:92vh;padding-bottom:0}
+.qseg{display:grid;grid-template-columns:1fr 1fr;background:var(--sf);border-radius:12px;padding:3px;margin:4px 0 6px}
+.qseg button{border:0;background:none;padding:9px 0;font:inherit;font-size:13px;font-weight:700;border-radius:9px;color:var(--mute);cursor:pointer}.qseg button[aria-pressed=true]{background:var(--chip);color:var(--acc)}
+.qlab{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:14px 0 7px;display:flex;justify-content:space-between}.qlab em{font-style:normal;color:var(--acc);letter-spacing:0;text-transform:none;font-weight:700}
+.qteams{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.qteams::-webkit-scrollbar{display:none}
+.qteams button{flex:none;min-height:36px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:none;font:inherit;font-size:12.5px;font-weight:600;color:var(--mute);cursor:pointer}
+.qteams button[aria-pressed=true]{background:var(--chip);border-color:var(--acc);color:var(--ink)}
+.qpl{display:flex;flex-wrap:wrap;gap:6px}
+.qc{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 10px 4px 4px;border-radius:99px;background:var(--sf);border:1.5px solid transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.qc i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-size:9.5px;font-weight:800}
+.qc s{text-decoration:none;color:var(--mute);font-size:11px;font-weight:700}
+.qc[aria-pressed=true]{border-color:var(--acc);background:rgba(157,140,255,.16)}.qc[aria-pressed=true] i{background:var(--acc);color:var(--bg)}
+.qc.out{opacity:.45}
+.qbar{position:sticky;bottom:0;margin:16px -16px 0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.qbar small{display:block;font-size:11px;color:var(--mute);font-weight:600}.qbar b{display:block;font-size:20px;font-weight:800}.qbar b.up{color:var(--good)}.qbar b.dn{color:var(--bad)}.qbar b.mu{font-size:15px;color:var(--mute)}.qbar b span{font-size:13px;margin-left:6px}
+.qbar .lnk{padding:4px 0 0;font-size:12px;color:var(--acc);font-weight:700;background:none;border:0;cursor:pointer}
+.qsave{min-height:48px;padding:0 22px;border-radius:14px;border:0;background:var(--acc);color:var(--bg);font:inherit;font-size:15px;font-weight:800;cursor:pointer}.qsave:disabled{opacity:.35}
+@media (min-width:900px){.qbar{padding-bottom:4px}}
 </style>
 </head>
 <body>
@@ -987,6 +1015,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
     <section class="view" id="v-roster">
       <div class="ph1"><div><h2 id="teamName">Team</h2><p class="sub" id="rosterSub"></p></div><a class="ib" href="#trade" aria-label="Trade check"></a></div>
       <div id="muCard"></div>
+      <div id="offers"></div>
       <div class="cats tcats" id="teamCats"></div>
       <div id="alerts"></div>
       <div id="xTeam"></div>
@@ -1573,6 +1602,7 @@ function vRoster(){
   al.sort((a,b)=>b.s-a.s);
   dropCands(roster).forEach(x=>al.push({h:`<button class="ach" data-pl="${esc(x.r.name)}" title="Drop candidate: lowest value on your roster"><span class="ai drop">${ph("x",14,"b")}</span><b>${esc(shortName(x.r.name))}</b><span class="dn">Drop?</span></button>`}));
   $("#alerts").innerHTML=0&&al.length?`<div class="alc">${al.map(a=>a.h).join("")}</div>`:"";
+  $("#offers").innerHTML=offersCard();
   $("#xTeam").innerHTML=watchCard();
   $("#rosterSort").innerHTML=sortBar("roster",PKEYS,PSORT,`${roster.length} players`);
   $("#list").innerHTML=homeRows(roster);
@@ -2220,6 +2250,51 @@ function watchCard(){if(!signedIn()||!ME.watch.size)return"";const c=ctx("season
   return `<div class="xcard"><div class="xch"><b>${ph("star",16,"f")} Watchlist</b><span class="tsub">${items.length} player${items.length>1?"s":""}</span></div>${items.map(({n,p,d})=>{const o=owner.get(norm(n)),fa=!o;
     return `<div class="wlr" data-pl="${esc(n)}" role="button" tabindex="0"><div class="av sm"><div class="ph">${p&&photo(n,p.team)?`<img src="${esc(photo(n,p.team))}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(n))}'))">`:esc(ini(n))}</div></div><div class="who"><div class="nm"><b>${esc(n)}</b>${fa?'<span class="otag fa">FA</span>':o&&me&&o.id===me.id?'<span class="otag me">YOU</span>':""}</div><div class="meta">${esc(p?p.team+" · "+p.pos:"")}${o&&(!me||o.id!==me.id)?" · "+esc(o.name):""} ${p?injTag(p.inj,n,p.team):""}</div></div>${d?`<span class="td ${d>0?"up":"dn"}">${d>0?"▲":"▼"} ${Math.abs(d)}</span>`:""}<div class="badge${p&&p.rank<=25?" top":""}${p?"":" none"}">${p?`<s>#</s><b>${p.rank}</b>`:"<b>–</b>"}</div></div>`}).join("")}</div>`}
 
+
+/* ---------- trade offers: quick add (Dec 21) ---------- */
+function quickVerdict(give,get){if(!give.length||!get.length)return null;const c=ctx(S.range);
+  const rg=give.reduce((a,n)=>a+rosOf(n,c).ros,0),rr=get.reduce((a,n)=>a+rosOf(n,c).ros,0),d=rr-rg,scale=Math.max(Math.abs(rg),Math.abs(rr),1),close=Math.abs(d)/scale<.08;
+  return {lab:close?"Close call":d>0?"Take it":"Pass",cls:close?"q":d>0?"up":"dn",d}}
+const lastName=n=>{const w=n.split(" ");while(w.length>2&&/^(jr\.?|sr\.?|ii|iii|iv|v)$/i.test(w[w.length-1]))w.pop();return w.length<2?n:w.slice(1).join(" ")};
+function offersCard(){if(!D.league)return"";
+  const tn=id=>{const t=D.league.teams.find(x=>x.id===id);return t?t.name:"Another team"};
+  const all=ME.trades.filter(t=>t.direction==="offered"||t.direction==="received");
+  const open=all.filter(t=>t.status==="pending"||t.status==="countered");
+  const closed=all.filter(t=>!open.includes(t)&&Date.now()-new Date(t.created_at).getTime()<14*864e5).slice(0,2);
+  const row=t=>{const v=quickVerdict(t.give,t.get),rec=t.direction==="received",done=!open.includes(t);
+    const pill=t.status==="pending"&&!rec?`<span class="qp wait">Waiting</span>`:v?`<span class="qp ${v.cls}">${v.lab} ${fmt(v.d).replace("-","−")}</span>`:"";
+    const when=(t.status==="pending"?(rec?"Received ":"Sent "):(ST_LAB[t.status]||t.status)+" ")+mdy(t.created_at);
+    return `<button class="qrow${done?" done":""}" data-tst="${t.id}"><span class="qi ${rec?"in":"out"}">${ph(rec?"inbox":"send",15)}</span><span class="qt"><b>${esc(tn(t.partner_team_id))}</b><small>Get ${t.get.map(lastName).map(esc).join(", ")} · give ${t.give.map(lastName).map(esc).join(", ")}</small></span><span class="qv">${pill}<span>${when}</span></span></button>`};
+  return `<div class="qhd"><div><b>Trade offers</b>${open.length?`<small>${open.length} open</small>`:""}</div><button class="qnew" data-qnew><span aria-hidden="true">+</span> New offer</button></div>${[...open,...closed].map(row).join("")}`}
+function qaOpen(){if(!D.league)return;const me=myTeam(),others=D.league.teams.filter(t=>!me||t.id!==me.id);
+  const team=S.qa&&others.some(t=>t.id===S.qa.team)?S.qa.team:(S.trTeam!=null&&others.some(t=>t.id===S.trTeam)?S.trTeam:others[0]&&others[0].id);
+  S.qa={dir:S.qa?S.qa.dir:"received",team,give:new Set(),get:new Set()};openMenu({type:"qoffer"})}
+function qaHTML(){const Q=S.qa,c=ctx(S.range),me=myTeam(),others=D.league.teams.filter(t=>!me||t.id!==me.id),ot=others.find(t=>t.id===Q.team);
+  const rk=n=>{const p=look(c.idx,n);return p?p.rank:null};
+  const chips=(ros,side,set)=>ros.slice().sort((a,b)=>(rk(a.name)||1e4)-(rk(b.name)||1e4)).map(r=>{const on=set.has(r.name),k=rk(r.name);
+    return `<button class="qc${on?" on":""}${longOut(r)?" out":""}" data-qp="${side}" data-n="${esc(r.name)}" aria-pressed="${on}"><i>${on?"✓":esc(ini(r.name))}</i>${esc(lastName(r.name))}${k?`<s>#${k}</s>`:""}</button>`}).join("");
+  const v=quickVerdict([...Q.give],[...Q.get]);
+  return `<div class="qa"><div class="mh"><b>New offer</b></div>
+<div class="qseg" role="group"><button data-qdir="received" aria-pressed="${Q.dir==="received"}">They offered</button><button data-qdir="offered" aria-pressed="${Q.dir==="offered"}">I offered</button></div>
+<div class="qlab">Team</div><div class="qteams">${others.map(t=>`<button data-qteam="${t.id}" aria-pressed="${t.id===Q.team}">${esc(t.name)}</button>`).join("")}</div>
+<div class="qlab">You give${Q.give.size?`<em>${Q.give.size} picked</em>`:""}</div><div class="qpl">${chips(rosterOf(me),"give",Q.give)}</div>
+<div class="qlab">You get${Q.get.size?`<em>${Q.get.size} picked</em>`:""}</div><div class="qpl">${ot?chips(ot.roster,"get",Q.get):""}</div>
+<div class="qbar"><div>${v?`<small>Verdict · rest of season</small><b class="${v.cls}">${v.lab}<span>${fmt(v.d)}</span></b><button class="lnk" data-qfull>Full trade check ›</button>`:`<small>Tap players on both sides</small><b class="mu">No verdict yet</b>`}</div><button class="qsave" data-qsave${v?"":" disabled"}>Save offer</button></div></div>`}
+async function qaSave(){const Q=S.qa;if(!Q||!Q.give.size||!Q.get.size)return;
+  if(!signedIn()){closeMenu();toast("Sign in to save offers");openAcct("trade");return}
+  const v=quickVerdict([...Q.give],[...Q.get]);
+  const body={partner:Q.team,give:[...Q.give],get:[...Q.get],direction:Q.dir,status:"pending",verdict:v?v.lab:null};
+  try{const t=await api("/trades",{method:"POST",body});ME.trades.unshift(t);meSave();closeMenu();toast("Offer saved");S.qa=null;render()}catch(e){toast(e.message)}}
+function qaClick(e){
+  if(e.target.closest("[data-qnew]")){qaOpen();return true}
+  if(!S.qa)return false;
+  const d=e.target.closest("[data-qdir]");if(d){S.qa.dir=d.dataset.qdir;renderMenu();return true}
+  const t=e.target.closest("[data-qteam]");if(t){S.qa.team=+t.dataset.qteam;S.qa.get.clear();renderMenu();return true}
+  const pk=e.target.closest("[data-qp]");if(pk){const set=pk.dataset.qp==="give"?S.qa.give:S.qa.get,n=pk.dataset.n;set.has(n)?set.delete(n):set.add(n);renderMenu();return true}
+  if(e.target.closest("[data-qsave]")){qaSave();return true}
+  if(e.target.closest("[data-qfull]")){S.trTeam=S.qa.team;S.give=new Set(S.qa.give);S.get=new Set(S.qa.get);closeMenu();location.hash="trade";return true}
+  return false}
+
 /* Trade check › save + history */
 function tradeSaveRow(verdict){if(!S.give.size||!S.get.size)return"";
   return `<div class="tsave"><button class="btn" data-tlog="offered">${ph("send",16)} I offered it</button><button class="btn" data-tlog="received">${ph("inbox",16)} They offered</button><button class="ib sq" data-tlog="idea" aria-label="Save as an idea">${ph("bookmark",18)}</button></div>`}
@@ -2296,10 +2371,11 @@ function xclick(e){
   const mv=e.target.closest("[data-mv]");if(mv){S.mvDir=mv.dataset.mv;S.anim=true;render();return true}
   const mf=e.target.closest("[data-mvf]");if(mf){const k=mf.dataset.mvf,v=mf.dataset.mvv;S.mv[k]=k==="days"||k==="top"?+v:v;save();S.anim=true;render();renderMenu();return true}
   if(e.target.closest("[data-mvreset]")){Object.assign(S.mv,{days:7,avail:"all",pos:"All",top:200});save();render();renderMenu();return true}
+  if(qaClick(e))return true;
   const tl=e.target.closest("[data-tlog]");if(tl){logTrade(tl.dataset.tlog);return true}
   const ts=e.target.closest("[data-tst]");if(ts){openMenu({type:"tstat",id:+ts.dataset.tst});return true}
   const tv=e.target.closest("[data-tsv]");if(tv){setTradeStatus(+tv.dataset.tid,tv.dataset.tsv);return true}
-  const tr=e.target.closest("[data-tre]");if(tr){recheckTrade(+tr.dataset.tre);return true}
+  const tr=e.target.closest("[data-tre]");if(tr){recheckTrade(+tr.dataset.tre);if(tr.dataset.go!=null){closeMenu();location.hash="trade"}return true}
   const af=e.target.closest("[data-alf]");if(af){S.alf=af.dataset.alf;vAlerts();return true}
   if(e.target.closest("[data-alall]")){alertsRead(null);return true}
   const ao=e.target.closest("[data-al]");if(ao){S.depth++;location.hash="a/"+ao.dataset.al;return true}
@@ -2309,7 +2385,7 @@ function xclick(e){
 document.addEventListener("click",e=>{if(xclick(e))e.stopPropagation()},true);
 document.addEventListener("focusout",e=>{if(e.target.id==="noteTx")saveNote(e.target.dataset.note,e.target.value)});
 document.addEventListener("input",e=>{if(e.target.id==="noteTx"){e.target.style.height="auto";e.target.style.height=e.target.scrollHeight+"px"}});
-const XMENU={acct:acctMenu,tstat:m=>{const t=ME.trades.find(x=>x.id===m.id);if(!t)return"";return `<div class="mh"><b>Trade status</b><small>${t.give.map(esc).join(" + ")} ⇄ ${t.get.map(esc).join(" + ")}</small></div>${Object.entries(ST_LAB).map(([k,l])=>`<button class="mi" data-tsv="${k}" data-tid="${t.id}" aria-pressed="${t.status===k}"><span>${l}</span>${t.status===k?"<b>✓</b>":""}</button>`).join("")}<button class="mi del" data-tsv="delete" data-tid="${t.id}"><span>${ph("trash",16)} Delete</span></button>`}};
+const XMENU={acct:acctMenu,qoffer:qaHTML,tstat:m=>{const t=ME.trades.find(x=>x.id===m.id);if(!t)return"";return `<div class="mh"><b>Trade status</b><small>${t.give.map(esc).join(" + ")} ⇄ ${t.get.map(esc).join(" + ")}</small></div>${Object.entries(ST_LAB).map(([k,l])=>`<button class="mi" data-tsv="${k}" data-tid="${t.id}" aria-pressed="${t.status===k}"><span>${l}</span>${t.status===k?"<b>✓</b>":""}</button>`).join("")}<button class="mi" data-tre="${t.id}" data-go><span>Open in trade check</span><b>›</b></button><button class="mi del" data-tsv="delete" data-tid="${t.id}"><span>${ph("trash",16)} Delete</span></button>`}};
 (()=>{const hb0=$(".top .hbtns");if(hb0&&!$("#bellBtn")){const b=document.createElement("a");b.className="ib bell";b.id="bellBtn";b.href="#alerts";b.setAttribute("aria-label","Alerts");hb0.appendChild(b)}
   const sr0=$(".side .sideRow");if(sr0&&!$("#bellSide")){const b=document.createElement("a");b.className="ib bell";b.id="bellSide";b.href="#alerts";b.setAttribute("aria-label","Alerts");sr0.appendChild(b)}
   drawBell();setInterval(()=>{if(document.visibilityState==="visible")alertsLoad()},10*60e3);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")alertsLoad()});
