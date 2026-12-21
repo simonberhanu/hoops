@@ -112,6 +112,21 @@ def teammates_out(U, report, sched):
     return out
 
 
+WINDOWS = {"g3": ("last 3 games", "last 3 games"), "w1": ("last week", "last 7 days"), "w2": ("last 2 weeks", "last 2 weeks")}
+
+
+def last_games(box, ug, pid, n):
+    """Average minutes and usage over a player's last n games (box score cache), if the latest is recent."""
+    if not pid:
+        return None
+    rows = sorted(((day, eid, lines[pid][0]) for eid, (day, lines) in box.items() if pid in lines), reverse=True)[:n]
+    if len(rows) < n or (dt.date.today() - dt.date.fromisoformat(rows[0][0])).days > 10:
+        return None
+    us = [ug.get(eid, {}).get(pid) for _, eid, _ in rows]
+    us = [u for u in us if u is not None]
+    return {"min": sum(r[2] for r in rows) / n, "g": n, "usg": sum(us) / len(us) if us else None}
+
+
 def find(cur):
     """Yield (kind, player, title, body, dedupe_key)."""
     ranks, league, roster = load("rankings.json"), load("league.json"), load("roster.json")
@@ -151,30 +166,41 @@ def find(cur):
                 yield ("injury", p, f"{p} is back", f"{p} is off the injury list.", f"injury:{p}:back:{today}",
                        (f"✅ {short_name(p)} · Back", "Off the injury list"))
 
-    # minutes + usage: last week vs season, my players, once a week per direction
+    # minutes + usage: the chosen window (last 3 games, last week or last 2 weeks) vs season, my players,
+    # once a week per direction. The window is a setting on the alert preferences (any device; default last 3 games).
     players, U = load("players.json") or {}, load("usage.json") or {}
     usage = U.get("p", {})
     pid = {norm(k.lstrip("~").split("|")[0]): v.get("id") for k, v in players.items() if isinstance(v, dict)}
     why = teammates_out(U, load("injreport.json") or {}, load("schedule.json") or {})
+    cur.execute("select prefs->>'min_win' from push_subscription where prefs ? 'min_win' order by created_at desc nulls last limit 1")
+    row = cur.fetchone()
+    win = row[0] if row and row[0] in WINDOWS else "g3"
+    label, short = WINDOWS[win]
+    box, ug = (load("boxu.json") or {}), (load("usage_games.json") or {}).get("g", {})
     for p in mine:
-        s, t = R["season"].get(norm(p)), R["w1"].get(norm(p))
-        if not s or not t or (t.get("g") or 0) < 2 or s.get("min") is None or t.get("min") is None:
+        i = str(pid.get(norm(p)) or "")
+        s = R["season"].get(norm(p))
+        if win == "g3":
+            t = last_games(box, ug, i, 3)
+        else:
+            t = R[win].get(norm(p))
+            t = t and {"min": t.get("min"), "g": t.get("g") or 0, "usg": usage.get(i, {}).get(win)}
+        if not s or not t or t["g"] < (3 if win == "g3" else 2) or s.get("min") is None or t.get("min") is None:
             continue
         d = t["min"] - s["min"]
         if abs(d) < 3:
             continue
-        u = usage.get(str(pid.get(norm(p)) or ""), {})
-        us, u1 = u.get("season"), u.get("w1")
+        us, u1 = usage.get(i, {}).get("season"), t.get("usg")
         du = f" · {u1 - us:+.1f}% usage" if us is not None and u1 is not None else ""
         ub = (f" · {u1:.0f}% usage", f" · {us:.0f}%") if du else ("", "")
-        w = why.get(str(pid.get(norm(p)) or ""), [])
+        w = why.get(i, [])
         reason = f" {w[0]['short']}" if d > 0 and w else ""
-        pb = f"{t['min']:.0f} min" + (f" · {u1:.0f}% USG ({sgn(u1 - us)})" if du else "") + " · last 7 days"
+        pb = f"{t['min']:.0f} min" + (f" · {u1:.0f}% USG ({sgn(u1 - us)})" if du else "") + f" · {short}"
         if reason:
             pb += f"\n🚑 {w[0]['mate']} out · {w[0]['tag']}"
         yield ("minutes", p, f"{p}: {d:+.1f} min{du}",
-               f"{t['min']:.0f} min{ub[0]} last week vs {s['min']:.0f} min{ub[1]} for the season.{reason}",
-               f"minutes:{p}:{wk}:{'up' if d > 0 else 'dn'}",
+               f"{t['min']:.0f} min{ub[0]} {label} vs {s['min']:.0f} min{ub[1]} for the season.{reason}",
+               f"minutes:{p}:{wk}:{'up' if d > 0 else 'dn'}" + ("" if win == "w1" else f":{win}"),
                (f"⏱ {short_name(p)} {'▲' if d > 0 else '▼'} {sgn(d, ' min')}", pb))
 
     # a teammate just went out (or is doubtful): my players and watchlist who got more minutes or usage without him

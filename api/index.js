@@ -184,9 +184,13 @@ async function route(req) {
       if (!/^https:\/\//.test(ep) || !body.keys || !body.keys.p256dh || !body.keys.auth) return json(req, { error: "Bad subscription" }, 400);
       const prefs = {};
       for (const k of ["injury", "minutes", "hot_fa", "rank"]) prefs[k] = !!(body.prefs || {})[k];
+      // window for minutes & usage alerts: last 3 games, last week or last 2 weeks (one setting per user)
+      const win = (body.prefs || {}).min_win;
+      if (["g3", "w1", "w2"].includes(win)) prefs.min_win = win;
       await q(`insert into push_subscription (endpoint, user_id, keys, prefs) values ($1,$2,$3,$4)
         on conflict (endpoint) do update set user_id=excluded.user_id, keys=excluded.keys, prefs=excluded.prefs`,
       [ep, uid, { p256dh: String(body.keys.p256dh), auth: String(body.keys.auth) }, prefs]);
+      if (prefs.min_win) await q(`update push_subscription set prefs = prefs || jsonb_build_object('min_win', $2::text) where user_id=$1`, [uid, prefs.min_win]);
       return json(req, { ok: true, prefs });
     }
     if (m === "GET") {
