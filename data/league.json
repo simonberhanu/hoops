@@ -1,5 +1,5 @@
 {
- "updated": 1797878331232,
+ "updated": 1797888759535,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -42,11 +42,6 @@
     },
     {
      "slot": "Util",
-     "name": "Day'Ron Sharpe",
-     "el": "C"
-    },
-    {
-     "slot": "Util",
      "name": "Donovan Clingan",
      "el": "C"
     },
@@ -56,8 +51,8 @@
      "el": "G"
     },
     {
-     "slot": "BN",
-     "name": "Zach Edey",
+     "slot": "Util",
+     "name": "Day'Ron Sharpe",
      "el": "C"
     },
     {
@@ -74,6 +69,11 @@
      "slot": "BN",
      "name": "Aday Mara",
      "el": "C"
+    },
+    {
+     "slot": "BN",
+     "name": "Kawhi Leonard",
+     "el": "G,F"
     },
     {
      "slot": "IL",
@@ -105,18 +105,23 @@
     },
     {
      "slot": "F",
-     "name": "Trey Murphy III",
-     "el": "G,F"
+     "name": "Karl-Anthony Towns",
+     "el": "F,C"
     },
     {
      "slot": "F",
-     "name": "Karl-Anthony Towns",
+     "name": "Aaron Gordon",
      "el": "F,C"
     },
     {
      "slot": "C",
      "name": "Kel'el Ware",
      "el": "C"
+    },
+    {
+     "slot": "Util",
+     "name": "Trey Murphy III",
+     "el": "G,F"
     },
     {
      "slot": "Util",
@@ -127,11 +132,6 @@
      "slot": "Util",
      "name": "Mikel Brown Jr.",
      "el": "G"
-    },
-    {
-     "slot": "Util",
-     "name": "Aaron Gordon",
-     "el": "F,C"
     },
     {
      "slot": "BN",
@@ -155,13 +155,13 @@
     },
     {
      "slot": "IL",
-     "name": "Kawhi Leonard",
-     "el": "G,F"
+     "name": "Jalen Johnson",
+     "el": "F"
     },
     {
      "slot": "IL",
-     "name": "Jalen Johnson",
-     "el": "F"
+     "name": "Jakob Poeltl",
+     "el": "C"
     }
    ],
    "record": "33-39-0",
@@ -442,7 +442,7 @@
     },
     {
      "slot": "Util",
-     "name": "Joel Embiid",
+     "name": "Myles Turner",
      "el": "C"
     },
     {
@@ -462,6 +462,11 @@
     },
     {
      "slot": "BN",
+     "name": "Joel Embiid",
+     "el": "C"
+    },
+    {
+     "slot": "IL",
      "name": "Kyrie Irving",
      "el": "G"
     },
@@ -469,11 +474,6 @@
      "slot": "IL",
      "name": "Chet Holmgren",
      "el": "F,C"
-    },
-    {
-     "slot": "IL",
-     "name": "Myles Turner",
-     "el": "C"
     }
    ],
    "record": "35-36-1",
@@ -505,8 +505,8 @@
     },
     {
      "slot": "C",
-     "name": "Victor Wembanyama",
-     "el": "C"
+     "name": "Domantas Sabonis",
+     "el": "F,C"
     },
     {
      "slot": "Util",
@@ -515,13 +515,18 @@
     },
     {
      "slot": "Util",
-     "name": "Domantas Sabonis",
-     "el": "F,C"
+     "name": "Desmond Bane",
+     "el": "G,F"
     },
     {
      "slot": "Util",
-     "name": "Desmond Bane",
+     "name": "Austin Reaves",
      "el": "G,F"
+    },
+    {
+     "slot": "BN",
+     "name": "Victor Wembanyama",
+     "el": "C"
     },
     {
      "slot": "BN",
@@ -537,11 +542,6 @@
      "slot": "BN",
      "name": "Alex Sarr",
      "el": "C"
-    },
-    {
-     "slot": "BN",
-     "name": "Austin Reaves",
-     "el": "G,F"
     },
     {
      "slot": "IL",
@@ -929,8 +929,8 @@
    "games": {
     "1": {
      "played": 0,
-     "max": 30,
-     "left": 30
+     "max": 27,
+     "left": 27
     },
     "10": {
      "played": 0,
@@ -977,8 +977,8 @@
    "games": {
     "2": {
      "played": 0,
-     "max": 24,
-     "left": 24
+     "max": 21,
+     "left": 21
     },
     "8": {
      "played": 0,
@@ -1126,8 +1126,8 @@
     },
     "7": {
      "played": 0,
-     "max": 35,
-     "left": 35
+     "max": 33,
+     "left": 33
     }
    },
    "totals": {
