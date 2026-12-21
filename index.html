@@ -2250,7 +2250,7 @@ const YFULL={O:"Out",INJ:"Injured",OFS:"Out for season",Q:"Questionable",D:"Doub
 /* long absences in fantasy terms: the league week he's back, games left after that (regular season / playoffs),
    and for my own player a drop or hold call (IL slots cost nothing) */
 function fanWeek(d){const W=(D.league||{}).weeks||{};for(const k in W)if(d>=W[k][0]&&d<=W[k][1])return +k;return null}
-function irFantasy(I,name,team){const L=D.league||{},W=L.weeks||{},po=L.po||[];if(!Object.keys(W).length)return null;
+function irFantasy(I,name,team,noCall){const L=D.league||{},W=L.weeks||{},po=L.po||[];if(!Object.keys(W).length)return null;
   const all=(D.schedule||{})[espn(team||I.e.t)]||[],today=etDay(),left=all.filter(g=>!g[5]&&g[0]>=today);
   const lastReg=W[String(Math.min(...po)-1)],lastPo=W[String(Math.max(...po))];if(!lastReg||!lastPo)return null;
   const back=I.ofs?null:I.retG||(I.ret?left.find(g=>g[0]>=I.ret):null);
@@ -2258,15 +2258,32 @@ function irFantasy(I,name,team){const L=D.league||{},W=L.weeks||{},po=L.po||[];i
   // after a long injury he's assumed to sit the second night of every back-to-back
   const after=back?left.filter(g=>g[0]>=back[0]).filter((g,i,a)=>!(i>0&&irNext1(a[i-1][0],g[0]))):[],reg=after.filter(g=>g[0]<=lastReg[1]).length,pof=after.filter(g=>g[0]>lastReg[1]&&g[0]<=lastPo[1]).length;
   const wk=back?fanWeek(back[0]):null,inPo=wk!=null&&po.includes(wk),late=!back||back[0]>lastPo[1];
-  const me=myTeam(),r=me&&me.roster.find(x=>norm(x.name)===norm(name));let call=null;
-  if(r){const onIL=/^IL/.test(r.slot||""),used=me.roster.filter(x=>/^IL/.test(x.slot||"")).length,free=(L.il||0)-used;
-    const rk=(look(ctx("season").idx,name)||{}).rank||999;
-    call=late?["Drop",`Not back before your season ends`]
-      :onIL?["Hold",`On IL, so he costs no roster spot`]
-      :free>0?["Hold",`Move him to IL: ${free} slot${free>1?"s":""} open`]
-      :rk<=50&&!inPo?["Hold",`Season rank #${rk}: worth the bench spot until week ${wk}`]
-      :["Drop",`No IL slot open and he's out ${miss} games`]}
+  const call=noCall?null:irCall(name,{miss,wk,inPo,late});
   return {back,miss,wk,inPo,late,reg,pof,call}}
+/* hold or drop for one of my injured players, weighing all of my injured players against the IL slots:
+   IL slots go to the longest absences; anyone left over takes a roster spot, and is held only if his games
+   after the return beat streaming that spot (top free agents) while he's out */
+function irLoad(p){const sv=look(ctx("season").idx,p.name)||{},m1=look(ctx("m1").idx,p.name),I=irInfo(p.name,sv.team);if(!I||!/^(O|INJ|OFS)$/.test(I.yc))return null;
+  const F=irFantasy(I,p.name,sv.team,1);let miss,aft,late=!!I.ofs;
+  let ag;if(!late&&F&&F.back){miss=F.miss;aft=F.reg+1.5*F.pof;ag=F.reg+F.pof}
+  else if(!late&&F&&I.ret)late=true;
+  else if(!late){miss=Math.max(1,Math.round(I.lost));aft=ag=Math.max(0,I.left-miss)}
+  return {p,name:p.name,onIL:/^IL/.test(p.slot||""),late,miss:late?I.left:miss,aft:late?0:aft,ag:late?0:ag,v:sv.value!=null?(m1&&m1.value!=null?.7*sv.value+.3*m1.value:sv.value):-.3,rank:sv.rank||999}}
+function irCall(name,F){const me=myTeam(),L=D.league||{};if(!me)return null;const r=me.roster.find(x=>norm(x.name)===norm(name));if(!r)return null;
+  if(F.late)return ["Drop","Not back before your season ends"];
+  const hurt=me.roster.map(irLoad).filter(h=>h&&(h.late||h.miss>=2)),il=L.il||0,c=ctx("season").list;
+  const live=hurt.filter(h=>!h.late).sort((a,b)=>b.miss-a.miss||b.v-a.v),i=live.findIndex(h=>norm(h.name)===norm(name)),me1=live[i];if(!me1)return r&&/^IL/.test(r.slot||"")?["Hold","On IL, so he costs no roster spot"]:null;
+  const n=hurt.length,nTxt=`${n} hurt, ${il} IL`;
+  if(i<il){if(me1.onIL)return ["Hold",n>il?`Keep him on IL (${nTxt}): longest absence`:"On IL, so he costs no roster spot"];
+    const top=new Set(live.slice(0,il).map(h=>norm(h.name))),bump=me.roster.find(x=>/^IL/.test(x.slot||"")&&!top.has(norm(x.name)));
+    return ["Hold",bump?`Move him to IL, ${bump.name.split(" ").pop()} to the bench: he\'s back sooner`:"Move him to IL: a slot is open"]}
+  // overflow: he takes a roster spot while out. Compare holding with streaming that spot (4 adds a week)
+  const taken=rostered(),base=(c[Math.min(c.length,(L.teams||[]).length*13||156)-1]||{}).value??-.2;
+  const fa=c.filter(p=>!taken.has(norm(p.name))&&!/^(INJ|O)/.test(p.inj||"")).slice(0,5),sv=fa.length?fa[fa.length-1].value:base;
+  const hold=me1.aft*Math.max(0,me1.v-sv),stream=me1.miss*1.15*Math.max(0,sv-base);
+  if(keepSet().has(r.name))return ["Hold",`${nTxt}: on your keep list, so he takes a bench spot`];
+  return hold>=stream?["Hold",`${nTxt}: worth a bench spot${F.wk&&!F.inPo?", back week "+F.wk:""} for ${me1.ag} games`]
+    :["Drop",`${nTxt}: streaming his spot for ${me1.miss} games beats waiting`]}
 function irCard(name,team){const I=irInfo(name,team);if(!I||I.yc==="P")return "";const {e}=I;
   const F=I.ofs||I.yc==="INJ"?irFantasy(I,name,team):null,long=!!F&&(I.ofs||F.miss>=5);
   const K={inj:["inj","Injury"],mgmt:["rest","Injury management"],rest:["rest","Rest"],ill:["rest","Illness"],pers:["rest","Personal"]}[I.why]||["inj","Injury"];
