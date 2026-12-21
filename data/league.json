@@ -1,5 +1,5 @@
 {
- "updated": 1797824908378,
+ "updated": 1797836797388,
  "week": 8,
  "days": [
   "Mon 12/14",
@@ -17,59 +17,73 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Brayden Burries"
+     "name": "Brayden Burries",
+     "el": "G"
     },
     {
      "slot": "G",
-     "name": "Tari Eason"
+     "name": "Tari Eason",
+     "el": "G,F"
     },
     {
      "slot": "F",
-     "name": "Alperen \u015eeng\u00fcn"
+     "name": "Alperen \u015eeng\u00fcn",
+     "el": "F,C"
     },
     {
      "slot": "F",
-     "name": "Christian Braun"
+     "name": "Christian Braun",
+     "el": "G,F"
     },
     {
      "slot": "C",
-     "name": "Zach Edey"
+     "name": "Zach Edey",
+     "el": "C"
     },
     {
      "slot": "Util",
-     "name": "Walker Kessler"
+     "name": "Walker Kessler",
+     "el": "C"
     },
     {
      "slot": "Util",
-     "name": "Day'Ron Sharpe"
+     "name": "Day'Ron Sharpe",
+     "el": "C"
     },
     {
      "slot": "Util",
-     "name": "Aday Mara"
+     "name": "Aday Mara",
+     "el": "C"
     },
     {
      "slot": "BN",
-     "name": "Kevin Porter Jr."
+     "name": "Kevin Porter Jr.",
+     "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Donovan Clingan"
+     "name": "Donovan Clingan",
+     "el": "C"
     },
     {
      "slot": "BN",
-     "name": "Josh Hart"
+     "name": "Josh Hart",
+     "el": "G,F"
     },
     {
      "slot": "BN",
-     "name": "VJ Edgecombe"
+     "name": "VJ Edgecombe",
+     "el": "G"
     },
     {
      "slot": "IL",
-     "name": "Scottie Barnes"
+     "name": "Scottie Barnes",
+     "el": "F,C"
     },
     {
      "slot": "IL",
-     "name": "Jimmy Butler III"
+     "name": "Jimmy Butler III",
+     "el": "F"
     }
    ],
    "record": "36-27-0",
@@ -81,59 +95,68 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Fred VanVleet"
+     "name": "Fred VanVleet",
+     "el": "G"
     },
     {
      "slot": "G",
-     "name": "Nickeil Alexander-Walker"
+     "name": "Nickeil Alexander-Walker",
+     "el": "G"
     },
     {
      "slot": "F",
-     "name": "Trey Murphy III"
+     "name": "Trey Murphy III",
+     "el": "G,F"
     },
     {
      "slot": "F",
-     "name": "Collin Murray-Boyles"
+     "name": "Collin Murray-Boyles",
+     "el": "F,C"
     },
     {
      "slot": "C",
-     "name": "Kel'el Ware"
+     "name": "Kel'el Ware",
+     "el": "C"
     },
     {
      "slot": "Util",
-     "name": "Payton Pritchard"
+     "name": "Payton Pritchard",
+     "el": "G"
     },
     {
      "slot": "Util",
-     "name": "Khaman Maluach"
+     "name": "Khaman Maluach",
+     "el": "C"
     },
     {
      "slot": "Util",
-     "name": "Mikel Brown Jr."
+     "name": "Mikel Brown Jr.",
+     "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Jalen Suggs"
+     "name": "Jalen Suggs",
+     "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Keegan Murray"
+     "name": "Dejounte Murray",
+     "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Dejounte Murray"
+     "name": "Kawhi Leonard",
+     "el": "G,F"
     },
     {
      "slot": "BN",
-     "name": "Kawhi Leonard"
+     "name": "Karl-Anthony Towns",
+     "el": "F,C"
     },
     {
      "slot": "IL",
-     "name": "Anthony Edwards"
-    },
-    {
-     "slot": "IL",
-     "name": "Jalen Johnson"
+     "name": "Jalen Johnson",
+     "el": "F"
     }
    ],
    "record": "31-32-0",
@@ -145,59 +168,73 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Luka Don\u010di\u0107"
+     "name": "Luka Don\u010di\u0107",
+     "el": "G"
     },
     {
      "slot": "G",
-     "name": "Kyshawn George"
+     "name": "Kyshawn George",
+     "el": "G,F"
     },
     {
      "slot": "F",
-     "name": "RJ Barrett"
+     "name": "RJ Barrett",
+     "el": "G,F"
     },
     {
      "slot": "F",
-     "name": "Jaren Jackson Jr."
+     "name": "Jaren Jackson Jr.",
+     "el": "F,C"
     },
     {
      "slot": "C",
-     "name": "Maxime Raynaud"
+     "name": "Maxime Raynaud",
+     "el": "C"
     },
     {
      "slot": "Util",
-     "name": "Jalen Green"
+     "name": "Jalen Green",
+     "el": "G,F"
     },
     {
      "slot": "Util",
-     "name": "Ryan Rollins"
+     "name": "Ryan Rollins",
+     "el": "G"
     },
     {
      "slot": "Util",
-     "name": "Keaton Wagler"
+     "name": "Keaton Wagler",
+     "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Ayo Dosunmu"
+     "name": "Ayo Dosunmu",
+     "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Jalen Brunson"
+     "name": "Jalen Brunson",
+     "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Coby White"
+     "name": "Coby White",
+     "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Jrue Holiday"
+     "name": "Jrue Holiday",
+     "el": "G"
     },
     {
      "slot": "IL",
-     "name": "Tyrese Haliburton"
+     "name": "Tyrese Haliburton",
+     "el": "G"
     },
     {
      "slot": "IL",
-     "name": "Paolo Banchero"
+     "name": "Paolo Banchero",
+     "el": "F"
     }
    ],
    "record": "34-28-1",
@@ -209,59 +246,73 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Cedric Coward"
+     "name": "Cedric Coward",
+     "el": "G,F"
     },
     {
      "slot": "G",
-     "name": "Kevin Durant"
+     "name": "Kevin Durant",
+     "el": "G,F"
     },
     {
      "slot": "F",
-     "name": "Klay Thompson"
+     "name": "Klay Thompson",
+     "el": "G,F"
     },
     {
      "slot": "F",
-     "name": "Aaron Nesmith"
+     "name": "Aaron Nesmith",
+     "el": "G,F"
     },
     {
      "slot": "C",
-     "name": "Onyeka Okongwu"
+     "name": "Onyeka Okongwu",
+     "el": "C"
     },
     {
      "slot": "Util",
-     "name": "Lauri Markkanen"
+     "name": "Lauri Markkanen",
+     "el": "F"
     },
     {
      "slot": "Util",
-     "name": "Ivica Zubac"
+     "name": "Ivica Zubac",
+     "el": "C"
     },
     {
      "slot": "Util",
-     "name": "Wendell Carter Jr."
+     "name": "Wendell Carter Jr.",
+     "el": "C"
     },
     {
      "slot": "BN",
-     "name": "Matas Buzelis"
+     "name": "Matas Buzelis",
+     "el": "F"
     },
     {
      "slot": "BN",
-     "name": "Deni Avdija"
+     "name": "Deni Avdija",
+     "el": "G,F"
     },
     {
      "slot": "BN",
-     "name": "Quentin Grimes"
+     "name": "Quentin Grimes",
+     "el": "G,F"
     },
     {
      "slot": "BN",
-     "name": "Tyrese Maxey"
+     "name": "Tyrese Maxey",
+     "el": "G"
     },
     {
      "slot": "IL",
-     "name": "Darryn Peterson"
+     "name": "Darryn Peterson",
+     "el": "G"
     },
     {
      "slot": "IL",
-     "name": "Ty Jerome"
+     "name": "Ty Jerome",
+     "el": "G"
     }
    ],
    "record": "35-28-0",
@@ -273,59 +324,73 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Ja Morant"
+     "name": "Ja Morant",
+     "el": "G"
     },
     {
      "slot": "G",
-     "name": "Devin Vassell"
+     "name": "Devin Vassell",
+     "el": "G,F"
     },
     {
      "slot": "F",
-     "name": "Kelly Oubre Jr."
+     "name": "Kelly Oubre Jr.",
+     "el": "F"
     },
     {
      "slot": "F",
-     "name": "AJ Dybantsa"
+     "name": "AJ Dybantsa",
+     "el": "F"
     },
     {
      "slot": "C",
-     "name": "Zion Williamson"
+     "name": "Zion Williamson",
+     "el": "F,C"
     },
     {
      "slot": "Util",
-     "name": "Anthony Davis"
+     "name": "Anthony Davis",
+     "el": "F,C"
     },
     {
      "slot": "Util",
-     "name": "Giannis Antetokounmpo"
+     "name": "Giannis Antetokounmpo",
+     "el": "F,C"
     },
     {
      "slot": "Util",
-     "name": "Sam Merrill"
+     "name": "Sam Merrill",
+     "el": "G,F"
     },
     {
      "slot": "BN",
-     "name": "Karl-Anthony Towns"
+     "name": "Toumani Camara",
+     "el": "F"
     },
     {
      "slot": "BN",
-     "name": "Toumani Camara"
+     "name": "Josh Giddey",
+     "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Josh Giddey"
+     "name": "Morez Johnson Jr.",
+     "el": "F"
     },
     {
      "slot": "BN",
-     "name": "Morez Johnson Jr."
+     "name": "Anthony Edwards",
+     "el": "G"
     },
     {
      "slot": "IL",
-     "name": "Damian Lillard"
+     "name": "Damian Lillard",
+     "el": "G"
     },
     {
      "slot": "IL",
-     "name": "Cameron Boozer"
+     "name": "Cameron Boozer",
+     "el": "F,C"
     }
    ],
    "record": "36-27-0",
@@ -337,59 +402,73 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Kingston Flemings"
+     "name": "Kingston Flemings",
+     "el": "G"
     },
     {
      "slot": "G",
-     "name": "Daniss Jenkins"
+     "name": "Daniss Jenkins",
+     "el": "G"
     },
     {
      "slot": "F",
-     "name": "Michael Porter Jr."
+     "name": "Michael Porter Jr.",
+     "el": "G,F"
     },
     {
      "slot": "F",
-     "name": "John Collins"
+     "name": "John Collins",
+     "el": "F,C"
     },
     {
      "slot": "C",
-     "name": "Pascal Siakam"
+     "name": "Pascal Siakam",
+     "el": "F,C"
     },
     {
      "slot": "Util",
-     "name": "Zach LaVine"
+     "name": "Zach LaVine",
+     "el": "G,F"
     },
     {
      "slot": "Util",
-     "name": "Shai Gilgeous-Alexander"
+     "name": "Shai Gilgeous-Alexander",
+     "el": "G"
     },
     {
      "slot": "Util",
-     "name": "Jared McCain"
+     "name": "Jared McCain",
+     "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Jamal Murray"
+     "name": "Jamal Murray",
+     "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Rui Hachimura"
+     "name": "Rui Hachimura",
+     "el": "F"
     },
     {
      "slot": "BN",
-     "name": "Kyrie Irving"
+     "name": "Kyrie Irving",
+     "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Joel Embiid"
+     "name": "Joel Embiid",
+     "el": "C"
     },
     {
      "slot": "IL",
-     "name": "Chet Holmgren"
+     "name": "Chet Holmgren",
+     "el": "F,C"
     },
     {
      "slot": "IL",
-     "name": "Myles Turner"
+     "name": "Myles Turner",
+     "el": "C"
     }
    ],
    "record": "32-30-1",
@@ -401,59 +480,73 @@
    "roster": [
     {
      "slot": "F",
-     "name": "Miles Bridges"
+     "name": "Miles Bridges",
+     "el": "F"
     },
     {
      "slot": "Util",
-     "name": "Domantas Sabonis"
+     "name": "Domantas Sabonis",
+     "el": "F,C"
     },
     {
      "slot": "Util",
-     "name": "Alex Sarr"
+     "name": "Alex Sarr",
+     "el": "C"
     },
     {
      "slot": "BN",
-     "name": "Darius Garland"
+     "name": "Darius Garland",
+     "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Victor Wembanyama"
+     "name": "Victor Wembanyama",
+     "el": "C"
     },
     {
      "slot": "BN",
-     "name": "Brandin Podziemski"
+     "name": "Brandin Podziemski",
+     "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Duncan Robinson"
+     "name": "Duncan Robinson",
+     "el": "G,F"
     },
     {
      "slot": "BN",
-     "name": "Jeremiah Fears"
+     "name": "Jeremiah Fears",
+     "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Brandon Ingram"
+     "name": "Brandon Ingram",
+     "el": "G,F"
     },
     {
      "slot": "BN",
-     "name": "Anthony Black"
+     "name": "Anthony Black",
+     "el": "G,F"
     },
     {
      "slot": "BN",
-     "name": "Desmond Bane"
+     "name": "Desmond Bane",
+     "el": "G,F"
     },
     {
      "slot": "BN",
-     "name": "Austin Reaves"
+     "name": "Austin Reaves",
+     "el": "G,F"
     },
     {
      "slot": "IL",
-     "name": "Kon Knueppel"
+     "name": "Kon Knueppel",
+     "el": "G,F"
     },
     {
      "slot": "IL",
-     "name": "Caleb Wilson"
+     "name": "Caleb Wilson",
+     "el": "F"
     }
    ],
    "record": "36-26-1",
@@ -465,59 +558,73 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Donovan Mitchell"
+     "name": "Donovan Mitchell",
+     "el": "G"
     },
     {
      "slot": "G",
-     "name": "Derrick White"
+     "name": "Derrick White",
+     "el": "G"
     },
     {
      "slot": "F",
-     "name": "Isaiah Joe"
+     "name": "Isaiah Joe",
+     "el": "G,F"
     },
     {
      "slot": "F",
-     "name": "Paul George"
+     "name": "Paul George",
+     "el": "F"
     },
     {
      "slot": "C",
-     "name": "Moussa Diabat\u00e9"
+     "name": "Moussa Diabat\u00e9",
+     "el": "F,C"
     },
     {
      "slot": "Util",
-     "name": "Cam Spencer"
+     "name": "Cam Spencer",
+     "el": "G"
     },
     {
      "slot": "Util",
-     "name": "Stephon Castle"
+     "name": "Stephon Castle",
+     "el": "G,F"
     },
     {
      "slot": "Util",
-     "name": "Paul Reed"
+     "name": "Paul Reed",
+     "el": "F,C"
     },
     {
      "slot": "BN",
-     "name": "Grayson Allen"
+     "name": "Grayson Allen",
+     "el": "G,F"
     },
     {
      "slot": "BN",
-     "name": "Cooper Flagg"
+     "name": "Cooper Flagg",
+     "el": "G,F"
     },
     {
      "slot": "BN",
-     "name": "Naz Reid"
+     "name": "Naz Reid",
+     "el": "F,C"
     },
     {
      "slot": "BN",
-     "name": "Jaylen Brown"
+     "name": "Jaylen Brown",
+     "el": "G,F"
     },
     {
      "slot": "IL",
-     "name": "Tyler Herro"
+     "name": "Tyler Herro",
+     "el": "G"
     },
     {
      "slot": "IL",
-     "name": "Jalen Smith"
+     "name": "Jalen Smith",
+     "el": "F,C"
     }
    ],
    "record": "32-31-0",
@@ -529,55 +636,68 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Darius Acuff Jr."
+     "name": "Darius Acuff Jr.",
+     "el": "G"
     },
     {
      "slot": "G",
-     "name": "Dyson Daniels"
+     "name": "Dyson Daniels",
+     "el": "G,F"
     },
     {
      "slot": "F",
-     "name": "Norman Powell"
+     "name": "Norman Powell",
+     "el": "G,F"
     },
     {
      "slot": "F",
-     "name": "Dillon Brooks"
+     "name": "Dillon Brooks",
+     "el": "F"
     },
     {
      "slot": "C",
-     "name": "Isaiah Hartenstein"
+     "name": "Isaiah Hartenstein",
+     "el": "C"
     },
     {
      "slot": "Util",
-     "name": "Stephen Curry"
+     "name": "Stephen Curry",
+     "el": "G"
     },
     {
      "slot": "Util",
-     "name": "James Harden"
+     "name": "James Harden",
+     "el": "G"
     },
     {
      "slot": "Util",
-     "name": "Julius Randle"
+     "name": "Julius Randle",
+     "el": "F"
     },
     {
      "slot": "BN",
-     "name": "Tristan da Silva"
+     "name": "Tristan da Silva",
+     "el": "F"
     },
     {
      "slot": "BN",
-     "name": "DeMar DeRozan"
+     "name": "DeMar DeRozan",
+     "el": "F"
     },
     {
      "slot": "BN",
-     "name": "Mikal Bridges"
+     "name": "Mikal Bridges",
+     "el": "F"
     },
     {
      "slot": "BN",
-     "name": "Nikola Joki\u0107"
+     "name": "Nikola Joki\u0107",
+     "el": "C"
     },
     {
      "slot": "IL",
-     "name": "Jaime Jaquez Jr."
+     "name": "Jaime Jaquez Jr.",
+     "el": "G,F"
     }
    ],
    "record": "30-33-0",
@@ -589,55 +709,68 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Amen Thompson"
+     "name": "Amen Thompson",
+     "el": "G,F"
     },
     {
      "slot": "G",
-     "name": "Immanuel Quickley"
+     "name": "Immanuel Quickley",
+     "el": "G"
     },
     {
      "slot": "F",
-     "name": "Yaxel Lendeborg"
+     "name": "Yaxel Lendeborg",
+     "el": "F"
     },
     {
      "slot": "F",
-     "name": "Ace Bailey"
+     "name": "Ace Bailey",
+     "el": "F"
     },
     {
      "slot": "C",
-     "name": "Bam Adebayo"
+     "name": "Bam Adebayo",
+     "el": "F,C"
     },
     {
      "slot": "Util",
-     "name": "Trae Young"
+     "name": "Trae Young",
+     "el": "G"
     },
     {
      "slot": "Util",
-     "name": "Jusuf Nurki\u0107"
+     "name": "Jusuf Nurki\u0107",
+     "el": "C"
     },
     {
      "slot": "Util",
-     "name": "Saddiq Bey"
+     "name": "Saddiq Bey",
+     "el": "F"
     },
     {
      "slot": "BN",
-     "name": "OG Anunoby"
+     "name": "OG Anunoby",
+     "el": "F"
     },
     {
      "slot": "BN",
-     "name": "Neemias Queta"
+     "name": "Neemias Queta",
+     "el": "C"
     },
     {
      "slot": "BN",
-     "name": "Jonathan Kuminga"
+     "name": "Jonathan Kuminga",
+     "el": "F"
     },
     {
      "slot": "IL",
-     "name": "Aaron Wiggins"
+     "name": "Aaron Wiggins",
+     "el": "G,F"
     },
     {
      "slot": "IL",
-     "name": "Franz Wagner"
+     "name": "Franz Wagner",
+     "el": "F"
     }
    ],
    "record": "23-38-2",
@@ -649,51 +782,63 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Keyonte George"
+     "name": "Keyonte George",
+     "el": "G"
     },
     {
      "slot": "G",
-     "name": "De'Aaron Fox"
+     "name": "De'Aaron Fox",
+     "el": "G"
     },
     {
      "slot": "F",
-     "name": "Jayson Tatum"
+     "name": "Jayson Tatum",
+     "el": "F"
     },
     {
      "slot": "F",
-     "name": "LeBron James"
+     "name": "LeBron James",
+     "el": "F"
     },
     {
      "slot": "C",
-     "name": "Jarrett Allen"
+     "name": "Jarrett Allen",
+     "el": "C"
     },
     {
      "slot": "Util",
-     "name": "Devin Booker"
+     "name": "Devin Booker",
+     "el": "G"
     },
     {
      "slot": "Util",
-     "name": "Cade Cunningham"
+     "name": "Cade Cunningham",
+     "el": "G"
     },
     {
      "slot": "Util",
-     "name": "Peyton Watson"
+     "name": "Peyton Watson",
+     "el": "F"
     },
     {
      "slot": "BN",
-     "name": "Jabari Smith Jr."
+     "name": "Jabari Smith Jr.",
+     "el": "F,C"
     },
     {
      "slot": "BN",
-     "name": "Andrew Wiggins"
+     "name": "Andrew Wiggins",
+     "el": "G,F"
     },
     {
      "slot": "BN",
-     "name": "Davion Mitchell"
+     "name": "Davion Mitchell",
+     "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Brandon Miller"
+     "name": "Brandon Miller",
+     "el": "F"
     }
    ],
    "record": "25-37-1",
@@ -705,51 +850,63 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Dylan Harper"
+     "name": "Dylan Harper",
+     "el": "G,F"
     },
     {
      "slot": "G",
-     "name": "Buddy Hield"
+     "name": "Buddy Hield",
+     "el": "G,F"
     },
     {
      "slot": "F",
-     "name": "Ausar Thompson"
+     "name": "Ausar Thompson",
+     "el": "G,F"
     },
     {
      "slot": "F",
-     "name": "Derik Queen"
+     "name": "Derik Queen",
+     "el": "F,C"
     },
     {
      "slot": "C",
-     "name": "Daniel Gafford"
+     "name": "Daniel Gafford",
+     "el": "C"
     },
     {
      "slot": "Util",
-     "name": "Evan Mobley"
+     "name": "Evan Mobley",
+     "el": "F,C"
     },
     {
      "slot": "Util",
-     "name": "Andrew Nembhard"
+     "name": "Andrew Nembhard",
+     "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Jalen Duren"
+     "name": "Jalen Duren",
+     "el": "C"
     },
     {
      "slot": "BN",
-     "name": "Jaden McDaniels"
+     "name": "Jaden McDaniels",
+     "el": "F"
     },
     {
      "slot": "BN",
-     "name": "LaMelo Ball"
+     "name": "LaMelo Ball",
+     "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Rudy Gobert"
+     "name": "Rudy Gobert",
+     "el": "C"
     },
     {
      "slot": "BN",
-     "name": "Terrence Shannon Jr."
+     "name": "Terrence Shannon Jr.",
+     "el": "G,F"
     }
    ],
    "record": "25-38-0",
@@ -760,44 +917,344 @@
   {
    "a": 1,
    "b": 8,
-   "score": null,
-   "games": null,
-   "totals": {}
+   "score": [
+    4,
+    5
+   ],
+   "games": {
+    "1": {
+     "played": 38,
+     "max": 38,
+     "left": 0
+    },
+    "8": {
+     "played": 42,
+     "max": 42,
+     "left": 0
+    }
+   },
+   "totals": {
+    "1": {
+     "fgma": "166/326",
+     "fgp": ".509",
+     "ftma": "76/103",
+     "ftp": ".738",
+     "tpm": "28",
+     "pts": "436",
+     "reb": "247",
+     "ast": "131",
+     "stl": "40",
+     "blk": "41",
+     "to": "62"
+    },
+    "8": {
+     "fgma": "228/531",
+     "fgp": ".429",
+     "ftma": "130/152",
+     "ftp": ".855",
+     "tpm": "75",
+     "pts": "661",
+     "reb": "204",
+     "ast": "204",
+     "stl": "64",
+     "blk": "25",
+     "to": "112"
+    }
+   }
   },
   {
    "a": 10,
    "b": 12,
-   "score": null,
-   "games": null,
-   "totals": {}
+   "score": [
+    5,
+    4
+   ],
+   "games": {
+    "10": {
+     "played": 35,
+     "max": 35,
+     "left": 0
+    },
+    "12": {
+     "played": 33,
+     "max": 33,
+     "left": 0
+    }
+   },
+   "totals": {
+    "10": {
+     "fgma": "184/405",
+     "fgp": ".454",
+     "ftma": "114/150",
+     "ftp": ".760",
+     "tpm": "62",
+     "pts": "544",
+     "reb": "186",
+     "ast": "140",
+     "stl": "25",
+     "blk": "16",
+     "to": "76"
+    },
+    "12": {
+     "fgma": "175/357",
+     "fgp": ".490",
+     "ftma": "66/100",
+     "ftp": ".660",
+     "tpm": "39",
+     "pts": "455",
+     "reb": "228",
+     "ast": "137",
+     "stl": "24",
+     "blk": "23",
+     "to": "63"
+    }
+   }
   },
   {
    "a": 2,
    "b": 7,
-   "score": null,
-   "games": null,
-   "totals": {}
+   "score": [
+    2,
+    7
+   ],
+   "games": {
+    "2": {
+     "played": 35,
+     "max": 35,
+     "left": 0
+    },
+    "7": {
+     "played": 34,
+     "max": 34,
+     "left": 0
+    }
+   },
+   "totals": {
+    "2": {
+     "fgma": "201/449",
+     "fgp": ".448",
+     "ftma": "85/103",
+     "ftp": ".825",
+     "tpm": "78",
+     "pts": "565",
+     "reb": "153",
+     "ast": "120",
+     "stl": "42",
+     "blk": "20",
+     "to": "75"
+    },
+    "7": {
+     "fgma": "222/463",
+     "fgp": ".479",
+     "ftma": "106/129",
+     "ftp": ".822",
+     "tpm": "83",
+     "pts": "633",
+     "reb": "209",
+     "ast": "127",
+     "stl": "36",
+     "blk": "28",
+     "to": "70"
+    }
+   }
   },
   {
    "a": 3,
    "b": 11,
-   "score": null,
-   "games": null,
-   "totals": {}
+   "score": [
+    7,
+    2
+   ],
+   "games": {
+    "3": {
+     "played": 35,
+     "max": 35,
+     "left": 0
+    },
+    "11": {
+     "played": 30,
+     "max": 30,
+     "left": 0
+    }
+   },
+   "totals": {
+    "3": {
+     "fgma": "205/456",
+     "fgp": ".450",
+     "ftma": "113/138",
+     "ftp": ".819",
+     "tpm": "62",
+     "pts": "585",
+     "reb": "139",
+     "ast": "128",
+     "stl": "35",
+     "blk": "14",
+     "to": "74"
+    },
+    "11": {
+     "fgma": "157/325",
+     "fgp": ".483",
+     "ftma": "98/125",
+     "ftp": ".784",
+     "tpm": "45",
+     "pts": "457",
+     "reb": "105",
+     "ast": "86",
+     "stl": "22",
+     "blk": "13",
+     "to": "49"
+    }
+   }
   },
   {
    "a": 4,
    "b": 9,
-   "score": null,
-   "games": null,
-   "totals": {}
+   "score": [
+    5,
+    4
+   ],
+   "games": {
+    "4": {
+     "played": 42,
+     "max": 42,
+     "left": 0
+    },
+    "9": {
+     "played": 41,
+     "max": 41,
+     "left": 0
+    }
+   },
+   "totals": {
+    "4": {
+     "fgma": "232/484",
+     "fgp": ".479",
+     "ftma": "112/144",
+     "ftp": ".778",
+     "tpm": "82",
+     "pts": "658",
+     "reb": "221",
+     "ast": "102",
+     "stl": "28",
+     "blk": "27",
+     "to": "67"
+    },
+    "9": {
+     "fgma": "232/507",
+     "fgp": ".458",
+     "ftma": "131/159",
+     "ftp": ".824",
+     "tpm": "77",
+     "pts": "672",
+     "reb": "198",
+     "ast": "186",
+     "stl": "40",
+     "blk": "10",
+     "to": "82"
+    }
+   }
   },
   {
    "a": 5,
    "b": 6,
-   "score": null,
-   "games": null,
-   "totals": {}
+   "score": [
+    6,
+    3
+   ],
+   "games": {
+    "5": {
+     "played": 41,
+     "max": 41,
+     "left": 0
+    },
+    "6": {
+     "played": 40,
+     "max": 40,
+     "left": 0
+    }
+   },
+   "totals": {
+    "5": {
+     "fgma": "261/516",
+     "fgp": ".506",
+     "ftma": "140/191",
+     "ftp": ".733",
+     "tpm": "61",
+     "pts": "723",
+     "reb": "277",
+     "ast": "145",
+     "stl": "39",
+     "blk": "29",
+     "to": "78"
+    },
+    "6": {
+     "fgma": "225/481",
+     "fgp": ".468",
+     "ftma": "115/131",
+     "ftp": ".878",
+     "tpm": "73",
+     "pts": "638",
+     "reb": "154",
+     "ast": "122",
+     "stl": "35",
+     "blk": "19",
+     "to": "71"
+    }
+   }
   }
- ]
+ ],
+ "sched": {
+  "9": [
+   [
+    1,
+    10
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    3,
+    12
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    9,
+    11
+   ]
+  ],
+  "10": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    10
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    5,
+    11
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    9,
+    12
+   ]
+  ]
+ }
 }
