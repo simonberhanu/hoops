@@ -1045,6 +1045,39 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 
 /* injury report v2 (Dec 21) */
 .inj.r{color:var(--acc)}
+.mu{border-radius:18px;padding:13px 14px 12px;margin:14px 0 6px;background:linear-gradient(150deg,rgba(138,118,255,.15),rgba(138,118,255,.03) 70%);border:1px solid rgba(138,118,255,.24)}
+.mu-hd{display:flex;align-items:center;gap:6px;color:#8A76FF;font-size:12px;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+.mu-hd small{margin-left:auto;font-size:11px;color:var(--mute);text-transform:none;letter-spacing:0;font-weight:600}
+.mu-ts{display:flex;gap:6px;margin-top:10px;align-items:stretch}
+.mu-t{flex:1;background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:10px;padding:7px 10px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.mu-t small{width:100%;font-size:10.5px;color:var(--mute);font-weight:700}
+.mu-t b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.mu-t em{font-style:normal;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.mu-t em.up{color:var(--good)}.mu-t em.dn{color:var(--bad)}
+.mu-vs{flex:none;align-self:center;font-size:10px;line-height:1.25;color:var(--mute);text-align:right;font-weight:600}
+.mu-r{display:flex;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.mu-av{flex:none;position:relative;width:38px;height:38px;padding:0;border:0;background:none;color:inherit}
+.mu-av .ph{width:38px;height:38px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:12px;font-weight:800;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.mu-av .ph img{width:130%;height:auto;margin-top:8px}
+.mu-c{position:absolute;right:-5px;bottom:-3px;font-style:normal;font-size:9px;font-weight:900;padding:1px 4px;border-radius:5px;background:var(--hot);color:#fff;border:1.5px solid var(--bg)}
+.mu-ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--pos),.15);color:var(--good)}
+.mu-ic.dn{background:rgba(var(--neg),.14);color:var(--bad)}
+.mu-b{flex:1;min-width:0}
+.mu-h{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.mu-h b{font-size:14.5px;font-weight:800;margin-right:2px}
+.mu-s{display:block;font-size:12px;color:var(--mute);margin-top:3px;line-height:1.35}
+.mu-s b{color:var(--ink);font-weight:700}
+.mu-n{font-size:10px;font-weight:700;padding:0 5px;border-radius:5px;background:color-mix(in srgb,var(--ink) 8%,transparent);white-space:nowrap}
+.mu-l{display:flex;align-items:center;gap:5px;margin-top:7px;font-size:12.5px;color:var(--ink)}
+.mu-l svg{flex:none;color:#8A76FF}
+.mu-l b{color:#8A76FF;font-weight:800}
+.mu-gs{display:flex;gap:4px;margin-top:7px}
+.mu-g{flex:1;max-width:44px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.mu-g i{width:100%;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.mu-g.o i{background:#8A76FF}
+.mu-g.q i{background:repeating-linear-gradient(135deg,#8A76FF 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px #8A76FF}
+.mu-g small{font-size:9.5px;font-weight:700;color:var(--mute)}
+.mu.flat{margin-top:12px}
 .ij2{border-radius:18px;padding:14px 14px 12px;margin:14px 0 6px;background:linear-gradient(150deg,rgba(var(--k),.16),rgba(var(--k),.04) 70%);border:1px solid rgba(var(--k),.22)}
 .ij2.k-inj{--k:var(--hotrgb)}.ij2.k-rest{--k:157,140,255}
 .ij2h{display:flex;align-items:center;gap:7px}
@@ -2228,6 +2261,51 @@ function injCard(name,team){if(D.injreport&&D.injreport.p){return irCard(name,te
   return `<div class="injc ${I.kind}"><div class="ih">${ph("info",18,"f")}<b>${esc(head)}</b>${I.since?`<small>updated ${esc(/^\d/.test(I.since)&&/[hd]$/.test(I.since)?I.since+" ago":I.since)}</small>`:""}</div>
 <div class="ig"><div><small>Back</small><b>${I.back?esc(backTxt(I.back)):I.kind==="q"?(I.lab==="D"?"Doubtful":"Questionable"):"–"}</b></div><div><small>Misses</small><b>${I.kind==="q"?"0–1":Math.ceil(I.miss)} g</b></div><div><small>This week</small><b>${I.kind==="q"?"?":I.wkMiss+" of "+I.wkLeft}</b></div><div><small>Rest of season</small><b>${Math.round(I.avail*100)}%</b></div></div>
 <p>${esc(est)}${I.back?`, back around ${esc(new Date(I.back[3]||I.back[0]).toLocaleDateString([], {weekday:"short",month:"short",day:"numeric"}))} ${I.back[2]?"vs":"@"} ${esc(I.back[1])}`:""}.</p></div>`}
+/* ---------- minutes & usage: why it moved, and how long it lasts (Dec 21) ---------- */
+let MUN=null;
+function idPl(id){if(!MUN||MUN.P!==D.players){MUN={P:D.players,m:new Map()};for(const k in D.players){const v=D.players[k];if(v&&v.id&&!MUN.m.has(String(v.id)))MUN.m.set(String(v.id),v)}}return MUN.m.get(String(id))}
+const muLast=n=>{const p=(n||"").split(" ");return p.length>2&&/^(jr|sr|ii|iii|iv)\.?$/i.test(p[p.length-1])?p[p.length-2]:p.length>1?p.slice(1).join(" "):n};
+const muSg=(v,d=1)=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(d);
+// teammates who are out (or might sit) and what this player did without them; plus a starting-role change
+function muWhy(name,team){const U=D.usage;if(!U||!U.inj)return null;const id=espnId(name,team);if(!id)return null;
+  const today=etDay(),R=[];
+  for(const e of U.inj){const m=e.m[id];if(!m)continue;const I=irInfo(e.n,e.t);if(!I||I.yc==="P")continue;
+    const [gWo,minWo,usgWo,gW,minW,usgW,sWo=0,sW=0]=m,dm=minWo-minW,du=usgWo-usgW;if(dm<1.5&&du<1.5)continue;
+    const all=(D.schedule||{})[e.t]||[],left=all.filter(g=>!g[5]&&g[0]>=today);
+    const out=I.out||I.yc==="OFS",maybe=!out;
+    const strip=left.slice(0,6).map((g,i)=>({g,s:I.ofs?"o":out?(I.ret?(g[0]<I.ret?"o":"b"):"o"):(i===0?"q":"b")}));
+    const n=I.ofs?left.length:out&&I.ret?left.filter(g=>g[0]<I.ret).length:null;
+    const back=I.retG||(out&&I.ret?left.find(g=>g[0]>=I.ret):null);
+    const st=(sWo/gWo)-(sW/gW)>=.5?`started ${sWo} of ${gWo}`:"";
+    R.push({k:"inj",e,I,code:I.yc,mate:e.n,last:muLast(e.n),out,maybe,dm,du,gWo,gW,minWo,minW,usgWo,usgW,st,strip,n,back,ofs:I.ofs,noRet:out&&!I.ret&&!I.ofs})}
+  const lasts=x=>x.ofs||x.noRet||x.n>0?2:x.maybe?1:0;
+  R.sort((a,b)=>(lasts(b)-lasts(a))||(b.dm+b.du*.5)-(a.dm+a.du*.5));
+  const r=(U.role||{})[id];let role=null;
+  if(r){const [sr,gr,sb,gb]=r,up=sr/gr>sb/gb;if(!(up&&R.some(x=>x.out&&x.st)))role={k:"role",up,sr,gr,sb,gb}}
+  return R.length||role?{R:R.slice(0,3),role}:null}
+// one line for lists: "Gillespie out · 1 more game"
+function muShort(name,team){const W=muWhy(name,team);if(!W)return "";const x=W.R[0];
+  if(!x)return W.role.up?`Starting: ${W.role.sr} of last ${W.role.gr}`:`Bench: ${W.role.sr} starts in last ${W.role.gr}`;
+  return `${x.last} ${x.out?"out":YFULL[x.code].toLowerCase()} · ${x.ofs?"for the season":x.maybe?"if he sits":x.n!=null?(x.n?`${x.n} more game${x.n>1?"s":""}`:x.back&&x.back[0]===etDay()?"back tonight":"back next game"):"no return date"}`}
+function muCard(name,team,opt={}){const W=muWhy(name,team);if(!W)return "";
+  const sz=look(ctx("season").idx,name),one=look(ctx("w1").idx,name);
+  const tile=(lab,a,b,u)=>a!=null&&b!=null?`<div class="mu-t"><small>${lab}</small><b>${u?a.toFixed(1)+"%":(+a).toFixed(1)}</b><em class="${a-b>=0?"up":"dn"}">${muSg(a-b)}</em></div>`:"";
+  const top=!opt.flat&&sz&&one&&one.g>=2?`<div class="mu-ts">${tile("Minutes",one.min,sz.min)}${tile("Usage",one.usg,sz.usg,1)}<span class="mu-vs">last week<br>vs season</span></div>`:"";
+  const day=g=>g[0]===etDay()?"Tonight":IRWD(g[0]);
+  const row=x=>{const p=idPl(x.e.id),src=p&&p.photo;
+    const pills=`${x.dm>=.5||x.dm<=-.5?`<em class="alp ${x.dm>=0?"good":"bad"}">${muSg(x.dm)} min</em>`:""}${Math.abs(x.du)>=.5?`<em class="alp ${x.du>=0?"good":"bad"}">${muSg(x.du)}% USG</em>`:""}`;
+    const head=x.ofs?`${esc(x.last)} out for season`:x.out?`${esc(x.last)} out`:`If ${esc(x.last)} sits`;
+    const parts=[Math.abs(x.dm)>=1?`${Math.round(x.minW)} → <b>${Math.round(x.minWo)} min</b>`:"",Math.abs(x.du)>=1?`${Math.round(x.usgW)} → <b>${Math.round(x.usgWo)}% USG</b>`:""].filter(Boolean).join(" · ");
+    const sub=`${parts} without him${x.st?` · ${x.st}`:""} <span class="mu-n">${x.gWo} g</span>`;
+    const last=x.ofs?`Should stick: he's out for the season`:x.maybe?`${YFULL[x.code]} for ${day(x.strip[0].g)} ${x.I.opp(x.strip[0].g)}`:x.noRet?`No return date yet`
+      :x.n===0?(x.back?`Ends ${day(x.back).replace("Tonight","tonight")}: he's back ${x.I.opp(x.back)}`:`Ends now: he's back next game`)+(x.dm>=2?` · <b>~${Math.round(x.minW)} min</b> with him`:"")
+      :`Lasts <b>~${x.n} more game${x.n>1?"s":""}</b>${x.back?` · back ${x.back[0]>x.strip[x.strip.length-1].g[0]?IRMD(x.back[0]):day(x.back)} ${x.I.opp(x.back)}`:""}`;
+    const gs=x.strip.map(s=>`<span class="mu-g ${s.s}"><i></i><small>${s.g[0]===etDay()?"Tdy":IRWD(s.g[0]).slice(0,2)}</small></span>`).join("");
+    return `<div class="mu-r"><button class="mu-av" data-pl="${esc(x.mate)}" aria-label="${esc(x.mate)}"><span class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(x.mate))}'))">`:esc(ini(x.mate))}</span><i class="mu-c">${x.code}</i></button>
+<div class="mu-b"><div class="mu-h"><b>${head}</b>${pills}</div><small class="mu-s">${sub}</small>
+<div class="mu-l">${ph("timer",13)}<span>${last}</span></div>${x.ofs||x.n===0?"":`<div class="mu-gs">${gs}</div>`}</div></div>`};
+  const rl=W.role?`<div class="mu-r"><span class="mu-ic ${W.role.up?"up":"dn"}">${ph(W.role.up?"tup":"tdn",16)}</span><div class="mu-b"><div class="mu-h"><b>${W.role.up?"Moved into the starting five":"Moved to the bench"}</b></div><small class="mu-s">Started <b>${W.role.sr} of last ${W.role.gr}</b> · ${W.role.sb} of ${W.role.gb} before</small></div></div>`:"";
+  return `<div class="mu${opt.flat?" flat":""}"><div class="mu-hd">${ph("timer",14,"f")}<span>Minutes &amp; usage</span><small>why, and for how long</small></div>${top}${W.R.map(row).join("")}${rl}</div>`}
 /* ---------- live scores ---------- */
 const NBA="https://site.api.espn.com/apis/site/v2/sports/basketball/nba";
 const etDay=(d=new Date())=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
@@ -2405,7 +2483,7 @@ function vPlayer(){
 <div class="hero wst"><div class="av">${hc?`<span class="fx ${hc}"></span>`:""}<div class="ph">${src?`<img src="${esc(src)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(ini(real))}'))">`:esc(ini(real))}</div>${lg?`<div class="lg"><img src="${esc(lg)}" alt="${esc(team)}" onerror="this.parentNode.remove()"></div>`:""}</div>
 <div><h2 id="ppName">${esc(real)}</h2><div class="meta">${esc(team)} · ${esc(pos)} ${injTag(base.inj,real,team)} ${hc?`<span class="tag${hc==="cold"?" cold":""}">${hc==="hot"?"HOT":"COLD"}</span>`:""}</div>${ownChip}</div>${starBtn(real)}</div>
 ${injCard(real,team)}<div class="rks">${rkc("season",sz,"Season")}${rkc("m1",mo,"1M")}${rkc("w2",two,"2W")}${rkc("w1",one,"1W")}</div>
-${trendCard(real)}${noteCard(real)}
+${muCard(real,team)}${trendCard(real)}${noteCard(real)}
 <h3><span>Hot categories</span><small>last 2 weeks vs season</small></h3>${hcs}
 <h3><span>Per game</span><small>color = fantasy value</small></h3>${prof}
 <h3><span>Schedule</span><small>red underline = back-to-back</small></h3>${dayHead}${wk(0,"This wk")}${wk(1,"Next wk")}
@@ -2847,7 +2925,8 @@ function alView(a){const t=a.title||"",b=a.body||"",who=/^Your player/.test(b)?"
   if(a.kind==="minutes"){const m=/([+\-−]?\d+(?:\.\d)?) min/.exec(t),u=/([+\-−]\d+(?:\.\d)?)% usage/.exec(t),num=x=>parseFloat(x.replace("−","-")),d=m?num(m[1]):0;
     const pills=[[`${d>0?"+":""}${d.toFixed(1)} min`,d>=0?"good":"bad"]];if(u){const du=num(u[1]);pills.push([`${du>0?"+":""}${du.toFixed(1)}% USG`,du>=0?"good":"bad"])}
     const sub=b.replace(/ minutes a game over 2 weeks vs (\d+) for the season\.?/," min last 2 weeks vs $1 season").replace(/ for the season\.?$/," season").replace(/% usage/g,"% USG");
-    return {title:t.replace(/% usage/,"% USG"),pills,sub}}
+    const tm=(look(ctx("season").idx,a.player||"")||{}).team,why=a.player?muShort(a.player,tm):"";
+    return {title:t.replace(/% usage/,"% USG"),pills,sub:sub.split(/(?<=\.) /)[0],why}}
   if(a.kind==="rank"){const m=/#(\d+)\s*$/.exec(t),d=/Down (\d+)/.exec(b);const ft=/\(#(\d+)\s*→\s*#(\d+)\)/.exec(b);return {title:t,pills:[["▼ "+(d?d[1]:""),"bad"]],sub:ft?`Season rank #${ft[1]} → #${ft[2]} in a week`:`Season rank${m?" #"+m[1]:""} · last 7 days`}}
   if(a.kind==="hot_fa"){const m=/#(\d+).*?#(\d+)/.exec(b);return {title:`${a.player} is heating up`,pills:m?[["▲ "+(m[2]-m[1]),"good"]]:[],sub:m?`Free agent · #${m[1]} last 2 weeks vs #${m[2]} season`:b}}
   return {title:t,pills:[],sub:b}}
@@ -2871,7 +2950,7 @@ function vAlerts(){if(!D)return;
     if(!L){$("#ppBody").innerHTML=`<h2 class="alh">Alerts</h2><div class="skel"></div>`;return}
     const f=S.alf||"all",list=L.filter(a=>f==="all"||a.kind===f),n=unreadN();let day="",h="";
     list.forEach(a=>{const d=alDay(a.created_at);if(d!==day){h+=`<div class="alday"><span>${d}</span>${!day&&n?'<button class="lnk" data-alall>Mark all read</button>':""}</div>`;day=d}
-      const V=alView(a);h+=`<button class="alr${a.read?" read":""}" data-al="${a.id}">${alAv(a.player,a.kind)}<span class="alw"><span class="aln"><b>${esc(a.player||V.title)}</b>${alPills(V)}</span><small>${esc(V.sub)}</small></span><span class="alt">${alTime(a.created_at)}${a.read?"":'<i class="u"></i>'}</span></button>`});
+      const V=alView(a);h+=`<button class="alr${a.read?" read":""}" data-al="${a.id}">${alAv(a.player,a.kind)}<span class="alw"><span class="aln"><b>${esc(a.player||V.title)}</b>${alPills(V)}</span><small>${esc(V.why||V.sub)}</small></span><span class="alt">${alTime(a.created_at)}${a.read?"":'<i class="u"></i>'}</span></button>`});
     $("#ppBody").innerHTML=`<div class="alhd"><h2 class="alh">Alerts${n?` <small>${n} new</small>`:""}</h2><button class="ib alset" data-alset aria-label="Alert settings">${ph("filter",18)}</button></div>
 <div class="alchips" role="group" aria-label="Filter alerts">${ALF.map(([k,l])=>`<button data-alf="${k}" aria-pressed="${f===k}">${l}</button>`).join("")}</div>
 ${h||`<p class="empty alempty">${L.length?"No alerts of this type yet.":"No alerts yet. They'll show up here when something changes for your players."}</p>`}`;return}
@@ -2896,6 +2975,7 @@ ${h||`<p class="empty alempty">${L.length?"No alerts of this type yet.":"No aler
     const one=look(ctx("w1").idx,name);
     if(sz&&one&&sz.min!=null&&one.min!=null){const d=one.min-sz.min;body+=strip([["Season min",(+sz.min).toFixed(1)],["Last week",(+one.min).toFixed(1),d>=0?"up":"dn",1],["Change",(d>=0?"+":"")+d.toFixed(1),d>=0?"up":"dn"]])}
     if(sz&&one&&sz.usg!=null&&one.usg!=null){const d=one.usg-sz.usg;body+=strip([["Season USG",sz.usg.toFixed(1)+"%"],["Last week",one.usg.toFixed(1)+"%",d>=0?"up":"dn",1],["Change",(d>=0?"+":"")+d.toFixed(1),d>=0?"up":"dn"]])}
+    body+=muCard(name,team,{flat:1});
     body+=`<h3><span>Minutes</span><small id="minSub">last 15 games</small></h3><div id="minChart"><div class="skel"></div></div>`;
   }else if(a.kind==="injury"){
     body+=injCard(name,team)||"";
@@ -2918,7 +2998,7 @@ function boot(first){return Promise.all(["rankings","roster","players","teams","
   if(th&&th.p&&pl)for(const r in rk.ranks)for(const p of rk.ranks[r]||[]){const n=norm(p.name),e=pl[n]||pl["~"+n.split(" ").pop()+"|"+espn(p.team||"")],t=e&&th.p[e.id]&&th.p[e.id][r];if(t&&t[2]){p.tpp=t[1]?t[0]/t[1]:null;p.tpa=t[1]/t[2]}}
   // usage % per range (reference only, like 3P%: not a league category, not in any math)
   if(us&&us.p&&pl)for(const r in rk.ranks)for(const p of rk.ranks[r]||[]){const n=norm(p.name),e=pl[n]||pl["~"+n.split(" ").pop()+"|"+espn(p.team||"")],u=e&&us.p[e.id];if(u&&u[r]!=null)p.usg=u[r]}
-  D={ranks:rk.ranks,updated:rk.updated,rosterFile:ro,players:pl||{},teams:tm||{},league:lg,schedule:sc||{},score:scr,injuries:ij,history:hx,injreport:ir};INJ=null;
+  D={ranks:rk.ranks,updated:rk.updated,rosterFile:ro,players:pl||{},teams:tm||{},league:lg,schedule:sc||{},score:scr,injuries:ij,history:hx,injreport:ir,usage:us};INJ=null;
   if(first)route();else{render();window.scrollTo(0,y)}
   liveTick();
 })}

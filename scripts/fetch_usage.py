@@ -29,7 +29,7 @@ def num(v, k):
         return 0
 
 def box(eid):
-    """{player id: [minutes, FGA, FTA, TO, side]} for everyone who played."""
+    """{player id: [minutes, FGA, FTA, TO, side, started]} for everyone who played."""
     out = {}
     for side, team in enumerate(get(API + eid).get("boxscore", {}).get("players", [])):
         for grp in team.get("statistics", []):
@@ -42,7 +42,7 @@ def box(eid):
                     continue
                 row = [num(st[keys.index(k)], k) for k in K]
                 if row[0] > 0:
-                    out[a["athlete"]["id"]] = row + [side]
+                    out[a["athlete"]["id"]] = row + [side, 1 if a.get("starter") else 0]
     return out
 
 def poss(r):
@@ -53,7 +53,7 @@ done = {g[4]: g[0] for games in sched.values() for g in games if g[5]}
 cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
 new = 0
 for eid in sorted(done, key=done.get):
-    if eid in cache:
+    if eid in cache and all(len(r) >= 6 for r in cache[eid][1].values()):
         continue
     try:
         cache[eid] = [done[eid], box(eid)]
@@ -82,7 +82,70 @@ for eid, (day, lines) in cache.items():
                 v = a[k]; v[0] += poss(r); v[1] += r[0]; v[2] += tm; v[3] += tp
     games[eid] = g
 usage = {pid: {k: round(100 * v[0] * (v[2] / 5) / (v[1] * v[3]), 1) for k, v in a.items() if v[1] and v[3]} for pid, a in acc.items()}
+
+# why minutes or usage moved: games with vs without each injured teammate, and starting-role changes
+def usg_of(lines, pid):
+    r = lines[pid]
+    tm = sum(x[0] for x in lines.values() if x[4] == r[4]); tp = sum(poss(x) for x in lines.values() if x[4] == r[4])
+    return 100 * poss(r) * (tm / 5) / (r[0] * tp) if r[0] and tp else None
+
+players = json.load(open(f"{OUT}/players.json")) if os.path.exists(f"{OUT}/players.json") else {}
+team_of = {str(v["id"]): v.get("team") for v in players.values() if isinstance(v, dict) and v.get("id")}
+try:
+    report = json.load(open(f"{OUT}/injreport.json")).get("p", {})
+except (OSError, ValueError):
+    report = {}
+games_by_day = sorted(cache.values(), key=lambda g: g[0])
+team_games = {t: [g[4] for g in gs if g[5]] for t, gs in sched.items()}
+inj = []
+for tid, e in report.items():
+    st = (e.get("st") or "").lower()
+    if not (st.startswith("out") or "question" in st or "doubt" in st):
+        continue
+    team = e.get("t")
+    mates = {}
+    seen = False  # only games after he joined this team
+    for eid in sorted((x for x in team_games.get(team, []) if x in cache), key=lambda x: cache[x][0]):
+        day, lines = cache[eid]
+        if tid in lines:
+            side = lines[tid][4]
+        else:
+            # his team's side: where most of its current players lined up
+            votes = [r[4] for pid, r in lines.items() if team_of.get(pid) == team]
+            side = max(set(votes), key=votes.count) if votes else None
+        played = tid in lines
+        if played:
+            seen = True
+        if side is None or not seen:
+            continue
+        for pid, r in lines.items():
+            if pid == tid or r[4] != side or team_of.get(pid) != team:
+                continue
+            m = mates.setdefault(pid, [[0, 0.0, 0.0, 0], [0, 0.0, 0.0, 0]])  # [without, with]: games, minutes, usage, starts
+            b = m[1] if played else m[0]
+            b[0] += 1; b[1] += r[0]; b[2] += usg_of(lines, pid) or 0; b[3] += r[5] if len(r) > 5 else 0
+    out = {}
+    for pid, (wo, w) in mates.items():
+        if wo[0] < 2 or w[0] < 3:
+            continue
+        dm, du = wo[1] / wo[0] - w[1] / w[0], wo[2] / wo[0] - w[2] / w[0]
+        if dm >= 2 or du >= 2:
+            out[pid] = [wo[0], round(wo[1] / wo[0], 1), round(wo[2] / wo[0], 1), w[0], round(w[1] / w[0], 1), round(w[2] / w[0], 1), wo[3], w[3]]
+    if out:
+        inj.append({"id": tid, "n": e.get("n"), "t": team, "st": e.get("st"), "ret": e.get("ret"), "since": e.get("d"), "m": out})
+# starting role: starts in the last week vs before
+role = {}
+for pid in acc:
+    recent = [0, 0]; before = [0, 0]
+    for day, lines in games_by_day:
+        if pid not in lines or len(lines[pid]) < 6:
+            continue
+        ago = (today - datetime.date.fromisoformat(day)).days
+        b = recent if ago <= 7 else before
+        b[0] += lines[pid][5]; b[1] += 1
+    if recent[1] >= 2 and before[1] >= 5 and abs(recent[0] / recent[1] - before[0] / before[1]) >= 0.5:
+        role[pid] = recent + before
 json.dump(cache, open(CACHE, "w"), separators=(",", ":"))
-json.dump({"updated": int(time.time() * 1000), "p": usage}, open(f"{OUT}/usage.json", "w"), separators=(",", ":"))
+json.dump({"updated": int(time.time() * 1000), "p": usage, "inj": inj, "role": role}, open(f"{OUT}/usage.json", "w"), separators=(",", ":"))
 json.dump({"updated": int(time.time() * 1000), "g": games}, open(f"{OUT}/usage_games.json", "w"), separators=(",", ":"))
 print(new, "new box scores,", len(cache), "games,", len(usage), "players")

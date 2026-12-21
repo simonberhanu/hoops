@@ -58,6 +58,49 @@ def fantasy_status(code, status):
     return {"INJ": "Injured", "OUT": "Out", "D": "Doubtful", "Q": "Questionable", "P": "Probable"}.get(
         c, "Out" if (status or "").lower().startswith("out") else "Questionable")
 
+def teammates_out(U, report, sched):
+    """{player id: [why his minutes or usage are up]}: teammates out (or doubtful/questionable) and how many
+    games until they're due back, from data/usage.json's with/without splits."""
+    today = dt.date.today().isoformat()
+    rep = report.get("p", {})
+    out = {}
+    for e in U.get("inj", []):
+        r = rep.get(e["id"])
+        st = ((r or {}).get("st") or "").lower()
+        if not r or not (st.startswith("out") or "doubt" in st or "question" in st):
+            continue
+        ofs = r.get("fs") == "OFS"
+        code = "OFS" if ofs else "O" if st.startswith("out") else "D" if "doubt" in st else "Q"
+        ret = r.get("ret")
+        left = [g for g in sched.get(e["t"], []) if not g[5] and g[0] >= today]
+        lasts = ofs or (code == "O" and not ret)
+        if ofs:
+            last = "He's out for the season."
+        elif code == "O" and ret:
+            n = len([g for g in left if g[0] < ret])
+            lasts = n > 0
+            back = dt.date.fromisoformat(ret).strftime("%b %-d")
+            last = f"About {n} more game{'s' if n != 1 else ''} until he's back ({back})." if n else f"He's due back {back}."
+        elif code == "O":
+            last = "No return date yet."
+        else:
+            last = "Decided closer to tip-off."
+        parts = [x for x in e["n"].split(" ") if x.rstrip(".").lower() not in ("jr", "sr", "ii", "iii", "iv")]
+        mate = " ".join(parts[1:]) or e["n"]
+        stw = {"OFS": "out for the season", "O": "out", "D": "doubtful", "Q": "questionable"}[code]
+        for p, m in e["m"].items():
+            g, mn, us, g0, mn0, us0 = m[:6]
+            if mn - mn0 < 1.5 and us - us0 < 1.5:
+                continue
+            short = f"Why: {mate} is {stw} ({mn:.0f} min without him vs {mn0:.0f} with). {last}"
+            out.setdefault(p, []).append({"mate": mate, "st": stw, "code": code, "dm": mn - mn0, "du": us - us0, "min": mn,
+                                          "usg": us, "min0": mn0, "usg0": us0, "g": g, "last": last, "short": short,
+                                          "since": r.get("d") or today, "lasts": lasts})
+    for v in out.values():
+        v.sort(key=lambda w: (w["lasts"], w["code"] in ("O", "OFS"), w["dm"]), reverse=True)
+    return out
+
+
 def find(cur):
     """Yield (kind, player, title, body, dedupe_key)."""
     ranks, league, roster = load("rankings.json"), load("league.json"), load("roster.json")
@@ -96,8 +139,10 @@ def find(cur):
                 yield ("injury", p, f"{p} is back", f"{p} is off the injury list.", f"injury:{p}:back:{today}")
 
     # minutes + usage: last week vs season, my players, once a week per direction
-    players, usage = load("players.json") or {}, (load("usage.json") or {}).get("p", {})
+    players, U = load("players.json") or {}, load("usage.json") or {}
+    usage = U.get("p", {})
     pid = {norm(k.lstrip("~").split("|")[0]): v.get("id") for k, v in players.items() if isinstance(v, dict)}
+    why = teammates_out(U, load("injreport.json") or {}, load("schedule.json") or {})
     for p in mine:
         s, t = R["season"].get(norm(p)), R["w1"].get(norm(p))
         if not s or not t or (t.get("g") or 0) < 2 or s.get("min") is None or t.get("min") is None:
@@ -109,9 +154,22 @@ def find(cur):
         us, u1 = u.get("season"), u.get("w1")
         du = f" · {u1 - us:+.1f}% usage" if us is not None and u1 is not None else ""
         ub = (f" · {u1:.0f}% usage", f" · {us:.0f}%") if du else ("", "")
+        w = why.get(str(pid.get(norm(p)) or ""), [])
+        reason = f" {w[0]['short']}" if d > 0 and w else ""
         yield ("minutes", p, f"{p}: {d:+.1f} min{du}",
-               f"{t['min']:.0f} min{ub[0]} last week vs {s['min']:.0f} min{ub[1]} for the season.",
+               f"{t['min']:.0f} min{ub[0]} last week vs {s['min']:.0f} min{ub[1]} for the season.{reason}",
                f"minutes:{p}:{wk}:{'up' if d > 0 else 'dn'}")
+
+    # a teammate just went out (or is doubtful): my players and watchlist who got more minutes or usage without him
+    fresh = (dt.date.today() - dt.timedelta(days=2)).isoformat()
+    for p in follow:
+        # only a new absence that's still going, and only the biggest one per player
+        for w in [w for w in why.get(str(pid.get(norm(p)) or ""), [])
+                              if w["code"] in ("O", "OFS", "D") and w["lasts"] and w["since"] >= fresh and (w["dm"] >= 3 or w["du"] >= 3)][:1]:
+            yield ("minutes", p, f"{p}: {w['dm']:+.1f} min · {w['du']:+.1f}% usage",
+                   f"{w['mate']} {w['st']}: {w['min']:.0f} min · {w['usg']:.0f}% usage without him vs "
+                   f"{w['min0']:.0f} min · {w['usg0']:.0f}% with him ({w['g']} games). {w['last']}",
+                   f"mate:{p}:{w['mate']}:{w['since']}")
 
     # hot free agents: top 100 over 2 weeks, ranked far lower for the season
     hot = []
