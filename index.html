@@ -984,6 +984,25 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .qbar .lnk{padding:4px 0 0;font-size:12px;color:var(--acc);font-weight:700;background:none;border:0;cursor:pointer}
 .qsave{min-height:48px;padding:0 22px;border-radius:14px;border:0;background:var(--acc);color:var(--bg);font:inherit;font-size:15px;font-weight:800;cursor:pointer}.qsave:disabled{opacity:.35}
 @media (min-width:900px){.qbar{padding-bottom:4px}}
+/* scoreboard v2 (Dec 21) */
+.lvhero{background:linear-gradient(140deg,rgba(157,140,255,.30),var(--sf) 72%);color:var(--ink);border:1px solid var(--line)}
+.lvhero .logo{background:var(--chip);color:var(--ink)}
+.lvhero .bar{background:rgba(127,127,127,.22)}.lvhero .bar i{background:linear-gradient(90deg,#9D8CFF,var(--good))}
+.lvhd{position:sticky;top:calc(60px + env(safe-area-inset-top));z-index:2;display:grid;grid-template-columns:1.25fr 1.15fr repeat(7,1fr);padding:8px 16px 6px;background:var(--bg);border-bottom:1px solid var(--line);font-size:9.5px;font-weight:800;letter-spacing:.04em;color:var(--mute);text-align:center}
+.lvtot{padding:10px 16px 8px;background:var(--sf);border-bottom:1px solid var(--line)}
+.lvtot .t{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--mute)}.lvtot .t b{color:var(--ink);font-weight:700}
+.lvtot .lvc.tot{margin-top:4px}.lvtot .lvc.tot .c em{font-weight:800}
+.lvgrp{display:flex;align-items:center;gap:6px;padding:14px 16px 6px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.lvgrp span{font-weight:600;letter-spacing:0}
+.lvgrp.on{color:var(--hot)}.lvgrp .ld{width:6px;height:6px}
+.lvp{padding:9px 16px}.lvp .av{width:34px;height:34px}.lvn b{font-size:14px}
+.lvp .mn b{font-size:16px}.lvp .mn span{font-size:9px}
+.lvc{gap:0;margin-top:4px}
+.lvc .c{background:none;height:24px}.lvc .c i{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lvc .c em{font-size:14px;font-weight:600;color:var(--ink)}.lvc .c em.sm{font-size:12.5px}
+.lvc .c.hi em{color:var(--good);font-weight:800}.lvc .c.lo em{color:var(--bad);font-weight:800}
+.lvp.bn .lvc .c em{color:var(--mute)}
+.lvbench{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 16px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;font-size:13px;font-weight:700;color:var(--mute);cursor:pointer}
+.lvbench span:last-child{display:inline-flex;align-items:center;gap:3px;color:var(--acc)}.lvbench[aria-expanded=true] svg{transform:rotate(90deg)}
 </style>
 </head>
 <body>
@@ -1886,7 +1905,23 @@ function openLive(){S.depth++;location.hash="live"}
 const fmtC=(k,v)=>v==null?"–":k==="fgp"||k==="ftp"?(+v).toFixed(3).replace(/^0/,""):String(v);
 function sbCellsHTML(l,name,week){if(!l)return "";const f=!week&&LV.flash[name]&&LV.flash[name].until>Date.now()?LV.flash[name].ch:null;
   const C=[["FG",`${l.fgm}/${l.fga}`,"fgm"],["FT",`${l.ftm}/${l.fta}`,"ftm"],["3PM",l.tpm,"tpm"],["PTS",l.pts,"pts"],["REB",l.reb,"reb"],["AST",l.ast,"ast"],["STL",l.stl,"stl"],["BLK",l.blk,"blk"],["TO",l.to,"to"]];
-  return `<div class="lvc">${C.map(([lab,v,k])=>`<div class="c${f&&f.has(k)?" fl":""}"><i>${lab}</i><em${String(v).length>4?' class="sm"':""}>${v}</em></div>`).join("")}</div>`}
+  const HI={tpm:4,pts:20,reb:8,ast:6,stl:3,blk:3},hi=k=>!week&&(HI[k]!=null&&+l[k]>=HI[k]?" hi":k==="to"&&+l.to>=5?" lo":"");
+  return `<div class="lvc">${C.map(([lab,v,k])=>`<div class="c${f&&f.has(k)?" fl":""}${hi(k)}"><i>${lab}</i><em${String(v).length>4?' class="sm"':""}>${v}</em></div>`).join("")}</div>`}
+/* one header for the stat columns, a totals row, and today's players grouped by game state */
+const SBH=`<div class="lvhd" aria-hidden="true"><span>FG</span><span>FT</span><span>3PM</span><span>PTS</span><span>REB</span><span>AST</span><span>STL</span><span>BLK</span><span>TO</span></div>`;
+function sbTotRow(ps,week){const t={fgm:0,fga:0,ftm:0,fta:0,tpm:0,pts:0,reb:0,ast:0,stl:0,blk:0,to:0};let n=0;
+  for(const p of ps){const l=week?p.wk:p.line;if(!l)continue;n++;for(const k in t)t[k]+=+l[k]||0}
+  const pc=(m,a)=>a?(m/a).toFixed(3).replace(/^0/,""):"–";
+  return `<div class="lvtot"><div class="t"><b>${week?"Starters this week":"Starters today"}</b><span>${n} played</span></div><div class="lvc tot">${[pc(t.fgm,t.fga),pc(t.ftm,t.fta),t.tpm,t.pts,t.reb,t.ast,t.stl,t.blk,t.to].map(v=>`<div class="c"><em>${v}</em></div>`).join("")}</div></div>`}
+function sbList(side,week){const ps=side.players,act=ps.filter(p=>p.active),bn=ps.filter(p=>!p.active).sort((x,y)=>/^IL/.test(x.slot)-/^IL/.test(y.slot));
+  if(week)for(const p of ps)p.wk=side.week[p.name]||null;
+  let h=SBH+sbTotRow(act,week);
+  if(week)h+=act.map(p=>sbRow(p,true)).join("");
+  else{const grp=p=>{if(p.dnp)return 3;const c=gStatus(p.g,p.ab).cls;return c==="live"?0:c==="fin"?1:c==="pre"?2:3};
+    const lab=["Playing now","Final","Later today","No game"];
+    for(let gi=0;gi<4;gi++){const xs=act.filter(p=>grp(p)===gi);if(!xs.length)continue;h+=`<div class="lvgrp${gi===0?" on":""}">${gi===0?'<i class="ld"></i>':""}${lab[gi]}<span>${xs.length}</span></div>`+xs.map(p=>sbRow(p,false)).join("")}}
+  if(bn.length)h+=`<button class="lvbench" data-sbbench aria-expanded="${!!S.sbBench}"><span>Bench · ${bn.length}</span><span>${S.sbBench?"Hide":"Show"} ${ph("next",12,"b")}</span></button>`+(S.sbBench?bn.map(p=>sbRow(p,week)).join(""):"");
+  return h}
 function sbRow(p,week){const name=p.name,src=p.pi&&p.pi.photo,st=gStatus(p.g,p.ab),w=week?p.wk:null;
   let status;if(p.dnp)status=`<span class="lvst out">${esc(p.dnp)}</span>`;
   else if(!p.g&&p.status&&!LV.games)status=`<span class="lvst">${esc(p.status)}</span>`;
@@ -1905,9 +1940,7 @@ function vLive(){const T=sbTeams();$("#ppTitle").textContent="Scoreboard";
   const sc=[0,0,0];cats.forEach(c=>{if(!c.off)sc[c.w===1?0:c.w===-1?1:2]++});
   const live=anyLive(),gl=t=>t.players.filter(p=>!/^IL/.test(p.slot)).reduce((a,p)=>a+(p.ab?gamesLeft(p.ab):0),0);
   const side=S.sbSide?B:A,week=S.sbWeek;
-  const sorted=[...side.players].sort((x,y)=>(y.active-x.active)||(/^IL/.test(x.slot)-/^IL/.test(y.slot)));
-  if(week)for(const p of sorted)p.wk=side.week[p.name]||null;
-  const rows=sorted.map((p,i)=>(i&&sorted[i-1].active&&!p.active?'<div class="lvsep">Bench</div>':"")+sbRow(p,week)).join("");
+  const rows=sbList(side,week);
   const ids=new Set();const gms=[];for(const t of T)for(const p of t.players)if(p.g&&!ids.has(p.g.id)){ids.add(p.g.id);gms.push(p.g)}
   const ord={in:0,pre:1,post:2};gms.sort((x,y)=>(ord[x.state]-ord[y.state])||x.date.localeCompare(y.date));
   const chip=g=>{const[a,b]=g.tm.find(x=>!x.home)?[g.tm.find(x=>!x.home),g.tm.find(x=>x.home)]:g.tm;const st=gStatus(g,a.ab);
@@ -2108,6 +2141,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-live]")){e.preventDefault();openLive();return}
   {const b=e.target.closest("[data-sbs]");if(b){S.sbSide=+b.dataset.sbs;vLive();return}}
   {const b=e.target.closest("[data-sbw]");if(b){S.sbWeek=+b.dataset.sbw;vLive();return}}
+  if(e.target.closest("[data-sbbench]")){S.sbBench=!S.sbBench;vLive();return}
   const pl=e.target.closest("[data-pl]");if(pl){openPlayer(pl.dataset.pl);return}
   const tp=e.target.closest("[data-tp]");if(tp){openTeam(+tp.dataset.tp);return}
   const tw=e.target.closest("[data-trade-team]");if(tw){S.trTeam=+tw.dataset.tradeTeam;S.get.clear();S.player=null;S.teamPg=null;S.depth=0;history.replaceState(null,"","#trade");closeSheet();showView("trade");return}
