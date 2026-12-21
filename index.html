@@ -362,7 +362,7 @@ body.lock{overflow:hidden}
 .rkc .badge{height:36px;min-width:48px;padding-top:6px}.rkc .badge b{font-size:20px}
 .pp h3{font-size:13px;font-weight:700;margin:24px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .pp h3 small{font-size:11px;font-weight:500;color:var(--mute)}
-.prof{display:grid;grid-template-columns:30px repeat(10,minmax(0,1fr));gap:3px;align-items:center}
+.prof{display:grid;grid-template-columns:30px repeat(11,minmax(0,1fr));gap:3px;align-items:center}
 .prof .rl{font-size:10px;font-weight:700;color:var(--mute)}
 .prof .hl{font-size:9px;font-weight:700;text-align:center;color:var(--mute);letter-spacing:.02em}
 .prof .c{height:34px}
@@ -910,7 +910,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
   .mvd2.up{background:color-mix(in srgb,var(--good) 14%,transparent)}.mvd2.dn{background:color-mix(in srgb,var(--bad) 14%,transparent)}
 }
 .seg button[aria-pressed=true]{color:var(--acc)}
-.cats.c10{grid-template-columns:repeat(10,minmax(0,1fr))}
+.cats.c10{grid-template-columns:repeat(11,minmax(0,1fr))}
 .c.tp{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}
 
 /* alerts (Dec 20) */
@@ -1435,7 +1435,9 @@ function heat(v,scale,floor){if(v==null)return "";const a=Math.min(1,Math.abs(v)
 function avgTxt(p,i){if(!p)return "–";const v=p[AVG_KEY[i]];if(v==null)return "–";return i<2?(+v).toFixed(3).replace(/^0/,""):(+v).toFixed(1)}
 function tpTxt(p){return p&&p.tpp!=null?p.tpp.toFixed(3).replace(/^0/,""):"–"}
 function tpCell(pl){return `<div class="c tp${pl?" av2":""}" title="3P% ${tpTxt(pl)}${pl&&pl.tpa!=null?" on "+pl.tpa.toFixed(1)+" 3PA per game":""} · not a league category"><i>3P%</i><em>${tpTxt(pl)}</em></div>`}
-function cells(vals,scale,pl,floor){const o=CATS.map((c,i)=>{const v=vals?vals[i]:null,off=S.punt.has(i);return `<div class="c${off?" off":""}${pl?" av2":""}" style="${off?"":heat(v,scale,floor)}" title="${c} ${pl?avgTxt(pl,i)+" per game · ":""}value ${v==null?"–":fmt(v)}"><i>${c}</i><em>${pl?avgTxt(pl,i):fmt(v)}</em></div>`});o.splice(2,0,tpCell(pl));return o.join("")}
+function usgTxt(p){return p&&p.usg!=null?Math.round(p.usg)+"%":"–"}
+function usgCell(pl){return `<div class="c tp us${pl?" av2":""}" title="Usage ${usgTxt(pl)}: share of his team's plays he ends while on the floor · not a league category"><i>USG</i><em>${usgTxt(pl)}</em></div>`}
+function cells(vals,scale,pl,floor){const o=CATS.map((c,i)=>{const v=vals?vals[i]:null,off=S.punt.has(i);return `<div class="c${off?" off":""}${pl?" av2":""}" style="${off?"":heat(v,scale,floor)}" title="${c} ${pl?avgTxt(pl,i)+" per game · ":""}value ${v==null?"–":fmt(v)}"><i>${c}</i><em>${pl?avgTxt(pl,i):fmt(v)}</em></div>`});o.splice(2,0,tpCell(pl));o.push(usgCell(pl));return o.join("")}
 const ini=n=>n.replace(/\./g,"").split(" ").slice(0,2).map(w=>w[0]||"").join("");
 function hotcold(name){const sz=look(ctx("season").idx,name),tw=look(ctx("w2").idx,name);if(!sz||!tw||tw.g<3)return null;const d=sz.rank-tw.rank;return d>=40?"hot":d<=-40?"cold":null}
 function sumCats(players){return CATS.map((_,i)=>players.reduce((a,p)=>a+((p&&p.cats[i])||0),0))}
@@ -2377,10 +2379,10 @@ function vPlayer(){
   const rkc=(r,p,lab)=>`<button class="rkc" data-r="${r}" aria-pressed="${S.range===r}"><small>${lab}</small><div class="badge${p&&p.rank<=25?" top":""}${p?"":" none"}">${p?`<s>#</s><b>${p.rank}</b>`:"<b>–</b>"}</div><small>${p?`${p.g} GP · ${p.min!=null?Math.round(p.min)+"m":"–"}`:"No games"}</small></button>`;
   const sw=catSwing(real);
   const hcs=sw&&(sw.hot.length||sw.cold.length)?`<div class="hcs">${sw.hot.map(i=>`<span class="hc hot">▲ ${CATS[i]} <span>${fmt(sw.d[i])}</span></span>`).join("")}${sw.cold.map(i=>`<span class="hc cold">▼ ${CATS[i]} <span>${fmt(sw.d[i])}</span></span>`).join("")}</div>`:`<p class="hint" style="margin:0">${two&&two.g>=3?"No big category swings over the last 2 weeks.":"Not enough games in the last 2 weeks to call a trend."}</p>`;
-  const prof=`<div class="prof"><span></span>${["FG%","FT%","3P%",...CATS.slice(2)].map(c=>`<span class="hl">${c}</span>`).join("")}${[["Szn",sz],["1M",mo],["2W",two],["1W",one]].map(([l,p])=>`<span class="rl">${l}</span>${cells(p?p.cats:null,1.6,p)}`).join("")}</div>`;
+  const prof=`<div class="prof"><span></span>${["FG%","FT%","3P%",...CATS.slice(2),"USG"].map(c=>`<span class="hl">${c}</span>`).join("")}${[["Szn",sz],["1M",mo],["2W",two],["1W",one]].map(([l,p])=>`<span class="rl">${l}</span>${cells(p?p.cats:null,1.6,p)}`).join("")}</div>`;
   const cur=R[RK.indexOf(S.range)]||sz;
   const pct=(v,a)=>v==null?"–":(v.toFixed(3).replace(/^0/,""));
-  const st=cur?[["MIN",cur.min],["FG%",pct(cur.fgp)],["FT%",pct(cur.ftp)],["3P%",pct(cur.tpp)],["3PM",cur.tpm],["PTS",cur.pts],["REB",cur.reb],["AST",cur.ast],["STL",cur.stl],["BLK",cur.blk],["TO",cur.to]]:[];
+  const st=cur?[["MIN",cur.min],["USG%",cur.usg!=null?cur.usg.toFixed(1):null],["FG%",pct(cur.fgp)],["FT%",pct(cur.ftp)],["3P%",pct(cur.tpp)],["3PM",cur.tpm],["PTS",cur.pts],["REB",cur.reb],["AST",cur.ast],["STL",cur.stl],["BLK",cur.blk],["TO",cur.to]]:[];
   const stl=`<div class="stl">${st.map(([l,v])=>`<div><b>${v??"–"}</b><small>${l}</small></div>`).join("")}</div>${cur&&cur.fga!=null?`<p class="hint" style="margin:8px 0 0">Volume: ${cur.fga} FGA, ${cur.fta} FTA${cur.tpa!=null?` and ${cur.tpa.toFixed(1)} 3PA`:""} per game. More attempts means FG% and FT% swing your weekly totals more.</p>`:""}`;
   const today=ymd(new Date());
   const prev=d=>{const x=new Date(d);x.setDate(x.getDate()-1);return ymd(x)};const sm=SCHED&&SCHED[espn(team)];
@@ -2415,13 +2417,15 @@ function drawMinutes(log,sz){
   $("#minChart").innerHTML=`<div class="mbars" role="img" aria-label="Minutes in the last ${n} games"><span class="mavg" style="bottom:calc(16px + (100% - 16px) * ${(avg/mx).toFixed(3)})"></span>${g.map((x,i)=>`<div class="mb${mins[i]<avg*.8?" lo":""}" title="${new Date(x.date).toLocaleDateString([], {month:"short",day:"numeric"})} ${x.at?"@":"vs"} ${esc(x.opp)}: ${mins[i]} min"><i style="height:calc((100% - 16px) * ${Math.max(.02,mins[i]/mx).toFixed(3)})"></i><span>${mins[i]}</span></div>`).join("")}</div>`;
   $("#minSub").textContent=`last ${n} games · dashed = season avg ${(+avg).toFixed(1)}`;
 }
+let UG=null;
 function drawLog(log,sz){
   const A=S.glArgs||{},ab=A.ab||"";
-  const C=[["MIN","minutes"],["FGM/A","fieldGoalsMade-fieldGoalsAttempted",2],["FG%","fieldGoalsMade-fieldGoalsAttempted",3],["FTM/A","freeThrowsMade-freeThrowsAttempted",2],["FT%","freeThrowsMade-freeThrowsAttempted",3],["3P%","threePointFieldGoalsMade-threePointFieldGoalsAttempted",3],["3PM","threePointFieldGoalsMade-threePointFieldGoalsAttempted",1],["PTS","points"],["REB","totalRebounds"],["AST","assists"],["STL","steals"],["BLK","blocks"],["TO","turnovers"]];
+  if(UG===null){UG=false;load("usage_games").then(u=>{UG=u||{g:{}};if(S.glArgs&&S.glArgs.log&&S.glArgs.log.length)drawLog(S.glArgs.log,S.glArgs.sz)})}
+  const C=[["MIN","minutes"],["USG%","usg",4],["FGM/A","fieldGoalsMade-fieldGoalsAttempted",2],["FG%","fieldGoalsMade-fieldGoalsAttempted",3],["FTM/A","freeThrowsMade-freeThrowsAttempted",2],["FT%","freeThrowsMade-freeThrowsAttempted",3],["3P%","threePointFieldGoalsMade-threePointFieldGoalsAttempted",3],["3PM","threePointFieldGoalsMade-threePointFieldGoalsAttempted",1],["PTS","points"],["REB","totalRebounds"],["AST","assists"],["STL","steals"],["BLK","blocks"],["TO","turnovers"]];
   const pc=(m,a)=>a?(m/a).toFixed(3).replace(/^0/,""):"–";
   const AVG={MIN:"min",PTS:"pts","3PM":"tpm",REB:"reb",AST:"ast",STL:"stl",BLK:"blk",TO:"to"};
-  const val=(x,c)=>{const v=x.s[c[1]];if(c[2]===1)return split(v)[0];if(c[2]===2)return v?v.replace("-","/"):"–";if(c[2]===3){const[m,a]=split(v);return pc(m,a)}return v==null||v===""?null:+v};
-  const cell=(x,c)=>{const v=val(x,c);if(c[2]===2||c[2]===3)return `<td>${esc(v)}</td>`;const a=sz&&AVG[c[0]]?+sz[AVG[c[0]]]:null;
+  const val=(x,c)=>{if(c[2]===4){const u=UG&&UG.g&&x.id&&UG.g[x.id];return u&&A.id&&u[A.id]!=null?u[A.id]:null}const v=x.s[c[1]];if(c[2]===1)return split(v)[0];if(c[2]===2)return v?v.replace("-","/"):"–";if(c[2]===3){const[m,a]=split(v);return pc(m,a)}return v==null||v===""?null:+v};
+  const cell=(x,c)=>{const v=val(x,c);if(c[2]===2||c[2]===3)return `<td>${esc(v)}</td>`;if(c[2]===4)return `<td class="us">${v==null?"–":Math.round(v)}</td>`;const a=sz&&AVG[c[0]]?+sz[AVG[c[0]]]:null;
     let cls="";if(a!=null&&v!=null){if(c[0]==="TO"){if(v>=Math.max(3,a*1.6))cls="bad"}else if(c[0]!=="MIN"&&v>=Math.max(a*1.5,a+2)&&v>=2)cls="hi"}
     return `<td class="${cls}"><span>${v??"–"}</span></td>`};
   const played=log.filter(x=>+x.s.minutes>0),l5=played.slice(0,5);
@@ -2881,11 +2885,13 @@ ${name?`<div class="acts"><button class="btn" data-pl="${esc(name)}">Open ${esc(
 }
 const load=f=>fetch(`data/${f}.json`,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
 let loadedAt=0;
-function boot(first){return Promise.all(["rankings","roster","players","teams","league","schedule","score","injuries","history","threes","injreport"].map(load)).then(([rk,ro,pl,tm,lg,sc,scr,ij,hx,th,ir])=>{
+function boot(first){return Promise.all(["rankings","roster","players","teams","league","schedule","score","injuries","history","threes","injreport","usage"].map(load)).then(([rk,ro,pl,tm,lg,sc,scr,ij,hx,th,ir,us])=>{
   if(!rk||!ro){if(first)$("#list").innerHTML='<div class="sect">Couldn\'t load the data files.</div>';return}
   const y=window.scrollY;loadedAt=Date.now();SCHED=null;SIDX=null;
   for(const r in rk.ranks)for(const p of rk.ranks[r]||[])if(p.cats)p.cats=SRC_ORD.map(i=>p.cats[i]);
   if(th&&th.p&&pl)for(const r in rk.ranks)for(const p of rk.ranks[r]||[]){const n=norm(p.name),e=pl[n]||pl["~"+n.split(" ").pop()+"|"+espn(p.team||"")],t=e&&th.p[e.id]&&th.p[e.id][r];if(t&&t[2]){p.tpp=t[1]?t[0]/t[1]:null;p.tpa=t[1]/t[2]}}
+  // usage % per range (reference only, like 3P%: not a league category, not in any math)
+  if(us&&us.p&&pl)for(const r in rk.ranks)for(const p of rk.ranks[r]||[]){const n=norm(p.name),e=pl[n]||pl["~"+n.split(" ").pop()+"|"+espn(p.team||"")],u=e&&us.p[e.id];if(u&&u[r]!=null)p.usg=u[r]}
   D={ranks:rk.ranks,updated:rk.updated,rosterFile:ro,players:pl||{},teams:tm||{},league:lg,schedule:sc||{},score:scr,injuries:ij,history:hx,injreport:ir};INJ=null;
   if(first)route();else{render();window.scrollTo(0,y)}
   liveTick();

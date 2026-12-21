@@ -37,6 +37,10 @@ jobs:
         if: github.event_name != 'push' && github.event.schedule != '35 * * * *'
         continue-on-error: true
         run: python scripts/fetch_threes.py data
+      - name: Fetch usage rates from box scores
+        if: github.event_name != 'push' && github.event.schedule != '35 * * * *'
+        continue-on-error: true
+        run: python scripts/fetch_usage.py data
       - name: Fetch injury list
         continue-on-error: true
         env:
