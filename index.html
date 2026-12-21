@@ -98,6 +98,9 @@ svg{display:block}
 .sect{padding:16px 16px 6px;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mute);border-bottom:1px solid var(--line)}
 .slot{text-align:center;font-size:10px;font-weight:700;letter-spacing:.04em;border:1px solid var(--line);border-radius:6px;line-height:22px}
 .slot.bn{color:var(--mute)}.slot.il{color:var(--acc)}
+/* every player circle is .av > .ph > img (one component): the baseline below keeps any .ph a filled circle */
+.ph{border-radius:50%;overflow:hidden}
+.ph>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
 .av{position:relative;width:42px;height:42px}
 .av .ph{position:absolute;inset:0;border-radius:50%;background:var(--sf);overflow:hidden;display:grid;place-items:center;font-weight:700;font-size:14px}
 .av .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.35);transform-origin:50% 20%}
@@ -1063,9 +1066,9 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .mu-vs{flex:none;align-self:center;font-size:10px;line-height:1.25;color:var(--mute);text-align:right;font-weight:600}
 .mu-r{display:flex;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
 .mu-av{flex:none;position:relative;width:38px;height:38px;padding:0;border:0;background:none;color:inherit}
-.mu-av .ph{width:38px;height:38px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:12px;font-weight:800;background:color-mix(in srgb,var(--ink) 9%,transparent)}
-.mu-av .ph img{width:130%;height:auto;margin-top:8px}
-.mu-c{position:absolute;right:-5px;bottom:-3px;font-style:normal;font-size:9px;font-weight:900;padding:1px 4px;border-radius:5px;background:var(--hot);color:#fff;border:1.5px solid var(--bg)}
+.mu-av .av{width:38px;height:38px}
+.mu-av .ph{font-size:12px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.mu-c{position:absolute;z-index:3;right:-5px;bottom:-3px;font-style:normal;font-size:9px;font-weight:900;padding:1px 4px;border-radius:5px;background:var(--hot);color:#fff;border:1.5px solid var(--bg)}
 .mu-ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--pos),.15);color:var(--good)}
 .mu-ic.dn{background:rgba(var(--neg),.14);color:var(--bad)}
 .mu-b{flex:1;min-width:0}
@@ -1153,9 +1156,8 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .pr-wl{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;min-width:0}.pr-wm,.pr-wo{display:flex;gap:10px;min-width:0;max-width:50%}.pr-wo{justify-content:flex-end}.pr-r.h .pr-wl{display:none}
 .pr-who{display:inline-flex;align-items:baseline;gap:4px;min-width:0;font-size:11.5px;font-weight:600;color:var(--mute);white-space:nowrap}.pr-who b{color:var(--ink);font-weight:800}
 .pr-who em{font-style:normal;overflow:hidden;text-overflow:ellipsis;min-width:0}.pr-who b{flex:none}.pr-who>i{font-style:normal;font-weight:900;color:var(--good)}.pr-who.up b{color:var(--good)}.pr-who.dn b{color:var(--bad)}
-.pr-av{position:relative;flex:none;width:18px;height:18px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 10%,transparent)}
-.pr-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.pr-av s{text-decoration:none;font-style:normal;font-size:7px;font-weight:800;color:var(--mute)}
+.av.pr-av{flex:none;width:18px;height:18px;border-radius:50%}
+.av.pr-av .ph{font-size:8px;font-weight:800;color:var(--mute)}
 .pr-plan .k.sw{background:rgba(157,140,255,.2);color:#8A76FF}.pr-plan .k.lost{background:rgba(var(--neg),.14);color:var(--bad)}.pr-plan .k.safe{background:rgba(var(--pos),.15);color:var(--good)}
 .pr-pl{margin:12px 0 4px;padding:10px 12px 8px;border-radius:14px;background:color-mix(in srgb,var(--bg) 55%,transparent)}
 .pr-plh{display:flex;justify-content:space-between;align-items:baseline}.pr-plh b{font-size:14px;font-weight:800}.pr-plh span{font-size:11px;color:var(--mute);font-weight:700}
@@ -2060,7 +2062,7 @@ function prepHTML(lw,days,open){if(!D.league||lw==null||days.every(d=>ymd(d)<etD
   const rows=cs.map((c,i)=>{const [k,l]=tag(c.p),c0=R.now.cs[i].p,lw=c.pa!=null&&c.pb!=null&&((c.pa>c.pb)!==(c.k==="to")),dp=c.p!=null&&c0!=null?c.p-c0:0;
     return `<div class="pr-r ${k}"><span class="ya${lw?" yb":""}">${f(c.pa,c.k)}</span><span class="yc">${c.lab}</span><span class="yo${!lw?" yb":""}">${f(c.pb,c.k)}</span><span class="ybar"><i style="width:${Math.round((c.p??0)*100)}%"></i>${Math.abs(dp)>=.04?`<b style="left:${Math.round(c0*100)}%"></b>`:""}</span><span class="ypc">${c.p==null?"–":pctTxt(c.p)}${dp>=.04?`<small>+${Math.round(dp*100)}</small>`:""}</span><span class="ytg">${l}</span>
 <span class="pr-wl"><span class="pr-wm">${prepWho(A,c.k).map(r=>prepChip(r,c.k)).join("")}</span><span class="pr-wo">${prepWho(R.B,c.k).map(r=>prepChip(r,c.k)).join("")}</span></span></div>`}).join("");
-  const av=(x,dim)=>{const src=photo(x.name,x.p.team);return `<span class="pr-av${dim?" dim":""}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:""}<s>${esc(ini(x.name))}</s></span>`};
+  const av=(x,dim)=>{const src=photo(x.name,x.p.team);return `<span class="av pr-av${dim?" dim":""}"><span class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(x.name))}'))">`:esc(ini(x.name))}</span></span>`};
   const lift=m=>{const g=m.use.reduce((a,b)=>a+b,0),top=m.gain.map((d,i)=>[d,i]).filter(([d])=>d>=.03).sort((a,b)=>b[0]-a[0]).slice(0,2);
     return `<em>${g}G</em>${top.map(([d,i])=>`${MU[i][0]} <em>+${Math.round(d*100)}</em>`).join(" ")}`};
   const plan=R.plan.map(m=>`<div class="pr-mv"><span class="pr-dy">${PDN[m.f]}</span><div class="pr-sw"><span class="pr-o" data-pl="${esc(m.drop.name)}">${av(m.drop,1)}<b>${esc(shortName(m.drop.name))}</b></span>${m.drop.fa?"":`<button class="pr-lk" data-pkeep="${esc(m.drop.name)}" aria-label="Keep ${esc(m.drop.name)}">${LOCK}</button>`}<span class="pr-ar">${ph("trade",14,"b")}</span><span class="pr-i" data-pl="${esc(m.add.name)}">${av(m.add)}<b>${esc(shortName(m.add.name))}</b></span></div>
@@ -2307,7 +2309,7 @@ function muCard(name,team,opt={}){const W=muWhy(name,team);if(!W)return "";
       :x.n===0?(x.back?`Ends ${day(x.back).replace("Tonight","tonight")}: he's back ${x.I.opp(x.back)}`:`Ends now: he's back next game`)+(x.dm>=2?` · <b>~${Math.round(x.minW)} min</b> with him`:"")
       :`Lasts <b>~${x.n} more game${x.n>1?"s":""}</b>${x.back?` · back ${x.back[0]>x.strip[x.strip.length-1].g[0]?IRMD(x.back[0]):day(x.back)} ${x.I.opp(x.back)}`:""}`;
     const gs=x.strip.map(s=>`<span class="mu-g ${s.s}"><i></i><small>${s.g[0]===etDay()?"Tdy":IRWD(s.g[0]).slice(0,2)}</small></span>`).join("");
-    return `<div class="mu-r"><button class="mu-av" data-pl="${esc(x.mate)}" aria-label="${esc(x.mate)}"><span class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(x.mate))}'))">`:esc(ini(x.mate))}</span><i class="mu-c">${x.code}</i></button>
+    return `<div class="mu-r"><button class="mu-av" data-pl="${esc(x.mate)}" aria-label="${esc(x.mate)}"><div class="av"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(x.mate))}'))">`:esc(ini(x.mate))}</div></div><i class="mu-c">${x.code}</i></button>
 <div class="mu-b"><div class="mu-h"><b>${head}</b>${pills}</div><small class="mu-s">${sub}</small>
 <div class="mu-l">${ph("timer",13)}<span>${last}</span></div>${x.ofs||x.n===0?"":`<div class="mu-gs">${gs}</div>`}</div></div>`};
   const rl=W.role?`<div class="mu-r"><span class="mu-ic ${W.role.up?"up":"dn"}">${ph(W.role.up?"tup":"tdn",16)}</span><div class="mu-b"><div class="mu-h"><b>${W.role.up?"Moved into the starting five":"Moved to the bench"}</b></div><small class="mu-s">Started <b>${W.role.sr} of last ${W.role.gr}</b> · ${W.role.sb} of ${W.role.gb} before</small></div></div>`:"";
