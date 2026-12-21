@@ -1,5 +1,5 @@
 {
- "updated": 1797802808829,
+ "updated": 1797814987447,
  "week": 8,
  "days": [
   "Mon 12/14",
@@ -101,11 +101,11 @@
     },
     {
      "slot": "Util",
-     "name": "Khaman Maluach"
+     "name": "Payton Pritchard"
     },
     {
      "slot": "Util",
-     "name": "Payton Pritchard"
+     "name": "Khaman Maluach"
     },
     {
      "slot": "Util",
@@ -113,11 +113,11 @@
     },
     {
      "slot": "BN",
-     "name": "Keegan Murray"
+     "name": "Jalen Suggs"
     },
     {
      "slot": "BN",
-     "name": "Jalen Suggs"
+     "name": "Keegan Murray"
     },
     {
      "slot": "BN",
@@ -165,15 +165,19 @@
     },
     {
      "slot": "Util",
-     "name": "Ayo Dosunmu"
-    },
-    {
-     "slot": "Util",
      "name": "Jalen Green"
     },
     {
      "slot": "Util",
      "name": "Ryan Rollins"
+    },
+    {
+     "slot": "Util",
+     "name": "Keaton Wagler"
+    },
+    {
+     "slot": "BN",
+     "name": "Ayo Dosunmu"
     },
     {
      "slot": "BN",
@@ -186,10 +190,6 @@
     {
      "slot": "BN",
      "name": "Jrue Holiday"
-    },
-    {
-     "slot": "BN",
-     "name": "Keaton Wagler"
     },
     {
      "slot": "IL",
@@ -400,28 +400,8 @@
    "name": "The Big 3 Dream Team",
    "roster": [
     {
-     "slot": "G",
-     "name": "Brandin Podziemski"
-    },
-    {
-     "slot": "G",
-     "name": "Darius Garland"
-    },
-    {
      "slot": "F",
      "name": "Miles Bridges"
-    },
-    {
-     "slot": "F",
-     "name": "Duncan Robinson"
-    },
-    {
-     "slot": "C",
-     "name": "Victor Wembanyama"
-    },
-    {
-     "slot": "Util",
-     "name": "Jeremiah Fears"
     },
     {
      "slot": "Util",
@@ -430,6 +410,26 @@
     {
      "slot": "Util",
      "name": "Alex Sarr"
+    },
+    {
+     "slot": "BN",
+     "name": "Darius Garland"
+    },
+    {
+     "slot": "BN",
+     "name": "Victor Wembanyama"
+    },
+    {
+     "slot": "BN",
+     "name": "Brandin Podziemski"
+    },
+    {
+     "slot": "BN",
+     "name": "Duncan Robinson"
+    },
+    {
+     "slot": "BN",
+     "name": "Jeremiah Fears"
     },
     {
      "slot": "BN",
@@ -465,11 +465,11 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Grayson Allen"
+     "name": "Donovan Mitchell"
     },
     {
      "slot": "G",
-     "name": "Donovan Mitchell"
+     "name": "Derrick White"
     },
     {
      "slot": "F",
@@ -489,19 +489,19 @@
     },
     {
      "slot": "Util",
-     "name": "Derrick White"
+     "name": "Stephon Castle"
     },
     {
      "slot": "Util",
-     "name": "Stephon Castle"
+     "name": "Paul Reed"
+    },
+    {
+     "slot": "BN",
+     "name": "Grayson Allen"
     },
     {
      "slot": "BN",
      "name": "Cooper Flagg"
-    },
-    {
-     "slot": "BN",
-     "name": "Jalen Smith"
     },
     {
      "slot": "BN",
@@ -517,7 +517,7 @@
     },
     {
      "slot": "IL",
-     "name": "Paul Reed"
+     "name": "Jalen Smith"
     }
    ],
    "record": "32-31-0",
@@ -614,6 +614,10 @@
     {
      "slot": "Util",
      "name": "Jusuf Nurki\u0107"
+    },
+    {
+     "slot": "Util",
+     "name": "Saddiq Bey"
     },
     {
      "slot": "BN",
