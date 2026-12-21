@@ -5,7 +5,7 @@ and past week, plus data/usage_games.json with his usage in each game (for game 
 Usage % = 100 * (FGA + 0.44*FTA + TO) * (team minutes / 5) / (minutes * (team FGA + 0.44*team FTA + team TO)).
 For a range, the sums run over the games he played. Box scores come from ESPN's public API and are
 cached in data/boxu.json, so each game is fetched once."""
-import datetime, json, os, sys, time, urllib.request
+import datetime, json, os, re, sys, time, unicodedata, urllib.request
 from zoneinfo import ZoneInfo
 
 API = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event="
@@ -95,6 +95,22 @@ try:
     report = json.load(open(f"{OUT}/injreport.json")).get("p", {})
 except (OSError, ValueError):
     report = {}
+# positions (rankings): a teammate's absence only counts for players at the same or a neighbouring spot,
+# so a point guard being out isn't credited for a center's bump
+ORDER = ["PG", "SG", "SF", "PF", "C"]
+def pnorm(x):
+    x = "".join(c for c in unicodedata.normalize("NFD", x or "") if not unicodedata.combining(c)).lower()
+    return " ".join(w for w in re.sub(r"[^a-z ]", "", x).split() if w not in ("jr", "sr", "ii", "iii", "iv"))
+try:
+    ranked = json.load(open(f"{OUT}/rankings.json"))["ranks"]["season"]
+except (OSError, ValueError, KeyError):
+    ranked = []
+pos_by_name = {pnorm(r["name"]): r.get("pos") for r in ranked if r.get("pos") in ORDER}
+pos_of = {str(v["id"]): pos_by_name.get(pnorm(v.get("name"))) for v in players.values() if isinstance(v, dict) and v.get("id")}
+def near(a, b):
+    pa, pb = pos_of.get(a), pos_of.get(b)
+    return not pa or not pb or abs(ORDER.index(pa) - ORDER.index(pb)) <= 1
+
 games_by_day = sorted(cache.values(), key=lambda g: g[0])
 team_games = {t: [g[4] for g in gs if g[5]] for t, gs in sched.items()}
 inj = []
@@ -119,7 +135,7 @@ for tid, e in report.items():
         if side is None or not seen:
             continue
         for pid, r in lines.items():
-            if pid == tid or r[4] != side or team_of.get(pid) != team:
+            if pid == tid or r[4] != side or team_of.get(pid) != team or not near(pid, tid):
                 continue
             m = mates.setdefault(pid, [[0, 0.0, 0.0, 0], [0, 0.0, 0.0, 0]])  # [without, with]: games, minutes, usage, starts
             b = m[1] if played else m[0]

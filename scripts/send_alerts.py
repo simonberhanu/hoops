@@ -112,6 +112,8 @@ def teammates_out(U, report, sched):
     return out
 
 
+# trigger thresholds: default, allowed values (the app offers exactly these)
+THRESHOLDS = {"inj": ("all", ("all", "out")), "min": (3, (2, 3, 5)), "fa": (100, (50, 100, 150)), "rk": (25, (15, 25, 40))}
 WINDOWS = {"g3": ("last 3 games", "last 3 games"), "w1": ("last week", "last 7 days"), "w2": ("last 2 weeks", "last 2 weeks")}
 
 
@@ -138,6 +140,11 @@ def find(cur):
         me = next((t for t in league["teams"] if t["name"].lower() == (roster.get("team") or "").lower()), None)
     mine = [r["name"] for r in (me["roster"] if me else roster.get("roster", []) if roster else [])]
     taken = {norm(r["name"]) for t in (league or {}).get("teams", []) for r in t.get("roster", [])}
+    # alert settings (one set per user, saved on each of their devices): window and trigger thresholds
+    cur.execute("select prefs from push_subscription order by created_at desc nulls last")
+    allp = [r[0] or {} for r in cur.fetchall()]
+    th = next((p["th"] for p in allp if isinstance(p.get("th"), dict)), {})
+    TH = {k: th.get(k) if th.get(k) in ok else d for k, (d, ok) in THRESHOLDS.items()}
     cur.execute("select distinct player from watchlist")
     watch = [r[0] for r in cur.fetchall()]
     follow = list(dict.fromkeys(mine + watch))
@@ -159,6 +166,8 @@ def find(cur):
                 continue
             whose = "Your player" if p in mine else "On your watchlist:"
             lab = fantasy_status(code, status)
+            if TH["inj"] == "out" and lab not in ("Out", "Injured", "Out for season"):
+                continue
             yield ("injury", p, f"{p}: {lab}", f"{whose} {p} is listed {lab}.", f"injury:{p}:{code}:{today}",
                    (f"🚑 {short_name(p)} · {lab}", "Your player" if p in mine else "Watchlist"))
         for p in mine:
@@ -172,9 +181,7 @@ def find(cur):
     usage = U.get("p", {})
     pid = {norm(k.lstrip("~").split("|")[0]): v.get("id") for k, v in players.items() if isinstance(v, dict)}
     why = teammates_out(U, load("injreport.json") or {}, load("schedule.json") or {})
-    cur.execute("select prefs->>'min_win' from push_subscription where prefs ? 'min_win' order by created_at desc nulls last limit 1")
-    row = cur.fetchone()
-    win = row[0] if row and row[0] in WINDOWS else "g3"
+    win = next((p["min_win"] for p in allp if p.get("min_win") in WINDOWS), "g3")
     label, short = WINDOWS[win]
     box, ug = (load("boxu.json") or {}), (load("usage_games.json") or {}).get("g", {})
     for p in mine:
@@ -188,7 +195,7 @@ def find(cur):
         if not s or not t or t["g"] < (3 if win == "g3" else 2) or s.get("min") is None or t.get("min") is None:
             continue
         d = t["min"] - s["min"]
-        if abs(d) < 3:
+        if abs(d) < TH["min"]:
             continue
         us, u1 = usage.get(i, {}).get("season"), t.get("usg")
         du = f" · {u1 - us:+.1f}% usage" if us is not None and u1 is not None else ""
@@ -208,7 +215,7 @@ def find(cur):
     for p in follow:
         # only a new absence that's still going, and only the biggest one per player
         for w in [w for w in why.get(str(pid.get(norm(p)) or ""), [])
-                              if w["code"] in ("O", "OFS", "D") and w["lasts"] and w["since"] >= fresh and (w["dm"] >= 3 or w["du"] >= 3)][:1]:
+                              if w["code"] in ("O", "OFS", "D") and w["lasts"] and w["since"] >= fresh and (w["dm"] >= TH["min"] or w["du"] >= 3)][:1]:
             yield ("minutes", p, f"{p}: {w['dm']:+.1f} min · {w['du']:+.1f}% usage",
                    f"{w['mate']} {w['st']}: {w['min']:.0f} min · {w['usg']:.0f}% usage without him vs "
                    f"{w['min0']:.0f} min · {w['usg0']:.0f}% with him ({w['g']} games). {w['last']}",
@@ -220,7 +227,7 @@ def find(cur):
     hot = []
     for n, t in R["w2"].items():
         s, p = R["season"].get(n), t["name"]
-        if n in taken or t["rank"] > 100 or (t.get("g") or 0) < 4 or not s or s["rank"] - t["rank"] < 60:
+        if n in taken or t["rank"] > TH["fa"] or (t.get("g") or 0) < 4 or not s or s["rank"] - t["rank"] < 60:
             continue
         hot.append((t["rank"], p, s["rank"]))
     for r, p, sr in sorted(hot)[:3]:
@@ -232,7 +239,7 @@ def find(cur):
         on b.player=a.player and b.win='season' and b.day=a.day-7
         where a.win='season' and a.day=(select max(day) from rank_daily where win='season') and a.player = any(%s)""", (mine,))
     for p, now, then in cur.fetchall():
-        if now - then >= 25:
+        if now - then >= TH["rk"]:
             yield ("rank", p, f"{p} fell to #{now}", f"Down {now - then} spots in a week (#{then} → #{now}).", f"rank:{p}:{wk}",
                    (f"📉 {short_name(p)} ▼ {now - then}", f"#{then} → #{now} season rank · 7 days"))
 

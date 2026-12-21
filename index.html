@@ -769,9 +769,10 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .aerr{color:var(--bad);font-size:13px;margin:0}
 .tog{width:100%;display:flex;align-items:center;gap:12px;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;font:inherit}
 .tog.mw-on{border-bottom:0;padding-bottom:6px}
-.mw-seg{display:flex;align-items:center;gap:4px;margin:0 0 0 48px;padding:0 0 12px;border-bottom:1px solid var(--line);color:var(--mute)}
+.mw-box{margin:0 0 0 48px;padding:0 0 12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.mw-seg{display:flex;align-items:center;gap:4px;color:var(--mute)}
 .mw-seg svg{flex:none;margin-right:4px}
-.mw-seg button{flex:1;border:0;border-radius:99px;padding:7px 0;font:inherit;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
+.mw-seg button{flex:1;border:0;border-radius:99px;padding:6px 0;font:inherit;font-size:12.5px;font-weight:700;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
 .mw-seg button[aria-pressed="true"]{background:#8A76FF;color:#fff}
 .tog .tt{flex:1}.tog .tt b{display:block;font-size:15px}.tog .tt small{font-size:12px;color:var(--mute)}
 .tog .ti{width:36px;height:36px;border-radius:10px;background:var(--sf);display:grid;place-items:center;flex:none}
@@ -2851,10 +2852,18 @@ async function pushOn(prefs){const perm=await Notification.requestPermission();i
   const {key}=await api("/push/key");if(!key)throw new Error("Alerts aren't set up yet. Try again in an hour.");
   let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(key)});
   const j=sub.toJSON();await api("/push",{method:"POST",body:{endpoint:j.endpoint,keys:j.keys,prefs}});ME.push={sub,prefs}}
-const MW_EDIT=false; // turn on once the API saves prefs.min_win
-const MINWIN=[["g3","3 games"],["w1","1 week"],["w2","2 weeks"]],MWL={g3:"last 3 games",w1:"last week",w2:"last 2 weeks"};
-async function setPref(k,win){const has=ME.push&&ME.push.sub;
-  const cur=Object.assign({injury:false,minutes:false,hot_fa:false,rank:false},has?ME.push.prefs||{}:{});if(win){if(cur.min_win===win)return;cur.min_win=win}else cur[k]=!cur[k];
+// alert settings: window + trigger thresholds per alert type (one set per user, saved by the API)
+const AL_EDIT=false; // turn on once the API saves prefs.min_win / prefs.th
+const MWL={g3:"last 3 games",w1:"last week",w2:"last 2 weeks"},ALDEF={inj:"all",min:3,fa:100,rk:25,min_win:"g3"};
+const ALOPT={injury:[["inj","filter","Which statuses",[["all","Any"],["out","Out only"]]]],
+  minutes:[["min_win","clock","Compare over",[["g3","3 games"],["w1","1 week"],["w2","2 weeks"]]],["min","sort","Minutes change",[[2,"±2 min"],[3,"±3 min"],[5,"±5 min"]]]],
+  hot_fa:[["fa","filter","Rank over 2 weeks",[[50,"Top 50"],[100,"Top 100"],[150,"Top 150"]]]],
+  rank:[["rk","tdn","Spots lost",[[15,"15+"],[25,"25+"],[40,"40+"]]]]};
+const alGet=(pr,o)=>o==="min_win"?(pr&&pr.min_win)||ALDEF.min_win:((pr&&pr.th)||{})[o]??ALDEF[o];
+const ALSUB={injury:g=>(g("inj")==="out"?"Out only":"Any status")+" · your players & watchlist",minutes:g=>`±${g("min")} min · ${MWL[g("min_win")]} vs season`,hot_fa:g=>`Top ${g("fa")} over 2 weeks`,rank:g=>`Falls ${g("rk")}+ spots in a week`};
+async function setPref(k,opt){const has=ME.push&&ME.push.sub;
+  const cur=Object.assign({injury:false,minutes:false,hot_fa:false,rank:false},has?ME.push.prefs||{}:{});
+  if(opt){const [o,v]=opt;if(alGet(cur,o)===v)return;if(o==="min_win")cur.min_win=v;else cur.th=Object.assign({},cur.th,{[o]:v})}else cur[k]=!cur[k];
   ME.err="";ME.busy=true;renderMenu();
   try{if(!Object.values(cur).some(Boolean)){if(has){await api("/push?endpoint="+encodeURIComponent(ME.push.sub.endpoint),{method:"DELETE"});await ME.push.sub.unsubscribe()}ME.push={sub:null}}else await pushOn(cur)}catch(e){ME.err=e.message}
   ME.busy=false;renderMenu()}
@@ -2869,8 +2878,8 @@ ${ME.err?`<p class="aerr">${esc(ME.err)}</p>`:""}<button class="btn done" type="
   const P=ME.push,on=k=>!!(P&&P.sub&&P.prefs&&P.prefs[k]);
   const can=PUSH_OK()&&(standalone()||!/iP(hone|ad|od)/.test(navigator.userAgent));
   return `<div class="mh"><b>Alerts</b><small>${ph("cloud",14)} ${esc(ME.user?ME.user.email:"Signed in")}</small></div>
-${ALERTS.map(([k,ic,t,s])=>{const mw=k==="minutes"&&on(k)?(P.prefs.min_win||"g3"):null,mwc=MW_EDIT&&mw;
-  return `<button class="tog${mwc?" mw-on":""}" data-pref="${k}" aria-pressed="${on(k)}"${!can||ME.busy?" disabled":""}><span class="ti">${ph(ic,20)}</span><span class="tt"><b>${t}</b><small>${mw?`±3 min · ${MWL[mw]} vs season`:s}</small></span><i></i></button>${mwc?`<div class="mw-seg" role="group" aria-label="Compare over">${ph("clock",14)}${MINWIN.map(([v,l])=>`<button data-minwin="${v}" aria-pressed="${mw===v}"${ME.busy?" disabled":""}>${l}</button>`).join("")}</div>`:""}`}).join("")}
+${ALERTS.map(([k,ic,t])=>{const g=o=>alGet(P&&P.prefs,o),opts=AL_EDIT&&on(k)?ALOPT[k]:null;
+  return `<button class="tog${opts?" mw-on":""}" data-pref="${k}" aria-pressed="${on(k)}"${!can||ME.busy?" disabled":""}><span class="ti">${ph(ic,20)}</span><span class="tt"><b>${t}</b><small>${ALSUB[k](g)}</small></span><i></i></button>${opts?`<div class="mw-box">${opts.map(([o,oi,lab,vals])=>`<div class="mw-seg" role="group" aria-label="${lab}">${ph(oi,14)}${vals.map(([v,l])=>`<button data-alo="${o}" data-alv="${v}" aria-pressed="${g(o)===v}"${ME.busy?" disabled":""}>${l}</button>`).join("")}</div>`).join("")}</div>`:""}`}).join("")}
 ${ME.err?`<p class="aerr">${esc(ME.err)}</p>`:""}<p class="fine">${can?"Alerts come at most once an hour.":"Add hoops to your Home Screen to get alerts."}</p>
 <button class="btn" data-signout>${ph("signout",16)} Sign out</button>`}
 async function openAcct(then){ME.err="";openMenu({type:"acct",then});
@@ -2891,7 +2900,7 @@ function xclick(e){
   const si=e.target.closest("[data-signin]");if(si){openAcct(si.dataset.signin);return true}
   if(e.target.closest("[data-signout]")){api("/auth/sign-out",{method:"POST",body:{}}).catch(()=>{});meReset();closeMenu();drawAcct();render();toast("Signed out");return true}
   const pf=e.target.closest("[data-pref]");if(pf){if(!pf.disabled)setPref(pf.dataset.pref);return true}
-  const mwb=e.target.closest("[data-minwin]");if(mwb){if(!mwb.disabled)setPref("minutes",mwb.dataset.minwin);return true}
+  const alo=e.target.closest("[data-alo]");if(alo){if(!alo.disabled){const v=alo.dataset.alv;setPref(null,[alo.dataset.alo,/^\d+$/.test(v)?+v:v])}return true}
   const w=e.target.closest("[data-watch]");if(w){toggleWatch(w.dataset.watch);return true}
   const tw=e.target.closest("[data-trw]");if(tw){S.trR=tw.dataset.trw;rerenderTrend(tw);return true}
   const trl=e.target.closest("[data-trl=w]");if(trl){S.trW2=!trendW2();rerenderTrend(trl);return true}

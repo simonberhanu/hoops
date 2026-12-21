@@ -187,10 +187,18 @@ async function route(req) {
       // window for minutes & usage alerts: last 3 games, last week or last 2 weeks (one setting per user)
       const win = (body.prefs || {}).min_win;
       if (["g3", "w1", "w2"].includes(win)) prefs.min_win = win;
+      // trigger thresholds, only the values the app offers
+      const T = { inj: ["all", "out"], min: [2, 3, 5], fa: [50, 100, 150], rk: [15, 25, 40] }, th = (body.prefs || {}).th || {}, t = {};
+      for (const k in T) if (T[k].includes(th[k])) t[k] = th[k];
+      if (Object.keys(t).length) prefs.th = t;
       await q(`insert into push_subscription (endpoint, user_id, keys, prefs) values ($1,$2,$3,$4)
         on conflict (endpoint) do update set user_id=excluded.user_id, keys=excluded.keys, prefs=excluded.prefs`,
       [ep, uid, { p256dh: String(body.keys.p256dh), auth: String(body.keys.auth) }, prefs]);
-      if (prefs.min_win) await q(`update push_subscription set prefs = prefs || jsonb_build_object('min_win', $2::text) where user_id=$1`, [uid, prefs.min_win]);
+      // one set of settings per user: copy them to the user's other devices
+      const shared = {};
+      if (prefs.min_win) shared.min_win = prefs.min_win;
+      if (prefs.th) shared.th = prefs.th;
+      if (Object.keys(shared).length) await q(`update push_subscription set prefs = prefs || $2::jsonb where user_id=$1`, [uid, shared]);
       return json(req, { ok: true, prefs });
     }
     if (m === "GET") {
