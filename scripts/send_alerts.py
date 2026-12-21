@@ -58,6 +58,16 @@ def fantasy_status(code, status):
     return {"INJ": "Injured", "OUT": "Out", "D": "Doubtful", "Q": "Questionable", "P": "Probable"}.get(
         c, "Out" if (status or "").lower().startswith("out") else "Questionable")
 
+def short_name(p):
+    """Lock-screen titles cut off near 30 characters: 'Collin Murray-Boyles' -> 'Murray-Boyles'."""
+    w = p.split(" ")
+    return p if len(p) <= 16 or len(w) < 2 else " ".join(w[1:])
+
+
+def sgn(v, unit=""):
+    return f"{'+' if v >= 0 else '−'}{abs(v):.0f}{unit}"
+
+
 def teammates_out(U, report, sched):
     """{player id: [why his minutes or usage are up]}: teammates out (or doubtful/questionable) and how many
     games until they're due back, from data/usage.json's with/without splits."""
@@ -75,16 +85,17 @@ def teammates_out(U, report, sched):
         left = [g for g in sched.get(e["t"], []) if not g[5] and g[0] >= today]
         lasts = ofs or (code == "O" and not ret)
         if ofs:
-            last = "He's out for the season."
+            last, tag = "He's out for the season.", "⏳ rest of season"
         elif code == "O" and ret:
             n = len([g for g in left if g[0] < ret])
             lasts = n > 0
             back = dt.date.fromisoformat(ret).strftime("%b %-d")
             last = f"About {n} more game{'s' if n != 1 else ''} until he's back ({back})." if n else f"He's due back {back}."
+            tag = f"⏳ {n} g · back {back}" if n else f"⏳ back {back}"
         elif code == "O":
-            last = "No return date yet."
+            last, tag = "No return date yet.", "⏳ no return date"
         else:
-            last = "Decided closer to tip-off."
+            last, tag = "Decided closer to tip-off.", "❔ " + ("doubtful" if code == "D" else "questionable")
         parts = [x for x in e["n"].split(" ") if x.rstrip(".").lower() not in ("jr", "sr", "ii", "iii", "iv")]
         mate = " ".join(parts[1:]) or e["n"]
         stw = {"OFS": "out for the season", "O": "out", "D": "doubtful", "Q": "questionable"}[code]
@@ -95,7 +106,7 @@ def teammates_out(U, report, sched):
             short = f"Why: {mate} is {stw} ({mn:.0f} min without him vs {mn0:.0f} with). {last}"
             out.setdefault(p, []).append({"mate": mate, "st": stw, "code": code, "dm": mn - mn0, "du": us - us0, "min": mn,
                                           "usg": us, "min0": mn0, "usg0": us0, "g": g, "last": last, "short": short,
-                                          "since": r.get("d") or today, "lasts": lasts})
+                                          "since": r.get("d") or today, "lasts": lasts, "tag": tag})
     for v in out.values():
         v.sort(key=lambda w: (w["lasts"], w["code"] in ("O", "OFS"), w["dm"]), reverse=True)
     return out
@@ -133,10 +144,12 @@ def find(cur):
                 continue
             whose = "Your player" if p in mine else "On your watchlist:"
             lab = fantasy_status(code, status)
-            yield ("injury", p, f"{p}: {lab}", f"{whose} {p} is listed {lab}.", f"injury:{p}:{code}:{today}")
+            yield ("injury", p, f"{p}: {lab}", f"{whose} {p} is listed {lab}.", f"injury:{p}:{code}:{today}",
+                   (f"🚑 {short_name(p)} · {lab}", "Your player" if p in mine else "Watchlist"))
         for p in mine:
             if p in before and p not in now and before[p] in OUT_CODES:
-                yield ("injury", p, f"{p} is back", f"{p} is off the injury list.", f"injury:{p}:back:{today}")
+                yield ("injury", p, f"{p} is back", f"{p} is off the injury list.", f"injury:{p}:back:{today}",
+                       (f"✅ {short_name(p)} · Back", "Off the injury list"))
 
     # minutes + usage: last week vs season, my players, once a week per direction
     players, U = load("players.json") or {}, load("usage.json") or {}
@@ -156,9 +169,13 @@ def find(cur):
         ub = (f" · {u1:.0f}% usage", f" · {us:.0f}%") if du else ("", "")
         w = why.get(str(pid.get(norm(p)) or ""), [])
         reason = f" {w[0]['short']}" if d > 0 and w else ""
+        pb = f"{t['min']:.0f} min" + (f" · {u1:.0f}% USG ({sgn(u1 - us)})" if du else "") + " · last 7 days"
+        if reason:
+            pb += f"\n🚑 {w[0]['mate']} out · {w[0]['tag']}"
         yield ("minutes", p, f"{p}: {d:+.1f} min{du}",
                f"{t['min']:.0f} min{ub[0]} last week vs {s['min']:.0f} min{ub[1]} for the season.{reason}",
-               f"minutes:{p}:{wk}:{'up' if d > 0 else 'dn'}")
+               f"minutes:{p}:{wk}:{'up' if d > 0 else 'dn'}",
+               (f"⏱ {short_name(p)} {'▲' if d > 0 else '▼'} {sgn(d, ' min')}", pb))
 
     # a teammate just went out (or is doubtful): my players and watchlist who got more minutes or usage without him
     fresh = (dt.date.today() - dt.timedelta(days=2)).isoformat()
@@ -169,7 +186,9 @@ def find(cur):
             yield ("minutes", p, f"{p}: {w['dm']:+.1f} min · {w['du']:+.1f}% usage",
                    f"{w['mate']} {w['st']}: {w['min']:.0f} min · {w['usg']:.0f}% usage without him vs "
                    f"{w['min0']:.0f} min · {w['usg0']:.0f}% with him ({w['g']} games). {w['last']}",
-                   f"mate:{p}:{w['mate']}:{w['since']}")
+                   f"mate:{p}:{w['mate']}:{w['since']}",
+                   (f"⏱ {short_name(p)} ▲ " + (sgn(w['dm'], ' min') if w['dm'] >= w['du'] else sgn(w['du'], '% USG')),
+                    f"🚑 {w['mate']} out → {w['min']:.0f} min · {w['usg']:.0f}% USG\n{w['tag']}"))
 
     # hot free agents: top 100 over 2 weeks, ranked far lower for the season
     hot = []
@@ -179,7 +198,8 @@ def find(cur):
             continue
         hot.append((t["rank"], p, s["rank"]))
     for r, p, sr in sorted(hot)[:3]:
-        yield ("hot_fa", p, f"{p} is heating up", f"Free agent: #{r} over the last 2 weeks (#{sr} for the season).", f"hot_fa:{p}:{wk}")
+        yield ("hot_fa", p, f"{p} is heating up", f"Free agent: #{r} over the last 2 weeks (#{sr} for the season).", f"hot_fa:{p}:{wk}",
+               (f"🔥 {short_name(p)} · #{r}", f"Free agent · #{r} last 2 wks · #{sr} season"))
 
     # rank drops: my players down 25+ in season rank over 7 days
     cur.execute("""select a.player, a.rank, b.rank from rank_daily a join rank_daily b
@@ -187,7 +207,8 @@ def find(cur):
         where a.win='season' and a.day=(select max(day) from rank_daily where win='season') and a.player = any(%s)""", (mine,))
     for p, now, then in cur.fetchall():
         if now - then >= 25:
-            yield ("rank", p, f"{p} fell to #{now}", f"Down {now - then} spots in a week (#{then} → #{now}).", f"rank:{p}:{wk}")
+            yield ("rank", p, f"{p} fell to #{now}", f"Down {now - then} spots in a week (#{then} → #{now}).", f"rank:{p}:{wk}",
+                   (f"📉 {short_name(p)} ▼ {now - then}", f"#{then} → #{now} season rank · 7 days"))
 
 
 def main():
@@ -198,12 +219,12 @@ def main():
     with psycopg.connect(url) as conn, conn.cursor() as cur:
         k = keys(cur)
         new = []
-        for kind, player, title, body, key in find(cur):
+        for kind, player, title, body, key, push in find(cur):
             cur.execute("""insert into alert (kind, player, title, body, dedupe_key) values (%s,%s,%s,%s,%s)
                 on conflict (dedupe_key) do nothing returning id""", (kind, player, title, body, key))
             row = cur.fetchone()
             if row:
-                new.append((row[0], kind, player, title, body))
+                new.append((row[0], kind, player) + push)
         conn.commit()
         print(len(new), "new alerts")
         cur.execute("select endpoint, keys, prefs from push_subscription")
