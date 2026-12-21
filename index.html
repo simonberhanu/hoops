@@ -667,12 +667,12 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
 .trv small{display:block;font-size:11px;color:var(--mute);font-weight:600}.trv .big{font-size:30px;font-weight:800;letter-spacing:-.03em}
 /* trade v2 */
 .trempty{display:flex;gap:12px;align-items:flex-start;color:var(--mute)}.trempty b{color:var(--ink)}.trempty p{margin:4px 0 0;font-size:13px}
-.tverd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--sf)}
+.tverd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 12px;padding:14px 16px;border-radius:16px;background:var(--sf)}
 .tverd small{display:block;font-size:11px;color:var(--mute);font-weight:600}
 .tverd>div>b{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
 .tverd.up{background:rgba(var(--pos),.12)}.tverd.up>div>b{color:rgb(var(--pos))}
 .tverd.dn{background:rgba(var(--neg),.1)}.tverd.dn>div>b{color:rgb(var(--neg))}
-.tverd.q>div>b{color:#D97706}
+.tverd.q{background:rgba(157,140,255,.14)}.tverd.q>div>b{color:#8A76FF}
 .tvn{text-align:right}.tvb{display:flex;gap:6px;justify-content:flex-end;align-items:baseline;font-size:20px;font-weight:800}.tvb .vs{color:var(--mute);font-size:14px}.tvb .up{color:rgb(var(--pos))}.tvb .dn{color:rgb(var(--neg))}
 .tcols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .tch{display:flex;flex-direction:column;margin:2px 2px 6px}.tch span{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}.tch small{font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -683,8 +683,13 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
 .tpc .tx{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:12px;border:0;background:var(--sf);color:var(--mute);display:grid;place-items:center}
 .tpt{display:flex;align-items:center;justify-content:space-between;padding-right:24px}
 .tpc .av{width:40px;height:40px}.tpc .badge{min-width:44px;height:32px;padding:4px 5px 0}.tpc .badge b{font-size:18px}
-.tpc .tn{display:block;font-size:14px;font-weight:700;margin-top:6px;line-height:1.2}
+.tpc .tn{display:block;font-size:14px;font-weight:700;margin-top:8px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tpc .meta{margin-top:2px}
+.tvv{flex-basis:100%;display:grid;gap:5px}.tvv>div{display:grid;grid-template-columns:34px 1fr 40px;align-items:center;gap:8px}.tvv small{font-size:11px;font-weight:700;color:var(--mute)}
+.tvv span{height:6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden}.tvv i{display:block;height:100%;border-radius:9px}.tvv .tvg i{background:var(--good)}.tvv .tvr i{background:var(--bad)}
+.tvv b{font-size:12px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.tprk{display:inline-flex;align-items:baseline;gap:3px;font-size:12px;font-weight:800;color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent);border-radius:6px;padding:2px 6px;margin-right:4px;font-variant-numeric:tabular-nums}.tprk small{font-size:9px;font-weight:700;color:var(--mute);text-transform:uppercase}
+.tgl{margin-top:8px;font-size:11px;font-weight:700;color:var(--mute)}.tgl.miss{color:var(--hot)}
 .tpl{margin-top:8px}.tpl .bar{height:5px;border-radius:3px;background:var(--sf);overflow:hidden}.tpl .bar i{display:block;height:100%;background:var(--ink);border-radius:3px}
 .tpl span{display:block;font-size:10px;font-weight:600;color:var(--mute);margin-top:4px}
 .tcmp{margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:4px 10px 8px}
@@ -750,7 +755,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .cwg{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;margin-top:8px}
 .cw{text-align:center}.cw .bx{height:36px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--neu);color:var(--ink)}
 .cw .bx.hi{background:var(--good);color:#fff}.cw .bx.lo{background:var(--bad);color:#fff}.cw small{font-weight:700}
-.tsave{display:flex;gap:8px;margin:12px 0 4px}.tsave .btn{flex:1;justify-content:center}.tsave .ib.sq{width:42px;height:42px;flex:none;border:1px solid var(--line);border-radius:11px}
+.tsave{display:flex;gap:8px;margin:10px 0 4px}.tsave .btn{flex:1;justify-content:center;min-height:40px;font-size:13px}.tsave .ib.sq{width:42px;height:42px;flex:none;border:1px solid var(--line);border-radius:11px}
 .tlg{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
 .tlh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
 .tls{display:grid;grid-template-columns:1fr 20px 1fr;gap:6px;align-items:center;font-size:14px;margin-top:8px}.tls small{display:block;font-size:10px;font-weight:700;color:var(--mute);letter-spacing:.03em}
@@ -1605,6 +1610,7 @@ function rosRanks(c,give,get){const me=myTeam(),ts=D.league.teams,memo=new Map()
 function sideStats(xs){const t={fgm:0,fga:0,ftm:0,fta:0,tpm:0,pts:0,reb:0,ast:0,stl:0,blk:0,to:0};
   for(const x of xs){const p=x.p;if(!p)continue;t.fgm+=(p.fgp||0)*(p.fga||0);t.fga+=p.fga||0;t.ftm+=(p.ftp||0)*(p.fta||0);t.fta+=p.fta||0;for(const k of ["tpm","pts","reb","ast","stl","blk","to"])t[k]+=p[k]||0}
   return [t.fga?t.fgm/t.fga:null,t.fta?t.ftm/t.fta:null,t.tpm,t.pts,t.reb,t.ast,t.stl,t.blk,t.to]}
+const SHORTR={season:"Season",m1:"1M",w2:"2W",w1:"1W"};
 function tradeHTML(c){
   const me=myTeam(),ot=D.league.teams.find(t=>t.id===S.trTeam);
   const G=[...S.give].map(n=>rosOf(n,c)),R=[...S.get].map(n=>rosOf(n,c));
@@ -1631,16 +1637,17 @@ function tradeHTML(c){
     why.push({t:"info",h:mv.length&&!drop?`Room: move ${mv.map(o=>esc(o.r.name)).join(", ")} to IL`:`Needs ${need} roster spot${need>1?"s":""}`,s:mv.length?`The IL spot you free up fits ${mv.map(o=>esc(o.r.name.split(" ").pop())).join(", ")} (out ~${Math.ceil(mv[0].x.I.miss)}g), so no drop needed${drop?`, plus one drop: ${dc.map(o=>esc(o.r.name)).join(", ")}`:""}.`:`You'd have to drop someone${dc.length?`, likely ${dc.map(o=>esc(o.r.name)).join(", ")}`:""}.`})}
   const card=(x,side)=>{const p=x.p,src=p?photo(x.name,p.team):null;const pct=Math.round(x.w*100);
     return `<div class="tpc" data-pl="${esc(x.name)}"><button class="tx" data-side="${side}" data-n="${esc(x.name)}" aria-label="Remove ${esc(x.name)}">${ph("x",12,"b")}</button>
-<div class="tpt"><div class="av"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:""}${esc(ini(x.name))}</div></div><div class="badge${p&&p.rank<=25?" top":""}">${p?`<s>#</s><b>${p.rank}</b>`:"<b>–</b>"}</div></div>
-<b class="tn">${esc(x.name)}</b><div class="meta">${esc(p?p.team:"")}${p&&p.g<10?` · <span class="small">${p.g} GP</span>`:""} ${p?injTag(p.inj,x.name,p.team):""}</div>
-<div class="tpl"><div class="bar"><i style="width:${pct}%"></i></div><span>Plays ~${x.plays} of ${x.left}</span></div></div>`};
+<div class="tpt"><div class="av"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:""}${esc(ini(x.name))}</div></div></div>
+<b class="tn">${esc(x.name)}</b><div class="meta"><span class="tprk">${p?"#"+p.rank:"–"}<small>${esc(SHORTR[S.range]||"")}</small></span> ${esc(p?p.team:"")}${p&&p.g<10?` · <span class="small">${p.g} GP</span>`:""} ${p?injTag(p.inj,x.name,p.team):""}</div>
+<div class="tgl${x.plays<x.left?" miss":""}">${x.plays<x.left?`Plays ~${x.plays} of ${x.left} left`:`${x.left} games left`}</div></div>`};
   const col=(xs,side,lab,team)=>`<div class="tcol ${side}"><div class="tch"><span>${lab}</span><small>${esc(team||"")}</small></div>${xs.length?xs.map(x=>card(x,side)).join(""):`<div class="tpc none">Pick a player below</div>`}</div>`;
   const sg=sideStats(G),sr=sideStats(R);const pct=v=>v==null?"–":v.toFixed(3).replace(/^0/,""),num=v=>v==null?"–":(+v).toFixed(1);
   const rows=CATS.map((lab,i)=>{const a=sg[i],b=sr[i],low=lab==="TO";const win=a==null||b==null||Math.abs(a-b)<1e-9?0:((b>a)!==low?1:-1);
     const f=i<2?pct:num;const rb=before[i],ra=after[i];
     return `<tr class="${S.punt.has(i)?"off":""}"><td class="${win<0?"w":""}">${f(a)}</td><th>${lab}</th><td class="${win>0?"w":""}">${f(b)}</td><td class="yr">${ord(rb)}${ra!==rb?` <b class="${ra<rb?"up":"dn"}">→ ${ord(ra)}</b>`:""}</td></tr>`}).join("");
   const ico={inj:"info",warn:"info",up:"check",dn:"x",info:"team"};
-  return `<div class="tverd ${vcls}"><div><small>Verdict</small><b>${verdict}</b></div>${!S.give.size||!S.get.size?"":`<div class="tvn"><small>Rest of season</small><div class="tvb"><span class="${d>0?"up":d<0?"dn":""}">${fmt(d)}</span></div><small>value: get ${rosR.toFixed(1)} vs give ${rosG.toFixed(1)}</small></div>`}</div>
+  return `<div class="tverd ${vcls}"><div><small>Verdict</small><b>${verdict}</b></div>${!S.give.size||!S.get.size?"":`<div class="tvn"><small>Rest of season</small><div class="tvb"><span class="${d>0?"up":d<0?"dn":""}">${fmt(d)}</span></div></div>`}
+${!S.give.size||!S.get.size?"":(()=>{const mx=Math.max(Math.abs(rosR),Math.abs(rosG),1),w=v=>Math.max(2,Math.round(Math.max(0,v)/mx*100));return `<div class="tvv"><div><small>Get</small><span class="tvg"><i style="width:${w(rosR)}%"></i></span><b>${rosR.toFixed(1)}</b></div><div><small>Give</small><span class="tvr"><i style="width:${w(rosG)}%"></i></span><b>${rosG.toFixed(1)}</b></div></div>`})()}</div>
 ${tradeSaveRow()}<div class="tcols">${col(G,"give","You give",me&&me.name)}${col(R,"get","You get",ot&&ot.name)}</div>
 ${G.length&&R.length?`<div class="tcmp"><table><thead><tr><th>Give</th><th></th><th>Get</th><th class="yr">Your rank</th></tr></thead><tbody>${rows}</tbody></table><p class="hint">Per-game averages. Your rank counts every roster for the rest of the season, adjusted for injuries.</p></div>`:""}
 ${why.length?`<ul class="twhy">${why.map(w=>`<li class="w-${w.t}">${ph(ico[w.t],15,"f")}<div><b>${w.h}</b><small>${w.s}</small></div></li>`).join("")}</ul>`:""}`;
@@ -2730,7 +2737,7 @@ function qaClick(e){
 
 /* Trade check › save + history */
 function tradeSaveRow(verdict){if(!S.give.size||!S.get.size)return"";
-  return `<div class="tsave"><button class="btn" data-tlog="offered">${ph("send",16)} I offered it</button><button class="btn" data-tlog="received">${ph("inbox",16)} They offered</button><button class="ib sq" data-tlog="idea" aria-label="Save as an idea">${ph("bookmark",18)}</button></div>`}
+  return `<div class="tsave"><button class="btn" data-tlog="offered">${ph("send",15)} I offered</button><button class="btn" data-tlog="received">${ph("inbox",16)} They offered</button><button class="ib sq" data-tlog="idea" aria-label="Save as an idea">${ph("bookmark",18)}</button></div>`}
 async function logTrade(dir){if(!signedIn()){openMenu({type:"acct",then:"trade"});return}
   const c=ctx(S.range),html=tradeHTML(c),v=(html.match(/<small>Verdict<\/small><b>([^<]+)<\/b>/)||[])[1]||null;
   const body={partner:S.trTeam,give:[...S.give],get:[...S.get],direction:dir,status:dir==="idea"?"pending":"pending",verdict:v};
