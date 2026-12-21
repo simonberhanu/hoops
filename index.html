@@ -101,9 +101,9 @@ svg{display:block}
 /* every player circle is .av > .ph > img (one component): the baseline below keeps any .ph a filled circle */
 .ph{border-radius:50%;overflow:hidden}
 .ph>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-.av{position:relative;width:42px;height:42px}
+.av{position:relative;width:42px;height:42px;isolation:isolate}
 .av .ph{position:absolute;inset:0;border-radius:50%;background:var(--sf);overflow:hidden;display:grid;place-items:center;font-weight:700;font-size:14px}
-.av .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.35);transform-origin:50% 20%}
+.av .ph img{position:absolute;left:-17.5%;top:-7%;width:135%;height:135%;max-width:none;object-fit:cover;object-position:50% 12%}
 .av .lg{position:absolute;z-index:2;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
 .av .lg img{width:15px;height:15px;object-fit:contain}
 /* hot / cold: glowing gradient ring (Dec 20) */
@@ -112,9 +112,13 @@ svg{display:block}
 .av .fx{--fxw:2px;position:absolute;z-index:0;inset:-3.5px;border-radius:50%;pointer-events:none;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - var(--fxw)),#000 calc(100% - var(--fxw)));mask:radial-gradient(farthest-side,transparent calc(100% - var(--fxw)),#000 calc(100% - var(--fxw)))}
 .av .fx~.ph{z-index:1}
 .av .fx.hot+.ph{box-shadow:0 0 14px 2px rgba(255,95,45,.45)}.av .fx.cold+.ph{box-shadow:0 0 12px 1px rgba(110,170,255,.38)}
-.fx.hot{background:conic-gradient(from 210deg,#FF3B5C,#FF7A2F,#FFB020,#FF7A2F,#FF3B5C);animation:fxspin 8s linear infinite;will-change:transform}
-.fx.cold{background:conic-gradient(from 210deg,#5AA9FF,#8FD3FF,#9D8CFF,#5AA9FF);animation:fxcool 4s ease-in-out infinite}
-@keyframes fxspin{to{transform:rotate(360deg)}}@keyframes fxcool{0%,100%{opacity:.7}50%{opacity:1}}
+/* the rings animate a custom property (gradient angle / strength), never transform or opacity: iOS Safari moves
+   transform/opacity animations onto their own layer, which can be drawn over the photo a moment after load */
+@property --fxa{syntax:"<angle>";inherits:false;initial-value:210deg}
+@property --fxo{syntax:"<number>";inherits:false;initial-value:1}
+.fx.hot{background:conic-gradient(from var(--fxa),#FF3B5C,#FF7A2F,#FFB020,#FF7A2F,#FF3B5C);animation:fxspin 8s linear infinite}
+.fx.cold{background:conic-gradient(from 210deg,rgb(90 169 255/var(--fxo)),rgb(143 211 255/var(--fxo)),rgb(157 140 255/var(--fxo)),rgb(90 169 255/var(--fxo)));animation:fxcool 4s ease-in-out infinite}
+@keyframes fxspin{from{--fxa:210deg}to{--fxa:570deg}}@keyframes fxcool{0%,100%{--fxo:.7}50%{--fxo:1}}
 .who{display:flex;flex-direction:column;gap:2px}
 .nm{display:flex;align-items:center;gap:6px}
 .nm b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
