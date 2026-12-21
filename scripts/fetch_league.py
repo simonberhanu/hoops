@@ -32,9 +32,15 @@ for tid in ids:
     h = get(f"{BASE}/{tid}")
     title = html.unescape(re.search(r"<title>(.*?)</title>", h, re.S).group(1))
     name = title.split(" | ")[0].split(" - ", 1)[-1].strip()
-    roster = [{"slot": s, "name": html.unescape(n)} for s, n in
-              re.findall(r'data-pos="([^"]+)">[^<]*</span>.*?<img [^>]*alt="([^"]+)"', h, re.S)
-              if "empty" not in n]
+    roster = []
+    for s, n, tail in re.findall(r'data-pos="([^"]+)">[^<]*</span>.*?<img [^>]*alt="([^"]+)"(.*?)(?=data-pos="|$)', h, re.S):
+        if "empty" in n:
+            continue
+        r = {"slot": s, "name": html.unescape(n)}
+        el = re.search(r'class="Fz-xxs">\s*[A-Za-z]{2,4} - ([A-Z,]+)\s*<', tail)
+        if el:
+            r["el"] = el.group(1)  # eligible lineup positions, e.g. "G,F"
+        roster.append(r)
     teams[tid] = {"id": tid, "name": name, "roster": roster}
 
 CAT_COLS = ["fgma", "fgp", "ftma", "ftp", "tpm", "pts", "reb", "ast", "stl", "blk", "to"]
