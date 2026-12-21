@@ -183,12 +183,12 @@ async function route(req) {
       const ep = String(body.endpoint || "");
       if (!/^https:\/\//.test(ep) || !body.keys || !body.keys.p256dh || !body.keys.auth) return json(req, { error: "Bad subscription" }, 400);
       const prefs = {};
-      for (const k of ["injury", "minutes", "hot_fa", "rank"]) prefs[k] = !!(body.prefs || {})[k];
+      for (const k of ["injury", "ret", "minutes", "hot_fa", "rank"]) prefs[k] = !!(body.prefs || {})[k];
       // window for minutes & usage alerts: last 3 games, last week or last 2 weeks (one setting per user)
       const win = (body.prefs || {}).min_win;
       if (["g3", "w1", "w2"].includes(win)) prefs.min_win = win;
       // trigger thresholds, only the values the app offers
-      const T = { inj: ["all", "out"], min: [2, 3, 5], fa: [50, 100, 150], rk: [15, 25, 40] }, th = (body.prefs || {}).th || {}, t = {};
+      const T = { ret: [1, 3, 5], inj: ["all", "out"], min: [2, 3, 5], fa: [50, 100, 150], rk: [15, 25, 40] }, th = (body.prefs || {}).th || {}, t = {};
       for (const k in T) if (T[k].includes(th[k])) t[k] = th[k];
       if (Object.keys(t).length) prefs.th = t;
       await q(`insert into push_subscription (endpoint, user_id, keys, prefs) values ($1,$2,$3,$4)

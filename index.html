@@ -951,7 +951,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .alav{position:relative;flex:none}.alav .ph{font-size:13px}
 .alk{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;border:2px solid var(--bg);display:grid;place-items:center;color:#fff}
 .alkind .alk{position:static;border:0;width:20px;height:20px}
-.k-hot{background:linear-gradient(135deg,#FF3B5C,#FF8A2F)}.k-inj{background:var(--hot)}.k-min{background:#8A76FF}.k-rank{background:var(--bad)}
+.k-hot{background:linear-gradient(135deg,#FF3B5C,#FF8A2F)}.k-inj{background:var(--hot)}.k-min{background:#8A76FF}.k-ret{background:var(--good);color:#0c1a14}.k-rank{background:var(--bad)}
 .aln{display:flex;align-items:center;gap:6px;min-width:0}.aln b{flex:0 1 auto;min-width:0}
 .alp{flex:none;font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
 .alp.hot{background:var(--hot);color:#fff}.alp.good{background:rgba(var(--pos),.16);color:var(--good)}.alp.bad{background:rgba(var(--neg),.15);color:var(--bad)}
@@ -2859,23 +2859,24 @@ async function pushOn(prefs){const perm=await Notification.requestPermission();i
   let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(key)});
   const j=sub.toJSON();await api("/push",{method:"POST",body:{endpoint:j.endpoint,keys:j.keys,prefs}});ME.push={sub,prefs}}
 // alert settings: window + trigger thresholds per alert type (one set per user, saved by the API)
-const AL_EDIT=true;
-const MWL={g3:"last 3 games",w1:"last week",w2:"last 2 weeks"},ALDEF={inj:"all",min:3,fa:100,rk:25,min_win:"g3"};
+const AL_EDIT=true,RET_EDIT=false; // RET_EDIT: turn on once the API saves prefs.ret / th.ret
+const MWL={g3:"last 3 games",w1:"last week",w2:"last 2 weeks"},ALDEF={ret:3,inj:"all",min:3,fa:100,rk:25,min_win:"g3"};
 const ALOPT={injury:[["inj","filter","Which statuses",[["all","Any"],["out","Out only"]]]],
+  ret:[["ret","cal","Games away",[[1,"1 game"],[3,"3 games"],[5,"5 games"]]]],
   minutes:[["min_win","clock","Compare over",[["g3","3 games"],["w1","1 week"],["w2","2 weeks"]]],["min","sort","Minutes change",[[2,"±2 min"],[3,"±3 min"],[5,"±5 min"]]]],
   hot_fa:[["fa","filter","Rank over 2 weeks",[[50,"Top 50"],[100,"Top 100"],[150,"Top 150"]]]],
   rank:[["rk","tdn","Spots lost",[[15,"15+"],[25,"25+"],[40,"40+"]]]]};
 const alGet=(pr,o)=>o==="min_win"?(pr&&pr.min_win)||ALDEF.min_win:((pr&&pr.th)||{})[o]??ALDEF[o];
-const ALSUB={injury:g=>(g("inj")==="out"?"Out only":"Any status")+" · your players & watchlist",minutes:g=>`±${g("min")} min · ${MWL[g("min_win")]} vs season`,hot_fa:g=>`Top ${g("fa")} over 2 weeks`,rank:g=>`Falls ${g("rk")}+ spots in a week`};
+const ALSUB={injury:g=>(g("inj")==="out"?"Out only":"Any status")+" · your players & watchlist",ret:g=>`Due back within ${g("ret")} game${g("ret")>1?"s":""} · and teammates`,minutes:g=>`±${g("min")} min · ${MWL[g("min_win")]} vs season`,hot_fa:g=>`Top ${g("fa")} over 2 weeks`,rank:g=>`Falls ${g("rk")}+ spots in a week`};
 async function setPref(k,opt){const has=ME.push&&ME.push.sub;
-  const cur=Object.assign({injury:false,minutes:false,hot_fa:false,rank:false},has?ME.push.prefs||{}:{});
+  const cur=Object.assign({injury:false,ret:false,minutes:false,hot_fa:false,rank:false},has?ME.push.prefs||{}:{});
   if(opt){const [o,v]=opt;if(alGet(cur,o)===v)return;if(o==="min_win")cur.min_win=v;else cur.th=Object.assign({},cur.th,{[o]:v})}else cur[k]=!cur[k];
   ME.err="";ME.busy=true;renderMenu();
   try{if(!Object.values(cur).some(Boolean)){if(has){await api("/push?endpoint="+encodeURIComponent(ME.push.sub.endpoint),{method:"DELETE"});await ME.push.sub.unsubscribe()}ME.push={sub:null}}else await pushOn(cur)}catch(e){ME.err=e.message}
   ME.busy=false;renderMenu()}
 
 /* the account sheet */
-const ALERTS=[["injury","aid","Injuries","Your players and watchlist"],["minutes","timer","Minutes & usage","±3 min vs season"],["hot_fa","fire","Hot free agents","Top 100 over 2 weeks"],["rank","tdn","Rank drops","Your player falls 25+ in a week"]];
+const ALERTS=[["injury","aid","Injuries","Your players and watchlist"],["ret","cal","Return soon","Due back within 3 games"],["minutes","timer","Minutes & usage","±3 min vs season"],["hot_fa","fire","Hot free agents","Top 100 over 2 weeks"],["rank","tdn","Rank drops","Your player falls 25+ in a week"]];
 function acctMenu(m){
   if(!signedIn()){const up=ME.signupOpen;
     return `<div class="mh"><b>${up?"Create your account":"Sign in"}</b><small>${m.then==="note"?"Notes":m.then==="trade"?"Your trade history":m.then==="watch"?"Your watchlist":"Watchlist, notes and trades"} sync across your devices</small></div>
@@ -2884,7 +2885,7 @@ ${ME.err?`<p class="aerr">${esc(ME.err)}</p>`:""}<button class="btn done" type="
   const P=ME.push,on=k=>!!(P&&P.sub&&P.prefs&&P.prefs[k]);
   const can=PUSH_OK()&&(standalone()||!/iP(hone|ad|od)/.test(navigator.userAgent));
   return `<div class="mh"><b>Alerts</b><small>${ph("cloud",14)} ${esc(ME.user?ME.user.email:"Signed in")}</small></div>
-${ALERTS.map(([k,ic,t])=>{const g=o=>alGet(P&&P.prefs,o),opts=AL_EDIT&&on(k)?ALOPT[k]:null;
+${ALERTS.filter(([k])=>k!=="ret"||RET_EDIT).map(([k,ic,t])=>{const g=o=>alGet(P&&P.prefs,o),opts=AL_EDIT&&on(k)?ALOPT[k]:null;
   return `<button class="tog${opts?" mw-on":""}" data-pref="${k}" aria-pressed="${on(k)}"${!can||ME.busy?" disabled":""}><span class="ti">${ph(ic,20)}</span><span class="tt"><b>${t}</b><small>${ALSUB[k](g)}</small></span><i></i></button>${opts?`<div class="mw-box">${opts.map(([o,oi,lab,vals])=>`<div class="mw-seg" role="group" aria-label="${lab}">${ph(oi,14)}${vals.map(([v,l])=>`<button data-alo="${o}" data-alv="${v}" aria-pressed="${g(o)===v}"${ME.busy?" disabled":""}>${l}</button>`).join("")}</div>`).join("")}</div>`:""}`}).join("")}
 ${ME.err?`<p class="aerr">${esc(ME.err)}</p>`:""}<p class="fine">${can?"Alerts come at most once an hour.":"Add hoops to your Home Screen to get alerts."}</p>
 <button class="btn" data-signout>${ph("signout",16)} Sign out</button>`}
@@ -2940,7 +2941,7 @@ const XMENU={acct:acctMenu,qoffer:qaHTML,tstat:m=>{const t=ME.trades.find(x=>x.i
 
 
 /* ---------- alerts page + alert detail (Dec 20) ---------- */
-const AK={injury:["aid","Injury","k-inj"],minutes:["timer","Minutes","k-min"],hot_fa:["fire","Free agent heating up","k-hot"],rank:["tdn","Rank drop","k-rank"]};
+const AK={injury:["aid","Injury","k-inj"],minutes:["timer","Minutes","k-min"],ret:["cal","Return soon","k-ret"],hot_fa:["fire","Free agent heating up","k-hot"],rank:["tdn","Rank drop","k-rank"]};
 // a stored alert as short pills + one line; older alerts used other wording, shown in fantasy-site terms (O, INJ, OFS, Q, D, P)
 const ALST={"out for season":["OFS","Out for season"],"injured":["INJ","Injured"],"out":["O","Out"],"doubtful":["D","Doubtful"],"questionable":["Q","Questionable"],"day to day":["Q","Questionable"],"day-to-day":["Q","Questionable"],"game time decision":["Q","Questionable"],"gtd":["Q","Questionable"],"probable":["P","Probable"]};
 function alView(a){const t=a.title||"",b=a.body||"",who=/^Your player/.test(b)?"Your player":/watchlist/i.test(b)?"Watchlist":"";
@@ -2952,10 +2953,13 @@ function alView(a){const t=a.title||"",b=a.body||"",who=/^Your player/.test(b)?"
     const tm=(look(ctx("season").idx,a.player||"")||{}).team,why=a.player?muShort(a.player,tm):"";
     return {title:t.replace(/% usage/,"% USG"),pills,sub:sub.split(/(?<=\.) /)[0],why}}
   if(a.kind==="rank"){const m=/#(\d+)\s*$/.exec(t),d=/Down (\d+)/.exec(b);const ft=/\(#(\d+)\s*→\s*#(\d+)\)/.exec(b);return {title:t,pills:[["▼ "+(d?d[1]:""),"bad"]],sub:ft?`Season rank #${ft[1]} → #${ft[2]} in a week`:`Season rank${m?" #"+m[1]:""} · last 7 days`}}
+  if(a.kind==="ret"){const m=/:\s*(?:(.+?) )?back (?:in (\d+) games?|(tonight|next game))$/.exec(t)||[],when=m[2]?`${m[2]} g`:m[3]==="tonight"?"Tonight":"Next game";
+    if(m[1]){const x=/(\d+) min without him, (\d+) with him/.exec(b);return {title:t,pills:[[`${m[1]} back · ${when}`,"bad"]],sub:x?`Minutes bump ends · ~${x[2]} min with him (${x[1]} without)`:b,mate:m[1]}}
+    return {title:t,pills:[["⏳ "+when,"good"]],sub:(who?who+" · ":"")+b.replace(/^(Your player|On your watchlist:) .*? is due back /,"Back ").replace(/\.$/,"")}}
   if(a.kind==="hot_fa"){const m=/#(\d+).*?#(\d+)/.exec(b);return {title:`${a.player} is heating up`,pills:m?[["▲ "+(m[2]-m[1]),"good"]]:[],sub:m?`Free agent · #${m[1]} last 2 weeks vs #${m[2]} season`:b}}
   return {title:t,pills:[],sub:b}}
 const alPills=V=>V.pills.map(([t,c])=>`<em class="alp ${c}">${esc(t)}</em>`).join("");
-const ALF=[["all","All"],["injury","Injuries"],["minutes","Minutes"],["hot_fa","Free agents"],["rank","Rank"]];
+const ALF=[["all","All"],["injury","Injuries"],["ret","Returns"],["minutes","Minutes"],["hot_fa","Free agents"],["rank","Rank"]];
 let alLoadAt=0;
 async function alertsLoad(force){if(!signedIn())return;if(!force&&Date.now()-alLoadAt<60e3)return;alLoadAt=Date.now();
   try{const j=await api("/alerts");ME.alerts=j.alerts||[];drawBell();if(S.al!=null&&!$("#sheet").hidden)vAlerts()}catch(e){}}
@@ -3004,6 +3008,8 @@ ${h||`<p class="empty alempty">${L.length?"No alerts of this type yet.":"No aler
     if(sz&&one&&sz.usg!=null&&one.usg!=null){const d=one.usg-sz.usg;body+=strip([["Season USG",sz.usg.toFixed(1)+"%"],[wl,one.usg.toFixed(g3?0:1)+"%",d>=0?"up":"dn",1],["Change",(d>=0?"+":"")+d.toFixed(1),d>=0?"up":"dn"]])}
     body+=muCard(name,team,{flat:1});
     body+=`<h3><span>Minutes</span><small id="minSub">last 15 games</small></h3><div id="minChart"><div class="skel"></div></div>`;
+  }else if(a.kind==="ret"){
+    body+=alView(a).mate?muCard(name,team,{flat:1}):(injCard(name,team)||"");
   }else if(a.kind==="injury"){
     body+=injCard(name,team)||"";
     const taken=rostered(),c=ctx("season"),P=(pos||"").split(/[,/]/)[0];

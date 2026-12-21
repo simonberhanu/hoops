@@ -84,6 +84,7 @@ def teammates_out(U, report, sched):
         ret = r.get("ret")
         left = [g for g in sched.get(e["t"], []) if not g[5] and g[0] >= today]
         lasts = ofs or (code == "O" and not ret)
+        n = None
         if ofs:
             last, tag = "He's out for the season.", "⏳ rest of season"
         elif code == "O" and ret:
@@ -106,14 +107,15 @@ def teammates_out(U, report, sched):
             short = f"Why: {mate} is {stw} ({mn:.0f} min without him vs {mn0:.0f} with). {last}"
             out.setdefault(p, []).append({"mate": mate, "st": stw, "code": code, "dm": mn - mn0, "du": us - us0, "min": mn,
                                           "usg": us, "min0": mn0, "usg0": us0, "g": g, "last": last, "short": short,
-                                          "since": r.get("d") or today, "lasts": lasts, "tag": tag})
+                                          "since": r.get("d") or today, "lasts": lasts, "tag": tag,
+                                          "ret": ret if code == "O" else None, "n": n, "team": e["t"]})
     for v in out.values():
         v.sort(key=lambda w: (w["lasts"], w["code"] in ("O", "OFS"), w["dm"]), reverse=True)
     return out
 
 
 # trigger thresholds: default, allowed values (the app offers exactly these)
-THRESHOLDS = {"inj": ("all", ("all", "out")), "min": (3, (2, 3, 5)), "fa": (100, (50, 100, 150)), "rk": (25, (15, 25, 40))}
+THRESHOLDS = {"ret": (3, (1, 3, 5)), "inj": ("all", ("all", "out")), "min": (3, (2, 3, 5)), "fa": (100, (50, 100, 150)), "rk": (25, (15, 25, 40))}
 WINDOWS = {"g3": ("last 3 games", "last 3 games"), "w1": ("last week", "last 7 days"), "w2": ("last 2 weeks", "last 2 weeks")}
 
 
@@ -223,6 +225,46 @@ def find(cur):
                    (f"⏱ {short_name(p)} ▲ " + (sgn(w['dm'], ' min') if w['dm'] >= w['du'] else sgn(w['du'], '% USG')),
                     f"🚑 {w['mate']} out → {w['min']:.0f} min · {w['usg']:.0f}% USG\n{w['tag']}"))
 
+    # return approaching: my injured players (and watchlist) due back within TH["ret"] games, and teammates
+    # whose return ends one of my players' minutes bump. Once per player per return date.
+    report, sched = (load("injreport.json") or {}).get("p", {}), load("schedule.json") or {}
+    today_s = dt.date.today().isoformat()
+    def soon(team, ret):
+        """Games before he's due back, and the return game, if it's within the setting."""
+        left = [g for g in sched.get(team, []) if not g[5] and g[0] >= today_s]
+        n = len([g for g in left if g[0] < ret])
+        back = next((g for g in left if g[0] >= ret), None)
+        return (n, back) if back and n <= TH["ret"] else (None, None)
+    def when(g):
+        d = dt.date.fromisoformat(g[0])
+        return ("tonight" if g[0] == today_s else d.strftime("%a %b %-d")) + (" vs " if g[2] else " @") + g[1]
+    for p in follow:
+        e = report.get(str(pid.get(norm(p)) or ""))
+        if not e or not e.get("ret") or e.get("fs") == "OFS" or not (e.get("st") or "").lower().startswith("out"):
+            continue
+        n, back = soon(e.get("t"), e["ret"])
+        if n is None:
+            continue
+        whose = "Your player" if p in mine else "On your watchlist:"
+        nxt = "tonight" if back[0] == today_s else "next game"
+        yield ("ret", p, f"{p}: back in {n} game{'s' if n != 1 else ''}" if n else f"{p}: back {nxt}",
+               f"{whose} {p} is due back {when(back)}.", f"ret:{p}:{e['ret']}",
+               (f"⏳ {short_name(p)} · back in {n} g" if n else f"⏳ {short_name(p)} · back {nxt}",
+                f"Back {when(back)} · {'your player' if p in mine else 'watchlist'}"))
+    for p in mine:
+        for w in why.get(str(pid.get(norm(p)) or ""), []):
+            if not w["ret"] or w["dm"] < TH["min"] or w["n"] is None or w["n"] > TH["ret"]:
+                continue
+            n, back = soon(w["team"], w["ret"])
+            if n is None:
+                continue
+            gl = f"in {n} game{'s' if n != 1 else ''}" if n else ("tonight" if back[0] == today_s else "next game")
+            yield ("ret", p, f"{p}: {w['mate']} back {gl}",
+                   f"{w['mate']} is due back {when(back)}. {p}: {w['min']:.0f} min without him, {w['min0']:.0f} with him.",
+                   f"retmate:{p}:{w['mate']}:{w['ret']}",
+                   (f"⏳ {short_name(p)} · {w['mate']} back",
+                    f"{when(back)[0].upper() + when(back)[1:]} · ~{w['min0']:.0f} min with him ({w['min']:.0f} without)"))
+
     # hot free agents: top 100 over 2 weeks, ranked far lower for the season
     hot = []
     for n, t in R["w2"].items():
@@ -269,7 +311,9 @@ def main():
             data = json.dumps({"title": title, "body": body, "tag": f"{kind}:{player}",
                                "url": APP + "#a/" + str(aid)})
             for endpoint, sk, prefs in subs:
-                if not (prefs or {}).get(kind):
+                pr = prefs or {}
+                # "ret" (return soon) follows the injury switch until a device saves its own choice
+                if not (pr.get(kind) if kind in pr or kind != "ret" else pr.get("injury")):
                     continue
                 try:
                     webpush({"endpoint": endpoint, "keys": sk}, data, vapid_private_key=k["vapid_private"],
