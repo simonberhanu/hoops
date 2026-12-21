@@ -63,7 +63,7 @@ def find(cur):
     ranks, league, roster = load("rankings.json"), load("league.json"), load("roster.json")
     if not ranks:
         return
-    R = {w: {norm(p["name"]): p for p in ranks["ranks"].get(w, [])} for w in ("season", "w2")}
+    R = {w: {norm(p["name"]): p for p in ranks["ranks"].get(w, [])} for w in ("season", "w2", "w1")}
     me = None
     if league and roster:
         me = next((t for t in league["teams"] if t["name"].lower() == (roster.get("team") or "").lower()), None)
@@ -95,15 +95,23 @@ def find(cur):
             if p in before and p not in now and before[p] in OUT_CODES:
                 yield ("injury", p, f"{p} is back", f"{p} is off the injury list.", f"injury:{p}:back:{today}")
 
-    # minutes: 2-week minutes vs season, my players, once a week
+    # minutes + usage: last week vs season, my players, once a week per direction
+    players, usage = load("players.json") or {}, (load("usage.json") or {}).get("p", {})
+    pid = {norm(k.lstrip("~").split("|")[0]): v.get("id") for k, v in players.items() if isinstance(v, dict)}
     for p in mine:
-        s, t = R["season"].get(norm(p)), R["w2"].get(norm(p))
-        if not s or not t or (t.get("g") or 0) < 3 or s.get("min") is None or t.get("min") is None:
+        s, t = R["season"].get(norm(p)), R["w1"].get(norm(p))
+        if not s or not t or (t.get("g") or 0) < 2 or s.get("min") is None or t.get("min") is None:
             continue
         d = t["min"] - s["min"]
-        if abs(d) >= 3:
-            yield ("minutes", p, f"{p}: {'+' if d > 0 else ''}{d:.1f} min",
-                   f"{t['min']:.0f} minutes a game over 2 weeks vs {s['min']:.0f} for the season.", f"minutes:{p}:{wk}:{'up' if d > 0 else 'dn'}")
+        if abs(d) < 3:
+            continue
+        u = usage.get(str(pid.get(norm(p)) or ""), {})
+        us, u1 = u.get("season"), u.get("w1")
+        du = f" · {u1 - us:+.1f}% usage" if us is not None and u1 is not None else ""
+        ub = (f" · {u1:.0f}% usage", f" · {us:.0f}%") if du else ("", "")
+        yield ("minutes", p, f"{p}: {d:+.1f} min{du}",
+               f"{t['min']:.0f} min{ub[0]} last week vs {s['min']:.0f} min{ub[1]} for the season.",
+               f"minutes:{p}:{wk}:{'up' if d > 0 else 'dn'}")
 
     # hot free agents: top 100 over 2 weeks, ranked far lower for the season
     hot = []
@@ -113,7 +121,7 @@ def find(cur):
             continue
         hot.append((t["rank"], p, s["rank"]))
     for r, p, sr in sorted(hot)[:3]:
-        yield ("hot_fa", p, f"Free agent heating up: {p}", f"#{r} over the last 2 weeks (#{sr} for the season).", f"hot_fa:{p}:{wk}")
+        yield ("hot_fa", p, f"{p} is heating up", f"Free agent: #{r} over the last 2 weeks (#{sr} for the season).", f"hot_fa:{p}:{wk}")
 
     # rank drops: my players down 25+ in season rank over 7 days
     cur.execute("""select a.player, a.rank, b.rank from rank_daily a join rank_daily b

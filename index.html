@@ -933,7 +933,11 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .alav{position:relative;flex:none}.alav .ph{font-size:13px}
 .alk{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;border:2px solid var(--bg);display:grid;place-items:center;color:#fff}
 .alkind .alk{position:static;border:0;width:20px;height:20px}
-.k-hot{background:var(--hot)}.k-inj{background:#FF9F0A}.k-min,.k-rank{background:var(--chip);color:var(--ink)}
+.k-hot{background:linear-gradient(135deg,#FF3B5C,#FF8A2F)}.k-inj{background:var(--hot)}.k-min{background:#8A76FF}.k-rank{background:var(--bad)}
+.aln{display:flex;align-items:center;gap:6px;min-width:0}.aln b{flex:0 1 auto;min-width:0}
+.alp{flex:none;font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
+.alp.hot{background:var(--hot);color:#fff}.alp.good{background:rgba(var(--pos),.16);color:var(--good)}.alp.bad{background:rgba(var(--neg),.15);color:var(--bad)}
+.alps{display:flex;gap:6px;margin:0 0 8px}.alps .alp{font-size:12.5px;padding:3px 9px}
 .alempty{padding:24px 0}
 .alkind{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--mute);margin-top:4px}
 .aldh{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin:10px 0 6px}
@@ -2828,6 +2832,19 @@ const XMENU={acct:acctMenu,qoffer:qaHTML,tstat:m=>{const t=ME.trades.find(x=>x.i
 
 /* ---------- alerts page + alert detail (Dec 20) ---------- */
 const AK={injury:["aid","Injury","k-inj"],minutes:["timer","Minutes","k-min"],hot_fa:["fire","Free agent heating up","k-hot"],rank:["tdn","Rank drop","k-rank"]};
+// a stored alert as short pills + one line; older alerts used other wording, shown in fantasy-site terms (O, INJ, OFS, Q, D, P)
+const ALST={"out for season":["OFS","Out for season"],"injured":["INJ","Injured"],"out":["O","Out"],"doubtful":["D","Doubtful"],"questionable":["Q","Questionable"],"day to day":["Q","Questionable"],"day-to-day":["Q","Questionable"],"game time decision":["Q","Questionable"],"gtd":["Q","Questionable"],"probable":["P","Probable"]};
+function alView(a){const t=a.title||"",b=a.body||"",who=/^Your player/.test(b)?"Your player":/watchlist/i.test(b)?"Watchlist":"";
+  if(a.kind==="injury"){if(/ is back$/.test(t))return {title:t,pills:[["Back","good"]],sub:(who?who+" · ":"")+"off the injury list"};
+    const m=/:\s*(.+)$/.exec(t),st=(m&&ALST[m[1].trim().toLowerCase()])||["Q","Questionable"];return {title:`${a.player}: ${st[1]}`,pills:[[st[0],"hot"]],sub:(who?who+" · ":"")+st[1]}}
+  if(a.kind==="minutes"){const m=/([+\-−]?\d+(?:\.\d)?) min/.exec(t),u=/([+\-−]\d+(?:\.\d)?)% usage/.exec(t),num=x=>parseFloat(x.replace("−","-")),d=m?num(m[1]):0;
+    const pills=[[`${d>0?"+":""}${d.toFixed(1)} min`,d>=0?"good":"bad"]];if(u){const du=num(u[1]);pills.push([`${du>0?"+":""}${du.toFixed(1)}% USG`,du>=0?"good":"bad"])}
+    const sub=b.replace(/ minutes a game over 2 weeks vs (\d+) for the season\.?/," min last 2 weeks vs $1 season").replace(/ for the season\.?$/," season").replace(/% usage/g,"% USG");
+    return {title:t.replace(/% usage/,"% USG"),pills,sub}}
+  if(a.kind==="rank"){const m=/#(\d+)\s*$/.exec(t),d=/Down (\d+)/.exec(b);const ft=/\(#(\d+)\s*→\s*#(\d+)\)/.exec(b);return {title:t,pills:[["▼ "+(d?d[1]:""),"bad"]],sub:ft?`Season rank #${ft[1]} → #${ft[2]} in a week`:`Season rank${m?" #"+m[1]:""} · last 7 days`}}
+  if(a.kind==="hot_fa"){const m=/#(\d+).*?#(\d+)/.exec(b);return {title:`${a.player} is heating up`,pills:m?[["▲ "+(m[2]-m[1]),"good"]]:[],sub:m?`Free agent · #${m[1]} last 2 weeks vs #${m[2]} season`:b}}
+  return {title:t,pills:[],sub:b}}
+const alPills=V=>V.pills.map(([t,c])=>`<em class="alp ${c}">${esc(t)}</em>`).join("");
 const ALF=[["all","All"],["injury","Injuries"],["minutes","Minutes"],["hot_fa","Free agents"],["rank","Rank"]];
 let alLoadAt=0;
 async function alertsLoad(force){if(!signedIn())return;if(!force&&Date.now()-alLoadAt<60e3)return;alLoadAt=Date.now();
@@ -2847,11 +2864,11 @@ function vAlerts(){if(!D)return;
     if(!L){$("#ppBody").innerHTML=`<h2 class="alh">Alerts</h2><div class="skel"></div>`;return}
     const f=S.alf||"all",list=L.filter(a=>f==="all"||a.kind===f),n=unreadN();let day="",h="";
     list.forEach(a=>{const d=alDay(a.created_at);if(d!==day){h+=`<div class="alday"><span>${d}</span>${!day&&n?'<button class="lnk" data-alall>Mark all read</button>':""}</div>`;day=d}
-      h+=`<button class="alr${a.read?" read":""}" data-al="${a.id}">${alAv(a.player,a.kind)}<span class="alw"><b>${esc(a.title)}</b><small>${esc(a.body||"")}</small></span><span class="alt">${alTime(a.created_at)}${a.read?"":'<i class="u"></i>'}</span></button>`});
+      const V=alView(a);h+=`<button class="alr${a.read?" read":""}" data-al="${a.id}">${alAv(a.player,a.kind)}<span class="alw"><span class="aln"><b>${esc(a.player||V.title)}</b>${alPills(V)}</span><small>${esc(V.sub)}</small></span><span class="alt">${alTime(a.created_at)}${a.read?"":'<i class="u"></i>'}</span></button>`});
     $("#ppBody").innerHTML=`<div class="alhd"><h2 class="alh">Alerts${n?` <small>${n} new</small>`:""}</h2><button class="ib alset" data-alset aria-label="Alert settings">${ph("filter",18)}</button></div>
 <div class="alchips" role="group" aria-label="Filter alerts">${ALF.map(([k,l])=>`<button data-alf="${k}" aria-pressed="${f===k}">${l}</button>`).join("")}</div>
 ${h||`<p class="empty alempty">${L.length?"No alerts of this type yet.":"No alerts yet. They'll show up here when something changes for your players."}</p>`}`;return}
-  const a=(ME.alerts||[]).find(x=>+x.id===+S.al);$("#ppTitle").textContent=a?a.title:"Alert";
+  const a=(ME.alerts||[]).find(x=>+x.id===+S.al);$("#ppTitle").textContent=a?alView(a).title:"Alert";
   if(!a){$("#ppBody").innerHTML=signedIn()?(ME.alerts?'<p class="empty">This alert is no longer available.</p>':'<div class="skel"></div>'):`<button class="xrow" data-signin="alerts"><span>Sign in to see this alert</span><b>Sign in</b></button>`;return}
   if(!a.read)setTimeout(()=>alertsRead([+a.id]),400);
   const name=a.player||"",sz=look(ctx("season").idx,name),two=look(ctx("w2").idx,name),base=sz||two||{},team=base.team||"",pos=base.pos||"";
@@ -2869,7 +2886,9 @@ ${h||`<p class="empty alempty">${L.length?"No alerts of this type yet.":"No aler
     if(a.kind==="hot_fa"){const drop=rosterOf(me).filter(r=>!/^IL/.test(r.slot||"")).map(r=>({r,p:look(ctx("season").idx,r.name)})).filter(x=>x.p).sort((x,y)=>y.p.rank-x.p.rank)[0];
       if(drop)body+=`<h3><span>Your weakest drop</span><small>season rank</small></h3><div class="list">${row(drop.p.name,"",{range:"season"})}</div>`}
   }else if(a.kind==="minutes"){
-    if(sz&&two&&sz.min!=null&&two.min!=null){const d=two.min-sz.min;body+=strip([["Season",(+sz.min).toFixed(1)+"m"],["2W",(+two.min).toFixed(1)+"m",d>=0?"up":"dn",1],["Change",(d>=0?"+":"")+d.toFixed(1),d>=0?"up":"dn"]])}
+    const one=look(ctx("w1").idx,name);
+    if(sz&&one&&sz.min!=null&&one.min!=null){const d=one.min-sz.min;body+=strip([["Season min",(+sz.min).toFixed(1)],["Last week",(+one.min).toFixed(1),d>=0?"up":"dn",1],["Change",(d>=0?"+":"")+d.toFixed(1),d>=0?"up":"dn"]])}
+    if(sz&&one&&sz.usg!=null&&one.usg!=null){const d=one.usg-sz.usg;body+=strip([["Season USG",sz.usg.toFixed(1)+"%"],["Last week",one.usg.toFixed(1)+"%",d>=0?"up":"dn",1],["Change",(d>=0?"+":"")+d.toFixed(1),d>=0?"up":"dn"]])}
     body+=`<h3><span>Minutes</span><small id="minSub">last 15 games</small></h3><div id="minChart"><div class="skel"></div></div>`;
   }else if(a.kind==="injury"){
     body+=injCard(name,team)||"";
@@ -2878,7 +2897,7 @@ ${h||`<p class="empty alempty">${L.length?"No alerts of this type yet.":"No aler
     if(fas.length)body+=`<h3><span>Best free agents${P?" at "+esc(P):""}</span><small>season rank</small></h3><div class="list">${fas.map(p=>row(p.name,"",{range:"season",gw:true,team:p.team})).join("")}</div>`;
   }
   const k=AK[a.kind]||AK.rank;
-  $("#ppBody").innerHTML=`<div class="alkind"><i class="alk ${k[2]}">${ph(k[0],11,"f")}</i>${k[1]} · ${alAgo(a.created_at)}</div><h2 class="aldh">${esc(a.title)}</h2>${a.body?`<p class="aldb">${esc(a.body)}</p>`:""}${who}${body}
+  $("#ppBody").innerHTML=`<div class="alkind"><i class="alk ${k[2]}">${ph(k[0],11,"f")}</i>${k[1]} · ${alAgo(a.created_at)}</div><h2 class="aldh">${esc(a.player||alView(a).title)}</h2><div class="alps">${alPills(alView(a))}</div>${a.body?`<p class="aldb">${esc(alView(a).sub)}</p>`:""}${who}${body}
 ${name?`<div class="acts"><button class="btn" data-pl="${esc(name)}">Open ${esc(name.split(" ")[0])}'s page</button></div>`:""}`;
   drawTrends($("#ppBody"));
   if(a.kind==="minutes"){const id=espnId(name,team);if(!id){$("#minChart").innerHTML='<p class="hint">No game log for this player.</p>'}else gameLog(id).then(log=>pushSettled().then(()=>log)).then(log=>{if(+S.al!==+a.id||!$("#minChart"))return;if(!log||!log.length){$("#minChart").innerHTML='<p class="hint">Couldn\'t load recent games.</p>';return}drawMinutes(log,sz)})}
