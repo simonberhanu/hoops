@@ -106,13 +106,12 @@ svg{display:block}
 /* hot / cold: glowing gradient ring (Dec 20) */
 /* the ring is masked to a thin band, so it can never cover the photo even if Safari paints it on top;
    the glow comes from the photo's shadow (a mask would clip a glow on the ring itself) */
-.av .fx{position:absolute;z-index:0;inset:-4.5px;border-radius:50%;pointer-events:none;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2.5px))}
+.av .fx{--fxw:2px;position:absolute;z-index:0;inset:-3.5px;border-radius:50%;pointer-events:none;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - var(--fxw)),#000 calc(100% - var(--fxw)));mask:radial-gradient(farthest-side,transparent calc(100% - var(--fxw)),#000 calc(100% - var(--fxw)))}
 .av .fx~.ph{z-index:1}
 .av .fx.hot+.ph{box-shadow:0 0 14px 2px rgba(255,95,45,.45)}.av .fx.cold+.ph{box-shadow:0 0 12px 1px rgba(110,170,255,.38)}
 .fx.hot{background:conic-gradient(from 210deg,#FF3B5C,#FF7A2F,#FFB020,#FF7A2F,#FF3B5C);animation:fxspin 8s linear infinite;will-change:transform}
 .fx.cold{background:conic-gradient(from 210deg,#5AA9FF,#8FD3FF,#9D8CFF,#5AA9FF);animation:fxcool 4s ease-in-out infinite}
 @keyframes fxspin{to{transform:rotate(360deg)}}@keyframes fxcool{0%,100%{opacity:.7}50%{opacity:1}}
-.cold .ph{filter:grayscale(.6);opacity:.85}
 .who{display:flex;flex-direction:column;gap:2px}
 .nm{display:flex;align-items:center;gap:6px}
 .nm b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -348,7 +347,7 @@ body.lock{overflow:hidden}
 .hero .av .ph{font-size:28px}
 .hero .av .lg{width:32px;height:32px;right:-2px;bottom:-2px}
 .hero .av .lg img{width:24px;height:24px}
-.hero .av .fx{inset:-5px}
+.hero .av .fx{inset:-5px;--fxw:2.5px}
 .hero .av:has(.fx){margin-left:6px}
 .hero h2{font-size:26px;margin-bottom:4px}
 .hero .meta{font-size:13px}
@@ -955,7 +954,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .hsect{display:flex;align-items:center;gap:6px;padding:18px 16px 8px;font-size:15px;font-weight:700}
 .hsect span{font-size:12px;font-weight:600;color:var(--mute)}
 .outg .row .cats,.outg .row .badge{opacity:.45}
-.av:has(.fx) .lg{border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+.av:has(.fx) .lg{border:2px solid var(--bg)}
 /* trade offers quick add (Dec 21) */
 .qhd{display:flex;align-items:center;justify-content:space-between;margin:18px 0 4px}.qhd b{font-size:15px;font-weight:700}.qhd small{font-size:12px;color:var(--mute);margin-left:6px;font-weight:600}
 .qnew{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 14px;border-radius:99px;border:0;background:var(--acc);color:var(--bg);font:inherit;font-size:13px;font-weight:700;cursor:pointer}.qnew span{font-size:16px;line-height:1}
