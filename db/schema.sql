@@ -75,7 +75,7 @@ create table push_subscription (
 
 create table alert (
   id bigint generated always as identity primary key,
-  kind text not null check (kind in ('injury','minutes','hot_fa','rank')),
+  kind text not null check (kind in ('injury','ret','minutes','hot_fa','rank')),
   player text, title text not null, body text,
   dedupe_key text unique,
   created_at timestamptz not null default now(),
