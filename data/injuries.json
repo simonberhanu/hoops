@@ -1,326 +1,74 @@
 {
-"updated": 1797867746968,
+"updated": 1797878324818,
 "list": [
 {
-"name": "Jalen Duren",
-"team": "DET",
-"pos": "C",
-"since": "11.5h",
-"code": "D",
-"status": "Day To Day",
-"games": null
-},
-{
-"name": "Adou Thiero",
-"team": "LAL",
+"name": "Andrew Wiggins",
+"team": "MIA",
 "pos": "SF",
-"since": "11.5h",
+"since": "2.5h",
 "code": "Q",
 "status": "Day To Day",
-"games": null
-},
-{
-"name": "De'Anthony Melton",
-"team": "GSW",
-"pos": "PG",
-"since": "11.5h",
-"code": "Q",
-"status": "Out",
-"games": null
-},
-{
-"name": "Matisse Thybulle",
-"team": "LAL",
-"pos": "SG",
-"since": "11.5h",
-"code": "Q",
-"status": "Day To Day",
-"games": null
-},
-{
-"name": "Nicolas Claxton",
-"team": "CHI",
-"pos": "C",
-"since": "11.5h",
-"code": "P",
-"status": "Day To Day",
-"games": null
-},
-{
-"name": "Jrue Holiday",
-"team": "POR",
-"pos": "PG",
-"since": "11.5h",
-"code": "Q",
-"status": "Day To Day",
-"games": null
-},
-{
-"name": "Noa Essengue",
-"team": "CHI",
-"pos": "PF",
-"since": "11.5h",
-"code": "Q",
-"status": "Day To Day",
-"games": null
-},
-{
-"name": "Neemias Queta",
-"team": "BOS",
-"pos": "C",
-"since": "11.5h",
-"code": "Q",
-"status": "Day To Day",
-"games": null
-},
-{
-"name": "Tobias Harris",
-"team": "SAS",
-"pos": "PF",
-"since": "11.5h",
-"code": "IN",
-"status": "Day To Day",
-"games": null
-},
-{
-"name": "Dillon Brooks",
-"team": "PHO",
-"pos": "SF",
-"since": "11.5h",
-"code": "D",
-"status": "Day To Day",
-"games": null
-},
-{
-"name": "Collin Gillespie",
-"team": "PHO",
-"pos": "PG",
-"since": "11.5h",
-"code": "D",
-"status": "Day To Day",
-"games": null
-},
-{
-"name": "Koa Peat",
-"team": "PHO",
-"pos": "PF",
-"since": "11.5h",
-"code": "D",
-"status": "Day To Day",
-"games": null
-},
-{
-"name": "Aaron Wiggins",
-"team": "ATL",
-"pos": "SG",
-"since": "11.5h",
-"code": "INJ 7g",
-"status": "Day To Day",
-"games": 7
-},
-{
-"name": "Keegan Murray",
-"team": "SAC",
-"pos": "PF",
-"since": "11.5h",
-"code": "Q",
-"status": "Day To Day",
-"games": null
-},
-{
-"name": "Trevon Brazile",
-"team": "DEN",
-"pos": "PF",
-"since": "11.5h",
-"code": "OUT",
-"status": "Out",
-"games": null
-},
-{
-"name": "Tre Johnson",
-"team": "WAS",
-"pos": "SG",
-"since": "11.5h",
-"code": "Q",
-"status": "Day To Day",
-"games": null
-},
-{
-"name": "Terrence Shannon Jr.",
-"team": "MIN",
-"pos": "SG",
-"since": "11.5h",
-"code": "Q",
-"status": "Day To Day",
-"games": null
-},
-{
-"name": "Bones Hyland",
-"team": "MIN",
-"pos": "PG",
-"since": "11.5h",
-"code": "Q",
-"status": "Day To Day",
-"games": null
-},
-{
-"name": "Trendon Watford",
-"team": "NOR",
-"pos": "PF",
-"since": "11.5h",
-"code": "Q",
-"status": "Day To Day",
-"games": null
-},
-{
-"name": "Jakob Poeltl",
-"team": "TOR",
-"pos": "C",
-"since": "11.5h",
-"code": "Q",
-"status": "Day To Day",
-"games": null
-},
-{
-"name": "Quinten Post",
-"team": "MEM",
-"pos": "C",
-"since": "11.5h",
-"code": "Q",
-"status": "Day To Day",
-"games": null
-},
-{
-"name": "Cameron Boozer",
-"team": "MEM",
-"pos": "PF",
-"since": "11.5h",
-"code": "Q",
-"status": "Day To Day",
-"games": null
-},
-{
-"name": "Karim Lopez",
-"team": "MEM",
-"pos": "SF",
-"since": "11.5h",
-"code": "Q",
-"status": "Day To Day",
-"games": null
-},
-{
-"name": "Landry Shamet",
-"team": "NYK",
-"pos": "SG",
-"since": "11.5h",
-"code": "OUT",
-"status": "Out",
-"games": null
-},
-{
-"name": "Miles McBride",
-"team": "NYK",
-"pos": "PG",
-"since": "11.5h",
-"code": "OUT",
-"status": "Out",
-"games": null
-},
-{
-"name": "Rayan Rupert",
-"team": "PHI",
-"pos": "SG",
-"since": "11.5h",
-"code": "D",
-"status": "Out",
-"games": null
-},
-{
-"name": "Jaylin Williams",
-"team": "OKC",
-"pos": "PF",
-"since": "11.5h",
-"code": "Q",
-"status": "Day To Day",
-"games": null
-},
-{
-"name": "Steven Adams",
-"team": "HOU",
-"pos": "C",
-"since": "11.5h",
-"code": "Q",
-"status": "Day To Day",
-"games": null
-},
-{
-"name": "Braden Smith",
-"team": "IND",
-"pos": "PG",
-"since": "11.5h",
-"code": "",
-"status": "Out",
-"games": null
-},
-{
-"name": "Jalen Smith",
-"team": "CHI",
-"pos": "C",
-"since": "15.5h",
-"code": "INJ 4g",
-"status": "Out",
-"games": 4
-},
-{
-"name": "Yanic Konan Niederhauser",
-"team": "LAC",
-"pos": "C",
-"since": "15.5h",
-"code": "P",
-"status": "Out",
-"games": null
-},
-{
-"name": "Tyler Herro",
-"team": "MIL",
-"pos": "SG",
-"since": "15.5h",
-"code": "Q",
-"status": "Out",
-"games": null
-},
-{
-"name": "Joel Embiid",
-"team": "PHI",
-"pos": "C",
-"since": "15.5h",
-"code": "INJ 6g",
-"status": "Out",
-"games": 6
-},
-{
-"name": "Jalen Brunson",
-"team": "NYK",
-"pos": "PG",
-"since": "15.5h",
-"code": "OUT",
-"status": "Out",
 "games": null
 },
 {
 "name": "Draymond Green",
 "team": "GSW",
 "pos": "PF",
-"since": "19.5h",
+"since": "2.5h",
 "code": "Q",
-"status": "Out",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Isaiah Jackson",
+"team": "LAC",
+"pos": "C",
+"since": "2.5h",
+"code": "Q",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Yanic Konan Niederhauser",
+"team": "LAC",
+"pos": "C",
+"since": "2.5h",
+"code": "P",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Aaron Gordon",
+"team": "LAC",
+"pos": "PF",
+"since": "2.5h",
+"code": "P",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Tyler Herro",
+"team": "MIL",
+"pos": "SG",
+"since": "2.5h",
+"code": "Q",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Jaime Jaquez Jr.",
+"team": "MIL",
+"pos": "SF",
+"since": "2.5h",
+"code": "D",
+"status": "Day To Day",
 "games": null
 },
 {
 "name": "Nate Ament",
 "team": "MIL",
 "pos": "SF",
-"since": "19.5h",
+"since": "2.5h",
 "code": "Q",
 "status": "Day To Day",
 "games": null
@@ -329,8 +77,287 @@
 "name": "Caris LeVert",
 "team": "MIL",
 "pos": "SG",
-"since": "19.5h",
+"since": "2.5h",
 "code": "Q",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Braden Smith",
+"team": "IND",
+"pos": "PG",
+"since": "2.5h",
+"code": "",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Adou Thiero",
+"team": "LAL",
+"pos": "SF",
+"since": "14.5h",
+"code": "Q",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Jalen Duren",
+"team": "DET",
+"pos": "C",
+"since": "14.5h",
+"code": "D",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "De'Anthony Melton",
+"team": "GSW",
+"pos": "PG",
+"since": "14.5h",
+"code": "Q",
+"status": "Out",
+"games": null
+},
+{
+"name": "Matisse Thybulle",
+"team": "LAL",
+"pos": "SG",
+"since": "14.5h",
+"code": "Q",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Nicolas Claxton",
+"team": "CHI",
+"pos": "C",
+"since": "14.5h",
+"code": "P",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Jrue Holiday",
+"team": "POR",
+"pos": "PG",
+"since": "14.5h",
+"code": "Q",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Noa Essengue",
+"team": "CHI",
+"pos": "PF",
+"since": "14.5h",
+"code": "Q",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Neemias Queta",
+"team": "BOS",
+"pos": "C",
+"since": "14.5h",
+"code": "Q",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Collin Gillespie",
+"team": "PHO",
+"pos": "PG",
+"since": "14.5h",
+"code": "D",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Dillon Brooks",
+"team": "PHO",
+"pos": "SF",
+"since": "14.5h",
+"code": "D",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Koa Peat",
+"team": "PHO",
+"pos": "PF",
+"since": "14.5h",
+"code": "D",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Aaron Wiggins",
+"team": "ATL",
+"pos": "SG",
+"since": "14.5h",
+"code": "INJ 7g",
+"status": "Day To Day",
+"games": 7
+},
+{
+"name": "Keegan Murray",
+"team": "SAC",
+"pos": "PF",
+"since": "14.5h",
+"code": "OUT",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Trevon Brazile",
+"team": "DEN",
+"pos": "PF",
+"since": "14.5h",
+"code": "OUT",
+"status": "Out",
+"games": null
+},
+{
+"name": "Tre Johnson",
+"team": "WAS",
+"pos": "SG",
+"since": "14.5h",
+"code": "Q",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Terrence Shannon Jr.",
+"team": "MIN",
+"pos": "SG",
+"since": "14.5h",
+"code": "Q",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Bones Hyland",
+"team": "MIN",
+"pos": "PG",
+"since": "14.5h",
+"code": "OUT",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Trendon Watford",
+"team": "NOR",
+"pos": "PF",
+"since": "14.5h",
+"code": "Q",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Jakob Poeltl",
+"team": "TOR",
+"pos": "C",
+"since": "14.5h",
+"code": "Q",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Quinten Post",
+"team": "MEM",
+"pos": "C",
+"since": "14.5h",
+"code": "Q",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Cameron Boozer",
+"team": "MEM",
+"pos": "PF",
+"since": "14.5h",
+"code": "Q",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Karim Lopez",
+"team": "MEM",
+"pos": "SF",
+"since": "14.5h",
+"code": "Q",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Landry Shamet",
+"team": "NYK",
+"pos": "SG",
+"since": "14.5h",
+"code": "OUT",
+"status": "Out",
+"games": null
+},
+{
+"name": "Miles McBride",
+"team": "NYK",
+"pos": "PG",
+"since": "14.5h",
+"code": "OUT",
+"status": "Out",
+"games": null
+},
+{
+"name": "Rayan Rupert",
+"team": "PHI",
+"pos": "SG",
+"since": "14.5h",
+"code": "OUT",
+"status": "Out",
+"games": null
+},
+{
+"name": "Jaylin Williams",
+"team": "OKC",
+"pos": "PF",
+"since": "14.5h",
+"code": "Q",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Steven Adams",
+"team": "HOU",
+"pos": "C",
+"since": "14.5h",
+"code": "Q",
+"status": "Day To Day",
+"games": null
+},
+{
+"name": "Jalen Smith",
+"team": "CHI",
+"pos": "C",
+"since": "18.5h",
+"code": "INJ 4g",
+"status": "Out",
+"games": 4
+},
+{
+"name": "Joel Embiid",
+"team": "PHI",
+"pos": "C",
+"since": "18.5h",
+"code": "INJ 6g",
+"status": "Out",
+"games": 6
+},
+{
+"name": "Jalen Brunson",
+"team": "NYK",
+"pos": "PG",
+"since": "18.5h",
+"code": "OUT",
 "status": "Out",
 "games": null
 },
@@ -338,7 +365,7 @@
 "name": "Scottie Barnes",
 "team": "TOR",
 "pos": "PF",
-"since": "19.5h",
+"since": "22.5h",
 "code": "INJ 4g",
 "status": "Out",
 "games": 4
@@ -347,7 +374,7 @@
 "name": "Jett Howard",
 "team": "DAL",
 "pos": "SF",
-"since": "23.5h",
+"since": "1.1d",
 "code": "Q",
 "status": "Day To Day",
 "games": null
@@ -356,16 +383,16 @@
 "name": "Kyrie Irving",
 "team": "DAL",
 "pos": "SG",
-"since": "23.5h",
-"code": "Q",
+"since": "1.1d",
+"code": "INJ 2g",
 "status": "Day To Day",
-"games": null
+"games": 2
 },
 {
 "name": "Sergio de Larrea",
 "team": "DAL",
 "pos": "PG",
-"since": "23.5h",
+"since": "1.1d",
 "code": "Q",
 "status": "Day To Day",
 "games": null
@@ -374,34 +401,16 @@
 "name": "Tarik Biberovic",
 "team": "DAL",
 "pos": "SF",
-"since": "23.5h",
+"since": "1.1d",
 "code": "Q",
 "status": "Day To Day",
-"games": null
-},
-{
-"name": "Aaron Gordon",
-"team": "LAC",
-"pos": "PF",
-"since": "1.5d",
-"code": "P",
-"status": "Out",
-"games": null
-},
-{
-"name": "Jaime Jaquez Jr.",
-"team": "MIL",
-"pos": "SF",
-"since": "1.5d",
-"code": "D",
-"status": "Out",
 "games": null
 },
 {
 "name": "Ajay Mitchell",
 "team": "OKC",
 "pos": "SG",
-"since": "1.6d",
+"since": "1.8d",
 "code": "X",
 "status": "Out For Season",
 "games": null
@@ -410,7 +419,7 @@
 "name": "Mohamed Diawara",
 "team": "NYK",
 "pos": "SF",
-"since": "2.6d",
+"since": "2.8d",
 "code": "INJ 4g",
 "status": "Out",
 "games": 4
@@ -419,7 +428,7 @@
 "name": "Tyrese Haliburton",
 "team": "IND",
 "pos": "PG",
-"since": "2.6d",
+"since": "2.8d",
 "code": "INJ 16g",
 "status": "Out",
 "games": 16
@@ -428,7 +437,7 @@
 "name": "De'Aaron Fox",
 "team": "SAS",
 "pos": "PG",
-"since": "2.8d",
+"since": "2.9d",
 "code": "INJ 14g",
 "status": "Out",
 "games": 14
@@ -437,7 +446,7 @@
 "name": "Jordan Clarkson",
 "team": "NYK",
 "pos": "SG",
-"since": "2.8d",
+"since": "2.9d",
 "code": "OUT",
 "status": "Out",
 "games": null
@@ -446,8 +455,8 @@
 "name": "Karlo Matkovic",
 "team": "NOR",
 "pos": "PF",
-"since": "2.8d",
-"code": "D",
+"since": "2.9d",
+"code": "OUT",
 "status": "Out",
 "games": null
 },
@@ -455,8 +464,8 @@
 "name": "Bennedict Mathurin",
 "team": "NOR",
 "pos": "SF",
-"since": "2.8d",
-"code": "D",
+"since": "2.9d",
+"code": "OUT",
 "status": "Out",
 "games": null
 },
@@ -464,7 +473,7 @@
 "name": "Joan Beringer",
 "team": "MIN",
 "pos": "PF",
-"since": "2.8d",
+"since": "2.9d",
 "code": "INJ 2g",
 "status": "Out",
 "games": 2
@@ -473,7 +482,7 @@
 "name": "Alex Caruso",
 "team": "OKC",
 "pos": "SG",
-"since": "2.8d",
+"since": "2.9d",
 "code": "Q",
 "status": "Out",
 "games": null
@@ -482,7 +491,7 @@
 "name": "PJ Washington",
 "team": "DAL",
 "pos": "PF",
-"since": "3.8d",
+"since": "3.9d",
 "code": "INJ 3g",
 "status": "Out",
 "games": 3
@@ -491,7 +500,7 @@
 "name": "Kawhi Leonard",
 "team": "TOR",
 "pos": "SF",
-"since": "3.8d",
+"since": "3.9d",
 "code": "INJ 31g",
 "status": "Out",
 "games": 31
@@ -500,7 +509,7 @@
 "name": "Caleb Wilson",
 "team": "CHI",
 "pos": "PF",
-"since": "4.6d",
+"since": "4.8d",
 "code": "INJ 4g",
 "status": "Out",
 "games": 4
@@ -509,7 +518,7 @@
 "name": "Damian Lillard",
 "team": "POR",
 "pos": "PG",
-"since": "5.0d",
+"since": "5.1d",
 "code": "OUT",
 "status": "Out",
 "games": null
@@ -518,7 +527,7 @@
 "name": "Darryn Peterson",
 "team": "UTA",
 "pos": "SG",
-"since": "5.8d",
+"since": "5.9d",
 "code": "INJ 2g",
 "status": "Out",
 "games": 2
@@ -527,7 +536,7 @@
 "name": "C.J. McCollum",
 "team": "ATL",
 "pos": "PG",
-"since": "5.8d",
+"since": "5.9d",
 "code": "INJ 7g",
 "status": "Out",
 "games": 7
@@ -536,7 +545,7 @@
 "name": "Ty Jerome",
 "team": "MEM",
 "pos": "SG",
-"since": "6.0d",
+"since": "6.1d",
 "code": "INJ 8g",
 "status": "Out",
 "games": 8
@@ -545,7 +554,7 @@
 "name": "Josh Green",
 "team": "UTA",
 "pos": "SG",
-"since": "6.0d",
+"since": "6.1d",
 "code": "INJ",
 "status": "Out",
 "games": null
@@ -554,7 +563,7 @@
 "name": "Jalen Johnson",
 "team": "ATL",
 "pos": "SF",
-"since": "6.0d",
+"since": "6.1d",
 "code": "INJ 3g",
 "status": "Out",
 "games": 3
