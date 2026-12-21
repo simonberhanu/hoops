@@ -211,6 +211,9 @@ h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.1
 .g{display:inline-block;min-width:34px;border-radius:6px;padding:4px 0;font-weight:700;background:var(--sf)}
 .g.past{opacity:.35}
 .g.b2b{box-shadow:inset 0 -2px 0 var(--acc)}
+.g{position:relative}
+.g.gx{background:rgba(var(--hotrgb),.1);color:var(--mute);text-decoration:line-through;text-decoration-color:var(--hot);text-decoration-thickness:2px;box-shadow:none}
+.g .gq{position:absolute;top:-5px;right:-4px;min-width:13px;height:13px;border-radius:7px;background:var(--hot);color:#fff;font:800 8px/13px var(--font,inherit);font-style:normal;text-align:center;padding:0 2px}
 .sched td.tot{font-size:15px;font-weight:800}
 .sched tr.il td{opacity:.45}
 .sched tfoot td{font-weight:700;font-size:12px}
@@ -1914,6 +1917,9 @@ function vPlayers(){
 }
 
 /* ---------- week: schedule + streaming planner ---------- */
+// per-game availability for the schedule grid (same weights as week prep): out games don't count
+function schedAv(r,p,g){if(!p)return {w:g.map(x=>x?1:0),code:null,n:g.filter(Boolean).length};const gs=g.map(x=>x&&!tipped(x)?x:null),A=availW(r.name,p,g,gs),w=g.map((x,i)=>x&&!gs[i]?1:A.w[i]);
+  return {w,code:A.code,n:g.filter((x,i)=>x&&w[i]>=.5).length}}
 function activeSlots(){const r=rosterOf(myTeam());const n=r.filter(x=>!/^(BN|IL)/.test(x.slot)).length;return n||10}
 function vSchedule(){
   const days=weekDays(S.wk),today=ymd(new Date());
@@ -1921,17 +1927,17 @@ function vSchedule(){
   const f=d=>d.toLocaleDateString([], {month:"short",day:"numeric"});
   $("#wkLabel").textContent=`${lw?"Week "+lw+" · ":""}${f(days[0])} – ${f(days[6])}`;
   const roster=rosterOf(myTeam()),c=ctx("season"),ss=S.sort.sched;
-  const sv=x=>ss.k==="games"?x.g.filter(Boolean).length:pval(ss.k,x.r.name,x.r.slot);
-  const items=roster.map(r=>{const p=look(c.idx,r.name);const team=(p||{}).team||"";return {r,p,team,g:games(team,days)}}).sort((a,b)=>{const il=/^IL/.test(a.r.slot)-/^IL/.test(b.r.slot);if(il)return il;const x=sv(a),y=sv(b);if(x==null)return 1;if(y==null)return -1;return (typeof x==="string"?x.localeCompare(y):x-y)*ss.d});
+  const sv=x=>ss.k==="games"?x.n:pval(ss.k,x.r.name,x.r.slot);
+  const items=roster.map(r=>{const p=look(c.idx,r.name);const team=(p||{}).team||"";const g=games(team,days);return {r,p,team,g,...schedAv(r,p,g)}}).sort((a,b)=>{const il=/^IL/.test(a.r.slot)-/^IL/.test(b.r.slot);if(il)return il;const x=sv(a),y=sv(b);if(x==null)return 1;if(y==null)return -1;return (typeof x==="string"?x.localeCompare(y):x-y)*ss.d});
   $("#schedSort").innerHTML=sortBar("sched",["games","rank","name"],{...PSORT,games:["Games",-1]},`${activeSlots()} lineup spots a day`);
   const head=`<tr><th></th>${days.map(d=>`<th class="${ymd(d)===today?"today":""}">${d.toLocaleDateString([], {weekday:"short"}).slice(0,2)}<br>${d.getDate()}</th>`).join("")}<th>G</th></tr>`;
   const prevDay=d=>{const x=new Date(d);x.setDate(x.getDate()-1);return ymd(x)};
-  const body=items.map(x=>{const n=x.g.filter(Boolean).length;const sched=SCHED[espn(x.team)];
-    return `<tr class="${/^IL/.test(x.r.slot)?"il":""}"><td><div class="p" data-pl="${esc(x.r.name)}">${esc(shortName(x.r.name))}</div></td>${x.g.map((g,i)=>g?`<td><span class="g${ymd(days[i])<today?" past":""}${sched&&sched.get(prevDay(days[i]))?" b2b":""}" title="${g[2]?"vs":"@"} ${esc(g[1])}">${g[2]?"":"@"}${esc(g[1])}</span></td>`:"<td></td>").join("")}<td class="tot">${n}</td></tr>`}).join("");
-  const healthy=items.filter(x=>!/^IL/.test(x.r.slot)&&!(x.p&&/^INJ/.test(x.p.inj||"")));
-  const slots=activeSlots();
-  const playing=days.map((_,i)=>healthy.filter(x=>x.g[i]).length);
-  const open=days.map((d,i)=>ymd(d)<today?0:Math.max(0,slots-playing[i]));
+  const body=items.map(x=>{const n=x.n;const sched=SCHED[espn(x.team)];
+    return `<tr class="${/^IL/.test(x.r.slot)?"il":""}"><td><div class="p" data-pl="${esc(x.r.name)}">${esc(shortName(x.r.name))}</div></td>${x.g.map((g,i)=>{if(!g)return "<td></td>";const w=x.w[i],out=w<.5,q=!out&&w<1&&x.code&&/^[QD]$/.test(x.code)?x.code:"";
+      return `<td><span class="g${ymd(days[i])<today?" past":""}${out?" gx":sched&&sched.get(prevDay(days[i]))?" b2b":""}" title="${g[2]?"vs":"@"} ${esc(g[1])}${out?" · out":q?" · "+YFULL[q].toLowerCase():""}">${g[2]?"":"@"}${esc(g[1])}${q?`<i class="gq">${q}</i>`:""}</span></td>`}).join("")}<td class="tot">${n}</td></tr>`}).join("");
+  // open spots: the same lineup fill week prep uses (positions, injuries, players due back from IL)
+  const me=myTeam(),pool=me?prepPool(me,days):[],LS=lineupSlots(),nS=Object.values(LS).reduce((a,b)=>a+b,0);
+  const open=days.map((d,i)=>ymd(d)<today?0:Math.max(0,nS-startDay(pool.filter(x=>x.av[i]>=.5),LS).length));
   const foot=`<tr class="open"><td>Open spots</td>${open.map((n,i)=>`<td>${ymd(days[i])<today?"":n?`<span class="os">${n}</span>`:"0"}</td>`).join("")}<td class="tot">${open.reduce((a,b)=>a+b,0)}</td></tr>`;
   $("#sched").innerHTML=`<table><thead>${head}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table>`;
   $("#prep").innerHTML=prepHTML(lw,days,open);
@@ -1939,7 +1945,7 @@ function vSchedule(){
   const totOpen=open.reduce((a,b)=>a+b,0);
   if(!totOpen){$("#stream").innerHTML=`<div class="sh"><b>Streamers</b><small>No open spots left this week</small></div>`;return}
   const taken=rostered(),cand=c.list.filter(p=>!taken.has(norm(p.name))&&!/^INJ/.test(p.inj||"")&&p.rank<=250);
-  const st=cand.map(p=>{const g=games(p.team,days);const use=g.map((x,i)=>x&&open[i]>0?1:0);const u=use.reduce((a,b)=>a+b,0);return {p,use,u,score:u*(p.value+1.5)}}).filter(x=>x.u>0).sort((a,b)=>b.score-a.score).slice(0,8);
+  const st=cand.map(p=>{const g=games(p.team,days),aw=availW(p.name,p,g,g.map(x=>x&&!tipped(x)?x:null)).w;const use=g.map((x,i)=>x&&aw[i]>=.5&&open[i]>0?1:0);const u=use.reduce((a,b)=>a+b,0);return {p,use,u,score:u*(p.value+1.5)}}).filter(x=>x.u>0).sort((a,b)=>b.score-a.score).slice(0,8);
   const dc=dropCands(roster)[0];
   const dn=["Mo","Tu","We","Th","Fr","Sa","Su"];
   $("#stream").innerHTML=`<div class="sh"><b>Streamers</b><small>Free agents who play on your open days</small></div>
