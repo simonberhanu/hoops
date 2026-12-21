@@ -1124,6 +1124,11 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .pr-lk{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:0;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--mute);cursor:pointer;margin-left:-2px}
 .pr-kp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0 2px}.pr-kp>span{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:#8A76FF;text-transform:uppercase;letter-spacing:.04em}
 .pr-kp button{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:99px;padding:4px 9px;font-family:inherit;font-size:12px;font-weight:700;line-height:1;color:var(--ink);background:rgba(157,140,255,.2);cursor:pointer}.pr-kp i{font-style:normal;color:var(--mute);font-size:13px}
+.pr-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:3px;margin:8px 0 4px;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.pr-tabs button{border:0;background:none;border-radius:9px;padding:6px 4px;font-family:inherit;color:var(--mute);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;-webkit-tap-highlight-color:transparent}
+.pr-tabs b{font-size:12.5px;font-weight:800;white-space:nowrap}.pr-tabs small{font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.pr-tabs button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}.pr-tabs button.on small{color:var(--good)}
+.pr-wait small{display:block;font-size:12px;color:var(--mute);font-weight:600}.pr-wait b{display:block;font-size:15px;font-weight:700;margin-top:4px;color:var(--mute)}
 .pr-none{margin:8px 0 2px;font-size:12px;color:var(--mute)}
 .pr-res{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:2px;padding-top:9px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);font-size:12.5px;color:var(--mute);font-weight:700}.pr-res b{color:var(--good);font-size:15px;font-weight:800}
 .pr-r.h{border-top:0;font-size:10.5px;color:var(--mute);font-weight:700;padding:0 0 4px}
@@ -1894,7 +1899,8 @@ function lineupSlots(){const c={};rosterOf(myTeam()).forEach(x=>{if(!/^(BN|IL)/.
 // players you never want dropped (saved on this device); Dejounte Murray per your ask. Only players outside the top 120 are ever dropped for a stream.
 function keepSet(){try{const v=JSON.parse(localStorage.getItem("hoops-keep")||"null");return new Set(Array.isArray(v)?v:["Dejounte Murray"])}catch(e){return new Set()}}
 function toggleKeep(n){const k=keepSet();k.has(n)?k.delete(n):k.add(n);try{localStorage.setItem("hoops-keep",JSON.stringify([...k]))}catch(e){}}
-function prepClick(e){const b=e.target.closest("[data-pkeep]");if(!b)return false;const n=b.dataset.pkeep,was=keepSet().has(n);toggleKeep(n);vSchedule();toast(was?`${shortName(n)} can be dropped`:`Keeping ${shortName(n)}`);return true}
+function prepClick(e){const t=e.target.closest("[data-prpl]");if(t){S.prepPl=+t.dataset.prpl;vSchedule();return true}
+  const b=e.target.closest("[data-pkeep]");if(!b)return false;const n=b.dataset.pkeep,was=keepSet().has(n);toggleKeep(n);vSchedule();toast(was?`${shortName(n)} can be dropped`:`Keeping ${shortName(n)}`);return true}
 const LOCK=`<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>`;
 // per-game projection: 70% last month, 30% season (season alone when he's barely played lately)
 const PBL=["pts","tpm","reb","ast","stl","blk","to","fga","fta"];
@@ -1945,32 +1951,43 @@ function prepWin(cats){let dist=[1];for(const c of cats){const p=c.p==null?0:c.p
   const n=cats.filter(c=>c.p!=null).length;return dist.slice(Math.floor(n/2)+1).reduce((a,b)=>a+b,0)}
 const prepRec=cs=>{let w=0,l=0;cs.forEach(c=>{if(c.p==null)return;if(c.p>.5)w++;else if(c.p<.5)l++});return [w,l]};
 // the streaming plan: up to PREP_ADDS adds, through at most PREP_DROPS roster spots; each add drops the player before him in that spot
-function prepCalc(lw,days){const me=myTeam(),opp=weekOpp(lw);if(!me||!opp)return null;
+const prepKey=lw=>[lw,[...keepSet()].join(),D.league.updated,(D.injreport||{}).updated,(D.rankings||{}).updated,new Date().getHours(),S.punt.size?[...S.punt].join():""].join("|");
+const prepCached=lw=>PREPC&&PREPC.key===prepKey(lw)?PREPC.R:undefined;
+// plans take a moment to search: reuse them until the data, the keep list or the hour changes (switching plans is instant)
+let PREPC=null;
+function prepCalc(lw,days){const key=prepKey(lw);
+  if(PREPC&&PREPC.key===key)return PREPC.R;const R=prepCalc0(lw,days);PREPC={key,R};return R}
+function prepCalc0(lw,days){const me=myTeam(),opp=weekOpp(lw);if(!me||!opp)return null;
   const live=lw===D.league.week,bA=live?liveBase(me.id):null,bB=live?liveBase(opp.id):null;
   const mine=prepPool(me,days),theirs=prepPool(opp,days),B=weekProj(theirs,days,bB);
-  // score = chance to win the matchup, plus expected category wins and games started (you want the most games out of the schedule)
-  const run=list=>{const A=weekProj(list,days,bA),cs=prepOdds(A,B);return {list,A,cs,e:prepWin(cs)+.04*cs.reduce((a,q)=>a+(q.p||0),0)+.015*A.gp}};
+  const run=list=>{const A=weekProj(list,days,bA),cs=prepOdds(A,B);return {list,A,cs,win:prepWin(cs),cats:cs.reduce((a,q)=>a+(q.p||0),0)}};
   const now=run(mine);
+  // plan goals: best chance to win (with expected category wins and games as tiebreaks), or the most games started
+  const ODDS=r=>r.win+.04*r.cats+.015*r.A.gp,GAMES=r=>r.A.gp+.3*r.win;
   const taken=rostered(),c=ctx("season");
   const fas=c.list.filter(p=>!taken.has(norm(p.name))&&!/^INJ/.test(p.inj||"")&&p.rank<=300&&p.g>=5).map(p=>({...prepEntry(p.name,blendP(p.name)||p,null,days),fa:1})).filter(x=>(!x.code||x.code==='B2B')&&x.av.some(w=>w>=.5));
-  const short=fas.map(x=>({x,e:run([...mine,x]).e})).sort((a,b)=>b.e-a.e).slice(0,24).map(o=>o.x);
+  const shortBy=sc=>fas.map(x=>({x,e:sc(run([...mine,x]))})).sort((a,b)=>b.e-a.e).slice(0,24).map(o=>o.x);
   const keep=keepSet(),drops=dropCands(me.roster,8).filter(d=>{const x=mine.find(y=>y.name===d.r.name);return x&&!x.code&&!keep.has(d.r.name)&&d.p.rank>120}).slice(0,PREP_DROPS).map(d=>mine.find(x=>x.name===d.r.name)).filter(x=>x&&!x.code&&!x.il).map(x=>x.name);
-  let cur=now;const moves=[];
-  for(let k=0;k<PREP_ADDS;k++){let best=null;
-    const tryL=(list,mv)=>{const r=run(list);if(!best||r.e>best.e)best={...r,mv}};
-    for(const s of short){if(cur.list.some(y=>y.name===s.name))continue;
-      s.av.forEach((w,f)=>{if(w<.5)return;
-        // open a spot: drop one of your weakest players on day f
-        for(const dn of drops){const d=cur.list.find(y=>y.name===dn);if(!d||d.to<6||d.from>=f&&d.from>0)continue;
-          tryL(cur.list.map(y=>y===d?{...y,to:f-1}:y).concat({...s,from:f,to:6}),{f,drop:d,add:s})}
-        // rotate a spot: drop the last streamer you added there, once he has played
-        for(const z of cur.list){if(!z.fa||z.to<6||f<=z.from||!z.av.slice(z.from,f).some(w=>w>=.5))continue;
-          tryL(cur.list.map(y=>y===z?{...y,to:f-1}:y).concat({...s,from:f,to:6}),{f,drop:z,add:s})}})}
-    if(!best||best.e-cur.e<.01)break;const was=cur;cur=best;moves.push({...best.mv,gain:best.cs.map((q,i)=>(q.p||0)-(was.cs[i].p||0))})}
-  // games each streamer actually starts, and on which days
-  const used=x=>{const y=cur.list.find(q=>q.name===x.name);return y?cur.A.on.map((on,i)=>on.includes(y)?1:0):[]};
-  const plan=moves.map(m=>({f:m.f,drop:m.drop,add:m.add,gain:m.gain,use:used(m.add)})).sort((a,b)=>a.f-b.f);
-  return {me,opp,live,B,now,cur,plan,mine,theirs,keep,win0:prepWin(now.cs),win:prepWin(cur.cs),rec0:prepRec(now.cs),rec:prepRec(cur.cs)}}
+  // greedy plan: up to PREP_ADDS adds, each opening a spot (drop a weak player) or rotating one (drop the previous streamer)
+  const search=(sc,minGain,ban=new Set())=>{const short=shortBy(sc).filter(x=>!ban.has(x.name));let cur=now,cs0=sc(now);const moves=[];
+    for(let k=0;k<PREP_ADDS;k++){let best=null,bs=-1e9;
+      const tryL=(list,mv)=>{const r=run(list),v=sc(r);if(v>bs){bs=v;best={...r,mv}}};
+      for(const s of short){if(cur.list.some(y=>y.name===s.name))continue;
+        s.av.forEach((w,f)=>{if(w<.5)return;
+          for(const dn of drops){const d=cur.list.find(y=>y.name===dn);if(!d||d.to<6||d.from>=f&&d.from>0)continue;
+            tryL(cur.list.map(y=>y===d?{...y,to:f-1}:y).concat({...s,from:f,to:6}),{f,drop:d,add:s})}
+          for(const z of cur.list){if(!z.fa||z.to<6||f<=z.from||!z.av.slice(z.from,f).some(w=>w>=.5))continue;
+            tryL(cur.list.map(y=>y===z?{...y,to:f-1}:y).concat({...s,from:f,to:6}),{f,drop:z,add:s})}})}
+      if(!best||bs-cs0<minGain)break;const was=cur;cur=best;cs0=bs;moves.push({...best.mv,gain:best.cs.map((q,i)=>(q.p||0)-(was.cs[i].p||0))})}
+    const used=x=>{const y=cur.list.find(q=>q.name===x.name);return y?cur.A.on.map((on,i)=>on.includes(y)?1:0):[]};
+    const plan=moves.map(m=>({f:m.f,drop:m.drop,add:m.add,gain:m.gain,use:used(m.add)})).sort((a,b)=>a.f-b.f);
+    return {cur,plan,win:cur.win,rec:prepRec(cur.cs),gp:cur.A.gp}};
+  // category leans: guard stats (3PM, STL, AST, FT%) or big stats (REB, BLK, FG%)
+  const lean=ix=>r=>ODDS(r)+.25*ix.reduce((a,i)=>a+(r.cs[i].p||0),0);
+  const P1=search(ODDS,.01),P2=search(GAMES,.5),PG=search(lean([2,6,5,1]),.01),PB=search(lean([4,7,0]),.01),P3=search(ODDS,.01,new Set(P1.plan.map(m=>m.add.name)));
+  const sig=P=>P.plan.map(m=>m.f+m.add.name).join("|");
+  const plans=[{k:"odds",lab:"Best",...P1},{k:"games",lab:"Games",...P2},{k:"guard",lab:"Guards",...PG},{k:"big",lab:"Bigs",...PB},{k:"alt",lab:"Other",...P3}].filter((P,i,a)=>P.plan.length&&a.findIndex(q=>sig(q)===sig(P))===i).slice(0,4);
+  return {me,opp,live,B,now,plans,mine,theirs,keep,win0:now.win,rec0:prepRec(now.cs)}}
 // who decides a category: top producers on each side (for FG%/FT%, the biggest help or drag on the team's percentage)
 const PLG={fgp:.47,ftp:.78};
 function prepWho(P,k){const rows=[];for(const [x,g] of P.st){const p=x.p;
@@ -1982,7 +1999,9 @@ function prepNm(n){const l=shortName(n).replace(/^\S+ /,"");return l.includes("-
 function prepChip(r,k){const pc=k==="fgp"||k==="ftp",cls=pc?(r.imp>=0?" up":" dn"):"",ln=prepNm(r.x.name);
   return `<span class="pr-who${r.x.fa?" add":""}${cls}" title="${esc(r.x.name)}">${r.x.fa?"<i>+</i>":""}<em>${esc(ln)}</em><b>${pc?(r.v*100).toFixed(0)+"%":Math.round(r.v)}</b></span>`}
 function prepHTML(lw,days,open){if(!D.league||lw==null||days.every(d=>ymd(d)<etDay()))return "";
-  const R=prepCalc(lw,days);if(!R)return "";
+  const R=prepCached(lw);if(R===undefined){setTimeout(()=>{if(leagueWeek(S.wk)!==lw)return;prepCalc(lw,days);const el=$("#prep");if(el)el.innerHTML=prepHTML(lw,days,open)},60);return `<div class="pr pr-wait"><small>Matchup prep · Week ${lw}</small><b>Building streaming plans…</b></div>`}if(!R)return "";
+  const pi=Math.min(S.prepPl||0,Math.max(0,R.plans.length-1)),PL=R.plans[pi]||{cur:R.now,plan:[],win:R.win0,rec:R.rec0,gp:R.now.A.gp};
+  Object.assign(R,{cur:PL.cur,plan:PL.plan,win:PL.win,rec:PL.rec});
   const f=(v,k)=>v==null?"–":(k==="fgp"||k==="ftp")?v.toFixed(3).replace(/^0/,""):Math.round(v);
   const tag=p=>p==null?["off","Punted"]:p>=.75?["safe","Lock"]:p<=.25?["lost","Let go"]:["sw","Target"];
   const A=R.cur.A,cs=R.cur.cs;
@@ -2006,7 +2025,7 @@ function prepHTML(lw,days,open){if(!D.league||lw==null||days.every(d=>ymd(d)<etD
   return `<div class="pr"><div class="pr-hd"><div><small>Matchup prep · Week ${lw}</small><b>vs ${esc(R.opp.name)}</b></div><div class="pr-sc"><b>${R.rec[0]}-${R.rec[1]}</b><small>${pctTxt(R.win)} to win</small></div></div>
 <div class="pr-g"><span><b>${Math.round(A.gp)}</b> games</span><span class="pr-gb"><i style="width:${Math.round(A.gp/(A.gp+R.B.gp||1)*100)}%"></i></span><span><b>${Math.round(R.B.gp)}</b> games</span></div>
 ${hm||ho?`<div class="pr-ij"><span class="pr-ijm">${hm}</span><span class="pr-ijo">${ho}</span></div>`:""}
-<div class="pr-pl"><div class="pr-plh"><b>Streaming plan</b><span>${R.plan.length}/${PREP_ADDS} adds</span></div>${keepRow}${R.plan.length?`${plan}
+<div class="pr-pl"><div class="pr-plh"><b>Streaming plan</b><span>${R.plan.length}/${PREP_ADDS} adds</span></div>${R.plans.length>1?`<div class="pr-tabs" role="tablist">${R.plans.map((P,i)=>`<button role="tab" aria-selected="${i===pi}" class="${i===pi?"on":""}" data-prpl="${i}"><b>${P.lab}</b><small>${pctTxt(P.win)} · ${Math.round(P.gp)}G</small></button>`).join("")}</div>`:""}${keepRow}${R.plan.length?`${plan}
 <div class="pr-res"><span>${R.rec0[0]}-${R.rec0[1]} · ${pctTxt(R.win0)}</span>${ph("next",12,"b")}<b>${R.rec[0]}-${R.rec[1]} · ${pctTxt(R.win)}</b></div>`:`<p class="pr-none">No add beats your roster this week.</p>`}</div>
 <div class="pr-plan">${tgt.length?`<div><span class="k sw">Target</span><b>${tgt.join(" ")}</b></div>`:""}${lock.length?`<div><span class="k safe">Lock</span><b>${lock.join(" ")}</b></div>`:""}${lost.length?`<div><span class="k lost">Let go</span><b>${lost.join(" ")}</b></div>`:""}</div>
 <div class="pr-t"><div class="pr-r h"><span class="ya">You</span><span class="yc"></span><span class="yo">Them</span><span class="ybar"></span><span class="ypc">Odds</span><span class="ytg"></span></div>${rows}</div>
