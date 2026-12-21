@@ -116,7 +116,7 @@ svg{display:block}
 .nm{display:flex;align-items:center;gap:6px}
 .nm b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mute);flex-wrap:wrap}
-.inj{font-size:10px;font-weight:700;color:var(--hot)}.inj.q{color:#F59E0B}
+.inj{font-size:10px;font-weight:700;color:var(--hot)}.inj.q{color:var(--hot)}.inj .ir{font-style:normal;color:var(--acc)}
 .small{font-size:10px;font-weight:600;color:var(--mute);border:1px dashed var(--line);border-radius:4px;padding:0 4px}
 .tag{flex:none;display:inline-flex;align-items:center;padding:3px 8px;border-radius:99px;background:linear-gradient(90deg,#FF3B5C,#FF8A2F);color:#fff;font-size:9px;font-weight:800;letter-spacing:.08em;line-height:1.1}
 .tag.cold{background:linear-gradient(90deg,#4F9BFF,#9D8CFF)}
@@ -652,8 +652,8 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
 .glog tr.lvrow td{background:rgba(var(--hotrgb),.05)}.glog tr.lvrow td:first-child{background:var(--bg);box-shadow:inset 3px 0 0 var(--hot)}
 .inj em{font-style:normal;font-weight:600;opacity:.8}
 .injc{border-radius:16px;padding:12px 14px;margin:12px 0 4px;background:rgba(var(--hotrgb),.08);border:1px solid rgba(var(--hotrgb),.25)}
-.injc.q{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.35)}
-.injc .ih{display:flex;align-items:center;gap:7px;color:var(--hot)}.injc.q .ih{color:#D97706}
+.injc.q{background:rgba(var(--hotrgb),.06);border-color:rgba(var(--hotrgb),.2)}
+.injc .ih{display:flex;align-items:center;gap:7px;color:var(--hot)}.injc.q .ih{color:var(--hot)}
 .injc .ih b{font-size:15px;font-weight:800}.injc .ih small{margin-left:auto;color:var(--mute);font-size:11px;font-weight:500}
 .injc .ig{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
 .injc .ig div{background:var(--bg);border-radius:10px;padding:7px 8px}.injc .ig small{display:block;font-size:10px;color:var(--mute);font-weight:600}.injc .ig b{font-size:15px;font-weight:800}
@@ -1026,7 +1026,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .wli>b{font-size:12.5px;font-weight:700;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wlr2{display:flex;gap:5px;align-items:baseline;font-size:12px}.wlr2 em{font-style:normal;font-weight:800}.wlr2 .up{color:var(--good);font-weight:700;font-size:11px}.wlr2 .dn{color:var(--bad);font-weight:700;font-size:11px}
 .wli small{font-size:10.5px;color:var(--mute);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wli .wlo{color:var(--hot);font-weight:800;letter-spacing:.04em}.wli .wlq{color:#F59E0B;font-weight:800;letter-spacing:.04em}.wli .wlf{font-weight:600}
+.wli .wlo{color:var(--hot);font-weight:800;letter-spacing:.04em}.wli .wlf{font-weight:600}
 #rosterSort{margin:22px 0 6px}
 #rosterSort .cnt{display:flex;align-items:baseline;gap:7px;color:var(--mute)}
 #rosterSort .hst{font-size:15px;font-weight:700;color:var(--ink)}
@@ -1037,7 +1037,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 /* injury report v2 (Dec 21) */
 .inj.r{color:var(--acc)}
 .ij2{border-radius:18px;padding:14px 14px 12px;margin:14px 0 6px;background:linear-gradient(150deg,rgba(var(--k),.16),rgba(var(--k),.04) 70%);border:1px solid rgba(var(--k),.22)}
-.ij2.k-inj{--k:var(--hotrgb)}.ij2.k-mg{--k:245,158,11}.ij2.k-rest{--k:157,140,255}
+.ij2.k-inj{--k:var(--hotrgb)}.ij2.k-rest{--k:157,140,255}
 .ij2h{display:flex;align-items:center;gap:7px}
 .ij2k{font-size:12px;font-weight:800;letter-spacing:.02em;color:rgb(var(--k));text-transform:uppercase}
 .ij2c{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:rgba(var(--k),.16);color:rgb(var(--k));white-space:nowrap}
@@ -1052,13 +1052,13 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .ij2 .gm.m .d{background:rgba(var(--neg),.9);color:#2a0a14}
 .ij2 .gm.o .d{background:transparent;box-shadow:inset 0 0 0 2px rgba(var(--neg),.95);color:var(--bad)}
 .ij2 .gm.r .d{background:transparent;box-shadow:inset 0 0 0 2px rgba(var(--pos),.95);color:var(--good)}
-.ij2 .gm.q .d{background:transparent;box-shadow:inset 0 0 0 2px #F59E0B;color:#F59E0B}
+.ij2 .gm.q .d{background:transparent;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 55%,transparent);color:var(--ink)}
 .ij2 .gm.now small{color:var(--ink);font-weight:800}
 .ij2 .b2b{position:absolute;top:0;height:11px;border:1.5px solid rgba(var(--k),.7);border-bottom:0;border-radius:6px 6px 0 0}
 .ij2 .b2b span{position:absolute;top:-7px;left:50%;transform:translateX(-50%);font-size:8.5px;font-weight:900;letter-spacing:.06em;color:rgb(var(--k));background:var(--bg);padding:0 4px;border-radius:4px}
 .ij2 .dv{position:absolute;top:14px;bottom:0;width:0;border-left:1px dashed var(--line)}
 .ijlg{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:10px;color:var(--mute)}.ijlg span{display:inline-flex;align-items:center;gap:4px}.ijlg i{width:9px;height:9px;border-radius:50%;display:inline-block}
-.ijlg .p{background:rgba(var(--pos),.9)}.ijlg .m{background:rgba(var(--neg),.9)}.ijlg .o{box-shadow:inset 0 0 0 1.5px var(--bad)}.ijlg .q{box-shadow:inset 0 0 0 1.5px #F59E0B}.ijlg .r{box-shadow:inset 0 0 0 1.5px var(--good)}
+.ijlg .p{background:rgba(var(--pos),.9)}.ijlg .m{background:rgba(var(--neg),.9)}.ijlg .o{box-shadow:inset 0 0 0 1.5px var(--bad)}.ijlg .q{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 55%,transparent)}.ijlg .r{box-shadow:inset 0 0 0 1.5px var(--good)}
 .ij2w{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
 .ij2w li{display:flex;gap:8px;font-size:12.5px;line-height:1.35;color:var(--ink)}
 .ij2w li i{flex:none;min-width:30px;height:18px;padding:0 5px;border-radius:99px;display:grid;place-items:center;background:rgba(var(--k),.16);color:rgb(var(--k));font-style:normal;font-size:9.5px;font-weight:900;margin-top:1px;letter-spacing:.02em}
@@ -1871,8 +1871,8 @@ function injInfo(name,team,code){const e=injIdx().get(norm(name));code=(e&&e.cod
   else if(/^X/.test(code)){miss=n;kind="out";lab="Indef."}
   else if(g){miss=Math.min(n,+g[1]);kind="out";lab=g[1]+"g"}
   else if(/^OUT/.test(code)||(!code&&/^Out/.test(st))){miss=Math.min(n,1);kind="out";lab="1g"}
-  else if(/^D/.test(code)){miss=Math.min(n,.8);kind="q";lab="Doubtful"}
-  else if(/^Q/.test(code)||/day/i.test(st)){miss=Math.min(n,.5);kind="q";lab="GTD"}
+  else if(/^D/.test(code)){miss=Math.min(n,.8);kind="q";lab="D"}
+  else if(/^Q/.test(code)||/day/i.test(st)){miss=Math.min(n,.5);kind="q";lab="Q"}
   else return null;
   const back=kind==="out"&&lab!=="Season"&&lab!=="Indef."&&n>Math.ceil(miss)?left[Math.ceil(miss)]:null;
   const wk=weekDays(0).map(ymd),wkLeft=left.filter(x=>wk.includes(x[0])),wkMiss=Math.min(wkLeft.length,Math.ceil(miss)>=1?Math.ceil(miss):0);
@@ -1880,13 +1880,12 @@ function injInfo(name,team,code){const e=injIdx().get(norm(name));code=(e&&e.cod
 const backTxt=b=>b?new Date(b[3]||b[0]+"T12:00:00").toLocaleDateString([], {month:"short",day:"numeric"}):"";
 function injTag(s,name,team){
   const R=name&&D.injreport?irInfo(name,team):null;
-  if(R&&R.why==="mgmt")return `<span class="inj q">MGMT${R.b2bWith(R.next[0])?" · B2B":""}</span>`;
-  if(R&&(R.why==="rest"||R.why==="pers"))return `<span class="inj r">${R.why==="rest"?"REST":"PERSONAL"}</span>`;
-  if(R)return R.out?`<span class="inj">OUT${R.ofs?" · Season":R.ret?`<em> · ${esc(IRMD(R.ret))}</em>`:""}</span>`:`<span class="inj q">${/doubt/i.test(R.st)?"DOUBTFUL":"GTD"}</span>`;
+  if(R){const why=R.why==="mgmt"?"Managed":R.why==="rest"?"Rest":R.why==="pers"?"Personal":R.why==="ill"?"Illness":"";
+    return `<span class="inj">${R.yc}${why?`<em class="ir"> · ${why}</em>`:R.out&&R.ret&&!R.ofs?`<em> · ${esc(IRMD(R.ret))}</em>`:""}</span>`}
   const I=name?injInfo(name,team,s):null;
-  if(!I){if(!s||/^(Off|IN$)/.test(s))return "";const out=/^INJ/.test(s);return `<span class="inj${out?"":" q"}">${out?"OUT":esc(s)}</span>`}
-  if(I.kind==="q")return `<span class="inj q">${esc(I.lab)}</span>`;
-  return `<span class="inj">OUT${I.lab!=="1g"?" "+esc(I.lab):""}${I.back?`<em> · ${esc(backTxt(I.back))}</em>`:""}</span>`}
+  if(!I){if(!s||/^(Off|IN$|GLG)/.test(s))return "";const out=/^INJ/.test(s);return `<span class="inj">${out?"INJ":esc(s.split(" ")[0])}</span>`}
+  if(I.kind==="q")return `<span class="inj">${esc(I.lab)}</span>`;
+  return `<span class="inj">${I.lab==="Season"?"OFS":I.lab==="1g"?"O":/^\d+g$/.test(I.lab)&&+I.lab.slice(0,-1)<3?"O":"INJ"}${I.back?`<em> · ${esc(backTxt(I.back))}</em>`:""}</span>`}
 
 /* ---------- injury report v2 (Dec 21): reason, back-to-backs, game strip ---------- */
 const IRWD=d=>new Date(d+"T12:00:00").toLocaleDateString([], {weekday:"short"});
@@ -1894,10 +1893,12 @@ const IRMD=d=>new Date(d+"T12:00:00").toLocaleDateString([], {month:"short",day:
 const irNext1=(a,b)=>(new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5===1;
 function irEntry(name,team){const R=D.injreport;if(!R||!R.p)return null;const id=espnId(name,team);return id&&R.p[id]||null}
 function irInfo(name,team){const e=irEntry(name,team);if(!e)return null;
-  const st=e.st||"",out=/^out/i.test(st),dtd=/day|question|doubt/i.test(st)||e.fs==="GTD";if(!out&&!dtd)return null;
+  const st=e.st||"",out=/^out/i.test(st),dtd=/day|question|doubt|probable/i.test(st)||e.fs==="GTD";if(!out&&!dtd)return null;
   const all=(D.schedule||{})[espn(team||e.t)]||[],today=etDay();
+  const rc=((injIdx().get(norm(name))||{}).code||"").split(" ")[0];
+  const yc=e.fs==="OFS"||rc==="X"?"OFS":out?(rc==="INJ"||(e.ret&&(new Date(e.ret+"T12:00:00")-new Date(today+"T12:00:00"))/864e5>=7)?"INJ":"O"):rc==="OUT"?"O":rc==="D"||/doubt/i.test(st)?"D":rc==="P"||/probable/i.test(st)?"P":"Q";
   const past=all.filter(g=>g[5]).slice(-4),next=all.filter(g=>!g[5]&&g[0]>=today).slice(0,3);if(!next.length)return null;
-  const gp=new Map((e.gp||[]).map(x=>[x[0],x[1]])),ret=e.ret&&e.ret>today?e.ret:null,ofs=e.fs==="OFS";
+  const gp=new Map((e.gp||[]).map(x=>[x[0],x[1]])),ret=e.ret||null,ofs=e.fs==="OFS";
   const b2bWith=g=>{const i=all.indexOf(g);return (all[i-1]&&irNext1(all[i-1][0],g[0]))?2:(all[i+1]&&irNext1(g[0],all[i+1][0]))?1:0};
   const soft=/^(soreness|spasms|not specified|tightness|inflammation|rest)$/i.test(e.dt||"")||!e.dt;
   let why=e.why,likely=false;if(why==="inj"&&dtd&&soft&&b2bWith(next[0])){why="mgmt";likely=true}
@@ -1909,23 +1910,24 @@ function irInfo(name,team){const e=irEntry(name,team);if(!e)return null;
   const games=[...past.map(g=>({g,s:gp.has(g[0])?(gp.get(g[0])?"p":"m"):"x"})),...next.map((g,i)=>({g,s:states[i],now:i===0}))];
   // back-to-back history: second nights after playing the first night
   const h=(e.b2b||[]).filter(x=>x[1]).slice(-5),hs=h.filter(x=>!x[2]).length;
-  const retG=ret?all.find(g=>g[0]>=ret):null,tonight=next[0][0]===today;
+  const retG=ret&&ret>today?all.find(g=>g[0]>=ret):null,tonight=next[0][0]===today;
   const opp=g=>(g[2]?"vs ":"@")+g[1],tm=(D.teams[espn(team||e.t)]||{}).name?"The "+D.teams[espn(team||e.t)].name.split(" ").pop():(team||e.t);
   const miss=states.filter(x=>x==="o").length,maybe=states.filter(x=>x==="q").length;
   const wk=weekDays(0).map(ymd),wkG=next.filter(g=>wk.includes(g[0])).length,wkO=next.filter((g,i)=>wk.includes(g[0])&&states[i]==="o").length,wkQ=next.filter((g,i)=>wk.includes(g[0])&&states[i]==="q").length;
   const left=all.filter(g=>!g[5]&&g[0]>=today),lost=ofs?left.length:ret&&out?Math.max(left.filter(g=>g[0]<ret).length,miss)+maybe*.5:miss+maybe*.5;
-  return {e,st,out,dtd,ofs,why,likely,games,next,states,ret,retG,tonight,h,hs,b2bWith,opp,tm,miss,maybe,wkG,wkO,wkQ,left:left.length,lost}}
-function irCard(name,team){const I=irInfo(name,team);if(!I)return "";const {e}=I;
-  const K={inj:["inj","Injury"],mgmt:["mg","Injury management"],rest:["rest","Rest"],ill:["rest","Illness"],pers:["rest","Personal"]}[I.why]||["inj","Injury"];
-  const n0=I.next[0],b0=I.b2bWith(n0),pill=I.likely?"Likely":b0?"Back-to-back":I.ofs?"Season":I.out?"Out":"Day to day";
+  return {e,st,yc,out,dtd,ofs,why,likely,games,next,states,ret,retG,tonight,h,hs,b2bWith,opp,tm,miss,maybe,wkG,wkO,wkQ,left:left.length,lost}}
+const YFULL={O:"Out",INJ:"Injured",OFS:"Out for season",Q:"Questionable",D:"Doubtful",P:"Probable"};
+function irCard(name,team){const I=irInfo(name,team);if(!I||I.yc==="P")return "";const {e}=I;
+  const K={inj:["inj","Injury"],mgmt:["rest","Injury management"],rest:["rest","Rest"],ill:["rest","Illness"],pers:["rest","Personal"]}[I.why]||["inj","Injury"];
+  const n0=I.next[0],b0=I.b2bWith(n0),pill=I.likely?"Likely":b0?"Back-to-back":YFULL[I.yc];
   const part=I.why==="rest"?"Rest":I.why==="ill"?"Illness":I.why==="pers"?"Personal":[e.sd,e.ty&&!/not injury/i.test(e.ty)?e.ty.toLowerCase():"injury"].filter(Boolean).join(" ").replace(/^./,c=>c.toUpperCase());
-  const stt=I.ofs?"out for the season":I.out?(I.tonight?"out tonight":"out"):/doubt/i.test(I.st)?"doubtful":"day to day";
+  const stt=I.ofs?"out for the season":/^(O|INJ)$/.test(I.yc)?(I.tonight&&I.states[0]==="o"?"out tonight":"out"):YFULL[I.yc].toLowerCase();
   const gday=g=>`${g[0]===etDay()?"tonight":IRWD(g[0])} ${I.opp(g)}`;
   const sub=I.ofs?`Not expected back this season`:I.retG&&I.retG!==n0?`Listed to return <em>${esc(IRWD(I.retG[0])+(I.retG[0]>I.next[I.next.length-1][0]?", "+IRMD(I.retG[0]):"")+" "+I.opp(I.retG))}</em>${I.b2bWith(I.retG)===2?", the second night of a back-to-back":I.b2bWith(I.retG)===1?", the first night of a back-to-back":""}`
-    :`${I.out?"Listed out for":"Listed for"} <em>${esc(gday(n0))}</em>${b0===1?", the first night of a back-to-back":b0===2?", the second night of a back-to-back":""}`;
+    :`${I.out?(I.states[0]==="q"?"Listed to return":"Listed out for"):"Listed for"} <em>${esc(gday(n0))}</em>${b0===1?", the first night of a back-to-back":b0===2?", the second night of a back-to-back":""}`;
   // why bullets (derived, never the report's own words)
   const W=[];const bpair=I.next.findIndex((g,i)=>I.next[i+1]&&irNext1(g[0],I.next[i+1][0]));
-  const hist=I.h.length?[`${I.hs}/${I.h.length}`,I.h.length===1?`${I.hs?"Sat":"Played"} the second night of his last back-to-back`:I.hs?`Sat ${I.hs} of his last ${I.h.length} second nights of back-to-backs`:`Played both nights of his last ${I.h.length} back-to-backs`]:null;
+  const hist=I.h.length?[I.hs?`${I.hs}/${I.h.length}`:"✓",I.h.length===1?`${I.hs?"Sat":"Played"} the second night of his last back-to-back`:I.hs?`Sat ${I.hs} of his last ${I.h.length} second nights of back-to-backs`:`Played both nights of his last ${I.h.length} back-to-backs`]:null;
   const pair=bpair>=0?[I.next[bpair],I.next[bpair+1]]:null;
   const up=pair?(I.why==="mgmt"?["B2B",`${esc(I.tm)} play ${IRWD(pair[0][0])} and ${IRWD(pair[1][0])}: expect him to sit one of them`]
     :I.retG&&I.retG[0]===pair[1][0]?["B2B",`His return game is the second night of a back-to-back, so ${esc(I.next[bpair+2]?IRWD(I.next[bpair+2][0])+" "+I.opp(I.next[bpair+2]):"the game after")} is the safer bet`]
@@ -1941,14 +1943,14 @@ function irCard(name,team){const I=irInfo(name,team);if(!I)return "";const {e}=I
   return `<div class="ij2 k-${K[0]}"><div class="ij2h"><span class="ij2k">${K[1]}</span><span class="ij2c">${pill}</span>${e.d?`<small>reported ${esc(IRMD(e.d))}</small>`:""}</div>
 <div class="ij2t"><b>${esc(part)} · ${stt}</b><span>${sub}</span></div>
 <div class="tl">${br}${ix0>0?`<div class="dv" style="left:${ix0/N*100}%"></div>`:""}${gm}</div>
-<div class="ijlg"><span><i class="p"></i>Played</span><span><i class="m"></i>Sat</span><span><i class="o"></i>Out</span><span><i class="q"></i>Unsure</span><span><i class="r"></i>Back</span></div>
+<div class="ijlg"><span><i class="p"></i>Played</span><span><i class="m"></i>Sat</span><span><i class="o"></i>Out</span><span><i class="q"></i>Questionable</span><span><i class="r"></i>Back</span></div>
 ${W.length?`<ul class="ij2w">${W.map(w=>`<li><i>${w[0]}</i><span>${w[1]}</span></li>`).join("")}</ul>`:""}
 <div class="ij2g"><div><small>Expected to miss</small><b>${exp}${I.ofs?"":" g"}</b></div><div><small>This week</small><b>${I.wkG?(I.wkQ?`${I.wkO}–${I.wkO+I.wkQ}`:I.wkO)+" of "+I.wkG:"–"}</b></div><div><small>Rest of season</small><b>${I.left?Math.max(0,Math.round((1-I.lost/I.left)*100)):0}%</b></div></div></div>`}
 function injCard(name,team){if(D.injreport&&D.injreport.p){return irCard(name,team)}const I=injInfo(name,team);if(!I)return "";
-  const head=I.kind==="q"?(I.lab==="Doubtful"?"Doubtful":"Game-time decision"):I.lab==="Season"?"Out for the season":I.lab==="Indef."?"Out indefinitely":"Out";
+  const head=I.kind==="q"?(I.lab==="D"?"Doubtful":"Questionable"):I.lab==="Season"?"Out for the season":I.lab==="Indef."?"Out indefinitely":"Out";
   const est=I.kind==="q"?"May miss the next game":I.lab==="Season"||I.lab==="Indef."?`Misses the rest of the schedule (${I.left} games)`:`Expected to miss ~${Math.ceil(I.miss)} game${Math.ceil(I.miss)>1?"s":""}`;
   return `<div class="injc ${I.kind}"><div class="ih">${ph("info",18,"f")}<b>${esc(head)}</b>${I.since?`<small>updated ${esc(/^\d/.test(I.since)&&/[hd]$/.test(I.since)?I.since+" ago":I.since)}</small>`:""}</div>
-<div class="ig"><div><small>Back</small><b>${I.back?esc(backTxt(I.back)):I.kind==="q"?"Day to day":"–"}</b></div><div><small>Misses</small><b>${I.kind==="q"?"0–1":Math.ceil(I.miss)} g</b></div><div><small>This week</small><b>${I.kind==="q"?"?":I.wkMiss+" of "+I.wkLeft}</b></div><div><small>Rest of season</small><b>${Math.round(I.avail*100)}%</b></div></div>
+<div class="ig"><div><small>Back</small><b>${I.back?esc(backTxt(I.back)):I.kind==="q"?(I.lab==="D"?"Doubtful":"Questionable"):"–"}</b></div><div><small>Misses</small><b>${I.kind==="q"?"0–1":Math.ceil(I.miss)} g</b></div><div><small>This week</small><b>${I.kind==="q"?"?":I.wkMiss+" of "+I.wkLeft}</b></div><div><small>Rest of season</small><b>${Math.round(I.avail*100)}%</b></div></div>
 <p>${esc(est)}${I.back?`, back around ${esc(new Date(I.back[3]||I.back[0]).toLocaleDateString([], {weekday:"short",month:"short",day:"numeric"}))} ${I.back[2]?"vs":"@"} ${esc(I.back[1])}`:""}.</p></div>`}
 /* ---------- live scores ---------- */
 const NBA="https://site.api.espn.com/apis/site/v2/sports/basketball/nba";
@@ -2406,8 +2408,8 @@ function seasonCard(){const h=HX(),t=myTeam();if(!h||!h.weeks||!t)return"";const
 ${n?`<div class="xch" style="margin-top:12px"><b class="s">Categories won</b><span class="tsub">${n} week${n>1?"s":""}</span></div><div class="cwg">${CATK.map((c,i)=>{const r=won[i]/n,cls=r>=.6?"hi":r<=.3?"lo":"";return `<div class="cw"><div class="bx ${cls}">${won[i]}/${n}</div><small>${c}</small></div>`}).join("")}</div>`:""}</div>`}
 function watchCard(){if(!signedIn()||!ME.watch.size)return"";const c=ctx("season"),owner=new Map();(D.league?D.league.teams:[]).forEach(t=>t.roster.forEach(r=>owner.set(norm(r.name),t)));const me=myTeam();
   const items=[...ME.watch.keys()].map(n=>{const p=look(c.idx,n),a=series(n,"season")||[],v=a.filter(x=>x!=null),wk=v.length>7?v[v.length-8]:null;return {n,p,d:p&&wk!=null?wk-p.rank:null}}).sort((a,b)=>(a.p?a.p.rank:1e4)-(b.p?b.p.rank:1e4));
-  return `<div class="hsec"><div><b>Watchlist</b><small>${items.length} player${items.length>1?"s":""}</small></div></div><div class="wls">${items.map(({n,p,d})=>{const o=owner.get(norm(n)),fa=!o,mine=o&&me&&o.id===me.id,I=injInfo(n,p&&p.team),out=I&&I.kind==="out",q=I&&I.kind==="q",src=p&&photo(n,p.team);
-    const st=out?'<span class="wlo">OUT</span>':q?'<span class="wlq">GTD</span>':fa?'<span class="wlf">Free agent</span>':mine?'<span class="wlf me">Yours</span>':`<span>${esc(o.name)}</span>`;
+  return `<div class="hsec"><div><b>Watchlist</b><small>${items.length} player${items.length>1?"s":""}</small></div></div><div class="wls">${items.map(({n,p,d})=>{const o=owner.get(norm(n)),fa=!o,mine=o&&me&&o.id===me.id,R=D.injreport?irInfo(n,p&&p.team):null,I=injInfo(n,p&&p.team),out=R?true:I&&I.kind==="out",q=!R&&I&&I.kind==="q",src=p&&photo(n,p.team);
+    const st=out?`<span class="wlo">${R?R.yc:/^\d+g$/.test(I.lab)&&+I.lab.slice(0,-1)<3||I.lab==="1g"?"O":I.lab==="Season"?"OFS":"INJ"}</span>`:q?`<span class="wlo">${I.lab==="D"?"D":"Q"}</span>`:fa?'<span class="wlf">Free agent</span>':mine?'<span class="wlf me">Yours</span>':`<span>${esc(o.name)}</span>`;
     return `<button class="wli" data-pl="${esc(n)}"><div class="av sm"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(n))}'))">`:esc(ini(n))}</div></div><b>${esc(lastName(n))}</b><span class="wlr2"><em>${p?"#"+p.rank:"–"}</em>${d?`<span class="${d>0?"up":"dn"}">${d>0?"▲":"▼"}${Math.abs(d)}</span>`:""}</span><small>${st}</small></button>`}).join("")}</div>`}
 
 

@@ -49,6 +49,15 @@ def keys(cur):
     return k
 
 
+
+def fantasy_status(code, status):
+    """Fantasy-site terms: Out, Injured, Out for season, Questionable, Doubtful, Probable."""
+    c = (code or "").split(" ")[0].upper()
+    if c == "X" or "season" in (status or "").lower():
+        return "Out for season"
+    return {"INJ": "Injured", "OUT": "Out", "D": "Doubtful", "Q": "Questionable", "P": "Probable"}.get(
+        c, "Out" if (status or "").lower().startswith("out") else "Questionable")
+
 def find(cur):
     """Yield (kind, player, title, body, dedupe_key)."""
     ranks, league, roster = load("rankings.json"), load("league.json"), load("roster.json")
@@ -80,7 +89,8 @@ def find(cur):
             if before.get(p) == code:
                 continue
             whose = "Your player" if p in mine else "On your watchlist:"
-            yield ("injury", p, f"{p}: {status or code}", f"{whose} {p} is listed {status or code}.", f"injury:{p}:{code}:{today}")
+            lab = fantasy_status(code, status)
+            yield ("injury", p, f"{p}: {lab}", f"{whose} {p} is listed {lab}.", f"injury:{p}:{code}:{today}")
         for p in mine:
             if p in before and p not in now and before[p] in OUT_CODES:
                 yield ("injury", p, f"{p} is back", f"{p} is off the injury list.", f"injury:{p}:back:{today}")
