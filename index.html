@@ -1118,7 +1118,12 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .ij2w li{display:flex;gap:8px;font-size:12.5px;line-height:1.35;color:var(--ink)}
 .ij2w li i{flex:none;min-width:30px;height:18px;padding:0 5px;border-radius:99px;display:grid;place-items:center;background:rgba(var(--k),.16);color:rgb(var(--k));font-style:normal;font-size:9.5px;font-weight:900;margin-top:1px;letter-spacing:.02em}
 .ij2g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
-.ij2g div{background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:10px;padding:7px 9px}.ij2g small{display:block;font-size:10px;color:var(--mute);font-weight:600}.ij2g b{font-size:15px;font-weight:800}
+.ij2g div{background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:10px;padding:7px 9px}
+.ij2po{display:block;font-style:normal;font-size:10.5px;font-weight:700;color:var(--mute);margin-top:1px}
+.ij2v{display:flex;align-items:center;gap:9px;margin-top:8px;padding:9px 11px;border-radius:12px;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.ij2v b{flex:none;font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:99px}
+.ij2v.hold b{background:rgba(var(--pos),.18);color:var(--good)}.ij2v.drop b{background:rgba(var(--neg),.18);color:var(--bad)}
+.ij2v span{font-size:12.5px;line-height:1.3}.ij2g small{display:block;font-size:10px;color:var(--mute);font-weight:600}.ij2g b{font-size:15px;font-weight:800}
 
 /* trade ideas: sell high / buy low (Dec 21) */
 .tdx{margin:16px 0 18px}
@@ -2238,16 +2243,36 @@ function irInfo(name,team){const e=irEntry(name,team);if(!e)return null;
   const left=all.filter(g=>!g[5]&&g[0]>=today),lost=ofs?left.length:ret&&out?Math.max(left.filter(g=>g[0]<ret).length,miss)+maybe*.5:miss+maybe*.5;
   return {e,st,yc,out,dtd,ofs,why,likely,games,next,states,ret,retG,tonight,h,hs,b2bWith,opp,tm,miss,maybe,wkG,wkO,wkQ,left:left.length,lost}}
 const YFULL={O:"Out",INJ:"Injured",OFS:"Out for season",Q:"Questionable",D:"Doubtful",P:"Probable"};
+/* long absences in fantasy terms: the league week he's back, games left after that (regular season / playoffs),
+   and for my own player a drop or hold call (IL slots cost nothing) */
+function fanWeek(d){const W=(D.league||{}).weeks||{};for(const k in W)if(d>=W[k][0]&&d<=W[k][1])return +k;return null}
+function irFantasy(I,name,team){const L=D.league||{},W=L.weeks||{},po=L.po||[];if(!Object.keys(W).length)return null;
+  const all=(D.schedule||{})[espn(team||I.e.t)]||[],today=etDay(),left=all.filter(g=>!g[5]&&g[0]>=today);
+  const lastReg=W[String(Math.min(...po)-1)],lastPo=W[String(Math.max(...po))];if(!lastReg||!lastPo)return null;
+  const back=I.ofs?null:I.retG||(I.ret?left.find(g=>g[0]>=I.ret):null);
+  const miss=I.ofs?left.length:back?left.filter(g=>g[0]<back[0]).length:null;
+  const after=back?left.filter(g=>g[0]>=back[0]):[],reg=after.filter(g=>g[0]<=lastReg[1]).length,pof=after.filter(g=>g[0]>lastReg[1]&&g[0]<=lastPo[1]).length;
+  const wk=back?fanWeek(back[0]):null,inPo=wk!=null&&po.includes(wk),late=!back||back[0]>lastPo[1];
+  const me=myTeam(),r=me&&me.roster.find(x=>norm(x.name)===norm(name));let call=null;
+  if(r){const onIL=/^IL/.test(r.slot||""),used=me.roster.filter(x=>/^IL/.test(x.slot||"")).length,free=(L.il||0)-used;
+    const rk=(look(ctx("season").idx,name)||{}).rank||999;
+    call=late?["Drop",`Not back before your season ends`]
+      :onIL?["Hold",`On IL, so he costs no roster spot`]
+      :free>0?["Hold",`Move him to IL: ${free} slot${free>1?"s":""} open`]
+      :rk<=50&&!inPo?["Hold",`Season rank #${rk}: worth the bench spot until week ${wk}`]
+      :["Drop",`No IL slot open and he's out ${miss} games`]}
+  return {back,miss,wk,inPo,late,reg,pof,call}}
 function irCard(name,team){const I=irInfo(name,team);if(!I||I.yc==="P")return "";const {e}=I;
+  const F=I.ofs||I.yc==="INJ"?irFantasy(I,name,team):null,long=!!F&&(I.ofs||F.miss>=5);
   const K={inj:["inj","Injury"],mgmt:["rest","Injury management"],rest:["rest","Rest"],ill:["rest","Illness"],pers:["rest","Personal"]}[I.why]||["inj","Injury"];
-  const n0=I.next[0],b0=I.b2bWith(n0),pill=I.likely?"Likely":b0?"Back-to-back":YFULL[I.yc];
+  const n0=I.next[0],b0=long||(I.states[0]==="o"&&I.states[1]==="o")?0:I.b2bWith(n0),pill=I.likely?"Likely":b0?"Back-to-back":YFULL[I.yc];
   const part=I.why==="rest"?"Rest":I.why==="ill"?"Illness":I.why==="pers"?"Personal":[e.sd,e.ty&&!/not injury/i.test(e.ty)?e.ty.toLowerCase():"injury"].filter(Boolean).join(" ").replace(/^./,c=>c.toUpperCase());
   const stt=I.ofs?"out for the season":/^(O|INJ)$/.test(I.yc)?(I.tonight&&I.states[0]==="o"?"out tonight":"out"):YFULL[I.yc].toLowerCase();
   const gday=g=>`${g[0]===etDay()?"tonight":IRWD(g[0])} ${I.opp(g)}`;
   const sub=I.ofs?`Not expected back this season`:I.retG&&I.retG!==n0?`Listed to return <em>${esc(IRWD(I.retG[0])+(I.retG[0]>I.next[I.next.length-1][0]?", "+IRMD(I.retG[0]):"")+" "+I.opp(I.retG))}</em>${I.b2bWith(I.retG)===2?", the second night of a back-to-back":I.b2bWith(I.retG)===1?", the first night of a back-to-back":""}`
     :`${I.out?(I.states[0]==="q"?"Listed to return":"Listed out for"):"Listed for"} <em>${esc(gday(n0))}</em>${b0===1?", the first night of a back-to-back":b0===2?", the second night of a back-to-back":""}`;
   // why bullets (derived, never the report's own words)
-  const W=[];const bpair=I.next.findIndex((g,i)=>I.next[i+1]&&irNext1(g[0],I.next[i+1][0]));
+  const W=[];const bpair=long?-1:I.next.findIndex((g,i)=>I.next[i+1]&&irNext1(g[0],I.next[i+1][0])&&I.states[i+1]!=="o");
   const hist=I.h.length?[I.hs?`${I.hs}/${I.h.length}`:"✓",I.h.length===1?`${I.hs?"Sat":"Played"} the second night of his last back-to-back`:I.hs?`Sat ${I.hs} of his last ${I.h.length} second nights of back-to-backs`:`Played both nights of his last ${I.h.length} back-to-backs`]:null;
   const pair=bpair>=0?[I.next[bpair],I.next[bpair+1]]:null;
   const up=pair?(I.why==="mgmt"?["B2B",`${esc(I.tm)} play ${IRWD(pair[0][0])} and ${IRWD(pair[1][0])}: expect him to sit one of them`]
@@ -2256,17 +2281,20 @@ function irCard(name,team){const I=irInfo(name,team);if(!I||I.yc==="P")return ""
   const g4=(e.gp||[]).slice(-4),m4=g4.filter(x=>!x[1]).length,lastP=g4.length&&g4[g4.length-1][1];
   const rec=I.why==="mgmt"&&lastP?["✓",`Played ${IRWD(g4[g4.length-1][0])}, so this looks like planned rest, not a setback`]:g4.length&&m4?[`${m4}/${g4.length}`,`Missed ${m4} of the last ${g4.length} games`]:null;
   const note=I.why==="mgmt"&&!I.likely?["!","Listed as being managed, not a new injury"]:I.likely?["?",`Minor ${esc((e.dt||"issue").toLowerCase())} on a back-to-back, so likely managed rest`]:I.why==="rest"?["!","Not injury related: usually back next game"]:I.why==="ill"?["!","Illness: usually a short absence"]:null;
-  (I.why==="mgmt"?[hist,up,rec,note]:[rec,up,hist,note]).forEach(x=>{if(x&&W.length<3)W.push(x)});
+  (long?[rec]:I.why==="mgmt"?[hist,up,rec,note]:[rec,up,hist,note]).forEach(x=>{if(x&&W.length<3)W.push(x)});
   const N=I.games.length,ix0=I.games.findIndex(x=>x.now);
-  const br=I.games.map((x,i)=>i<N-1&&irNext1(x.g[0],I.games[i+1].g[0])?`<div class="b2b" style="left:calc(${(i+.5)/N*100}% - 2px);width:calc(${100/N}% + 4px)"><span>B2B</span></div>`:"").join("");
+  const br=long?"":I.games.map((x,i)=>i<N-1&&irNext1(x.g[0],I.games[i+1].g[0])?`<div class="b2b" style="left:calc(${(i+.5)/N*100}% - 2px);width:calc(${100/N}% + 4px)"><span>B2B</span></div>`:"").join("");
   const gm=I.games.map(x=>`<div class="gm ${x.s}${x.now?" now":""}"><span class="d">${{p:"✓",m:"✕",o:"✕",r:"✓",q:"?",u:"",x:"·"}[x.s]}</span><small>${x.now&&x.g[0]===etDay()?"Tonight":IRWD(x.g[0])}<br>${+x.g[0].slice(8)}</small><em>${esc((x.g[2]?"":"@")+x.g[1])}</em></div>`).join("");
-  const exp=I.ofs?"Season":I.miss&&I.maybe?`${I.miss}–${I.miss+I.maybe}`:I.miss?`${I.miss}${I.miss>=3&&I.ret?"+":""}`:I.maybe?`0–${I.maybe}`:"0";
+  const exact=I.out&&I.ret&&!I.ofs?((D.schedule||{})[espn(team||e.t)]||[]).filter(g=>!g[5]&&g[0]>=etDay()&&g[0]<I.ret).length:null;
+  const exp=I.ofs?"Season":exact!=null?String(exact):I.miss&&I.maybe?`${I.miss}–${I.miss+I.maybe}`:I.miss?`${I.miss}${I.miss>=3&&I.ret?"+":""}`:I.maybe?`0–${I.maybe}`:"0";
   return `<div class="ij2 k-${K[0]}"><div class="ij2h"><span class="ij2k">${K[1]}</span><span class="ij2c">${pill}</span>${e.d?`<small>reported ${esc(IRMD(e.d))}</small>`:""}</div>
 <div class="ij2t"><b>${esc(part)} · ${stt}</b><span>${sub}</span></div>
 <div class="tl">${br}${ix0>0?`<div class="dv" style="left:${ix0/N*100}%"></div>`:""}${gm}</div>
 <div class="ijlg"><span><i class="p"></i>Played</span><span><i class="m"></i>Sat</span><span><i class="o"></i>Out</span><span><i class="q"></i>Questionable</span><span><i class="r"></i>Back</span></div>
 ${W.length?`<ul class="ij2w">${W.map(w=>`<li><i>${w[0]}</i><span>${w[1]}</span></li>`).join("")}</ul>`:""}
-<div class="ij2g"><div><small>Expected to miss</small><b>${exp}${I.ofs?"":" g"}</b></div><div><small>This week</small><b>${I.wkG?(I.wkQ?`${I.wkO}–${I.wkO+I.wkQ}`:I.wkO)+" of "+I.wkG:"–"}</b></div><div><small>Rest of season</small><b>${I.left?Math.max(0,Math.round((1-I.lost/I.left)*100)):0}%</b></div></div></div>`}
+${long?`<div class="ij2g"><div><small>Misses</small><b>${F.miss!=null?F.miss+" g":"Season"}</b></div><div><small>Back</small><b>${F.late?"After playoffs":F.inPo?`Playoffs · wk ${F.wk}`:`Week ${F.wk}`}</b></div><div><small>Games after</small><b>${F.late?"0":F.reg+F.pof}${F.pof&&!F.late?`<em class="ij2po">${F.pof} playoff</em>`:""}</b></div></div>
+${F.call?`<div class="ij2v ${F.call[0]==="Hold"?"hold":"drop"}"><b>${F.call[0]}</b><span>${esc(F.call[1])}</span></div>`:""}`
+:`<div class="ij2g"><div><small>Expected to miss</small><b>${exp}${I.ofs?"":" g"}</b></div><div><small>This week</small><b>${I.wkG?(I.wkQ?`${I.wkO}–${I.wkO+I.wkQ}`:I.wkO)+" of "+I.wkG:"–"}</b></div><div><small>Rest of season</small><b>${I.left?Math.max(0,Math.round((1-I.lost/I.left)*100)):0}%</b></div></div>`}</div>`}
 function injCard(name,team){if(D.injreport&&D.injreport.p){return irCard(name,team)}const I=injInfo(name,team);if(!I)return "";
   const head=I.kind==="q"?(I.lab==="D"?"Doubtful":"Questionable"):I.lab==="Season"?"Out for the season":I.lab==="Indef."?"Out indefinitely":"Out";
   const est=I.kind==="q"?"May miss the next game":I.lab==="Season"||I.lab==="Indef."?`Misses the rest of the schedule (${I.left} games)`:`Expected to miss ~${Math.ceil(I.miss)} game${Math.ceil(I.miss)>1?"s":""}`;

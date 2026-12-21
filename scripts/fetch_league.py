@@ -87,6 +87,46 @@ for w in (week + 1, week + 2):
     except Exception as e:
         print("no pairings for week", w, e)
 
+# league calendar: playoff weeks, IL slots, and each remaining week's dates. Weeks run Monday to Sunday, except
+# the one with the All-Star break, which runs two weeks; checked against the playoffs' last day.
+cal = {}
+try:
+    st = text(get(f"{BASE}/settings"))
+    m = re.search(r"Playoffs:\s*\d+ teams - Weeks? ([\d, and]+?) \(ends \w+, (\w{3}) (\d+)\)", st)
+    po = [int(x) for x in re.findall(r"\d+", m.group(1))] if m else []
+    slots = re.search(r"Roster\s+Positions:\s*([A-Za-z, ]+?)\s+Players", st)
+    il = slots.group(1).replace(" ", "").split(",").count("IL") if slots else 0
+    import datetime as dt
+    today = dt.date.today()
+    mon = dt.datetime.strptime(f"{days[0][1]}/{today.year}", "%m/%d/%Y").date() if days else None
+    if mon and mon - today > dt.timedelta(days=180):
+        mon = mon.replace(year=today.year - 1)
+    elif mon and today - mon > dt.timedelta(days=180):
+        mon = mon.replace(year=today.year + 1)
+    nba = json.load(open(os.path.join(os.path.dirname(OUT), "schedule.json")))
+    per_day = {}
+    for gs in nba.values():
+        for g in gs:
+            per_day[g[0]] = per_day.get(g[0], 0) + 1
+    gameless = sorted(d for d in (str(mon + dt.timedelta(days=i)) for i in range(200)) if not per_day.get(d)) if mon else []
+    # first day of a 3+ day gap with no games (the All-Star break)
+    brk = next((d for d in gameless if all(str(dt.date.fromisoformat(d) + dt.timedelta(days=k)) in gameless for k in range(3))), None)
+    weeks, start, w = {}, mon, week
+    while start and w <= (max(po) if po else week + 15):
+        end = start + dt.timedelta(days=6)
+        if brk and start <= dt.date.fromisoformat(brk) <= end:
+            end += dt.timedelta(days=7)
+        weeks[str(w)] = [str(start), str(end)]
+        start, w = end + dt.timedelta(days=1), w + 1
+    cal = {"po": po, "il": il, "weeks": weeks}
+    if m and po and weeks.get(str(max(po))):
+        last = dt.datetime.strptime(f"{m.group(2)} {m.group(3)} {weeks[str(max(po))][1][:4]}", "%b %d %Y").date()
+        if str(last) != weeks[str(max(po))][1]:
+            print("calendar check failed:", weeks[str(max(po))], "vs", last)
+            cal["weeks"] = {}
+except Exception as e:
+    print("no league calendar", e)
+
 json.dump({"updated": int(time.time() * 1000), "week": week, "days": [f"{d} {md}" for d, md in days],
-           "teams": list(teams.values()), "matchups": matchups, "sched": sched}, open(OUT, "w"), indent=1)
+           "teams": list(teams.values()), "matchups": matchups, "sched": sched, **cal}, open(OUT, "w"), indent=1)
 print("week", week, "-", len(teams), "teams,", len(matchups), "matchups")
