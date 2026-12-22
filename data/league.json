@@ -1,5 +1,5 @@
 {
- "updated": 1797964793824,
+ "updated": 1797974908246,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -53,7 +53,8 @@
     {
      "slot": "Util",
      "name": "Day'Ron Sharpe",
-     "el": "C"
+     "el": "C",
+     "st": "Q"
     },
     {
      "slot": "BN",
@@ -63,7 +64,8 @@
     {
      "slot": "BN",
      "name": "Tari Eason",
-     "el": "G,F"
+     "el": "G,F",
+     "st": "Q"
     },
     {
      "slot": "BN",
@@ -73,17 +75,20 @@
     {
      "slot": "BN",
      "name": "Kawhi Leonard",
-     "el": "G,F"
+     "el": "G,F",
+     "st": "O"
     },
     {
      "slot": "IL",
      "name": "Scottie Barnes",
-     "el": "F,C"
+     "el": "F,C",
+     "st": "O"
     },
     {
      "slot": "IL",
      "name": "Jimmy Butler III",
-     "el": "F"
+     "el": "F",
+     "st": "O"
     }
    ],
    "record": "40-32-0",
@@ -95,13 +100,13 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Jalen Suggs",
+     "name": "Dejounte Murray",
      "el": "G"
     },
     {
      "slot": "G",
-     "name": "Dejounte Murray",
-     "el": "G"
+     "name": "Isaiah Joe",
+     "el": "G,F"
     },
     {
      "slot": "F",
@@ -120,17 +125,17 @@
     },
     {
      "slot": "Util",
-     "name": "Khaman Maluach",
-     "el": "C"
-    },
-    {
-     "slot": "Util",
      "name": "Payton Pritchard",
      "el": "G"
     },
     {
      "slot": "Util",
      "name": "Fred VanVleet",
+     "el": "G"
+    },
+    {
+     "slot": "Util",
+     "name": "Jalen Suggs",
      "el": "G"
     },
     {
@@ -141,12 +146,14 @@
     {
      "slot": "BN",
      "name": "Mikel Brown Jr.",
-     "el": "G"
+     "el": "G",
+     "st": "P"
     },
     {
      "slot": "BN",
      "name": "Trey Murphy III",
-     "el": "G,F"
+     "el": "G,F",
+     "st": "P"
     },
     {
      "slot": "BN",
@@ -156,12 +163,14 @@
     {
      "slot": "IL",
      "name": "Jalen Johnson",
-     "el": "F"
+     "el": "F",
+     "st": "O"
     },
     {
      "slot": "IL",
      "name": "Jakob Poeltl",
-     "el": "C"
+     "el": "C",
+     "st": "Q"
     }
    ],
    "record": "33-39-0",
@@ -178,13 +187,13 @@
     },
     {
      "slot": "G",
-     "name": "RJ Barrett",
-     "el": "G,F"
+     "name": "Bennett Stirtz",
+     "el": "G"
     },
     {
      "slot": "F",
-     "name": "Keegan Murray",
-     "el": "F"
+     "name": "RJ Barrett",
+     "el": "G,F"
     },
     {
      "slot": "Util",
@@ -197,9 +206,10 @@
      "el": "G"
     },
     {
-     "slot": "Util",
-     "name": "Keaton Wagler",
-     "el": "G"
+     "slot": "BN",
+     "name": "Keegan Murray",
+     "el": "F",
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -229,17 +239,20 @@
     {
      "slot": "BN",
      "name": "Jalen Brunson",
-     "el": "G"
+     "el": "G",
+     "st": "Q"
     },
     {
      "slot": "IL",
      "name": "Tyrese Haliburton",
-     "el": "G"
+     "el": "G",
+     "st": "O"
     },
     {
      "slot": "IL",
      "name": "Paolo Banchero",
-     "el": "F"
+     "el": "F",
+     "st": "O"
     }
    ],
    "record": "41-30-1",
@@ -312,12 +325,14 @@
     {
      "slot": "IL",
      "name": "Darryn Peterson",
-     "el": "G"
+     "el": "G",
+     "st": "O"
     },
     {
      "slot": "IL",
      "name": "Ty Jerome",
-     "el": "G"
+     "el": "G",
+     "st": "O"
     }
    ],
    "record": "40-32-0",
@@ -330,7 +345,8 @@
     {
      "slot": "G",
      "name": "Ja Morant",
-     "el": "G"
+     "el": "G",
+     "st": "Q"
     },
     {
      "slot": "G",
@@ -385,12 +401,14 @@
     {
      "slot": "IL",
      "name": "Anthony Edwards",
-     "el": "G"
+     "el": "G",
+     "st": "O"
     },
     {
      "slot": "IL",
      "name": "Damian Lillard",
-     "el": "G"
+     "el": "G",
+     "st": "O"
     }
    ],
    "record": "42-30-0",
@@ -418,7 +436,8 @@
     {
      "slot": "F",
      "name": "John Collins",
-     "el": "F,C"
+     "el": "F,C",
+     "st": "Q"
     },
     {
      "slot": "C",
@@ -438,7 +457,8 @@
     {
      "slot": "Util",
      "name": "Kyrie Irving",
-     "el": "G"
+     "el": "G",
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -463,12 +483,14 @@
     {
      "slot": "IL",
      "name": "Joel Embiid",
-     "el": "C"
+     "el": "C",
+     "st": "O"
     },
     {
      "slot": "IL",
      "name": "Chet Holmgren",
-     "el": "F,C"
+     "el": "F,C",
+     "st": "O"
     }
    ],
    "record": "35-36-1",
@@ -521,7 +543,8 @@
     {
      "slot": "BN",
      "name": "Darius Garland",
-     "el": "G"
+     "el": "G",
+     "st": "P"
     },
     {
      "slot": "BN",
@@ -541,12 +564,14 @@
     {
      "slot": "IL",
      "name": "Kon Knueppel",
-     "el": "G,F"
+     "el": "G,F",
+     "st": "O"
     },
     {
      "slot": "IL",
      "name": "Caleb Wilson",
-     "el": "F"
+     "el": "F",
+     "st": "O"
     }
    ],
    "record": "43-28-1",
@@ -619,12 +644,14 @@
     {
      "slot": "IL",
      "name": "Tyler Herro",
-     "el": "G"
+     "el": "G",
+     "st": "O"
     },
     {
      "slot": "IL",
      "name": "Jalen Smith",
-     "el": "F,C"
+     "el": "F,C",
+     "st": "O"
     }
    ],
    "record": "37-35-0",
@@ -637,7 +664,8 @@
     {
      "slot": "G",
      "name": "Stephen Curry",
-     "el": "G"
+     "el": "G",
+     "st": "O"
     },
     {
      "slot": "G",
@@ -697,12 +725,14 @@
     {
      "slot": "IL",
      "name": "Dillon Brooks",
-     "el": "F"
+     "el": "F",
+     "st": "Q"
     },
     {
      "slot": "IL",
      "name": "Jaime Jaquez Jr.",
-     "el": "G,F"
+     "el": "G,F",
+     "st": "O"
     }
    ],
    "record": "34-38-0",
@@ -749,8 +779,8 @@
     },
     {
      "slot": "Util",
-     "name": "Cameron Johnson",
-     "el": "F"
+     "name": "Jamal Shead",
+     "el": "G"
     },
     {
      "slot": "BN",
@@ -770,17 +800,20 @@
     {
      "slot": "BN",
      "name": "Neemias Queta",
-     "el": "C"
+     "el": "C",
+     "st": "P"
     },
     {
      "slot": "IL",
      "name": "Aaron Wiggins",
-     "el": "G,F"
+     "el": "G,F",
+     "st": "O"
     },
     {
      "slot": "IL",
      "name": "Franz Wagner",
-     "el": "F"
+     "el": "F",
+     "st": "O"
     }
    ],
    "record": "28-42-2",
@@ -798,7 +831,8 @@
     {
      "slot": "G",
      "name": "De'Aaron Fox",
-     "el": "G"
+     "el": "G",
+     "st": "O"
     },
     {
      "slot": "F",
@@ -823,17 +857,20 @@
     {
      "slot": "Util",
      "name": "Cade Cunningham",
-     "el": "G"
+     "el": "G",
+     "st": "O"
     },
     {
      "slot": "Util",
      "name": "Peyton Watson",
-     "el": "F"
+     "el": "F",
+     "st": "Q"
     },
     {
      "slot": "BN",
      "name": "Jabari Smith Jr.",
-     "el": "F,C"
+     "el": "F,C",
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -916,7 +953,8 @@
     {
      "slot": "BN",
      "name": "Jalen Duren",
-     "el": "C"
+     "el": "C",
+     "st": "O"
     }
    ],
    "record": "29-43-0",
@@ -982,8 +1020,8 @@
    "games": {
     "2": {
      "played": 6,
-     "max": 33,
-     "left": 27
+     "max": 34,
+     "left": 28
     },
     "8": {
      "played": 8,
@@ -1030,8 +1068,8 @@
    "games": {
     "3": {
      "played": 7,
-     "max": 22,
-     "left": 15
+     "max": 31,
+     "left": 24
     },
     "12": {
      "played": 8,
@@ -1174,8 +1212,8 @@
    "games": {
     "9": {
      "played": 8,
-     "max": 33,
-     "left": 25
+     "max": 29,
+     "left": 21
     },
     "11": {
      "played": 5,
@@ -1268,6 +1306,36 @@
   ]
  },
  "adds": {
+  "3": [
+   [
+    "2026-12-22",
+    "Bennett Stirtz"
+   ],
+   [
+    "2026-12-21",
+    "Keegan Murray"
+   ]
+  ],
+  "2": [
+   [
+    "2026-12-22",
+    "Isaiah Joe"
+   ],
+   [
+    "2026-12-21",
+    "Jakob Poeltl"
+   ]
+  ],
+  "10": [
+   [
+    "2026-12-22",
+    "Jamal Shead"
+   ],
+   [
+    "2026-12-21",
+    "Cameron Johnson"
+   ]
+  ],
   "9": [
    [
     "2026-12-22",
@@ -1286,12 +1354,6 @@
     "Julian Champagnie"
    ]
   ],
-  "10": [
-   [
-    "2026-12-21",
-    "Cameron Johnson"
-   ]
-  ],
   "6": [
    [
     "2026-12-21",
@@ -1302,18 +1364,6 @@
    [
     "2026-12-21",
     "Kawhi Leonard"
-   ]
-  ],
-  "2": [
-   [
-    "2026-12-21",
-    "Jakob Poeltl"
-   ]
-  ],
-  "3": [
-   [
-    "2026-12-21",
-    "Keegan Murray"
    ]
   ]
  },
