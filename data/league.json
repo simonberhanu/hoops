@@ -1,5 +1,5 @@
 {
- "updated": 1797943526183,
+ "updated": 1797954053889,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -37,7 +37,7 @@
     },
     {
      "slot": "C",
-     "name": "Walker Kessler",
+     "name": "Aday Mara",
      "el": "C"
     },
     {
@@ -57,6 +57,11 @@
     },
     {
      "slot": "BN",
+     "name": "Walker Kessler",
+     "el": "C"
+    },
+    {
+     "slot": "BN",
      "name": "Tari Eason",
      "el": "G,F"
     },
@@ -64,11 +69,6 @@
      "slot": "BN",
      "name": "Alperen \u015eeng\u00fcn",
      "el": "F,C"
-    },
-    {
-     "slot": "BN",
-     "name": "Aday Mara",
-     "el": "C"
     },
     {
      "slot": "BN",
@@ -860,13 +860,13 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Dylan Harper",
+     "name": "Ausar Thompson",
      "el": "G,F"
     },
     {
      "slot": "G",
-     "name": "Andrew Nembhard",
-     "el": "G"
+     "name": "Buddy Hield",
+     "el": "G,F"
     },
     {
      "slot": "F",
@@ -880,7 +880,7 @@
     },
     {
      "slot": "C",
-     "name": "Rudy Gobert",
+     "name": "Daniel Gafford",
      "el": "C"
     },
     {
@@ -900,18 +900,18 @@
     },
     {
      "slot": "BN",
-     "name": "Buddy Hield",
-     "el": "G,F"
-    },
-    {
-     "slot": "BN",
-     "name": "Ausar Thompson",
-     "el": "G,F"
-    },
-    {
-     "slot": "BN",
-     "name": "Daniel Gafford",
+     "name": "Rudy Gobert",
      "el": "C"
+    },
+    {
+     "slot": "BN",
+     "name": "Andrew Nembhard",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Dylan Harper",
+     "el": "G,F"
     },
     {
      "slot": "BN",
@@ -934,8 +934,8 @@
    "games": {
     "1": {
      "played": 8,
-     "max": 28,
-     "left": 20
+     "max": 29,
+     "left": 21
     },
     "10": {
      "played": 5,
