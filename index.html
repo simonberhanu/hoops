@@ -412,6 +412,7 @@ body.lock{overflow:hidden}
 .glog td:first-child small{display:block;font-size:10px;color:var(--mute);font-weight:500}
 .glog .W{color:var(--good)}.glog .L{color:var(--bad)}
 .gsd{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--acc)}#glSub .gsd{margin-right:5px;vertical-align:middle}
+.gsd.bn{background:none;box-shadow:inset 0 0 0 1px var(--mute)}.gs5{display:flex;gap:4px;margin-top:5px}.glog .gs5 .gsd{position:static;margin:0;width:6px;height:6px}
 .glog td{position:relative}.glog td .gsd{position:absolute;left:50%;bottom:8px;margin-left:-2.5px}
 .glog .hi{font-weight:800}
 .glog .hi span{background:rgb(var(--pos));color:var(--bg);border-radius:5px;padding:1px 5px}
@@ -2661,8 +2662,10 @@ function drawLog(log,sz){
     const x=r.x,dnp=!(+x.s.minutes>0);html.push(`<tr class="${dnp?"dnp":""}">${first(r,`<span class="${esc(x.res)}">${esc(x.res)}</span>, ${esc(x.score)}`)}${C.map(c=>cell(x,c)).join("")}</tr>`)}
   const miss=past.filter(r=>r.kind==="dnp").length;
   const gs=played.map(started).filter(v=>v!=null);
+  // last 5, oldest to newest: filled = started, hollow = off the bench
+  const f5=l5.map(started).reverse(),l5s=f5.length&&f5.every(v=>v!=null)?`<span class="gs5" role="img" aria-label="Started ${f5.reduce((a,b)=>a+b,0)} of the last ${f5.length}, oldest to newest: ${f5.map(v=>v?"started":"bench").join(", ")}">${f5.map(v=>`<i class="gsd${v?"":" bn"}"></i>`).join("")}</span>`:"";
   $("#glSub").innerHTML=gs.length?`<i class="gsd"></i>Started ${gs.reduce((a,b)=>a+b,0)} of ${gs.length}`:`${played.length} games${miss?` · ${miss} missed`:""}`;
-  $("#glog").innerHTML=`<div class="glw"><table class="glog"><thead><tr><th>Game</th>${C.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${l5.length?`<tr class="avg"><td>Last ${l5.length} avg</td>${C.map(c=>`<td>${avg(c)}</td>`).join("")}</tr>`:""}${html.join("")}</tbody></table></div>${past.length>10?`<button class="btn more" id="glMore">${S.glAll?"Show last 10":"Show all "+past.length+" games"}</button>`:""}`;
+  $("#glog").innerHTML=`<div class="glw"><table class="glog"><thead><tr><th>Game</th>${C.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${l5.length?`<tr class="avg"><td>Last ${l5.length} avg${l5s}</td>${C.map(c=>`<td>${avg(c)}</td>`).join("")}</tr>`:""}${html.join("")}</tbody></table></div>${past.length>10?`<button class="btn more" id="glMore">${S.glAll?"Show last 10":"Show all "+past.length+" games"}</button>`:""}`;
 }
 
 /* ---------- player search ---------- */
