@@ -1186,6 +1186,9 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .pr-ijc{display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}.pr-ijc .pr-av{width:22px;height:22px}
 .pr-ijc em{font-style:normal;font-size:12px;font-weight:700}.pr-ijc b{font-size:9.5px;font-weight:900;color:#fff;background:var(--hot);border-radius:4px;padding:1px 4px}.pr-ijc b.mg{background:#8A76FF}.pr-ijc small{font-size:10.5px;font-weight:700;color:var(--mute)}
 .pr-lk{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:0;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--mute);cursor:pointer;margin-left:-2px}
+.pr-alt{grid-column:2;display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}.pr-alt>span{font-size:11px;font-weight:600;color:var(--mute)}
+.pr-alt button{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:99px;padding:4px 9px;background:none;font-family:inherit;font-size:11.5px;font-weight:650;line-height:1.1;color:var(--ink);cursor:pointer}
+.pr-alt i{font-style:normal;font-weight:800}.pr-alt .drop i{color:rgb(var(--neg))}.pr-alt .add i{color:rgb(var(--pos))}.pr-alt small{font-size:11px;font-weight:600;color:var(--mute)}
 .pr-kp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0 2px}.pr-kp>span{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:#8A76FF;text-transform:uppercase;letter-spacing:.04em}
 .pr-kp button{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:99px;padding:4px 9px;font-family:inherit;font-size:12px;font-weight:700;line-height:1;color:var(--ink);background:rgba(157,140,255,.2);cursor:pointer}.pr-kp i{font-style:normal;color:var(--mute);font-size:13px}
 .pr-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:3px;margin:8px 0 4px;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
@@ -2047,22 +2050,43 @@ function prepCalc0(lw,days){const me=myTeam(),opp=weekOpp(lw);if(!me||!opp)retur
   const shortBy=sc=>fas.map(x=>({x,e:sc(run([...mine,x]))})).sort((a,b)=>b.e-a.e).slice(0,24).map(o=>o.x);
   const keep=keepSet(),drops=dropCands(me.roster,14).filter(d=>{const x=mine.find(y=>y.name===d.r.name);return x&&!x.code&&!keep.has(d.r.name)&&(d.p.rank>120||fresh.has(norm(d.r.name)))}).sort((a,b)=>fresh.has(norm(b.r.name))-fresh.has(norm(a.r.name))).slice(0,PREP_DROPS).map(d=>mine.find(x=>x.name===d.r.name)).filter(x=>x&&!x.code&&!x.il).map(x=>x.name);
   // greedy plan: up to PREP_ADDS adds, each opening a spot (drop a weak player) or rotating one (drop the previous streamer)
-  const search=(sc,minGain,ban=new Set())=>{const short=shortBy(sc).filter(x=>!ban.has(x.name));let cur=now,cs0=sc(now);const moves=[];
-    for(let k=0;k<left;k++){let best=null,bs=-1e9;
-      const tryL=(list,mv)=>{const r=run(list),v=sc(r);if(v>bs){bs=v;best={...r,mv}}};
+  // when two drops leave the odds about even (within eps), the lower-ranked player over the season goes first
+  const srk=n=>(look(c.idx,n)||{}).rank||999;
+  const search=(sc,minGain,ban=new Set(),eps=.02)=>{const short=shortBy(sc).filter(x=>!ban.has(x.name));let cur=now,cs0=sc(now);const moves=[];
+    for(let k=0;k<left;k++){let best=null,bs=-1e9;const tried=[];
+      const tryL=(list,mv)=>{const r=run(list),v=sc(r);if(!mv.drop.fa)tried.push({r,v,mv});if(v>bs){bs=v;best={...r,mv}}};
       for(const s of short){if(cur.list.some(y=>y.name===s.name))continue;
         s.av.forEach((w,f)=>{if(w<.5)return;
           for(const dn of drops){const d=cur.list.find(y=>y.name===dn);if(!d||d.to<6||d.from>=f&&d.from>0)continue;
             tryL(cur.list.map(y=>y===d?{...y,to:f-1}:y).concat({...s,from:f,to:6}),{f,drop:d,add:s})}
           for(const z of cur.list){if(!z.fa||z.to<6||f<=z.from||!z.av.slice(z.from,f).some(w=>w>=.5))continue;
             tryL(cur.list.map(y=>y===z?{...y,to:f-1}:y).concat({...s,from:f,to:6}),{f,drop:z,add:s})}})}
-      if(!best||bs-cs0<minGain)break;const was=cur;cur=best;cs0=bs;moves.push({...best.mv,gain:best.cs.map((q,i)=>(q.p||0)-(was.cs[i].p||0))})}
+      if(!best||bs-cs0<minGain)break;
+      if(!best.mv.drop.fa){const e=tried.filter(t=>t.mv.add===best.mv.add&&t.mv.f===best.mv.f&&t.v>=bs-eps&&t.v-cs0>=minGain).sort((a,b)=>srk(b.mv.drop.name)-srk(a.mv.drop.name))[0];if(e){best={...e.r,mv:e.mv};bs=e.v}}
+      const was=cur;cur=best;cs0=bs;moves.push({...best.mv,gain:best.cs.map((q,i)=>(q.p||0)-(was.cs[i].p||0))})}
     const used=x=>{const y=cur.list.find(q=>q.name===x.name);return y?cur.A.on.map((on,i)=>on.includes(y)?1:0):[]};
-    const plan=moves.map(m=>({f:m.f,drop:m.drop,add:m.add,gain:m.gain,use:used(m.add)})).sort((a,b)=>a.f-b.f);
+    // near-even alternatives to each move: the same plan with one drop or one pickup changed
+    const build=mv=>run(mv.reduce((l,m)=>l.map(y=>y.name===m.drop.name?{...y,to:m.f-1}:y).concat({...m.add,from:m.f,to:6}),mine));
+    // picking one add at a time can miss a better mix: swap single pickups while that improves the whole plan
+    const swapAdd=(i,s)=>moves.map((q,k)=>k===i?{...q,add:s}:q.drop.name===moves[i].add.name?{...q,drop:{...s,fa:1}}:q);
+    for(let n=0;n<4&&moves.length;n++){let bv=sc(cur)+.002,bm=null;const has=new Set(moves.map(m=>m.add.name));
+      moves.forEach((m,i)=>short.forEach(s=>{if(has.has(s.name)||s.av[m.f]<.5)return;const mv=swapAdd(i,s),v=sc(build(mv));if(v>bv){bv=v;bm=mv}}));
+      if(!bm)break;moves.splice(0,moves.length,...bm);cur=build(moves);
+      moves.forEach((m,i)=>{const a=build(moves.slice(0,i)),b=build(moves.slice(0,i+1));m.gain=b.cs.map((q,j)=>(q.p||0)-(a.cs[j].p||0))})}
+    const even=r=>r.win>=cur.win-.02&&sc(r)>=sc(cur)-Math.max(eps,.03);
+    const inPlan=new Set(moves.flatMap(m=>[m.add.name,m.drop.name])),seen=new Set();
+    const alts=(m,i)=>{const o=[];
+      if(!m.drop.fa)for(const dn of drops){if(dn===m.drop.name)continue;const j=moves.findIndex(q=>q.drop.name===dn),d=mine.find(y=>y.name===dn);if(!d)continue;
+        const pr=[dn,m.drop.name].sort().join("|");if(j>=0&&seen.has(pr))continue;
+        const r=build(moves.map((q,k)=>k===i?{...q,drop:d}:k===j?{...q,drop:m.drop}:q));if(even(r)){if(j>=0)seen.add(pr);o.push({k:"drop",x:d,d:r.win-cur.win})}}
+      const ad=[];for(const s of short){if(inPlan.has(s.name)||s.av[m.f]<.5)continue;
+        const r=build(swapAdd(i,s));if(even(r))ad.push({k:"add",x:s,d:r.win-cur.win})}
+      const byD=(a,b)=>b.d-a.d;return [...o.sort(byD).slice(0,1),...ad.sort(byD).slice(0,2)]};
+    const plan=moves.map((m,i)=>({f:m.f,drop:m.drop,add:m.add,gain:m.gain,use:used(m.add),alts:alts(m,i)})).sort((a,b)=>a.f-b.f);
     return {cur,plan,win:cur.win,rec:prepRec(cur.cs),gp:cur.A.gp}};
   // category leans: guard stats (3PM, STL, AST, FT%) or big stats (REB, BLK, FG%)
   const lean=ix=>r=>ODDS(r)+.25*ix.reduce((a,i)=>a+(r.cs[i].p||0),0);
-  const P1=search(ODDS,.01),P2=search(GAMES,.5),PG=search(lean([2,6,5,1]),.01),PB=search(lean([4,7,0]),.01),P3=search(ODDS,.01,new Set(P1.plan.map(m=>m.add.name)));
+  const P1=search(ODDS,.01),P2=search(GAMES,.5,new Set(),.1),PG=search(lean([2,6,5,1]),.01),PB=search(lean([4,7,0]),.01),P3=search(ODDS,.01,new Set(P1.plan.map(m=>m.add.name)));
   const sig=P=>P.plan.map(m=>m.f+m.add.name).join("|");
   const plans=[{k:"odds",lab:"Best",...P1},{k:"games",lab:"Games",...P2},{k:"guard",lab:"Guards",...PG},{k:"big",lab:"Bigs",...PB},{k:"alt",lab:"Other",...P3}].filter((P,i,a)=>P.plan.length&&a.findIndex(q=>sig(q)===sig(P))===i).slice(0,4);
   return {me,opp,live,B,now,plans,mine,theirs,keep,win0:now.win,rec0:prepRec(now.cs),left,used:addsW.length,maxA}}
@@ -2089,8 +2113,9 @@ function prepHTML(lw,days,open){if(!D.league||lw==null||days.every(d=>ymd(d)<etD
   const av=(x,dim)=>{const src=photo(x.name,x.p.team);return `<span class="av pr-av${dim?" dim":""}"><span class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(x.name))}'))">`:esc(ini(x.name))}</span></span>`};
   const lift=m=>{const g=m.use.reduce((a,b)=>a+b,0),top=m.gain.map((d,i)=>[d,i]).filter(([d])=>d>=.03).sort((a,b)=>b[0]-a[0]).slice(0,2);
     return `<em>${g}G</em>${top.map(([d,i])=>`${MU[i][0]} <em>+${Math.round(d*100)}</em>`).join(" ")}`};
+  const altRow=m=>m.alts&&m.alts.length?`<div class="pr-alt"><span>Or</span>${m.alts.map(a=>{const d=Math.round(a.d*100);return `<button class="${a.k}" data-pl="${esc(a.x.name)}" aria-label="Or ${a.k} ${esc(a.x.name)} instead: ${d?`${d>0?"+":""}${d}% odds`:"same odds"}"><i>${a.k==="drop"?"−":"+"}</i>${esc(shortName(a.x.name))}<small>${d?`${d>0?"+":"−"}${Math.abs(d)}%`:"even"}</small></button>`}).join("")}</div>`:"";
   const plan=R.plan.map(m=>`<div class="pr-mv"><span class="pr-dy">${PDN[m.f]}</span><div class="pr-sw"><span class="pr-o" data-pl="${esc(m.drop.name)}">${av(m.drop,1)}<b>${esc(shortName(m.drop.name))}</b></span>${m.drop.fa?"":`<button class="pr-lk" data-pkeep="${esc(m.drop.name)}" aria-label="Keep ${esc(m.drop.name)}">${LOCK}</button>`}<span class="pr-ar">${ph("trade",14,"b")}</span><span class="pr-i" data-pl="${esc(m.add.name)}">${av(m.add)}<b>${esc(shortName(m.add.name))}</b></span></div>
-<div class="pr-mt"><span class="pr-d">${m.use.map((u,i)=>`<i class="${u?"don":m.add.av[i]&&i>=m.f?"dg":""}">${PDN[i]}</i>`).join("")}</span><small>${lift(m)}</small></div></div>`).join("");
+<div class="pr-mt"><span class="pr-d">${m.use.map((u,i)=>`<i class="${u?"don":m.add.av[i]&&i>=m.f?"dg":""}">${PDN[i]}</i>`).join("")}</span><small>${lift(m)}</small></div>${altRow(m)}</div>`).join("");
   // who misses games this week, on each side: injury code and games lost, or the day he's back
   const d0=ymd(days[0]),d6=ymd(days[6]);
   const hurt=list=>list.filter(x=>{if(!x.code)return false;const e=irEntry(x.name,x.p.team),back=e&&e.ret&&e.ret>d0&&e.ret<=d6;return x.lost>=.35||x.il&&back}).sort((a,b)=>b.p.value-a.p.value).slice(0,3).map(x=>{
