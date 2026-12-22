@@ -968,8 +968,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .alk{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;border:2px solid var(--bg);display:grid;place-items:center;color:#fff}
 .alkind .alk{position:static;border:0;width:20px;height:20px}
 .k-hot{background:linear-gradient(135deg,#FF3B5C,#FF8A2F)}.k-inj{background:var(--hot)}.k-min{background:#8A76FF}.k-ret{background:var(--good);color:#0c1a14}.k-rank{background:var(--bad)}
-.alp{flex:none;font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
-.alp.hot{background:var(--hot);color:#fff}.alp.good{background:rgba(var(--pos),.16);color:var(--good)}.alp.bad{background:rgba(var(--neg),.15);color:var(--bad)}
+
 .alr.alal{grid-template-columns:minmax(0,1fr) auto;min-height:52px}.alal .alw small{font-size:14px;margin:0}
 .alempty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:56px 0;color:var(--mute);font-size:14px;font-weight:600}
 .alkind{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--mute);margin-top:4px}
@@ -1073,16 +1072,10 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 /* injury report v2 (Dec 21) */
 .inj.r{color:var(--acc)}
 .mu{border-radius:18px;padding:13px 14px 12px;margin:14px 0 6px;background:linear-gradient(150deg,rgba(138,118,255,.15),rgba(138,118,255,.03) 70%);border:1px solid rgba(138,118,255,.24)}
-.mu-hd{display:flex;align-items:center;gap:6px;color:#8A76FF;font-size:12px;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
-.mu-hd small{margin-left:auto;font-size:11px;color:var(--mute);text-transform:none;letter-spacing:0;font-weight:600}
-.mu-ts{display:flex;gap:6px;margin-top:10px;align-items:stretch}
-.mu-t{flex:1;background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:10px;padding:7px 10px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
-.mu-t small{width:100%;font-size:10.5px;color:var(--mute);font-weight:700}
-.mu-t b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.mu-t em{font-style:normal;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
-.mu-t em.up{color:var(--good)}.mu-t em.dn{color:var(--bad)}
-.mu-vs{flex:none;align-self:center;font-size:10px;line-height:1.25;color:var(--mute);text-align:right;font-weight:600}
-.mu-r{display:flex;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.mu-hd{display:flex;align-items:center;gap:18px;font-size:17px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mu-hd span{display:inline-flex;align-items:center;gap:6px}.mu-hd svg{color:#8A76FF}.mu-hd em{font-style:normal;font-size:13px}.mu-hd em.up{color:var(--good)}.mu-hd em.dn{color:var(--bad)}
+.mu-hd small{margin-left:auto;font-size:11px;letter-spacing:0;color:var(--mute);font-weight:700}
+.mu-r{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
 .mu-av{flex:none;position:relative;width:38px;height:38px;padding:0;border:0;background:none;color:inherit}
 .mu-av .av{width:38px;height:38px}
 .mu-av .ph{font-size:12px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
@@ -1090,20 +1083,10 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .mu-ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--pos),.15);color:var(--good)}
 .mu-ic.dn{background:rgba(var(--neg),.14);color:var(--bad)}
 .mu-b{flex:1;min-width:0}
-.mu-h{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.mu-h b{font-size:14.5px;font-weight:800;margin-right:2px}
-.mu-s{display:block;font-size:12px;color:var(--mute);margin-top:3px;line-height:1.35}
-.mu-s b{color:var(--ink);font-weight:700}
-.mu-n{font-size:10px;font-weight:700;padding:0 5px;border-radius:5px;background:color-mix(in srgb,var(--ink) 8%,transparent);white-space:nowrap}
-.mu-l{display:flex;align-items:center;gap:5px;margin-top:7px;font-size:12.5px;color:var(--ink)}
-.mu-l svg{flex:none;color:#8A76FF}
-.mu-l b{color:#8A76FF;font-weight:800}
-.mu-gs{display:flex;gap:4px;margin-top:7px}
-.mu-g{flex:1;max-width:44px;display:flex;flex-direction:column;align-items:center;gap:3px}
-.mu-g i{width:100%;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
-.mu-g.o i{background:#8A76FF}
-.mu-g.q i{background:repeating-linear-gradient(135deg,#8A76FF 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px #8A76FF}
-.mu-g small{font-size:9.5px;font-weight:700;color:var(--mute)}
+.mu-b b{display:block;font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mu-b small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mu-v{flex:none;font-size:15px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.mu-v small{font-size:11px;font-weight:700;letter-spacing:0;opacity:.75;margin-left:3px}.mu-v.up{color:var(--good)}.mu-v.dn{color:var(--bad)}
+.mu-r:first-child{margin-top:0;padding-top:0;border-top:0}
 .mu.flat{margin-top:12px}
 .ij2{border-radius:18px;padding:14px 14px 12px;margin:14px 0 6px;background:linear-gradient(150deg,rgba(var(--k),.16),rgba(var(--k),.04) 70%);border:1px solid rgba(var(--k),.22)}
 .ij2.k-inj{--k:var(--hotrgb)}.ij2.k-rest{--k:157,140,255}
@@ -2390,19 +2373,17 @@ function muWhy(name,team){const U=D.usage;if(!U||!U.inj)return null;const id=esp
     const [gWo,minWo,usgWo,gW,minW,usgW,sWo=0,sW=0]=m,dm=minWo-minW,du=usgWo-usgW;if(dm<1.5&&du<1.5)continue;
     const all=(D.schedule||{})[e.t]||[],left=all.filter(g=>!g[5]&&g[0]>=today);
     const out=I.out||I.yc==="OFS",maybe=!out;
-    const strip=left.slice(0,6).map((g,i)=>({g,s:I.ofs?"o":out?(I.ret?(g[0]<I.ret?"o":"b"):"o"):(i===0?"q":"b")}));
     const n=I.ofs?left.length:out&&I.ret?left.filter(g=>g[0]<I.ret).length:null;
     const back=I.retG||(out&&I.ret?left.find(g=>g[0]>=I.ret):null);
     const st=(sWo/gWo)-(sW/gW)>=.5?`started ${sWo} of ${gWo}`:"";
-    R.push({k:"inj",e,I,code:I.yc,mate:e.n,last:muLast(e.n),out,maybe,dm,du,gWo,gW,minWo,minW,usgWo,usgW,st,strip,n,back,ofs:I.ofs,noRet:out&&!I.ret&&!I.ofs})}
+    R.push({k:"inj",e,I,code:I.yc,mate:e.n,last:muLast(e.n),out,maybe,dm,du,gWo,gW,minWo,minW,usgWo,usgW,st,n,back,ofs:I.ofs,noRet:out&&!I.ret&&!I.ofs})}
   const lasts=x=>x.ofs||x.noRet||x.n>0?2:x.maybe?1:0;
   R.sort((a,b)=>(lasts(b)-lasts(a))||(b.dm+b.du*.5)-(a.dm+a.du*.5));
   const r=(U.role||{})[id];let role=null;
   if(r){const [sr,gr,sb,gb,who,run=0]=r,up=sr/gr>sb/gb;if(who||!(up&&R.some(x=>x.out&&x.st)))role={k:"role",up,sr,gr,sb,gb,run,...roleFor(who,team,name)}}
   return R.length||role?{R:R.slice(0,3),role}:null}
-// a fresh switch shows the last games vs before; past 4 straight games in the role, only the season total
-const roleStarts=x=>Math.max(x.run,x.gr)>4?`Started <b>${x.sr+x.sb} of ${x.gr+x.gb}</b>`:`Started <b>${x.sr} of last ${x.gr}</b> · ${x.sb} of ${x.gb} before`;
-// whose starting spot he has (or who has his), and how long that should last: until = the first game the usual starter could be back
+// a fresh switch counts the games in the new role; past 4 straight, the season total
+const roleStarts=x=>x.up&&Math.max(x.run,x.gr)<=4?[x.run,x.run===1?"start":"straight"]:[`${x.sr+x.sb}/${x.gr+x.gb}`,"starts"];
 function roleFor(who,team,name){if(!who||!who.n)return null;const last=muLast(who.n),today=etDay(),out={who,mate:who.n,last};
   if(who.why!=="out")return out;
   const I=irInfo(who.n,team),left=((D.schedule||{})[espn(team)]||[]).filter(g=>!g[5]&&g[0]>=today);
@@ -2410,38 +2391,25 @@ function roleFor(who,team,name){if(!who||!who.n)return null;const last=muLast(wh
   const hurt=I&&I.out,ret=hurt?I.ret:today;if(hurt&&!ret)return {...out,I,noRet:true};
   const back=left.find(g=>g[0]>=ret)||null;
   const me=irInfo(name,team),from=me&&me.out&&me.ret||today; // games he misses himself don't count
-  return {...out,I,n:left.filter(g=>g[0]>=from&&g[0]<ret).length,back,strip:left.slice(0,6).map((g,i)=>({g,s:hurt?(g[0]<ret?"o":"b"):i?"b":"q"}))}}
+  return {...out,I,n:left.filter(g=>g[0]>=from&&g[0]<ret).length,back}}
+// the card: this week's minutes and usage, then one line per reason: who, for how long, and what it's worth (two at most)
 function muCard(name,team,opt={}){const W=muWhy(name,team);if(!W)return "";
-  const sz=look(ctx("season").idx,name),one=look(ctx("w1").idx,name);
-  const tile=(lab,a,b,u)=>a!=null&&b!=null?`<div class="mu-t"><small>${lab}</small><b>${u?a.toFixed(1)+"%":(+a).toFixed(1)}</b><em class="${a-b>=0?"up":"dn"}">${muSg(a-b)}</em></div>`:"";
-  const top=!opt.flat&&sz&&one&&one.g>=2?`<div class="mu-ts">${tile("Minutes",one.min,sz.min)}${tile("Usage",one.usg,sz.usg,1)}<span class="mu-vs">last week<br>vs season</span></div>`:"";
-  const day=g=>g[0]===etDay()?"Tonight":IRWD(g[0]);
-  const row=x=>{const p=idPl(x.e.id),src=p&&p.photo;
-    const pills=`${x.dm>=.5||x.dm<=-.5?`<em class="alp ${x.dm>=0?"good":"bad"}">${muSg(x.dm)} min</em>`:""}${Math.abs(x.du)>=.5?`<em class="alp ${x.du>=0?"good":"bad"}">${muSg(x.du)}% USG</em>`:""}`;
-    const head=x.ofs?`${esc(x.last)} out for season`:x.out?`${esc(x.last)} out`:`If ${esc(x.last)} sits`;
-    const parts=[Math.abs(x.dm)>=1?`${Math.round(x.minW)} → <b>${Math.round(x.minWo)} min</b>`:"",Math.abs(x.du)>=1?`${Math.round(x.usgW)} → <b>${Math.round(x.usgWo)}% USG</b>`:""].filter(Boolean).join(" · ");
-    const sub=`${parts} without him${x.st?` · ${x.st}`:""} <span class="mu-n">${x.gWo} g</span>`;
-    const last=x.ofs?`Should stick: he's out for the season`:x.maybe?`${YFULL[x.code]} for ${day(x.strip[0].g)} ${x.I.opp(x.strip[0].g)}`:x.noRet?`No return date yet`
-      :x.n===0?(x.back?`Ends ${day(x.back).replace("Tonight","tonight")}: he's back ${x.I.opp(x.back)}`:`Ends now: he's back next game`)+(x.dm>=2?` · <b>~${Math.round(x.minW)} min</b> with him`:"")
-      :`Lasts <b>~${x.n} more game${x.n>1?"s":""}</b>${x.back?` · back ${x.back[0]>x.strip[x.strip.length-1].g[0]?IRMD(x.back[0]):day(x.back)} ${x.I.opp(x.back)}`:""}`;
-    const gs=x.strip.map(s=>`<span class="mu-g ${s.s}"><i></i><small>${s.g[0]===etDay()?"Tdy":IRWD(s.g[0]).slice(0,2)}</small></span>`).join("");
-    return `<div class="mu-r"><button class="mu-av" data-pl="${esc(x.mate)}" aria-label="${esc(x.mate)}"><div class="av"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(x.mate))}'))">`:esc(ini(x.mate))}</div></div><i class="mu-c">${x.code}</i></button>
-<div class="mu-b"><div class="mu-h"><b>${head}</b>${pills}</div><small class="mu-s">${sub}</small>
-<div class="mu-l">${ph("timer",13)}<span>${last}</span></div>${x.ofs||x.n===0?"":`<div class="mu-gs">${gs}</div>`}</div></div>`};
-  const RL=W.role,mateRow=RL&&RL.up&&RL.who?W.R.find(x=>x.e.id===RL.who.id):null;
-  const face=(id,name,code)=>{const p=idPl(id),src=p&&p.photo;return `<button class="mu-av" data-pl="${esc(name)}" aria-label="${esc(name)}"><div class="av"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name))}'))">`:esc(ini(name))}</div></div>${code?`<i class="mu-c">${code}</i>`:""}</button>`};
-  const roleRow=x=>{const L=esc(x.last),[b0,b1]=x.who.b||[0,0],on=x.back&&(x.back[0]===etDay()?"tonight":x.back[0]>ymd(new Date(Date.now()+6*864e5))?IRMD(x.back[0]):IRWD(x.back[0]));
-    const starts=roleStarts(x);
-    if(!x.up)return `<div class="mu-r">${face(x.who.id,x.mate,"")}<div class="mu-b"><div class="mu-h"><b>Lost his spot to ${esc(shortName(x.mate))}</b></div><small class="mu-s">${starts}</small></div></div>`;
-    const out=x.who.why==="out",m=mateRow;
-    const last=x.who.why==="trade"?`${L} was traded: <b>should stick</b>`:!out?`${L} moved to the bench: <b>no end date</b>`:x.ofs?`${L} is out for the season: <b>should stick</b>`:x.noRet?`<b>No return date</b> for ${L} yet`
-      :!x.back?"":x.n?`Starts <b>~${x.n} more game${x.n>1?"s":""}</b> · ${L} back ${on}`
-      :`<b>Could end ${on}</b>: ${L} ${x.I?(x.I.out?"is due back":"is "+YFULL[x.I.yc].toLowerCase()):"isn't on the injury report"}`;
-    const then=out&&x.back&&b1>=3?(b0/b1>=.7?`${L} started ${b0} of ${b1}: likely gets the spot back`:`${L} started ${b0} of ${b1}: he could keep the spot`):"";
-    return `<div class="mu-r">${face(x.who.id,x.mate,x.I&&out?x.I.yc:"")}<div class="mu-b"><div class="mu-h"><b>${out?"Starting for":"Took the spot of"} ${esc(shortName(x.mate))}</b>${m&&Math.abs(m.dm)>=.5?`<em class="alp ${m.dm>=0?"good":"bad"}">${muSg(m.dm)} min</em>`:""}</div><small class="mu-s">${starts}</small>
-${last?`<div class="mu-l">${ph("timer",13)}<span>${last}</span></div>`:""}${x.strip&&x.n?`<div class="mu-gs">${x.strip.map(s=>`<span class="mu-g ${s.s}"><i></i><small>${s.g[0]===etDay()?"Tdy":IRWD(s.g[0]).slice(0,2)}</small></span>`).join("")}</div>`:""}${then?`<small class="mu-s">${then}</small>`:""}</div></div>`};
-  const rl=RL&&RL.who?roleRow(RL):W.role?`<div class="mu-r"><span class="mu-ic ${W.role.up?"up":"dn"}">${ph(W.role.up?"tup":"tdn",16)}</span><div class="mu-b"><div class="mu-h"><b>${W.role.up?"Moved into the starting five":"Moved to the bench"}</b></div><small class="mu-s">${roleStarts(W.role)}</small></div></div>`:"";
-  return `<div class="mu${opt.flat?" flat":""}"><div class="mu-hd">${ph("timer",14,"f")}<span>Minutes &amp; usage</span><small>why, and for how long</small></div>${top}${RL&&RL.who?rl:""}${W.R.filter(x=>x!==mateRow).map(row).join("")}${RL&&RL.who?"":rl}</div>`}
+  const sz=look(ctx("season").idx,name),one=look(ctx("w1").idx,name),R=W.role;
+  const top=(ic,v,d,u,lab)=>`<span aria-label="${lab}">${ph(ic,16,"f")}${v}${u}<em class="${d>=0?"up":"dn"}">${muSg(d,0)}</em></span>`;
+  const hd=!opt.flat&&sz&&one&&one.g>=2&&one.min!=null&&sz.min!=null?`<div class="mu-hd">${top("timer",Math.round(one.min),one.min-sz.min," min","Minutes, last week vs season")}${one.usg!=null&&sz.usg!=null?top("ball",Math.round(one.usg),one.usg-sz.usg,"%","Usage, last week vs season"):""}<small>1W</small></div>`:"";
+  const face=(id,n,code)=>{const p=idPl(id),src=p&&p.photo;return `<button class="mu-av" data-pl="${esc(n)}" aria-label="${esc(n)}"><div class="av"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(n))}'))">`:esc(ini(n))}</div></div>${code?`<i class="mu-c">${code}</i>`:""}</button>`};
+  const line=(pic,head,sub,v,u,c)=>`<div class="mu-r">${pic}<div class="mu-b"><b>${esc(head)}</b>${sub?`<small>${esc(sub)}</small>`:""}</div><span class="mu-v ${c||""}">${v}<small>${u}</small></span></div>`;
+  const lasts=x=>x.ofs?"Out for season":x.noRet?"No return date":!x.back?"":x.n?`~${x.n} more game${x.n>1?"s":""} · back ${alWhen(x.back[0])}`:"Back "+alWhen(x.back[0]);
+  const rows=[];
+  if(R){const [v,u]=roleStarts(R);
+    if(!R.who)rows.push(line(`<span class="mu-ic ${R.up?"up":"dn"}">${ph(R.up?"tup":"tdn",16)}</span>`,R.up?"Now starting":"Now on the bench","",v,u));
+    else if(!R.up)rows.push(line(face(R.who.id,R.mate),"Lost his spot to "+shortName(R.mate),"",v,u));
+    else{const out=R.who.why==="out",[b0,b1]=R.who.b||[0,0];
+      const sub=R.who.why==="trade"?"Traded · should stick":!out?"Benched · no end date":R.ofs?"Out for season · should stick":(R.back&&!R.n&&!(R.I&&R.I.out)?"Could end "+alWhen(R.back[0]):lasts(R))+(R.back&&b1>=3&&b0/b1<.7?" · could keep it":"");
+      rows.push(line(face(R.who.id,R.mate,out&&R.I?R.I.yc:""),"Starting for "+shortName(R.mate),sub,v,u))}}
+  W.R.filter(x=>!(R&&R.up&&R.who&&R.who.id===x.e.id)).forEach(x=>{const usg=Math.abs(x.dm)<3&&Math.abs(x.du)>=3,d=usg?x.du:x.dm;
+    rows.push(line(face(x.e.id,x.mate,x.code),x.out||x.ofs?x.last+" out":`If ${x.last} sits`,x.maybe?YFULL[x.code]:lasts(x),muSg(d,0)+(usg?"%":""),usg?"usage":"min",d>=0?"up":"dn"))});
+  return `<div class="mu${opt.flat?" flat":""}">${hd}${rows.slice(0,2).join("")}</div>`}
 /* ---------- live scores ---------- */
 const NBA="https://site.api.espn.com/apis/site/v2/sports/basketball/nba";
 const etDay=(d=new Date())=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
