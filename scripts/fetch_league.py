@@ -142,12 +142,15 @@ try:
                 break
             for row in rows:
                 tm = re.search(r'class="Tst-team-name" href="[^"]*/(\d+)"', row)
-                ts = re.search(r'F-timestamp[^>]*>\s*(\w{3} \d+)', row)
+                ts = re.search(r'F-timestamp[^>]*>\s*(\w{3} \d+), (\d+):\d+ ([ap]m)', row)
                 if not tm or not ts:
                     continue
                 d = dt.datetime.strptime(f"{ts.group(1)} {today.year}", "%b %d %Y").date()
                 if d > today + dt.timedelta(days=1):
                     d = d.replace(year=today.year - 1)
+                # the fantasy day rolls over at 3 AM: a move at 2:22 am Monday still counts toward the week before
+                if ts.group(3) == "am" and int(ts.group(2)) % 12 < 3:
+                    d -= dt.timedelta(days=1)
                 if d < mon:
                     done = True
                     break
