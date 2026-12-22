@@ -118,7 +118,8 @@ try:
             end += dt.timedelta(days=7)
         weeks[str(w)] = [str(start), str(end)]
         start, w = end + dt.timedelta(days=1), w + 1
-    cal = {"po": po, "il": il, "weeks": weeks}
+    mx = re.search(r"Max Acquisitions per Week:\s*(\d+)", st)
+    cal = {"po": po, "il": il, "weeks": weeks, **({"maxadds": int(mx.group(1))} if mx else {})}
     if m and po and weeks.get(str(max(po))):
         last = dt.datetime.strptime(f"{m.group(2)} {m.group(3)} {weeks[str(max(po))][1][:4]}", "%b %d %Y").date()
         if str(last) != weeks[str(max(po))][1]:
@@ -127,6 +128,37 @@ try:
 except Exception as e:
     print("no league calendar", e)
 
+# adds each team has made this week (the weekly add limit), newest first from the transactions list
+adds = {}
+try:
+    import datetime as dt
+    mon_s = (cal.get("weeks") or {}).get(str(week), [None])[0]
+    if mon_s:
+        mon = dt.date.fromisoformat(mon_s); today = dt.date.today(); done = False
+        for off in range(0, 200, 25):
+            h = get(f"{BASE}/transactions?transactionsfilter=add" + (f"&count={off}" if off else ""))
+            rows = re.findall(r"<tr>(.*?)</tr>", h, flags=re.S)
+            if not rows:
+                break
+            for row in rows:
+                tm = re.search(r'class="Tst-team-name" href="[^"]*/(\d+)"', row)
+                ts = re.search(r'F-timestamp[^>]*>\s*(\w{3} \d+)', row)
+                if not tm or not ts:
+                    continue
+                d = dt.datetime.strptime(f"{ts.group(1)} {today.year}", "%b %d %Y").date()
+                if d > today + dt.timedelta(days=1):
+                    d = d.replace(year=today.year - 1)
+                if d < mon:
+                    done = True
+                    break
+                for nm, h6 in re.findall(r'target="sports">([^<]+)</a>.*?<h6[^>]*>([^<]*)</h6>', row, flags=re.S):
+                    if not h6.strip().startswith("To"):
+                        adds.setdefault(tm.group(1), []).append([str(d), html.unescape(nm.strip())])
+            if done or len(rows) < 25:
+                break
+except Exception as e:
+    print("no transactions", e)
+
 json.dump({"updated": int(time.time() * 1000), "week": week, "days": [f"{d} {md}" for d, md in days],
-           "teams": list(teams.values()), "matchups": matchups, "sched": sched, **cal}, open(OUT, "w"), indent=1)
+           "teams": list(teams.values()), "matchups": matchups, "sched": sched, "adds": adds, **cal}, open(OUT, "w"), indent=1)
 print("week", week, "-", len(teams), "teams,", len(matchups), "matchups")

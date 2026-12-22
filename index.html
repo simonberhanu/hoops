@@ -2027,14 +2027,16 @@ function prepWin(cats){let dist=[1];for(const c of cats){const p=c.p==null?0:c.p
   const n=cats.filter(c=>c.p!=null).length;return dist.slice(Math.floor(n/2)+1).reduce((a,b)=>a+b,0)}
 const prepRec=cs=>{let w=0,l=0;cs.forEach(c=>{if(c.p==null)return;if(c.p>.5)w++;else if(c.p<.5)l++});return [w,l]};
 // the streaming plan: up to PREP_ADDS adds, through at most PREP_DROPS roster spots; each add drops the player before him in that spot
-const prepKey=lw=>[lw,[...keepSet()].join(),D.league.updated,(D.injreport||{}).updated,(D.rankings||{}).updated,new Date().getHours(),S.punt.size?[...S.punt].join():""].join("|");
+const prepKey=lw=>[lw,[...keepSet()].join(),D.league.updated,(D.score||{}).updated,(D.injreport||{}).updated,(D.rankings||{}).updated,new Date().getHours(),S.punt.size?[...S.punt].join():""].join("|");
 const prepCached=lw=>PREPC&&PREPC.key===prepKey(lw)?PREPC.R:undefined;
 // plans take a moment to search: reuse them until the data, the keep list or the hour changes (switching plans is instant)
 let PREPC=null;
 function prepCalc(lw,days){const key=prepKey(lw);
   if(PREPC&&PREPC.key===key)return PREPC.R;const R=prepCalc0(lw,days);PREPC={key,R};return R}
 function prepCalc0(lw,days){const me=myTeam(),opp=weekOpp(lw);if(!me||!opp)return null;
-  const live=lw===D.league.week,bA=live?liveBase(me.id):null,bB=live?liveBase(opp.id):null;
+  const live=lw===D.league.week,SB=live&&D.score?sbTotals():null,bA=live?(SB&&SB[me.id]?baseOf(SB[me.id]):liveBase(me.id)):null,bB=live?(SB&&SB[opp.id]?baseOf(SB[opp.id]):liveBase(opp.id)):null;
+  // the weekly add limit, less the adds already made this week (live week); players added this week can be streamed out again
+  const addsW=live?((D.league.adds||{})[me.id]||[]):[],maxA=D.league.maxadds||PREP_ADDS,left=Math.max(0,maxA-addsW.length),fresh=new Set(addsW.map(a=>norm(a[1])));
   const mine=prepPool(me,days),theirs=prepPool(opp,days),B=weekProj(theirs,days,bB);
   const run=list=>{const A=weekProj(list,days,bA),cs=prepOdds(A,B);return {list,A,cs,win:prepWin(cs),cats:cs.reduce((a,q)=>a+(q.p||0),0)}};
   const now=run(mine);
@@ -2043,10 +2045,10 @@ function prepCalc0(lw,days){const me=myTeam(),opp=weekOpp(lw);if(!me||!opp)retur
   const taken=rostered(),c=ctx("season");
   const fas=c.list.filter(p=>!taken.has(norm(p.name))&&!/^INJ/.test(p.inj||"")&&p.rank<=300&&p.g>=5).map(p=>({...prepEntry(p.name,blendP(p.name)||p,null,days),fa:1})).filter(x=>(!x.code||x.code==='B2B')&&x.av.some(w=>w>=.5));
   const shortBy=sc=>fas.map(x=>({x,e:sc(run([...mine,x]))})).sort((a,b)=>b.e-a.e).slice(0,24).map(o=>o.x);
-  const keep=keepSet(),drops=dropCands(me.roster,8).filter(d=>{const x=mine.find(y=>y.name===d.r.name);return x&&!x.code&&!keep.has(d.r.name)&&d.p.rank>120}).slice(0,PREP_DROPS).map(d=>mine.find(x=>x.name===d.r.name)).filter(x=>x&&!x.code&&!x.il).map(x=>x.name);
+  const keep=keepSet(),drops=dropCands(me.roster,14).filter(d=>{const x=mine.find(y=>y.name===d.r.name);return x&&!x.code&&!keep.has(d.r.name)&&(d.p.rank>120||fresh.has(norm(d.r.name)))}).sort((a,b)=>fresh.has(norm(b.r.name))-fresh.has(norm(a.r.name))).slice(0,PREP_DROPS).map(d=>mine.find(x=>x.name===d.r.name)).filter(x=>x&&!x.code&&!x.il).map(x=>x.name);
   // greedy plan: up to PREP_ADDS adds, each opening a spot (drop a weak player) or rotating one (drop the previous streamer)
   const search=(sc,minGain,ban=new Set())=>{const short=shortBy(sc).filter(x=>!ban.has(x.name));let cur=now,cs0=sc(now);const moves=[];
-    for(let k=0;k<PREP_ADDS;k++){let best=null,bs=-1e9;
+    for(let k=0;k<left;k++){let best=null,bs=-1e9;
       const tryL=(list,mv)=>{const r=run(list),v=sc(r);if(v>bs){bs=v;best={...r,mv}}};
       for(const s of short){if(cur.list.some(y=>y.name===s.name))continue;
         s.av.forEach((w,f)=>{if(w<.5)return;
@@ -2063,7 +2065,7 @@ function prepCalc0(lw,days){const me=myTeam(),opp=weekOpp(lw);if(!me||!opp)retur
   const P1=search(ODDS,.01),P2=search(GAMES,.5),PG=search(lean([2,6,5,1]),.01),PB=search(lean([4,7,0]),.01),P3=search(ODDS,.01,new Set(P1.plan.map(m=>m.add.name)));
   const sig=P=>P.plan.map(m=>m.f+m.add.name).join("|");
   const plans=[{k:"odds",lab:"Best",...P1},{k:"games",lab:"Games",...P2},{k:"guard",lab:"Guards",...PG},{k:"big",lab:"Bigs",...PB},{k:"alt",lab:"Other",...P3}].filter((P,i,a)=>P.plan.length&&a.findIndex(q=>sig(q)===sig(P))===i).slice(0,4);
-  return {me,opp,live,B,now,plans,mine,theirs,keep,win0:now.win,rec0:prepRec(now.cs)}}
+  return {me,opp,live,B,now,plans,mine,theirs,keep,win0:now.win,rec0:prepRec(now.cs),left,used:addsW.length,maxA}}
 // who decides a category: top producers on each side (for FG%/FT%, the biggest help or drag on the team's percentage)
 const PLG={fgp:.47,ftp:.78};
 function prepWho(P,k){const rows=[];for(const [x,g] of P.st){const p=x.p;
@@ -2101,7 +2103,7 @@ function prepHTML(lw,days,open){if(!D.league||lw==null||days.every(d=>ymd(d)<etD
   return `<div class="pr"><div class="pr-hd"><div><small>Matchup prep · Week ${lw}</small><b>vs ${esc(R.opp.name)}</b></div><div class="pr-sc"><b>${R.rec[0]}-${R.rec[1]}</b><small>${pctTxt(R.win)} to win</small></div></div>
 <div class="pr-g"><span><b>${Math.round(A.gp)}</b> games</span><span class="pr-gb"><i style="width:${Math.round(A.gp/(A.gp+R.B.gp||1)*100)}%"></i></span><span><b>${Math.round(R.B.gp)}</b> games</span></div>
 ${hm||ho?`<div class="pr-ij"><span class="pr-ijm">${hm}</span><span class="pr-ijo">${ho}</span></div>`:""}
-<div class="pr-pl"><div class="pr-plh"><b>Streaming plan</b><span>${R.plan.length}/${PREP_ADDS} adds</span></div>${R.plans.length>1?`<div class="pr-tabs" role="tablist">${R.plans.map((P,i)=>`<button role="tab" aria-selected="${i===pi}" class="${i===pi?"on":""}" data-prpl="${i}"><b>${P.lab}</b><small>${pctTxt(P.win)} · ${Math.round(P.gp)}G</small></button>`).join("")}</div>`:""}${keepRow}${R.plan.length?`${plan}
+<div class="pr-pl"><div class="pr-plh"><b>Streaming plan</b><span>${R.plan.length}/${R.left} adds${R.used?` · ${R.used} used`:""}</span></div>${R.plans.length>1?`<div class="pr-tabs" role="tablist">${R.plans.map((P,i)=>`<button role="tab" aria-selected="${i===pi}" class="${i===pi?"on":""}" data-prpl="${i}"><b>${P.lab}</b><small>${pctTxt(P.win)} · ${Math.round(P.gp)}G</small></button>`).join("")}</div>`:""}${keepRow}${R.plan.length?`${plan}
 <div class="pr-res"><span>${R.rec0[0]}-${R.rec0[1]} · ${pctTxt(R.win0)}</span>${ph("next",12,"b")}<b>${R.rec[0]}-${R.rec[1]} · ${pctTxt(R.win)}</b></div>`:`<p class="pr-none">No add beats your roster this week.</p>`}</div>
 <div class="pr-plan">${tgt.length?`<div><span class="k sw">Target</span><b>${tgt.join(" ")}</b></div>`:""}${lock.length?`<div><span class="k safe">Lock</span><b>${lock.join(" ")}</b></div>`:""}${lost.length?`<div><span class="k lost">Let go</span><b>${lost.join(" ")}</b></div>`:""}</div>
 <div class="pr-t"><div class="pr-r h"><span class="ya">You</span><span class="yc"></span><span class="yo">Them</span><span class="ybar"></span><span class="ypc">Odds</span><span class="ytg"></span></div>${rows}</div>
