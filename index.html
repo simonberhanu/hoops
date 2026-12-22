@@ -945,31 +945,35 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .bdot{position:absolute;top:3px;right:2px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--hot);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg);line-height:1}
 .alhd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}
 .alh{font-size:30px;font-weight:800;letter-spacing:-.03em;margin:0;display:flex;align-items:baseline;gap:10px}.alh small{font-size:13px;color:var(--mute);font-weight:600;letter-spacing:0}
-.alset{width:40px;height:40px;border-radius:50%;background:none;border:1px solid var(--line)}
-.alchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 4px;padding:0 16px}.alchips::-webkit-scrollbar{display:none}
-.alchips button{flex:none;min-height:34px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--mute);font:inherit;font-size:12px;font-weight:600}
-.alchips button[aria-pressed=true]{background:var(--chip);border-color:var(--chip);color:var(--acc)}
-.alday{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--mute);padding:18px 0 4px;min-height:44px}
-.alday .lnk{font-size:12px;font-weight:600;color:var(--ink);background:none;border:0;padding:8px 0;cursor:pointer}
-.alr{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.alhb{display:flex;gap:8px}.alset{width:40px;height:40px;border-radius:50%;background:none;border:1px solid var(--line)}
+.alsec{display:flex;align-items:center;gap:7px;margin:24px 0 4px;font-size:13px;font-weight:700;color:var(--mute)}.alhd+.alsec{margin-top:14px}
+.alday{font-size:12px;font-weight:700;color:var(--mute);padding:16px 0 2px}
+.alr{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:13px;align-items:center;width:100%;min-height:68px;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.alr.alend{border-bottom:0}
 @media (hover:hover){.alr:hover{background:var(--sf)}}.alr:active{background:var(--sf)}
-.alw{min-width:0}.alw b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.alw small{display:block;font-size:12px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.alr.read .alw b{font-weight:500}
-.alt{display:flex;flex-direction:column;align-items:flex-end;gap:7px;font-size:11px;color:var(--mute)}.alt .u{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.alw{min-width:0}.alw b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.alw small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alnew .alw b{font-weight:800}
+.alnew:before{content:"";position:absolute;left:-11px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--acc)}
+.alv{display:inline-flex;align-items:center;gap:5px;font-size:17px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}.alv small{font-size:11px;font-weight:700;letter-spacing:0;opacity:.75;margin-left:-2px}
+.alv.good{color:var(--good)}.alv.bad{color:var(--bad)}.alv.hot{color:var(--hot)}
+.alfas{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:8px 12px 4px}.alfas::-webkit-scrollbar{display:none}
+.alfa{position:relative;flex:none;width:80px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 2px;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer}.alfa .av{margin-bottom:6px}
+.alfa b{max-width:100%;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.alfa em{font-style:normal;font-size:13px;font-weight:800;color:var(--good);font-variant-numeric:tabular-nums}
+.alfa.alnew b{font-weight:800}.alfa.alnew:before{left:9px;top:10px;margin:0;width:9px;height:9px;z-index:2;box-shadow:0 0 0 2px var(--bg)}
+.alold{display:flex;align-items:center;gap:9px;width:100%;min-height:48px;margin-top:18px;padding:0;border:0;background:none;color:var(--mute);font:inherit;font-size:14px;font-weight:600;text-align:left;cursor:pointer}.alold .alch{margin-left:auto;display:grid;transition:transform .2s}.alold[aria-expanded=true] .alch{transform:rotate(90deg)}
+.alold i{width:7px;height:7px;border-radius:50%;background:var(--acc)}
 .alav{position:relative;flex:none}.alav .ph{font-size:13px}
 .alk{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;border:2px solid var(--bg);display:grid;place-items:center;color:#fff}
 .alkind .alk{position:static;border:0;width:20px;height:20px}
 .k-hot{background:linear-gradient(135deg,#FF3B5C,#FF8A2F)}.k-inj{background:var(--hot)}.k-min{background:#8A76FF}.k-ret{background:var(--good);color:#0c1a14}.k-rank{background:var(--bad)}
-.aln{display:flex;align-items:center;gap:6px;min-width:0}.aln b{flex:0 1 auto;min-width:0}
 .alp{flex:none;font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
 .alp.hot{background:var(--hot);color:#fff}.alp.good{background:rgba(var(--pos),.16);color:var(--good)}.alp.bad{background:rgba(var(--neg),.15);color:var(--bad)}
-.alps{display:flex;gap:6px;margin:0 0 8px}.alps .alp{font-size:12.5px;padding:3px 9px}
-.alempty{padding:24px 0}
+.alr.alal{grid-template-columns:minmax(0,1fr) auto;min-height:52px}.alal .alw small{font-size:14px;margin:0}
+.alempty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:56px 0;color:var(--mute);font-size:14px;font-weight:600}
 .alkind{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--mute);margin-top:4px}
-.aldh{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin:10px 0 6px}
-.aldb{font-size:14px;color:var(--mute);line-height:1.45;margin:0}
-.alwho{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;padding:12px 0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-.alwho span{flex:1;min-width:0}.alwho b{display:block;font-size:15px}.alwho small{display:block;font-size:12px;color:var(--mute);margin-top:2px}.alwho em{font-style:normal;font-size:13px;font-weight:600}
+.aldb{font-size:14px;color:var(--mute);line-height:1.45;margin:14px 0 0}
+.alwho{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:8px 0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.alwho>.alw{flex:1}.alwho .alw b{font-size:19px;font-weight:800}.alwho .alv{font-size:20px}
 .alstrip{margin-top:20px;grid-template-columns:repeat(3,minmax(0,1fr))}.alstrip .rkc{cursor:default}
 .alstrip b.up{color:var(--good)}.alstrip b.dn{color:var(--bad)}
 /* home: minimal (Dec 20) */
@@ -3034,7 +3038,7 @@ function xclick(e){
   const ts=e.target.closest("[data-tst]");if(ts){openMenu({type:"tstat",id:+ts.dataset.tst});return true}
   const tv=e.target.closest("[data-tsv]");if(tv){setTradeStatus(+tv.dataset.tid,tv.dataset.tsv);return true}
   const tr=e.target.closest("[data-tre]");if(tr){recheckTrade(+tr.dataset.tre);if(tr.dataset.go!=null){closeMenu();location.hash="trade"}return true}
-  const af=e.target.closest("[data-alf]");if(af){S.alf=af.dataset.alf;vAlerts();return true}
+  if(e.target.closest("[data-alold]")){S.alOld=!S.alOld;vAlerts();return true}
   if(e.target.closest("[data-alall]")){alertsRead(null);return true}
   const ao=e.target.closest("[data-al]");if(ao){S.depth++;location.hash="a/"+ao.dataset.al;return true}
   if(e.target.closest("[data-alset]")){openAcct();return true}
@@ -3054,53 +3058,83 @@ const XMENU={acct:acctMenu,qoffer:qaHTML,tstat:m=>{const t=ME.trades.find(x=>x.i
 
 
 /* ---------- alerts page + alert detail (Dec 20) ---------- */
-const AK={injury:["aid","Injury","k-inj"],minutes:["timer","Minutes","k-min"],ret:["cal","Return soon","k-ret"],hot_fa:["fire","Free agent heating up","k-hot"],rank:["tdn","Rank drop","k-rank"]};
-// a stored alert as short pills + one line; older alerts used other wording, shown in fantasy-site terms (O, INJ, OFS, Q, D, P)
+const AK={injury:["aid","Injury","k-inj"],minutes:["timer","Minutes","k-min"],ret:["cal","Return soon","k-ret"],hot_fa:["fire","Free agent","k-hot"],rank:["tdn","Rank drop","k-rank"]};
+// stored alerts may use older wording; statuses are shown in fantasy-site terms (O, INJ, OFS, Q, D, P)
 const ALST={"out for season":["OFS","Out for season"],"injured":["INJ","Injured"],"out":["O","Out"],"doubtful":["D","Doubtful"],"questionable":["Q","Questionable"],"day to day":["Q","Questionable"],"day-to-day":["Q","Questionable"],"game time decision":["Q","Questionable"],"gtd":["Q","Questionable"],"probable":["P","Probable"]};
-function alView(a){const t=a.title||"",b=a.body||"",who=/^Your player/.test(b)?"Your player":/watchlist/i.test(b)?"Watchlist":"";
-  if(a.kind==="injury"){if(/ is back$/.test(t))return {title:t,pills:[["Back","good"]],sub:(who?who+" · ":"")+"off the injury list"};
-    const m=/:\s*(.+)$/.exec(t),st=(m&&ALST[m[1].trim().toLowerCase()])||["Q","Questionable"];return {title:`${a.player}: ${st[1]}`,pills:[[st[0],"hot"]],sub:(who?who+" · ":"")+st[1]}}
-  if(a.kind==="minutes"){const m=/([+\-−]?\d+(?:\.\d)?) min/.exec(t),u=/([+\-−]\d+(?:\.\d)?)% usage/.exec(t),num=x=>parseFloat(x.replace("−","-")),d=m?num(m[1]):0;
-    const pills=[[`${d>0?"+":""}${d.toFixed(1)} min`,d>=0?"good":"bad"]];if(u){const du=num(u[1]);pills.push([`${du>0?"+":""}${du.toFixed(1)}% USG`,du>=0?"good":"bad"])}
-    const sub=b.replace(/ minutes a game over 2 weeks vs (\d+) for the season\.?/," min last 2 weeks vs $1 season").replace(/ for the season\.?$/," season").replace(/% usage/g,"% USG");
-    const tm=(look(ctx("season").idx,a.player||"")||{}).team,why=a.player?muShort(a.player,tm):"";
-    return {title:t.replace(/% usage/,"% USG"),pills,sub:sub.split(/(?<=\.) /)[0],why}}
-  if(a.kind==="rank"){const m=/#(\d+)\s*$/.exec(t),d=/Down (\d+)/.exec(b);const ft=/\(#(\d+)\s*→\s*#(\d+)\)/.exec(b);return {title:t,pills:[["▼ "+(d?d[1]:""),"bad"]],sub:ft?`Season rank #${ft[1]} → #${ft[2]} in a week`:`Season rank${m?" #"+m[1]:""} · last 7 days`}}
-  if(a.kind==="ret"){const m=/:\s*(?:(.+?) )?back (?:in (\d+) games?|(tonight|next game))$/.exec(t)||[],when=m[2]?`${m[2]} g`:m[3]==="tonight"?"Tonight":"Next game";
-    if(m[1]){const x=/(\d+) min without him, (\d+) with him/.exec(b);return {title:t,pills:[[`${m[1]} back · ${when}`,"bad"]],sub:x?`Minutes bump ends · ~${x[2]} min with him (${x[1]} without)`:b,mate:m[1]}}
-    return {title:t,pills:[["⏳ "+when,"good"]],sub:(who?who+" · ":"")+b.replace(/^(Your player|On your watchlist:) .*? is due back /,"Back ").replace(/\.$/,"")}}
-  if(a.kind==="hot_fa"){const m=/#(\d+).*?#(\d+)/.exec(b);return {title:`${a.player} is heating up`,pills:m?[["▲ "+(m[2]-m[1]),"good"]]:[],sub:m?`Free agent · #${m[1]} last 2 weeks vs #${m[2]} season`:b}}
-  return {title:t,pills:[],sub:b}}
-const alPills=V=>V.pills.map(([t,c])=>`<em class="alp ${c}">${esc(t)}</em>`).join("");
-const ALF=[["all","All"],["injury","Injuries"],["ret","Returns"],["minutes","Minutes"],["hot_fa","Free agents"],["rank","Rank"]];
+const alYmd=(iso)=>etDay(new Date(iso));
+const alWhen=d=>{const n=Math.round((new Date(d+"T12:00:00")-new Date(etDay()+"T12:00:00"))/864e5);return n===0?"tonight":n>0&&n<7?IRWD(d):IRMD(d)};
+const alCap=s=>s[0].toUpperCase()+s.slice(1);
+// the return date written in an alert ("due back Wed Dec 23 vs MIN", "due back tonight @MIN")
+function alDue(a){const b=a.body||"",made=alYmd(a.created_at);if(/due back tonight/.test(b))return made;
+  const m=/due back \w{3} (\w{3}) (\d+)/.exec(b);if(!m)return null;
+  const mo="JanFebMarAprMayJunJulAugSepOctNovDec".indexOf(m[1])/3+1,p=x=>String(x).padStart(2,"0"),y=+made.slice(0,4);
+  return `${mo<+made.slice(5,7)?y+1:y}-${p(mo)}-${p(m[2])}`}
+/* one alert as the single thing to know: icon + value (v, unit u, colour c) and a few words of context (s).
+   pr = how much it matters next to the player's other alerts (0 first); old = no longer true (game played, player healthy) */
+function alSpec(a){const t=a.title||"",b=a.body||"",name=a.player||"",today=etDay(),tm=(look(ctx("season").idx,name)||{}).team;
+  const live=()=>irInfo(name,tm),known=!!(D.injreport&&D.injreport.p);
+  if(a.kind==="injury"){if(/ is back$/.test(t))return {i:"check",v:"Back",c:"good",s:"Healthy again",pr:1};
+    const m=/:\s*(.+)$/.exec(t),st=(m&&ALST[m[1].trim().toLowerCase()])||["Q","Questionable"],I=live();
+    const code=I?I.yc:st[0],until=I&&I.out&&!I.ofs&&I.retG?" until "+alWhen(I.retG[0]):"";
+    return {i:"aid",v:code,c:code==="P"?"":"hot",s:(YFULL[code]||st[1])+until,pr:code==="P"?5:0,old:known&&!I}}
+  if(a.kind==="ret"){const mate=(/:\s*(.+?) back (?:in \d+ games?|tonight|next game)$/.exec(t)||[])[1];
+    if(mate&&!/^back\b/.test(mate)){const x=/(\d+) min without him, (\d+) with him/.exec(b),W=muWhy(name,tm),r=W&&W.R.find(y=>y.last===mate),due=r&&r.back?r.back[0]:alDue(a);
+      const near=due&&(new Date(due+"T12:00:00")-new Date(today+"T12:00:00"))/864e5<=2;
+      return {i:"timer",v:x?muSg(x[2]-x[1],0):"",u:x?"min":"",c:"bad",s:`${mate} back${due?" "+alWhen(due):""}`,pr:near?2:4,old:!!due&&due<today,mate}}
+    const I=live(),due=I&&I.retG?I.retG[0]:alDue(a);
+    return {i:"cal",v:due?alCap(alWhen(due)):"Soon",c:"good",s:"Returns "+((I&&I.retG?I.opp(I.retG):(/ ((?:vs |@)\w+)\.?$/.exec(b)||[])[1])||"soon"),pr:1,old:!!due&&due<today}}
+  if(a.kind==="minutes"){const num=x=>parseFloat(x.replace("−","-")),m=/([+\-−]?\d+(?:\.\d)?) min/.exec(t),u=/([+\-−]\d+(?:\.\d)?)% usage/.exec(t),dm=m?num(m[1]):0,du=u?num(u[1]):0;
+    const usg=Math.abs(dm)<3&&Math.abs(du)>=3,d=usg?du:dm,mate=(/^(.+?) out(?: for the season)?: /.exec(b)||/Why: (.+?) is out/.exec(b)||[])[1];
+    const W=mate&&muWhy(name,tm),r=W&&W.R.find(y=>y.last===mate);
+    const s=mate?`${mate} out${r&&r.ofs?" for season":r&&r.back?" until "+alWhen(r.back[0]):""}`:/last 3 games/.test(b)?"Last 3 games":/last week/.test(b)?"Last week":"Last 2 weeks";
+    return {i:usg?"ball":"timer",v:muSg(d,0)+(usg?"%":""),u:usg?"usage":"min",c:d>=0?"good":"bad",s,pr:3}}
+  if(a.kind==="rank"){const m=/#(\d+)\s*$/.exec(t),d=/Down (\d+)/.exec(b);return {i:"tdn",v:d?d[1]:"",c:"bad",s:m?`Now #${m[1]}`:"Season rank",pr:4}}
+  if(a.kind==="hot_fa"){const m=/#(\d+).*?#(\d+)/.exec(b);return {i:"fire",v:m?"#"+m[1]:"",c:"good",s:"Free agent · last 2 weeks",pr:4}}
+  return {i:"info",v:"",c:"",s:t,pr:5}}
+const alVal=V=>V.v?`<span class="alv ${V.c}">${ph(V.i,17,"f")}${esc(V.v)}${V.u?`<small>${V.u}</small>`:""}</span>`:"";
+// my player, on my watchlist, or neither (dropped since, or a free agent pickup idea)
+function alWhose(a){const n=a.player||"",o=n?ownerOf(n):null,me=myTeam();if(o&&(o.id===-1||(me&&o.id===me.id)))return "me";return isWatched(n)||(/watchlist/i.test(a.body||"")&&!o)?"watch":a.kind==="hot_fa"&&!o?"fa":""}
+// one row per player: the alert that matters most, newest first among equals
+function alMerge(list){const m=new Map();list.forEach(a=>{const k=a.player||"#"+a.id;(m.get(k)||m.set(k,[]).get(k)).push(a)});
+  return [...m.values()].map(L=>{const X=L.map(a=>({a,V:alSpec(a)})).sort((x,y)=>(!!x.V.old-!!y.V.old)||x.V.pr-y.V.pr||new Date(y.a.created_at)-new Date(x.a.created_at));return {...X[0],all:X,nu:L.some(a=>!a.read)}})}
+/* the page: my team, watchlist and free agents since yesterday; everything else waits under "Earlier" */
+function alGroups(L){const G={me:[],watch:[],fa:[]},old=[];
+  L.forEach(a=>{const w=alRecent(a)?alWhose(a):"";(w?G[w]:old).push(a)});
+  const R={};for(const k in G)R[k]=alMerge(G[k]).filter(x=>{if(!x.V.old)return true;x.all.forEach(y=>old.push(y.a));return false})
+    .sort((x,y)=>y.nu-x.nu||x.V.pr-y.V.pr||new Date(y.a.created_at)-new Date(x.a.created_at));
+  old.sort((x,y)=>new Date(y.created_at)-new Date(x.created_at));return {...R,old}}
+const alRecent=a=>{const d=new Date();return new Date(a.created_at)>=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1)};
+const alRow=(x,end)=>`<button class="alr${x.nu?" alnew":""}${end?" alend":""}" data-al="${x.a.id}"${x.nu?' aria-description="New"':""}>${alAv(x.a.player,null,44)}<span class="alw"><b>${esc(x.a.player||x.a.title)}</b><small>${esc(x.V.s)}</small></span>${alVal(x.V)}</button>`;
 let alLoadAt=0;
 async function alertsLoad(force){if(!signedIn())return;if(!force&&Date.now()-alLoadAt<60e3)return;alLoadAt=Date.now();
   try{const j=await api("/alerts");ME.alerts=j.alerts||[];drawBell();if(S.al!=null&&!$("#sheet").hidden)vAlerts()}catch(e){}}
-function unreadN(){return (ME.alerts||[]).filter(a=>!a.read).length}
+// players with something new, not single alerts
+function unreadN(){return new Set((ME.alerts||[]).filter(a=>!a.read).map(a=>a.player||a.id)).size}
 function drawBell(){const n=signedIn()?unreadN():0;["#bellBtn","#bellSide"].forEach(q=>{const b=$(q);if(!b)return;b.innerHTML=ph("bell",20)+(n?`<span class="bdot">${n>9?"9+":n}</span>`:"");b.setAttribute("aria-label",n?`Alerts, ${n} unread`:"Alerts")})}
 function alertsRead(ids){const L=ME.alerts||[];const t=ids?L.filter(a=>ids.includes(+a.id)&&!a.read):L.filter(a=>!a.read);if(!t.length)return;t.forEach(a=>a.read=true);drawBell();if(S.al==="list")vAlerts();
   api("/alerts/read",{method:"POST",body:ids?{ids:t.map(a=>+a.id)}:{all:true}}).catch(()=>{})}
 function alDay(iso){const d=new Date(iso),t=new Date();const k=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();const diff=Math.round((k(t)-k(d))/864e5);return diff===0?"Today":diff===1?"Yesterday":d.toLocaleDateString([], {weekday:"long",month:"short",day:"numeric"})}
 function alAgo(iso){const s=(Date.now()-new Date(iso))/1e3;return s<3600?Math.max(1,Math.round(s/60))+"m ago":s<86400?Math.round(s/3600)+"h ago":Math.round(s/86400)+"d ago"}
-function alTime(iso){const d=new Date(iso),s=(Date.now()-d)/1e3;return s<3600?Math.max(1,Math.round(s/60))+"m":s<86400?Math.round(s/3600)+"h":d.toLocaleDateString([], {weekday:"short"})}
-function alAv(name,kind,sz=42){const p=look(ctx("season").idx,name||"")||{},src=name?photo(name,p.team):null,k=AK[kind]||AK.rank;
-  return `<div class="av alav" style="width:${sz}px;height:${sz}px"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name||"?"))}'))">`:esc(ini(name||"?"))}</div><i class="alk ${k[2]}">${ph(k[0],11,"f")}</i></div>`}
+function alAv(name,kind,sz=42){const p=look(ctx("season").idx,name||"")||{},src=name?photo(name,p.team):null,k=AK[kind];
+  return `<div class="av alav" style="width:${sz}px;height:${sz}px"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name||"?"))}'))">`:esc(ini(name||"?"))}</div>${k?`<i class="alk ${k[2]}">${ph(k[0],11,"f")}</i>`:""}</div>`}
 function vAlerts(){if(!D)return;
   if(S.al==="list"){$("#ppTitle").textContent="Alerts";const L=ME.alerts;
     if(!signedIn()){$("#ppBody").innerHTML=`<h2 class="alh">Alerts</h2><button class="xrow" data-signin="alerts"><span>Sign in to see your alerts</span><b>Sign in</b></button>`;return}
     if(!L){$("#ppBody").innerHTML=`<h2 class="alh">Alerts</h2><div class="skel"></div>`;return}
-    const f=S.alf||"all",list=L.filter(a=>f==="all"||a.kind===f),n=unreadN();let day="",h="";
-    list.forEach(a=>{const d=alDay(a.created_at);if(d!==day){h+=`<div class="alday"><span>${d}</span>${!day&&n?'<button class="lnk" data-alall>Mark all read</button>':""}</div>`;day=d}
-      const V=alView(a);h+=`<button class="alr${a.read?" read":""}" data-al="${a.id}">${alAv(a.player,a.kind)}<span class="alw"><span class="aln"><b>${esc(a.player||V.title)}</b>${alPills(V)}</span><small>${esc(V.why||V.sub)}</small></span><span class="alt">${alTime(a.created_at)}${a.read?"":'<i class="u"></i>'}</span></button>`});
-    $("#ppBody").innerHTML=`<div class="alhd"><h2 class="alh">Alerts${n?` <small>${n} new</small>`:""}</h2><button class="ib alset" data-alset aria-label="Alert settings">${ph("filter",18)}</button></div>
-<div class="alchips" role="group" aria-label="Filter alerts">${ALF.map(([k,l])=>`<button data-alf="${k}" aria-pressed="${f===k}">${l}</button>`).join("")}</div>
-${h||`<p class="empty alempty">${L.length?"No alerts of this type yet.":"No alerts yet. They'll show up here when something changes for your players."}</p>`}`;return}
-  const a=(ME.alerts||[]).find(x=>+x.id===+S.al);$("#ppTitle").textContent=a?alView(a).title:"Alert";
+    const G=alGroups(L),n=unreadN(),sec=(ic,l)=>`<div class="alsec">${ph(ic,16,"f")}${l}</div>`,rows=X=>X.map((x,i)=>alRow(x,i===X.length-1)).join("");
+    let day="",O=[];if(S.alOld)G.old.forEach(a=>{const d=alDay(a.created_at);if(d!==day){O.push([d,[]]);day=d}O[O.length-1][1].push(a)});
+    const fas=G.fa.slice(0,10).map(x=>`<button class="alfa${x.nu?" alnew":""}" data-al="${x.a.id}">${alAv(x.a.player,null,52)}<b>${esc(lastName(x.a.player))}</b><em>${esc(x.V.v)}</em></button>`).join("");
+    const main=(G.me.length?sec("team","My team")+rows(G.me):"")+(G.watch.length?sec("star","Watchlist")+rows(G.watch):"")+(fas?sec("fire","Free agents")+`<div class="alfas">${fas}</div>`:"");
+    $("#ppBody").innerHTML=`<div class="alhd"><h2 class="alh">Alerts</h2><div class="alhb">${n?`<button class="ib alset" data-alall aria-label="Mark all read">${ph("check",18)}</button>`:""}<button class="ib alset" data-alset aria-label="Alert settings">${ph("filter",18)}</button></div></div>
+${main||`<div class="alempty">${ph("check",30)}All quiet</div>`}
+${G.old.length?`<button class="alold" data-alold aria-expanded="${!!S.alOld}">${ph("clock",18)}Earlier${G.old.some(a=>!a.read)?"<i></i>":""}<span class="alch">${ph("next",14)}</span></button>${O.map(([d,A])=>`<div class="alday">${d}</div>${rows(alMerge(A))}`).join("")}`:""}`;return}
+  const a=(ME.alerts||[]).find(x=>+x.id===+S.al);$("#ppTitle").textContent=a?a.player||"Alert":"Alert";
   if(!a){$("#ppBody").innerHTML=signedIn()?(ME.alerts?'<p class="empty">This alert is no longer available.</p>':'<div class="skel"></div>'):`<button class="xrow" data-signin="alerts"><span>Sign in to see this alert</span><b>Sign in</b></button>`;return}
-  if(!a.read)setTimeout(()=>alertsRead([+a.id]),400);
-  const name=a.player||"",sz=look(ctx("season").idx,name),two=look(ctx("w2").idx,name),base=sz||two||{},team=base.team||"",pos=base.pos||"";
+  const name=a.player||"",V=alSpec(a),same=(ME.alerts||[]).filter(x=>x===a||(name&&x.player===name));
+  if(same.some(x=>!x.read))setTimeout(()=>alertsRead(same.map(x=>+x.id)),400);
+  const sz=look(ctx("season").idx,name),two=look(ctx("w2").idx,name),base=sz||two||{},team=base.team||"",pos=base.pos||"";
   const own=name?ownerOf(name):null,me=myTeam(),mine=own&&(own.id===-1||(me&&own.id===me.id));
-  const who=name?`<button class="alwho" data-pl="${esc(name)}">${alAv(name,a.kind,44)}<span><b>${esc(name)}</b><small>${esc([team,pos,mine?"Your team":own?own.name:"Free agent"].filter(Boolean).join(" · "))}</small></span><em>Player ›</em></button>`:"";
+  const who=name?`<button class="alwho" data-pl="${esc(name)}">${alAv(name,null,52)}<span class="alw"><b>${esc(name)}</b><small>${esc([team,pos,mine?"Your team":own?own.name:"Free agent"].filter(Boolean).join(" · "))}</small></span>${alVal(V)}</button>`:"";
   const strip=cells=>`<div class="rks alstrip">${cells.map(([l,v,c,on])=>`<div class="rkc"${on?' aria-pressed="true"':""}><small>${l}</small><div class="badge"><b class="${c||""}">${v}</b></div></div>`).join("")}</div>`;
   let body="";
   if(a.kind==="hot_fa"||a.kind==="rank"){
@@ -3122,7 +3156,7 @@ ${h||`<p class="empty alempty">${L.length?"No alerts of this type yet.":"No aler
     body+=muCard(name,team,{flat:1});
     body+=`<h3><span>Minutes</span><small id="minSub">last 15 games</small></h3><div id="minChart"><div class="skel"></div></div>`;
   }else if(a.kind==="ret"){
-    body+=alView(a).mate?muCard(name,team,{flat:1}):(injCard(name,team)||"");
+    body+=V.mate?muCard(name,team,{flat:1}):(injCard(name,team)||"");
   }else if(a.kind==="injury"){
     body+=injCard(name,team)||"";
     const taken=rostered(),c=ctx("season"),P=(pos||"").split(/[,/]/)[0];
@@ -3130,8 +3164,10 @@ ${h||`<p class="empty alempty">${L.length?"No alerts of this type yet.":"No aler
     if(fas.length)body+=`<h3><span>Best free agents${P?" at "+esc(P):""}</span><small>season rank</small></h3><div class="list">${fas.map(p=>row(p.name,"",{range:"season",gw:true,team:p.team})).join("")}</div>`;
   }
   const k=AK[a.kind]||AK.rank;
-  $("#ppBody").innerHTML=`<div class="alkind"><i class="alk ${k[2]}">${ph(k[0],11,"f")}</i>${k[1]} · ${alAgo(a.created_at)}</div><h2 class="aldh">${esc(a.player||alView(a).title)}</h2><div class="alps">${alPills(alView(a))}</div>${a.body?`<p class="aldb">${esc(alView(a).sub)}</p>`:""}${who}${body}
-${name?`<div class="acts"><button class="btn" data-pl="${esc(name)}">Open ${esc(name.split(" ")[0])}'s page</button></div>`:""}`;
+  // the player's other recent alerts, one per type
+  const seen=new Set([a.kind]),also=alMerge(same.filter(x=>alRecent(x)&&!seen.has(x.kind)&&seen.add(x.kind))).flatMap(x=>x.all).filter(x=>!x.V.old);
+  $("#ppBody").innerHTML=`<div class="alkind"><i class="alk ${k[2]}">${ph(k[0],11,"f")}</i>${k[1]} · ${alAgo(a.created_at)}</div>${who}<p class="aldb">${esc(V.s)}</p>${body}
+${also.length?`<h3><span>Also</span></h3>${also.map((x,i)=>`<button class="alr alal${i===also.length-1?" alend":""}" data-al="${x.a.id}"><span class="alw"><small>${esc(x.V.s)}</small></span>${alVal(x.V)}</button>`).join("")}`:""}`;
   drawTrends($("#ppBody"));
   if(a.kind==="minutes"){const id=espnId(name,team);if(!id){$("#minChart").innerHTML='<p class="hint">No game log for this player.</p>'}else gameLog(id).then(log=>pushSettled().then(()=>log)).then(log=>{if(+S.al!==+a.id||!$("#minChart"))return;if(!log||!log.length){$("#minChart").innerHTML='<p class="hint">Couldn\'t load recent games.</p>';return}drawMinutes(log,sz)})}
 }
