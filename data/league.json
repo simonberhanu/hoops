@@ -1,5 +1,5 @@
 {
- "updated": 1797954053889,
+ "updated": 1797964793824,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -173,17 +173,12 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Luka Don\u010di\u0107",
-     "el": "G"
+     "name": "Kyshawn George",
+     "el": "G,F"
     },
     {
      "slot": "G",
-     "name": "Coby White",
-     "el": "G"
-    },
-    {
-     "slot": "F",
-     "name": "Jalen Green",
+     "name": "RJ Barrett",
      "el": "G,F"
     },
     {
@@ -208,6 +203,21 @@
     },
     {
      "slot": "BN",
+     "name": "Luka Don\u010di\u0107",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Jalen Green",
+     "el": "G,F"
+    },
+    {
+     "slot": "BN",
+     "name": "Coby White",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
      "name": "Jrue Holiday",
      "el": "G"
     },
@@ -218,18 +228,8 @@
     },
     {
      "slot": "BN",
-     "name": "RJ Barrett",
-     "el": "G,F"
-    },
-    {
-     "slot": "BN",
      "name": "Jalen Brunson",
      "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Kyshawn George",
-     "el": "G,F"
     },
     {
      "slot": "IL",
@@ -339,17 +339,17 @@
     },
     {
      "slot": "F",
-     "name": "Kelly Oubre Jr.",
+     "name": "AJ Dybantsa",
      "el": "F"
     },
     {
      "slot": "F",
-     "name": "Toumani Camara",
+     "name": "Morez Johnson Jr.",
      "el": "F"
     },
     {
      "slot": "C",
-     "name": "Zion Williamson",
+     "name": "Anthony Davis",
      "el": "F,C"
     },
     {
@@ -363,29 +363,24 @@
      "el": "F,C"
     },
     {
-     "slot": "Util",
-     "name": "Matisse Thybulle",
-     "el": "G,F"
+     "slot": "BN",
+     "name": "Toumani Camara",
+     "el": "F"
+    },
+    {
+     "slot": "BN",
+     "name": "Zion Williamson",
+     "el": "F,C"
+    },
+    {
+     "slot": "BN",
+     "name": "Kelly Oubre Jr.",
+     "el": "F"
     },
     {
      "slot": "BN",
      "name": "Devin Vassell",
      "el": "G,F"
-    },
-    {
-     "slot": "BN",
-     "name": "AJ Dybantsa",
-     "el": "F"
-    },
-    {
-     "slot": "BN",
-     "name": "Anthony Davis",
-     "el": "F,C"
-    },
-    {
-     "slot": "BN",
-     "name": "Morez Johnson Jr.",
-     "el": "F"
     },
     {
      "slot": "IL",
@@ -563,12 +558,12 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Donovan Mitchell",
-     "el": "G"
+     "name": "Jaylen Brown",
+     "el": "G,F"
     },
     {
      "slot": "G",
-     "name": "Jaylen Brown",
+     "name": "Cooper Flagg",
      "el": "G,F"
     },
     {
@@ -583,7 +578,7 @@
     },
     {
      "slot": "C",
-     "name": "Moussa Diabat\u00e9",
+     "name": "Paul Reed",
      "el": "F,C"
     },
     {
@@ -603,7 +598,12 @@
     },
     {
      "slot": "BN",
-     "name": "Paul Reed",
+     "name": "Donovan Mitchell",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Moussa Diabat\u00e9",
      "el": "F,C"
     },
     {
@@ -615,11 +615,6 @@
      "slot": "BN",
      "name": "Paul George",
      "el": "F"
-    },
-    {
-     "slot": "BN",
-     "name": "Cooper Flagg",
-     "el": "G,F"
     },
     {
      "slot": "IL",
@@ -641,12 +636,12 @@
    "roster": [
     {
      "slot": "G",
-     "name": "James Harden",
+     "name": "Stephen Curry",
      "el": "G"
     },
     {
      "slot": "G",
-     "name": "Stephen Curry",
+     "name": "Ja'Kobe Walter",
      "el": "G"
     },
     {
@@ -678,6 +673,11 @@
      "slot": "Util",
      "name": "Mikal Bridges",
      "el": "F"
+    },
+    {
+     "slot": "BN",
+     "name": "James Harden",
+     "el": "G"
     },
     {
      "slot": "BN",
@@ -934,8 +934,8 @@
    "games": {
     "1": {
      "played": 8,
-     "max": 29,
-     "left": 21
+     "max": 32,
+     "left": 24
     },
     "10": {
      "played": 5,
@@ -982,13 +982,13 @@
    "games": {
     "2": {
      "played": 6,
-     "max": 29,
-     "left": 23
+     "max": 33,
+     "left": 27
     },
     "8": {
      "played": 8,
-     "max": 31,
-     "left": 23
+     "max": 33,
+     "left": 25
     }
    },
    "totals": {
@@ -1030,8 +1030,8 @@
    "games": {
     "3": {
      "played": 7,
-     "max": 23,
-     "left": 16
+     "max": 22,
+     "left": 15
     },
     "12": {
      "played": 8,
@@ -1083,8 +1083,8 @@
     },
     "5": {
      "played": 8,
-     "max": 27,
-     "left": 19
+     "max": 30,
+     "left": 22
     }
    },
    "totals": {
@@ -1131,8 +1131,8 @@
     },
     "7": {
      "played": 8,
-     "max": 34,
-     "left": 26
+     "max": 38,
+     "left": 30
     }
    },
    "totals": {
@@ -1174,13 +1174,13 @@
    "games": {
     "9": {
      "played": 8,
-     "max": 32,
-     "left": 24
+     "max": 33,
+     "left": 25
     },
     "11": {
      "played": 5,
-     "max": 17,
-     "left": 12
+     "max": 19,
+     "left": 14
     }
    },
    "totals": {
@@ -1267,6 +1267,56 @@
    ]
   ]
  },
+ "adds": {
+  "9": [
+   [
+    "2026-12-22",
+    "Ja'Kobe Walter"
+   ]
+  ],
+  "5": [
+   [
+    "2026-12-21",
+    "Matisse Thybulle"
+   ]
+  ],
+  "8": [
+   [
+    "2026-12-21",
+    "Julian Champagnie"
+   ]
+  ],
+  "10": [
+   [
+    "2026-12-21",
+    "Cameron Johnson"
+   ]
+  ],
+  "6": [
+   [
+    "2026-12-21",
+    "Tre Jones"
+   ]
+  ],
+  "1": [
+   [
+    "2026-12-21",
+    "Kawhi Leonard"
+   ]
+  ],
+  "2": [
+   [
+    "2026-12-21",
+    "Jakob Poeltl"
+   ]
+  ],
+  "3": [
+   [
+    "2026-12-21",
+    "Keegan Murray"
+   ]
+  ]
+ },
  "po": [
   19,
   20,
@@ -1326,5 +1376,6 @@
    "2027-03-22",
    "2027-03-28"
   ]
- }
+ },
+ "maxadds": 4
 }
