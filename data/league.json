@@ -1,5 +1,5 @@
 {
- "updated": 1797932625679,
+ "updated": 1797943526183,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -437,12 +437,12 @@
     },
     {
      "slot": "Util",
-     "name": "Joel Embiid",
-     "el": "C"
+     "name": "Shai Gilgeous-Alexander",
+     "el": "G"
     },
     {
      "slot": "Util",
-     "name": "Shai Gilgeous-Alexander",
+     "name": "Kyrie Irving",
      "el": "G"
     },
     {
@@ -467,8 +467,8 @@
     },
     {
      "slot": "IL",
-     "name": "Kyrie Irving",
-     "el": "G"
+     "name": "Joel Embiid",
+     "el": "C"
     },
     {
      "slot": "IL",
@@ -641,12 +641,12 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Darius Acuff Jr.",
+     "name": "James Harden",
      "el": "G"
     },
     {
      "slot": "G",
-     "name": "James Harden",
+     "name": "Stephen Curry",
      "el": "G"
     },
     {
@@ -661,7 +661,7 @@
     },
     {
      "slot": "C",
-     "name": "Nikola Joki\u0107",
+     "name": "Isaiah Hartenstein",
      "el": "C"
     },
     {
@@ -681,23 +681,23 @@
     },
     {
      "slot": "BN",
-     "name": "Dyson Daniels",
-     "el": "G,F"
-    },
-    {
-     "slot": "BN",
-     "name": "Stephen Curry",
+     "name": "Darius Acuff Jr.",
      "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Dillon Brooks",
-     "el": "F"
+     "name": "Nikola Joki\u0107",
+     "el": "C"
     },
     {
      "slot": "BN",
-     "name": "Isaiah Hartenstein",
-     "el": "C"
+     "name": "Dyson Daniels",
+     "el": "G,F"
+    },
+    {
+     "slot": "IL",
+     "name": "Dillon Brooks",
+     "el": "F"
     },
     {
      "slot": "IL",
@@ -1174,8 +1174,8 @@
    "games": {
     "9": {
      "played": 8,
-     "max": 29,
-     "left": 21
+     "max": 32,
+     "left": 24
     },
     "11": {
      "played": 5,
