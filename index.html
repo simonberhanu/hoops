@@ -2790,9 +2790,18 @@ function drawTrend(card){const el=card.querySelector(".tchart"),t=trendData(card
     hero.innerHTML=trendHero(t,k)};
   const hide=()=>{on=null;sc.style.display="none";idle.style.display="";hero.innerHTML=trendHero(t)};
   const pos=e=>e.clientX-svg.getBoundingClientRect().left;
-  svg.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"){try{svg.setPointerCapture(e.pointerId)}catch(_){}}show(pos(e))});
-  svg.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||e.buttons||svg.hasPointerCapture&&svg.hasPointerCapture(e.pointerId))show(pos(e))});
-  ["pointerup","pointercancel","pointerleave"].forEach(k=>svg.addEventListener(k,e=>{if(k==="pointerleave"&&e.pointerType!=="mouse")return;hide()}));
+  svg.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")return;if(e.pointerType!=="mouse"){try{svg.setPointerCapture(e.pointerId)}catch(_){}}show(pos(e))});
+  svg.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;if(e.pointerType==="mouse"||e.buttons||svg.hasPointerCapture&&svg.hasPointerCapture(e.pointerId))show(pos(e))});
+  ["pointerup","pointercancel","pointerleave"].forEach(k=>svg.addEventListener(k,e=>{if(k==="pointerleave"&&e.pointerType!=="mouse")return;if(e.pointerType==="touch"&&tl)return;hide()}));
+  /* touch: a mostly sideways drag (or a short hold) locks into scrubbing, so following the line up or down never turns into
+     a page scroll that drops the point; a drag that starts vertical scrolls the page as usual */
+  let tl=null;const tEnd=()=>{if(!tl)return;clearTimeout(tl.tm);tl=null;hide()};
+  svg.addEventListener("touchstart",e=>{if(e.touches.length>1){tEnd();return}const q=e.touches[0];clearTimeout(tl&&tl.tm);tl={x:q.clientX,y:q.clientY,lock:null,tm:setTimeout(()=>{if(tl&&!tl.lock)tl.lock="h"},200)};show(q.clientX-svg.getBoundingClientRect().left)},{passive:true});
+  svg.addEventListener("touchmove",e=>{if(!tl)return;const q=e.touches[0];
+    if(!tl.lock){const dx=Math.abs(q.clientX-tl.x),dy=Math.abs(q.clientY-tl.y);if(dx<5&&dy<5)return;clearTimeout(tl.tm);tl.lock=dx>=dy*.7?"h":"v"}
+    if(tl.lock==="v"){tEnd();return}
+    if(e.cancelable)e.preventDefault();e.stopPropagation();show(q.clientX-svg.getBoundingClientRect().left)},{passive:false});
+  svg.addEventListener("touchend",tEnd,{passive:true});svg.addEventListener("touchcancel",tEnd,{passive:true});
   if(!el._ro&&window.ResizeObserver){let lw=W;el._ro=new ResizeObserver(()=>{const nw=Math.round(el.clientWidth);if(nw&&Math.abs(nw-lw)>2){lw=nw;drawTrend(card)}});el._ro.observe(el)}}
 function rerenderTrend(btn){const c=btn.closest(".trc");if(!c)return;const w=document.createElement("div");w.innerHTML=trendCard(c.dataset.trend);const n=w.firstElementChild;if(!n)return;const op=c.querySelector("details")&&c.querySelector("details").open;c.replaceWith(n);if(op)n.querySelector("details").open=true;drawTrend(n)}
 function drawTrends(root=document){root.querySelectorAll(".trc[data-trend]").forEach(drawTrend)}
