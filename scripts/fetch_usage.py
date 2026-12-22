@@ -150,7 +150,7 @@ for tid, e in report.items():
     if out:
         inj.append({"id": tid, "n": e.get("n"), "t": team, "st": e.get("st"), "ret": e.get("ret"), "since": e.get("d"), "m": out})
 # starting role: starts in the last week vs before, or a switch in his last two games
-role = {}
+role, runs = {}, {}
 for pid in acc:
     recent = [0, 0]; before = [0, 0]; seq = []
     for day, lines in games_by_day:
@@ -160,18 +160,19 @@ for pid in acc:
         b = recent if ago <= 7 else before
         b[0] += lines[pid][5]; b[1] += 1
         seq.append(lines[pid][5])
+    runs[pid] = next((i for i, x in enumerate(reversed(seq)) if x != seq[-1]), len(seq))  # straight games in his current role
     if recent[1] >= 2 and before[1] >= 5 and abs(recent[0] / recent[1] - before[0] / before[1]) >= 0.5:
         role[pid] = recent + before
     elif recent[1] >= 2 and len(seq) >= 7 and seq[-1] == seq[-2]:
-        n = next((i for i, x in enumerate(reversed(seq)) if x != seq[-1]), len(seq))  # games in the new role
+        n = runs[pid]
         old = seq[:-n]
         last10 = old[-10:]
         if n <= 6 and len(last10) >= 5 and abs(seq[-1] - sum(last10) / len(last10)) >= 0.7:
             role[pid] = [seq[-1] * n, n, sum(old), len(old)]
 
 # whose starting spot he took: compare the lineups since he became a starter with the last one before that.
-# role[pid][4] = {id, n: name, why: "out" (missed the last game) | "bench" | "trade", b: [his starts, games] before
-# the switch, s: the new starter's straight starts}
+# role[pid][4] = {id, n: name, why: "out" (missed the last game) | "bench" | "trade", b: [his starts, games]
+# before the switch}
 def lineups(team):
     """[(starters, everyone who played)] for the team's games, oldest first."""
     out = []
@@ -206,10 +207,10 @@ def replaced(pid, L, taken, end=None):
     if sum(prior) < len(prior) / 2:  # a stand-in himself: go back to the starter he was covering for
         x = replaced(q, L, taken, first)
         if x:
-            return {**x, "s": len(run)}
+            return x
     since = [1 for st, pl in L[first:] if q in pl and q not in st]
     why = "trade" if team_of.get(q) and team_of[q] != team_of[pid] else "bench" if since else "out"
-    return {"id": q, "n": name_of.get(q), "why": why, "b": [sum(prior), len(prior)], "s": len(run)}
+    return {"id": q, "n": name_of.get(q), "why": why, "b": [sum(prior), len(prior)]}
 
 name_of = {str(v["id"]): v.get("name") for v in players.values() if isinstance(v, dict) and v.get("id")}
 by_team, taken = {}, set()  # one spot can't be taken twice: whoever has started longest gets first pick
@@ -231,6 +232,8 @@ for pid, r in role.items():
             if len(r2) > 4 and r2[4]["id"] == pid and r2[4]["why"] == "bench" and p2 in by_team[team_of[p2]][-1][0]:
                 r.append({"id": p2, "n": name_of.get(p2), "why": "lost"})
                 break
+for pid, r in role.items():  # [starts, games, starts before, games before, who or None, straight games in this role]
+    r += [None] * (5 - len(r)) + [runs[pid]]
 # who started each game (for the GS column in game logs)
 starts = {eid: [int(pid) for pid, r in lines.items() if len(r) > 5 and r[5]] for eid, (_, lines) in cache.items()}
 json.dump(cache, open(CACHE, "w"), separators=(",", ":"))

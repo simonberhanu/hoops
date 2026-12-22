@@ -204,7 +204,7 @@ def find(cur):
         ub = (f" · {u1:.0f}% usage", f" · {us:.0f}%") if du else ("", "")
         # the teammate whose starting spot he has comes first
         r = U.get("role", {}).get(i, [])
-        spot = r[4] if len(r) > 4 and r[4]["why"] == "out" else {}
+        spot = r[4] if len(r) > 4 and r[4] and r[4]["why"] == "out" else {}
         w = sorted(why.get(i, []), key=lambda x: x["id"] != spot.get("id"))
         reason = f" {w[0]['short']}" if d > 0 and w else ""
         pb = f"{t['min']:.0f} min" + (f" · {u1:.0f}% USG ({sgn(u1 - us)})" if du else "") + f" · {short}"
