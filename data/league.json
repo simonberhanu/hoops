@@ -1,5 +1,5 @@
 {
- "updated": 1797900242036,
+ "updated": 1797910970582,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -361,6 +361,11 @@
      "slot": "Util",
      "name": "Cameron Boozer",
      "el": "F,C"
+    },
+    {
+     "slot": "Util",
+     "name": "Matisse Thybulle",
+     "el": "G,F"
     },
     {
      "slot": "BN",
