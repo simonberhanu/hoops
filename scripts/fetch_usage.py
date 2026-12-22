@@ -149,18 +149,91 @@ for tid, e in report.items():
             out[pid] = [wo[0], round(wo[1] / wo[0], 1), round(wo[2] / wo[0], 1), w[0], round(w[1] / w[0], 1), round(w[2] / w[0], 1), wo[3], w[3]]
     if out:
         inj.append({"id": tid, "n": e.get("n"), "t": team, "st": e.get("st"), "ret": e.get("ret"), "since": e.get("d"), "m": out})
-# starting role: starts in the last week vs before
-role = {}
+# starting role: starts in the last week vs before, or a switch in his last two games
+role, runs = {}, {}
 for pid in acc:
-    recent = [0, 0]; before = [0, 0]
+    recent = [0, 0]; before = [0, 0]; seq = []
     for day, lines in games_by_day:
         if pid not in lines or len(lines[pid]) < 6:
             continue
         ago = (today - datetime.date.fromisoformat(day)).days
         b = recent if ago <= 7 else before
         b[0] += lines[pid][5]; b[1] += 1
+        seq.append(lines[pid][5])
+    runs[pid] = next((i for i, x in enumerate(reversed(seq)) if x != seq[-1]), len(seq))  # straight games in his current role
     if recent[1] >= 2 and before[1] >= 5 and abs(recent[0] / recent[1] - before[0] / before[1]) >= 0.5:
         role[pid] = recent + before
+    elif recent[1] >= 2 and len(seq) >= 7 and seq[-1] == seq[-2]:
+        n = runs[pid]
+        old = seq[:-n]
+        last10 = old[-10:]
+        if n <= 6 and len(last10) >= 5 and abs(seq[-1] - sum(last10) / len(last10)) >= 0.7:
+            role[pid] = [seq[-1] * n, n, sum(old), len(old)]
+
+# whose starting spot he took: compare the lineups since he became a starter with the last one before that.
+# role[pid][4] = {id, n: name, why: "out" (missed the last game) | "bench" | "trade", b: [his starts, games]
+# before the switch}
+def lineups(team):
+    """[(starters, everyone who played)] for the team's games, oldest first."""
+    out = []
+    for eid in sorted((x for x in team_games.get(team, []) if x in cache), key=lambda x: cache[x][0]):
+        lines = cache[eid][1]
+        votes = [r[4] for pid, r in lines.items() if team_of.get(pid) == team]
+        if votes:
+            side = max(set(votes), key=votes.count)
+            out.append(({p for p, r in lines.items() if r[4] == side and len(r) > 5 and r[5]}, {p for p, r in lines.items() if r[4] == side}))
+    return out
+
+def replaced(pid, L, taken, end=None):
+    # his current run of starts (games he missed don't break it), and the lineup just before it
+    run, i = [], (len(L) if end is None else end) - 1
+    while i >= 0 and (pid in L[i][0] or pid not in L[i][1]):
+        if pid in L[i][0]:
+            run.append(i)
+        i -= 1
+    if not run or run[-1] == 0:
+        return None
+    first, best = run[-1], None
+    missing = [q for q in L[first - 1][0] if q not in L[-1][0] and q not in taken]  # not anyone who's starting again
+    # someone who started next to him since isn't the one he replaced, unless nobody else fits
+    for q in [q for q in missing if not any(q in L[j][0] for j in run)] or missing:
+        prior = [q in st for st, pl in L[:first] if q in pl][-15:]
+        score = sum(prior) / len(prior) + (0.5 if near(pid, q) else 0)  # the usual starter at a nearby spot
+        if best is None or score > best[0]:
+            best = (score, q, prior)
+    if not best:
+        return None
+    _, q, prior = best
+    if sum(prior) < len(prior) / 2:  # a stand-in himself: go back to the starter he was covering for
+        x = replaced(q, L, taken, first)
+        if x:
+            return x
+    since = [1 for st, pl in L[first:] if q in pl and q not in st]
+    why = "trade" if team_of.get(q) and team_of[q] != team_of[pid] else "bench" if since else "out"
+    return {"id": q, "n": name_of.get(q), "why": why, "b": [sum(prior), len(prior)]}
+
+name_of = {str(v["id"]): v.get("name") for v in players.values() if isinstance(v, dict) and v.get("id")}
+by_team, taken = {}, set()  # one spot can't be taken twice: whoever has started longest gets first pick
+def started_since(pid, L):
+    return next((i for i in range(len(L) - 1, -1, -1) if pid in L[i][1] and pid not in L[i][0]), -1)
+ups = [pid for pid, r in role.items() if r[0] / r[1] > r[2] / r[3] and team_of.get(pid)]
+for pid in ups:
+    if team_of[pid] not in by_team:
+        by_team[team_of[pid]] = lineups(team_of[pid])
+for pid in sorted(ups, key=lambda p: started_since(p, by_team[team_of[p]])):
+    x = replaced(pid, by_team[team_of[pid]], taken)
+    if x and x["n"]:
+        taken.add(x["id"])
+        role[pid].append(x)
+# and for a player who lost his spot: who has it now
+for pid, r in role.items():
+    if len(r) == 4 and r[0] / r[1] < r[2] / r[3]:
+        for p2, r2 in role.items():
+            if len(r2) > 4 and r2[4]["id"] == pid and r2[4]["why"] == "bench" and p2 in by_team[team_of[p2]][-1][0]:
+                r.append({"id": p2, "n": name_of.get(p2), "why": "lost"})
+                break
+for pid, r in role.items():  # [starts, games, starts before, games before, who or None, straight games in this role]
+    r += [None] * (5 - len(r)) + [runs[pid]]
 # who started each game (for the GS column in game logs)
 starts = {eid: [int(pid) for pid, r in lines.items() if len(r) > 5 and r[5]] for eid, (_, lines) in cache.items()}
 json.dump(cache, open(CACHE, "w"), separators=(",", ":"))

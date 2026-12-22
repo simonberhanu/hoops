@@ -105,7 +105,7 @@ def teammates_out(U, report, sched):
             if mn - mn0 < 1.5 and us - us0 < 1.5:
                 continue
             short = f"Why: {mate} is {stw} ({mn:.0f} min without him vs {mn0:.0f} with). {last}"
-            out.setdefault(p, []).append({"mate": mate, "st": stw, "code": code, "dm": mn - mn0, "du": us - us0, "min": mn,
+            out.setdefault(p, []).append({"id": e["id"], "mate": mate, "st": stw, "code": code, "dm": mn - mn0, "du": us - us0, "min": mn,
                                           "usg": us, "min0": mn0, "usg0": us0, "g": g, "last": last, "short": short,
                                           "since": r.get("d") or today, "lasts": lasts, "tag": tag,
                                           "ret": ret if code == "O" else None, "n": n, "team": e["t"]})
@@ -202,11 +202,14 @@ def find(cur):
         us, u1 = usage.get(i, {}).get("season"), t.get("usg")
         du = f" · {u1 - us:+.1f}% usage" if us is not None and u1 is not None else ""
         ub = (f" · {u1:.0f}% usage", f" · {us:.0f}%") if du else ("", "")
-        w = why.get(i, [])
+        # the teammate whose starting spot he has comes first
+        r = U.get("role", {}).get(i, [])
+        spot = r[4] if len(r) > 4 and r[4] and r[4]["why"] == "out" else {}
+        w = sorted(why.get(i, []), key=lambda x: x["id"] != spot.get("id"))
         reason = f" {w[0]['short']}" if d > 0 and w else ""
         pb = f"{t['min']:.0f} min" + (f" · {u1:.0f}% USG ({sgn(u1 - us)})" if du else "") + f" · {short}"
         if reason:
-            pb += f"\n🚑 {w[0]['mate']} out · {w[0]['tag']}"
+            pb += f"\n🏀 Starting for {w[0]['mate']} · {w[0]['tag']}" if w[0]["id"] == spot.get("id") else f"\n🚑 {w[0]['mate']} out · {w[0]['tag']}"
         yield ("minutes", p, f"{p}: {d:+.1f} min{du}",
                f"{t['min']:.0f} min{ub[0]} {label} vs {s['min']:.0f} min{ub[1]} for the season.{reason}",
                f"minutes:{p}:{wk}:{'up' if d > 0 else 'dn'}" + ("" if win == "w1" else f":{win}"),
