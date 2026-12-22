@@ -616,7 +616,9 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
 .lvcats .v{font-size:17px;font-weight:500;color:var(--mute);padding:0 14px;display:flex;align-items:baseline;gap:6px}.lvcats .v.op{justify-content:flex-end}
 .lvcats .v small{font-size:11px;font-weight:600;color:var(--mute);opacity:.8}
 .lvcats .k{text-align:center;font-size:12px;font-weight:800;letter-spacing:.04em;display:flex;flex-direction:column;align-items:center;line-height:1.1}
-.lvcats .k .lo{font-size:9px;font-weight:500;color:var(--mute);letter-spacing:0}
+.lvcats .k .lo{font-size:9px;font-weight:700;color:var(--mute);letter-spacing:0;margin-left:1px}
+.lvcats .k .lvod{margin-top:3px;font-size:10px;font-weight:700;letter-spacing:0;padding:1px 6px;border-radius:7px;color:var(--mute);background:var(--sf);font-variant-numeric:tabular-nums}
+.lvcats .k .lvod.w{color:rgb(var(--pos));background:rgba(var(--pos),.14)}.lvcats .k .lvod.l{color:rgb(var(--neg));background:rgba(var(--neg),.14)}
 .lvcats .cr.w .me,.lvcats .cr.l .op,.lvcats .cr.t .v{color:var(--ink);font-weight:800}
 .lvcats .cr.w{background:linear-gradient(90deg,rgba(var(--pos),.12) 0 38%,transparent 38%)}
 .lvcats .cr.l{background:linear-gradient(270deg,rgba(var(--neg),.12) 0 38%,transparent 38%)}
@@ -1822,7 +1824,9 @@ function matchCalc(){
   const opp=D.league.teams.find(t=>t.id===(m.a===me.id?m.b:m.a));
   const SB=D.score?sbTotals():null;
   const tm=(SB&&SB[me.id])||m.totals[me.id]||{},to=(SB&&SB[opp.id])||m.totals[opp.id]||{};
-  const A=projectV(me,tm),B=projectV(opp,to);
+  // this week's totals so far plus only the games still to come, with the same perfect-lineup fill (8 spots a day,
+  // positions, injuries, players due back from IL) and 70/30 form that week prep uses, so the odds move every day
+  const days=weekDays(0),A=weekProj(prepPool(me,days),days,baseOf(tm)),B=weekProj(prepPool(opp,days),days,baseOf(to));
   const val=(t,k)=>{const v=t[k];return v==null||v==="-"?null:+v};
   let live=[0,0,0],proj=[0,0,0];
   const cats=MU.map(([lab,k],i)=>{const a=val(tm,k),b=val(to,k),low=k==="to";
@@ -1837,7 +1841,7 @@ function matchCalc(){
   const counted=cats.filter(c=>c.p!=null).length,need=Math.floor(counted/2)+1;
   const winP=dist.slice(need).reduce((a,b)=>a+b,0),exp=cats.reduce((a,c)=>a+(c.p||0),0);
   const g=m.games||{};
-  return {me,opp,cats,live,proj,winP,exp,counted,gm:g[me.id]||{},go:g[opp.id]||{}}}
+  return {me,opp,cats,live,proj,winP,exp,counted,gm:g[me.id]||{},go:g[opp.id]||{},gpA:A.gp,gpB:B.gp}}
 const pctTxt=p=>p==null?"–":Math.round(p*100)+"%";
 function muCells(cats){return cats.map(c=>{const p=c.p,k=p==null?"off":p>=.6?"w":p<=.4?"l":"t",lock=p!=null&&(p>=.995||p<=.005);return `<div class="mc ${k}${lock?" lock":""}" title="${c.lab}: ${pctTxt(p)} to win"><i>${c.lab}</i><em>${pctTxt(p)}</em></div>`}).join("")}
 function oddsCells(cats){return cats.map(c=>`<div class="c${c.p==null?" off":""}" style="${c.p==null?"":heat((c.p-.5)*2,1)}" title="${c.lab}: ${pctTxt(c.p)} to win"><i>${c.lab}</i><em>${pctTxt(c.p)}</em></div>`).join("")}
@@ -2014,7 +2018,8 @@ function weekProj(list,days,base){const L=lineupSlots(),n=Object.values(L).reduc
   if(base){PCNT.forEach(k=>P.out[k]+=base[k]||0);P.fgm+=base.fgm;P.fga+=base.fga;P.ftm+=base.ftm;P.fta+=base.fta}
   P.out.fgp=P.fga?P.fgm/P.fga:null;P.out.ftp=P.fta?P.ftm/P.fta:null;
   P.vr.fgp=P.fga?P.out.fgp*(1-P.out.fgp)*fgaP/(P.fga*P.fga)*1.6:0;P.vr.ftp=P.fta?P.out.ftp*(1-P.out.ftp)*ftaP/(P.fta*P.fta)*1.6:0;return P}
-function liveBase(tid){const m=D.league.matchups.find(x=>x.a===tid||x.b===tid),t=m&&m.totals&&m.totals[tid];if(!t)return null;
+function liveBase(tid){const m=D.league.matchups.find(x=>x.a===tid||x.b===tid);return baseOf(m&&m.totals&&m.totals[tid])}
+function baseOf(t){if(!t)return null;
   const sp=s=>{const q=/^(\d+)\/(\d+)$/.exec(s||"");return q?[+q[1],+q[2]]:[0,0]},[fgm,fga]=sp(t.fgma),[ftm,fta]=sp(t.ftma),b={fgm,fga,ftm,fta};PCNT.forEach(k=>b[k]=+t[k]||0);return b}
 function prepOdds(A,B){return MU.map(([lab,k],i)=>{const low=k==="to",pa=A.out[k],pb=B.out[k],sd=Math.sqrt((A.vr[k]||0)+(B.vr[k]||0));
   const p=S.punt.has(i)?null:pa==null||pb==null?.5:sd<1e-9?(pa===pb?.5:((pa>pb)!==low?1:0)):Phi((pa-pb)/sd*(low?-1:1));return {lab,k,i,pa,pb,p}})}
@@ -2501,9 +2506,9 @@ function vLive(){const T=sbTeams();$("#ppTitle").textContent="Scoreboard";
 <div class="lvhero"><div class="tms"><div class="lvtm"><div class="logo">${esc(ini(A.name))}</div><div class="n">${esc(A.name)}</div></div>
 <div class="sc"><div>${sc[0]}<span class="d">–</span>${sc[1]}</div>${sc[2]?`<span class="t">${sc[2]} TIE${sc[2]>1?"S":""}</span>`:""}</div>
 <div class="lvtm r"><div class="logo">${esc(ini(B.name))}</div><div class="n">${esc(B.name)}</div></div></div>
-${M?`<div class="odds"><div class="bar"><i style="width:${Math.round(M.winP*100)}%"></i></div><div class="l"><span>${pctTxt(M.winP)} to win</span><span>${gl(A)} games left vs ${gl(B)}</span></div></div>`:""}</div>
+${M?`<div class="odds"><div class="bar"><i style="width:${Math.round(M.winP*100)}%"></i></div><div class="l"><span>${pctTxt(M.winP)} to win</span><span>${Math.round(M.gpA)} games left vs ${Math.round(M.gpB)}</span></div></div>`:""}</div>
 <div class="lvh"><h3>Categories</h3><span>week · <b>+today</b></span></div>
-<div class="lvcats">${cats.map(c=>`<div class="cr ${c.off?"off":c.w===1?"w":c.w===-1?"l":"t"}"><div class="v me">${fmtC(c.k,c.a)}<small>${c.ta}</small></div><div class="k">${c.lab}${c.k==="to"?'<span class="lo">low wins</span>':""}</div><div class="v op"><small>${c.tb}</small>${fmtC(c.k,c.b)}</div></div>`).join("")}</div>
+<div class="lvcats">${cats.map(c=>`<div class="cr ${c.off?"off":c.w===1?"w":c.w===-1?"l":"t"}"><div class="v me">${fmtC(c.k,c.a)}<small>${c.ta}</small></div><div class="k"${c.k==="to"?' title="Low wins"':""}><span>${c.lab}${c.k==="to"?'<sup class="lo">↓</sup>':""}</span>${(()=>{const q=M&&!c.off?M.cats.find(x=>x.k===c.k):null;if(!q||q.p==null)return "";const p=q.p;return `<span class="lvod ${p>=.6?"w":p<=.4?"l":"t"}">${p>=.995?"✓":p<=.005?"✕":pctTxt(p)}</span>`})()}</div><div class="v op"><small>${c.tb}</small>${fmtC(c.k,c.b)}</div></div>`).join("")}</div>
 ${gms.length?`<div class="lvh"><h3>Games today</h3><span>${gms.filter(g=>g.state==="in").length} live</span></div><div class="lvgames">${gms.map(chip).join("")}</div>`:""}
 <div class="lvh"><h3>Players</h3><span>${week?"this week":"today"}</span></div>
 <div class="seg lvseg" role="group"><button data-sbs="0" aria-pressed="${!S.sbSide}">${esc(A.name)}</button><button data-sbs="1" aria-pressed="${!!S.sbSide}">${esc(B.name)}</button></div>
