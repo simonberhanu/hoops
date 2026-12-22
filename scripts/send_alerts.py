@@ -16,7 +16,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 APP = "https://simonberhanu.github.io/hoops/"
 MAX_PER_RUN = 6
-OUT_CODES = {"OUT", "INJ", "O", "SUSP"}
 
 
 def load(name):
@@ -50,13 +49,31 @@ def keys(cur):
 
 
 
-def fantasy_status(code, status):
-    """Fantasy-site terms: Out, Injured, Out for season, Questionable, Doubtful, Probable."""
-    c = (code or "").split(" ")[0].upper()
-    if c == "X" or "season" in (status or "").lower():
-        return "Out for season"
-    return {"INJ": "Injured", "OUT": "Out", "D": "Doubtful", "Q": "Questionable", "P": "Probable"}.get(
-        c, "Out" if (status or "").lower().startswith("out") else "Questionable")
+LABEL = {"O": "Out", "INJ": "Injured", "OFS": "Out for season", "D": "Doubtful", "Q": "Questionable", "P": "Probable"}
+SIDELINED = ("O", "INJ", "OFS")
+
+
+def official(league, report, ids):
+    """name -> current official status code ("" = not on any injury list, None = unclear).
+
+    Alerts only use statuses that were actually announced: the league site's own tag for rostered players,
+    else the public NBA injury report. Games-out estimates and expected return dates never trigger one."""
+    tags = {norm(r["name"]): r.get("st", "") for t in (league or {}).get("teams", []) for r in t.get("roster", [])}
+    if not any(tags.values()):
+        tags = {}  # no tags at all: the page didn't load properly
+    rep = report.get("p", {})
+    def status(name, pid=None):
+        e = rep.get(str(pid or ids.get(norm(name)) or ""))
+        listed = e.get("des") if e else ""
+        tag = tags.get(norm(name))
+        if tag in LABEL:
+            return tag
+        if tag == "":
+            # no tag but the report has him out: the two disagree, so say nothing
+            return None if listed in SIDELINED else ""
+        return listed if rep else None
+    return status
+
 
 def short_name(p):
     """Lock-screen titles cut off near 30 characters: 'Collin Murray-Boyles' -> 'Murray-Boyles'."""
@@ -68,54 +85,37 @@ def sgn(v, unit=""):
     return f"{'+' if v >= 0 else '−'}{abs(v):.0f}{unit}"
 
 
-def teammates_out(U, report, sched):
-    """{player id: [why his minutes or usage are up]}: teammates out (or doubtful/questionable) and how many
-    games until they're due back, from data/usage.json's with/without splits."""
+def teammates_out(U, report, status):
+    """{player id: [why his minutes or usage are up]}: teammates officially out (or doubtful/questionable),
+    from data/usage.json's with/without splits."""
     today = dt.date.today().isoformat()
     rep = report.get("p", {})
     out = {}
     for e in U.get("inj", []):
-        r = rep.get(e["id"])
-        st = ((r or {}).get("st") or "").lower()
-        if not r or not (st.startswith("out") or "doubt" in st or "question" in st):
+        r, code = rep.get(e["id"]), status(e["n"], e["id"])
+        if not r or code not in ("O", "INJ", "OFS", "D", "Q"):
             continue
-        ofs = r.get("fs") == "OFS"
-        code = "OFS" if ofs else "O" if st.startswith("out") else "D" if "doubt" in st else "Q"
-        ret = r.get("ret")
-        left = [g for g in sched.get(e["t"], []) if not g[5] and g[0] >= today]
-        lasts = ofs or (code == "O" and not ret)
-        n = None
-        if ofs:
-            last, tag = "He's out for the season.", "⏳ rest of season"
-        elif code == "O" and ret:
-            n = len([g for g in left if g[0] < ret])
-            lasts = n > 0
-            back = dt.date.fromisoformat(ret).strftime("%b %-d")
-            last = f"About {n} more game{'s' if n != 1 else ''} until he's back ({back})." if n else f"He's due back {back}."
-            tag = f"⏳ {n} g · back {back}" if n else f"⏳ back {back}"
-        elif code == "O":
-            last, tag = "No return date yet.", "⏳ no return date"
-        else:
-            last, tag = "Decided closer to tip-off.", "❔ " + ("doubtful" if code == "D" else "questionable")
+        # a real absence, not a single missed game: ruled out, and not just day-to-day
+        lasts = code == "OFS" or (code in ("O", "INJ") and r.get("fs") == "OUT")
+        last = {"OFS": "He's out for the season.", "D": "Decided closer to tip-off.", "Q": "Decided closer to tip-off."}.get(code, "")
         parts = [x for x in e["n"].split(" ") if x.rstrip(".").lower() not in ("jr", "sr", "ii", "iii", "iv")]
         mate = " ".join(parts[1:]) or e["n"]
-        stw = {"OFS": "out for the season", "O": "out", "D": "doubtful", "Q": "questionable"}[code]
+        stw = {"OFS": "out for the season", "D": "doubtful", "Q": "questionable"}.get(code, "out")
         for p, m in e["m"].items():
             g, mn, us, g0, mn0, us0 = m[:6]
             if mn - mn0 < 1.5 and us - us0 < 1.5:
                 continue
-            short = f"Why: {mate} is {stw} ({mn:.0f} min without him vs {mn0:.0f} with). {last}"
-            out.setdefault(p, []).append({"id": e["id"], "mate": mate, "st": stw, "code": code, "dm": mn - mn0, "du": us - us0, "min": mn,
+            short = f"Why: {mate} is {stw} ({mn:.0f} min without him vs {mn0:.0f} with). {last}".strip()
+            out.setdefault(p, []).append({"id": e["id"], "name": e["n"], "mate": mate, "st": stw, "code": code, "dm": mn - mn0, "du": us - us0, "min": mn,
                                           "usg": us, "min0": mn0, "usg0": us0, "g": g, "last": last, "short": short,
-                                          "since": r.get("d") or today, "lasts": lasts, "tag": tag,
-                                          "ret": ret if code == "O" else None, "n": n, "team": e["t"]})
+                                          "since": r.get("d") or today, "lasts": lasts, "team": e["t"]})
     for v in out.values():
-        v.sort(key=lambda w: (w["lasts"], w["code"] in ("O", "OFS"), w["dm"]), reverse=True)
+        v.sort(key=lambda w: (w["lasts"], w["code"] in SIDELINED, w["dm"]), reverse=True)
     return out
 
 
 # trigger thresholds: default, allowed values (the app offers exactly these)
-THRESHOLDS = {"ret": (3, (1, 3, 5)), "inj": ("all", ("all", "out")), "min": (3, (2, 3, 5)), "fa": (100, (50, 100, 150)), "rk": (25, (15, 25, 40))}
+THRESHOLDS = {"inj": ("all", ("all", "out")), "min": (3, (2, 3, 5)), "fa": (100, (50, 100, 150)), "rk": (25, (15, 25, 40))}
 WINDOWS = {"g3": ("last 3 games", "last 3 games"), "w1": ("last week", "last 7 days"), "w2": ("last 2 weeks", "last 2 weeks")}
 
 
@@ -153,36 +153,59 @@ def find(cur):
     week = dt.date.today().isocalendar()
     wk = f"{week[0]}-{week[1]}"
 
-    # injuries: a new or changed status since the previous day we have
-    cur.execute("select max(day) from injury_daily")
-    today = cur.fetchone()[0]
-    cur.execute("select max(day) from injury_daily where day < %s", (today,))
-    prev = cur.fetchone()[0]
-    if today and prev:
-        cur.execute("select player, code, status from injury_daily where day=%s and player = any(%s)", (today, follow))
-        now = {p: (c, s) for p, c, s in cur.fetchall()}
-        cur.execute("select player, code from injury_daily where day=%s and player = any(%s)", (prev, follow))
-        before = dict(cur.fetchall())
-        for p, (code, status) in now.items():
-            if before.get(p) == code:
+    # injuries: an official status that changed since the last run (kept in app_config). The first run only
+    # records where everyone stands.
+    players, U = load("players.json") or {}, load("usage.json") or {}
+    report = load("injreport.json") or {}
+    pid = {norm(k.lstrip("~").split("|")[0]): v.get("id") for k, v in players.items() if isinstance(v, dict)}
+    status = official(league, report, pid)
+    why = teammates_out(U, report, status)
+    today = dt.date.today().isoformat()
+    cur.execute("select value from app_config where key='injury_state'")
+    row = cur.fetchone()
+    was = json.loads(row[0]) if row else None
+    before, mates = (was or {}).get("p", {}), (was or {}).get("m", {})
+    now = {}
+    for p in follow:
+        new, old = status(p), before.get(p)
+        now[p] = old if new is None else new
+        if old is None or new is None or new == old or (new in ("O", "INJ") and old in ("O", "INJ")):
+            continue
+        whose = "Your player" if p in mine else "On your watchlist:"
+        if new:
+            if TH["inj"] == "out" and new not in SIDELINED:
                 continue
-            whose = "Your player" if p in mine else "On your watchlist:"
-            lab = fantasy_status(code, status)
-            if TH["inj"] == "out" and lab not in ("Out", "Injured", "Out for season"):
-                continue
-            yield ("injury", p, f"{p}: {lab}", f"{whose} {p} is listed {lab}.", f"injury:{p}:{code}:{today}",
+            lab = LABEL[new]
+            yield ("injury", p, f"{p}: {lab}", f"{whose} {p} is listed {lab}.", f"injury:{p}:{new}:{today}",
                    (f"🚑 {short_name(p)} · {lab}", "Your player" if p in mine else "Watchlist"))
-        for p in mine:
-            if p in before and p not in now and before[p] in OUT_CODES:
-                yield ("injury", p, f"{p} is back", f"{p} is off the injury list.", f"injury:{p}:back:{today}",
-                       (f"✅ {short_name(p)} · Back", "Off the injury list"))
+        elif p in mine and old in SIDELINED + ("D", "Q"):
+            yield ("injury", p, f"{p} is back", f"{p} is off the injury list.", f"injury:{p}:back:{today}",
+                   (f"✅ {short_name(p)} · Back", "Off the injury list"))
+
+    # a teammate who was out is cleared (probable, or off the list), which ends one of my players' minutes bump
+    held = {}
+    for p in mine:
+        for w in why.get(str(pid.get(norm(p)) or ""), []):
+            if w["code"] in SIDELINED and w["dm"] >= TH["min"]:
+                held.setdefault(w["id"], {"n": w["name"], "last": w["mate"], "p": {}})["p"][p] = [round(w["min"]), round(w["min0"])]
+    for i, m in mates.items():
+        st = status(m["n"], i)
+        if st not in ("", "P"):
+            held.setdefault(i, m)  # still out, or unclear: keep waiting
+            continue
+        for p, (wo, w) in m["p"].items():
+            if p not in mine:
+                continue
+            say = "is off the injury list" if st == "" else "is listed Probable"
+            yield ("ret", p, f"{p}: {m['last']} cleared", f"{m['last']} {say}. {p}: {wo} min without him, {w} with him.",
+                   f"cleared:{p}:{m['last']}:{today}",
+                   (f"✅ {m['last']} is back" if st == "" else f"✅ {m['last']} · Probable", f"{short_name(p)}: ~{w} min with him ({wo} without)"))
+    cur.execute("""insert into app_config (key, value) values ('injury_state', %s)
+        on conflict (key) do update set value=excluded.value""", (json.dumps({"p": now, "m": held}),))
 
     # minutes + usage: the chosen window (last 3 games, last week or last 2 weeks) vs season, my players,
     # once a week per direction. The window is a setting on the alert preferences (any device; default last 3 games).
-    players, U = load("players.json") or {}, load("usage.json") or {}
     usage = U.get("p", {})
-    pid = {norm(k.lstrip("~").split("|")[0]): v.get("id") for k, v in players.items() if isinstance(v, dict)}
-    why = teammates_out(U, load("injreport.json") or {}, load("schedule.json") or {})
     win = next((p["min_win"] for p in allp if p.get("min_win") in WINDOWS), "g3")
     label, short = WINDOWS[win]
     box, ug = (load("boxu.json") or {}), (load("usage_games.json") or {}).get("g", {})
@@ -209,7 +232,7 @@ def find(cur):
         reason = f" {w[0]['short']}" if d > 0 and w else ""
         pb = f"{t['min']:.0f} min" + (f" · {u1:.0f}% USG ({sgn(u1 - us)})" if du else "") + f" · {short}"
         if reason:
-            pb += f"\n🏀 Starting for {w[0]['mate']} · {w[0]['tag']}" if w[0]["id"] == spot.get("id") else f"\n🚑 {w[0]['mate']} out · {w[0]['tag']}"
+            pb += f"\n🏀 Starting for {w[0]['mate']}" if w[0]["id"] == spot.get("id") else f"\n🚑 {w[0]['mate']} {w[0]['st']}"
         yield ("minutes", p, f"{p}: {d:+.1f} min{du}",
                f"{t['min']:.0f} min{ub[0]} {label} vs {s['min']:.0f} min{ub[1]} for the season.{reason}",
                f"minutes:{p}:{wk}:{'up' if d > 0 else 'dn'}" + ("" if win == "w1" else f":{win}"),
@@ -220,53 +243,13 @@ def find(cur):
     for p in follow:
         # only a new absence that's still going, and only the biggest one per player
         for w in [w for w in why.get(str(pid.get(norm(p)) or ""), [])
-                              if w["code"] in ("O", "OFS", "D") and w["lasts"] and w["since"] >= fresh and (w["dm"] >= TH["min"] or w["du"] >= 3)][:1]:
+                              if w["lasts"] and w["since"] >= fresh and (w["dm"] >= TH["min"] or w["du"] >= 3)][:1]:
             yield ("minutes", p, f"{p}: {w['dm']:+.1f} min · {w['du']:+.1f}% usage",
                    f"{w['mate']} {w['st']}: {w['min']:.0f} min · {w['usg']:.0f}% usage without him vs "
-                   f"{w['min0']:.0f} min · {w['usg0']:.0f}% with him ({w['g']} games). {w['last']}",
+                   f"{w['min0']:.0f} min · {w['usg0']:.0f}% with him ({w['g']} games). {w['last']}".strip(),
                    f"mate:{p}:{w['mate']}:{w['since']}",
                    (f"⏱ {short_name(p)} ▲ " + (sgn(w['dm'], ' min') if w['dm'] >= w['du'] else sgn(w['du'], '% USG')),
-                    f"🚑 {w['mate']} out → {w['min']:.0f} min · {w['usg']:.0f}% USG\n{w['tag']}"))
-
-    # return approaching: my injured players (and watchlist) due back within TH["ret"] games, and teammates
-    # whose return ends one of my players' minutes bump. Once per player per return date.
-    report, sched = (load("injreport.json") or {}).get("p", {}), load("schedule.json") or {}
-    today_s = dt.date.today().isoformat()
-    def soon(team, ret):
-        """Games before he's due back, and the return game, if it's within the setting."""
-        left = [g for g in sched.get(team, []) if not g[5] and g[0] >= today_s]
-        n = len([g for g in left if g[0] < ret])
-        back = next((g for g in left if g[0] >= ret), None)
-        return (n, back) if back and n <= TH["ret"] else (None, None)
-    def when(g):
-        d = dt.date.fromisoformat(g[0])
-        return ("tonight" if g[0] == today_s else d.strftime("%a %b %-d")) + (" vs " if g[2] else " @") + g[1]
-    for p in follow:
-        e = report.get(str(pid.get(norm(p)) or ""))
-        if not e or not e.get("ret") or e.get("fs") == "OFS" or not (e.get("st") or "").lower().startswith("out"):
-            continue
-        n, back = soon(e.get("t"), e["ret"])
-        if n is None:
-            continue
-        whose = "Your player" if p in mine else "On your watchlist:"
-        nxt = "tonight" if back[0] == today_s else "next game"
-        yield ("ret", p, f"{p}: back in {n} game{'s' if n != 1 else ''}" if n else f"{p}: back {nxt}",
-               f"{whose} {p} is due back {when(back)}.", f"ret:{p}:{e['ret']}",
-               (f"⏳ {short_name(p)} · back in {n} g" if n else f"⏳ {short_name(p)} · back {nxt}",
-                f"Back {when(back)} · {'your player' if p in mine else 'watchlist'}"))
-    for p in mine:
-        for w in why.get(str(pid.get(norm(p)) or ""), []):
-            if not w["ret"] or w["dm"] < TH["min"] or w["n"] is None or w["n"] > TH["ret"]:
-                continue
-            n, back = soon(w["team"], w["ret"])
-            if n is None:
-                continue
-            gl = f"in {n} game{'s' if n != 1 else ''}" if n else ("tonight" if back[0] == today_s else "next game")
-            yield ("ret", p, f"{p}: {w['mate']} back {gl}",
-                   f"{w['mate']} is due back {when(back)}. {p}: {w['min']:.0f} min without him, {w['min0']:.0f} with him.",
-                   f"retmate:{p}:{w['mate']}:{w['ret']}",
-                   (f"⏳ {short_name(p)} · {w['mate']} back",
-                    f"{when(back)[0].upper() + when(back)[1:]} · ~{w['min0']:.0f} min with him ({w['min']:.0f} without)"))
+                    f"🚑 {w['mate']} out → {w['min']:.0f} min · {w['usg']:.0f}% USG"))
 
     # hot free agents: top 100 over 2 weeks, ranked far lower for the season
     hot = []
@@ -315,7 +298,7 @@ def main():
                                "url": APP + "#a/" + str(aid)})
             for endpoint, sk, prefs in subs:
                 pr = prefs or {}
-                # "ret" (return soon) follows the injury switch until a device saves its own choice
+                # "ret" (teammate cleared) follows the injury switch until a device saves its own choice
                 if not (pr.get(kind) if kind in pr or kind != "ret" else pr.get("injury")):
                     continue
                 try:

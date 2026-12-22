@@ -40,6 +40,9 @@ for tid in ids:
         el = re.search(r'class="Fz-xxs">\s*[A-Za-z]{2,4} - ([A-Z,]+)\s*<', tail)
         if el:
             r["el"] = el.group(1)  # eligible lineup positions, e.g. "G,F"
+        st = re.search(r'ysf-player-status[^>]*>\s*<span[^>]*>\s*([A-Z]+)\s*<', tail)
+        if st:
+            r["st"] = "Q" if st.group(1) == "GTD" else st.group(1)  # official fantasy status: O, INJ, OFS, D, Q, P
         roster.append(r)
     teams[tid] = {"id": tid, "name": name, "roster": roster}
 

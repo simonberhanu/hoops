@@ -1,8 +1,8 @@
 """Write data/injreport.json from the public NBA injury report on site.api.espn.com.
 
 For every listed player: status, body part, side, listed return date and a reason
-(injury, injury management, rest, illness, personal). The reason is classified from the
-report's wording; none of that wording is stored. Recent team games and back-to-back
+(injury, injury management, rest, illness, personal), and the listed game status ("des").
+Both are classified from the report's wording; none of that wording is stored. Recent team games and back-to-back
 history come from data/schedule.json and the box score cache data/box3.json
 (a player listed in a box score played that game)."""
 import datetime, json, os, re, sys, time, urllib.request
@@ -29,6 +29,18 @@ def reason(i):
         return "pers"
     return "inj"
 
+def designation(i):
+    """The status the team listed: OFS, D, Q or P when the report says so, O when he's listed out (not just
+    day-to-day), else None. "Day-to-day" on its own isn't a status for the next game."""
+    st = (i.get("status") or "").lower()
+    fs = (((i.get("details") or {}).get("fantasyStatus") or {}).get("abbreviation") or "").upper()
+    if fs == "OFS":
+        return "OFS"
+    m = re.search(r"\b(questionable|doubtful|probable)\b", (i.get("shortComment") or "").lower())
+    if m:
+        return m.group(1)[0].upper()
+    return "O" if st.startswith("out") else None
+
 def history(team, pid):
     games = [g for g in sched.get(team, []) if g[5] and g[4] in played]
     gp = [[g[0], int(pid in played[g[4]])] for g in games[-8:]]
@@ -51,7 +63,7 @@ for t in rep.get("injuries", []):
         out[m.group(1)] = {
             "n": a.get("displayName"), "t": team, "st": i.get("status"), "d": (i.get("date") or "")[:10],
             "fs": ((d.get("fantasyStatus") or {}).get("abbreviation")), "ty": d.get("type"),
-            "dt": d.get("detail"), "sd": d.get("side"), "ret": d.get("returnDate"),
+            "des": designation(i), "dt": d.get("detail"), "sd": d.get("side"), "ret": d.get("returnDate"),
             "why": reason(i), "gp": gp, "b2b": b2b}
 if not out:
     sys.exit("No injuries parsed")
