@@ -1,5 +1,5 @@
 {
- "updated": 1797922321502,
+ "updated": 1797932625679,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -105,12 +105,12 @@
     },
     {
      "slot": "F",
-     "name": "Karl-Anthony Towns",
+     "name": "Aaron Gordon",
      "el": "F,C"
     },
     {
      "slot": "F",
-     "name": "Aaron Gordon",
+     "name": "Collin Murray-Boyles",
      "el": "F,C"
     },
     {
@@ -135,6 +135,11 @@
     },
     {
      "slot": "BN",
+     "name": "Karl-Anthony Towns",
+     "el": "F,C"
+    },
+    {
+     "slot": "BN",
      "name": "Mikel Brown Jr.",
      "el": "G"
     },
@@ -147,11 +152,6 @@
      "slot": "BN",
      "name": "Nickeil Alexander-Walker",
      "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Collin Murray-Boyles",
-     "el": "F,C"
     },
     {
      "slot": "IL",
@@ -266,7 +266,7 @@
     },
     {
      "slot": "F",
-     "name": "Quentin Grimes",
+     "name": "Aaron Nesmith",
      "el": "G,F"
     },
     {
@@ -291,11 +291,6 @@
     },
     {
      "slot": "BN",
-     "name": "Aaron Nesmith",
-     "el": "G,F"
-    },
-    {
-     "slot": "BN",
      "name": "Kevin Durant",
      "el": "G,F"
     },
@@ -308,6 +303,11 @@
      "slot": "BN",
      "name": "Lauri Markkanen",
      "el": "F"
+    },
+    {
+     "slot": "BN",
+     "name": "Quentin Grimes",
+     "el": "G,F"
     },
     {
      "slot": "IL",
@@ -412,13 +412,8 @@
     },
     {
      "slot": "G",
-     "name": "Jamal Murray",
+     "name": "Jared McCain",
      "el": "G"
-    },
-    {
-     "slot": "F",
-     "name": "Michael Porter Jr.",
-     "el": "G,F"
     },
     {
      "slot": "F",
@@ -426,14 +421,14 @@
      "el": "F"
     },
     {
-     "slot": "C",
-     "name": "Pascal Siakam",
+     "slot": "F",
+     "name": "John Collins",
      "el": "F,C"
     },
     {
-     "slot": "Util",
-     "name": "Zach LaVine",
-     "el": "G,F"
+     "slot": "C",
+     "name": "Pascal Siakam",
+     "el": "F,C"
     },
     {
      "slot": "Util",
@@ -446,24 +441,29 @@
      "el": "C"
     },
     {
-     "slot": "BN",
-     "name": "Jared McCain",
-     "el": "G"
-    },
-    {
-     "slot": "BN",
+     "slot": "Util",
      "name": "Shai Gilgeous-Alexander",
      "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Kingston Flemings",
+     "name": "Jamal Murray",
      "el": "G"
     },
     {
      "slot": "BN",
-     "name": "John Collins",
-     "el": "F,C"
+     "name": "Michael Porter Jr.",
+     "el": "G,F"
+    },
+    {
+     "slot": "BN",
+     "name": "Zach LaVine",
+     "el": "G,F"
+    },
+    {
+     "slot": "BN",
+     "name": "Kingston Flemings",
+     "el": "G"
     },
     {
      "slot": "IL",
@@ -485,18 +485,13 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Darius Garland",
-     "el": "G"
-    },
-    {
-     "slot": "G",
      "name": "Brandon Ingram",
      "el": "G,F"
     },
     {
-     "slot": "F",
-     "name": "Miles Bridges",
-     "el": "F"
+     "slot": "G",
+     "name": "Brandin Podziemski",
+     "el": "G"
     },
     {
      "slot": "F",
@@ -504,9 +499,14 @@
      "el": "G,F"
     },
     {
+     "slot": "F",
+     "name": "Duncan Robinson",
+     "el": "G,F"
+    },
+    {
      "slot": "C",
-     "name": "Domantas Sabonis",
-     "el": "F,C"
+     "name": "Alex Sarr",
+     "el": "C"
     },
     {
      "slot": "Util",
@@ -515,13 +515,23 @@
     },
     {
      "slot": "Util",
+     "name": "Domantas Sabonis",
+     "el": "F,C"
+    },
+    {
+     "slot": "Util",
      "name": "Desmond Bane",
      "el": "G,F"
     },
     {
-     "slot": "Util",
-     "name": "Austin Reaves",
-     "el": "G,F"
+     "slot": "BN",
+     "name": "Darius Garland",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Miles Bridges",
+     "el": "F"
     },
     {
      "slot": "BN",
@@ -530,18 +540,8 @@
     },
     {
      "slot": "BN",
-     "name": "Brandin Podziemski",
-     "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Duncan Robinson",
+     "name": "Austin Reaves",
      "el": "G,F"
-    },
-    {
-     "slot": "BN",
-     "name": "Alex Sarr",
-     "el": "C"
     },
     {
      "slot": "IL",
@@ -714,12 +714,12 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Amen Thompson",
-     "el": "G,F"
+     "name": "Immanuel Quickley",
+     "el": "G"
     },
     {
      "slot": "G",
-     "name": "Immanuel Quickley",
+     "name": "Trae Young",
      "el": "G"
     },
     {
@@ -729,7 +729,7 @@
     },
     {
      "slot": "F",
-     "name": "OG Anunoby",
+     "name": "Yaxel Lendeborg",
      "el": "F"
     },
     {
@@ -754,18 +754,18 @@
     },
     {
      "slot": "BN",
+     "name": "OG Anunoby",
+     "el": "F"
+    },
+    {
+     "slot": "BN",
+     "name": "Amen Thompson",
+     "el": "G,F"
+    },
+    {
+     "slot": "BN",
      "name": "Jusuf Nurki\u0107",
      "el": "C"
-    },
-    {
-     "slot": "BN",
-     "name": "Trae Young",
-     "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Yaxel Lendeborg",
-     "el": "F"
     },
     {
      "slot": "BN",
@@ -939,8 +939,8 @@
     },
     "10": {
      "played": 5,
-     "max": 27,
-     "left": 22
+     "max": 30,
+     "left": 25
     }
    },
    "totals": {
@@ -1105,7 +1105,7 @@
      "fgma": "30/73",
      "fgp": ".411",
      "ftma": "26/32",
-     "ftp": ".812",
+     "ftp": ".813",
      "tpm": "9",
      "pts": "95",
      "reb": "38",
