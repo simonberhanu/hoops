@@ -1,6 +1,6 @@
 """Build data/usage.json: each player's usage rate (share of his team's plays he ends with a shot,
 free throws or a turnover while on the floor) by ESPN id, for the season, past month, past 2 weeks
-and past week, plus data/usage_games.json with his usage in each game (for game logs).
+and past week, plus data/usage_games.json with his usage in each game and who started it (for game logs).
 
 Usage % = 100 * (FGA + 0.44*FTA + TO) * (team minutes / 5) / (minutes * (team FGA + 0.44*team FTA + team TO)).
 For a range, the sums run over the games he played. Box scores come from ESPN's public API and are
@@ -161,7 +161,9 @@ for pid in acc:
         b[0] += lines[pid][5]; b[1] += 1
     if recent[1] >= 2 and before[1] >= 5 and abs(recent[0] / recent[1] - before[0] / before[1]) >= 0.5:
         role[pid] = recent + before
+# who started each game (for the GS column in game logs)
+starts = {eid: [int(pid) for pid, r in lines.items() if len(r) > 5 and r[5]] for eid, (_, lines) in cache.items()}
 json.dump(cache, open(CACHE, "w"), separators=(",", ":"))
 json.dump({"updated": int(time.time() * 1000), "p": usage, "inj": inj, "role": role}, open(f"{OUT}/usage.json", "w"), separators=(",", ":"))
-json.dump({"updated": int(time.time() * 1000), "g": games}, open(f"{OUT}/usage_games.json", "w"), separators=(",", ":"))
+json.dump({"updated": int(time.time() * 1000), "g": games, "s": starts}, open(f"{OUT}/usage_games.json", "w"), separators=(",", ":"))
 print(new, "new box scores,", len(cache), "games,", len(usage), "players")

@@ -411,6 +411,7 @@ body.lock{overflow:hidden}
 .glog td:first-child{font-weight:600}
 .glog td:first-child small{display:block;font-size:10px;color:var(--mute);font-weight:500}
 .glog .W{color:var(--good)}.glog .L{color:var(--bad)}
+.glog .gs span{color:var(--acc);font-weight:800;font-size:13px}.glog .gs i{font-style:normal;font-size:10px;font-weight:600;color:var(--mute)}
 .glog .hi{font-weight:800}
 .glog .hi span{background:rgb(var(--pos));color:var(--bg);border-radius:5px;padding:1px 5px}
 .glog .bad span{color:var(--bad);font-weight:800}
@@ -2434,7 +2435,7 @@ function parseBox(j){const out={};const sp=s=>{const m=/^(\d+)-(\d+)$/.exec(s||"
       if(a.didNotPlay||!a.stats||!a.stats.length){out[id]={dnp:(a.reason||"DNP").toLowerCase().replace(/(^|\s)\S/g,s=>s.toUpperCase())};continue}
       const v={};ks.forEach((k,i)=>v[k]=a.stats[i]);
       const [fgm,fga]=sp(v["fieldGoalsMade-fieldGoalsAttempted"]),[tpm,tpa]=sp(v["threePointFieldGoalsMade-threePointFieldGoalsAttempted"]),[ftm,fta]=sp(v["freeThrowsMade-freeThrowsAttempted"]);
-      out[id]={min:v.minutes||"0",fgm,fga,ftm,fta,tpm,tpa,pts:+v.points||0,reb:+v.rebounds||0,ast:+v.assists||0,stl:+v.steals||0,blk:+v.blocks||0,to:+v.turnovers||0}}}
+      out[id]={min:v.minutes||"0",fgm,fga,ftm,fta,tpm,tpa,pts:+v.points||0,reb:+v.rebounds||0,ast:+v.assists||0,stl:+v.steals||0,blk:+v.blocks||0,to:+v.turnovers||0,gs:a.starter?1:0}}}
   return out}
 async function liveBox(g,force){if(!g||g.state==="pre")return null;const c=LV.box[g.id];
   if(c&&((c.final&&g.state==="post")||(!force&&Date.now()-(LV.bat[g.id]||0)<20000)))return c.v;
@@ -2618,15 +2619,16 @@ let UG=null;
 function drawLog(log,sz){
   const A=S.glArgs||{},ab=A.ab||"";
   if(UG===null){UG=false;load("usage_games").then(u=>{UG=u||{g:{}};if(S.glArgs&&S.glArgs.log&&S.glArgs.log.length)drawLog(S.glArgs.log,S.glArgs.sz)})}
-  const C=[["MIN","minutes"],["USG%","usg",4],["FGM/A","fieldGoalsMade-fieldGoalsAttempted",2],["FG%","fieldGoalsMade-fieldGoalsAttempted",3],["FTM/A","freeThrowsMade-freeThrowsAttempted",2],["FT%","freeThrowsMade-freeThrowsAttempted",3],["3P%","threePointFieldGoalsMade-threePointFieldGoalsAttempted",3],["3PM","threePointFieldGoalsMade-threePointFieldGoalsAttempted",1],["PTS","points"],["REB","totalRebounds"],["AST","assists"],["STL","steals"],["BLK","blocks"],["TO","turnovers"]];
+  const C=[["GS","gs",5],["MIN","minutes"],["USG%","usg",4],["FGM/A","fieldGoalsMade-fieldGoalsAttempted",2],["FG%","fieldGoalsMade-fieldGoalsAttempted",3],["FTM/A","freeThrowsMade-freeThrowsAttempted",2],["FT%","freeThrowsMade-freeThrowsAttempted",3],["3P%","threePointFieldGoalsMade-threePointFieldGoalsAttempted",3],["3PM","threePointFieldGoalsMade-threePointFieldGoalsAttempted",1],["PTS","points"],["REB","totalRebounds"],["AST","assists"],["STL","steals"],["BLK","blocks"],["TO","turnovers"]];
   const pc=(m,a)=>a?(m/a).toFixed(3).replace(/^0/,""):"–";
   const AVG={MIN:"min",PTS:"pts","3PM":"tpm",REB:"reb",AST:"ast",STL:"stl",BLK:"blk",TO:"to"};
-  const val=(x,c)=>{if(c[2]===4){const u=UG&&UG.g&&x.id&&UG.g[x.id];return u&&A.id&&u[A.id]!=null?u[A.id]:null}const v=x.s[c[1]];if(c[2]===1)return split(v)[0];if(c[2]===2)return v?v.replace("-","/"):"–";if(c[2]===3){const[m,a]=split(v);return pc(m,a)}return v==null||v===""?null:+v};
-  const cell=(x,c)=>{const v=val(x,c);if(c[2]===2||c[2]===3)return `<td>${esc(v)}</td>`;if(c[2]===4)return `<td class="us">${v==null?"–":Math.round(v)}</td>`;const a=sz&&AVG[c[0]]?+sz[AVG[c[0]]]:null;
+  // started: 1, off the bench: 0, not known yet: null
+  const val=(x,c)=>{if(c[2]===5){if(x.gs!=null)return x.gs?1:0;const s=UG&&UG.s&&x.id&&UG.s[x.id];return s&&s.length&&A.id&&+x.s.minutes>0?(s.includes(+A.id)?1:0):null}if(c[2]===4){const u=UG&&UG.g&&x.id&&UG.g[x.id];return u&&A.id&&u[A.id]!=null?u[A.id]:null}const v=x.s[c[1]];if(c[2]===1)return split(v)[0];if(c[2]===2)return v?v.replace("-","/"):"–";if(c[2]===3){const[m,a]=split(v);return pc(m,a)}return v==null||v===""?null:+v};
+  const cell=(x,c)=>{const v=val(x,c);if(c[2]===2||c[2]===3)return `<td>${esc(v)}</td>`;if(c[2]===5)return `<td class="gs">${v==null?"":v?'<span role="img" aria-label="Started">✓</span>':'<i>Bench</i>'}</td>`;if(c[2]===4)return `<td class="us">${v==null?"–":Math.round(v)}</td>`;const a=sz&&AVG[c[0]]?+sz[AVG[c[0]]]:null;
     let cls="";if(a!=null&&v!=null){if(c[0]==="TO"){if(v>=Math.max(3,a*1.6))cls="bad"}else if(c[0]!=="MIN"&&v>=Math.max(a*1.5,a+2)&&v>=2)cls="hi"}
     return `<td class="${cls}"><span>${v??"–"}</span></td>`};
   const played=log.filter(x=>+x.s.minutes>0),l5=played.slice(0,5);
-  const avg=c=>{if(c[2]===2||c[2]===3){const t=l5.reduce((a,x)=>{const[m,n]=split(x.s[c[1]]);return [a[0]+m,a[1]+n]},[0,0]);return c[2]===3?pc(t[0],t[1]):l5.length?`${(t[0]/l5.length).toFixed(1)}/${(t[1]/l5.length).toFixed(1)}`:"–"}const v=l5.map(x=>val(x,c)).filter(v=>v!=null);return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):"–"};
+  const avg=c=>{if(c[2]===2||c[2]===3){const t=l5.reduce((a,x)=>{const[m,n]=split(x.s[c[1]]);return [a[0]+m,a[1]+n]},[0,0]);return c[2]===3?pc(t[0],t[1]):l5.length?`${(t[0]/l5.length).toFixed(1)}/${(t[1]/l5.length).toFixed(1)}`:"–"}const v=l5.map(x=>val(x,c)).filter(v=>v!=null);if(c[2]===5)return v.length?`${v.reduce((a,b)=>a+b,0)}/${v.length}`:"–";return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):"–"};
   // the team's schedule fills in upcoming games, the game on now and games he sat out
   const sched=(D.schedule||{})[ab]||[],today=etDay(),ids=new Set(log.map(x=>x.id));
   const mine=log.filter(x=>x.team===ab);
@@ -2651,12 +2653,13 @@ function drawLog(log,sz){
   for(const r of up){const d=new Date(r.date);const t=r.date.length>10?`${d.toLocaleDateString([], {weekday:"short"})} ${tipTxt(r.date)}`:"";r.date=r.day;html.push(`<tr class="up">${first(r,esc(t))}${blank}</tr>`)}
   for(const r of now){if(r.kind==="dnp"){html.push(`<tr class="dnp">${first(r,`DNP · ${esc(r.why||"")}`)}${C.map(()=>"<td>–</td>").join("")}</tr>`);continue}
     const sub=`<i class="ld"></i>${esc(r.st.t)}${r.st.cls==="live"?", ":" "}${esc(r.st.s.replace(/ (vs|@) .*$/,""))}`;
-    const b=r.b,x=b?{s:{minutes:String(b.min).replace(/:\d\d$/,""),"fieldGoalsMade-fieldGoalsAttempted":`${b.fgm}-${b.fga}`,"freeThrowsMade-freeThrowsAttempted":`${b.ftm}-${b.fta}`,"threePointFieldGoalsMade-threePointFieldGoalsAttempted":`${b.tpm}-${b.tpa||0}`,points:b.pts,totalRebounds:b.reb,assists:b.ast,steals:b.stl,blocks:b.blk,turnovers:b.to}}:null;
+    const b=r.b,x=b?{gs:b.gs,s:{minutes:String(b.min).replace(/:\d\d$/,""),"fieldGoalsMade-fieldGoalsAttempted":`${b.fgm}-${b.fga}`,"freeThrowsMade-freeThrowsAttempted":`${b.ftm}-${b.fta}`,"threePointFieldGoalsMade-threePointFieldGoalsAttempted":`${b.tpm}-${b.tpa||0}`,points:b.pts,totalRebounds:b.reb,assists:b.ast,steals:b.stl,blocks:b.blk,turnovers:b.to}}:null;
     html.push(`<tr class="${r.st.cls==="live"?"lvrow":""}">${first(r,sub,r.st.cls==="live"?"live":"")}${x?C.map(c=>cell(x,c)).join(""):blank}</tr>`)}
   for(const r of pastShown){if(r.kind==="dnp"){const res=r.res?r.res.replace(" ",", "):"";html.push(`<tr class="dnp">${first(r,`<span class="${res[0]||""}">${esc(res)}</span> · DNP`)}${C.map(()=>"<td>–</td>").join("")}</tr>`);continue}
     const x=r.x,dnp=!(+x.s.minutes>0);html.push(`<tr class="${dnp?"dnp":""}">${first(r,`<span class="${esc(x.res)}">${esc(x.res)}</span>, ${esc(x.score)}`)}${C.map(c=>cell(x,c)).join("")}</tr>`)}
   const miss=past.filter(r=>r.kind==="dnp").length;
-  $("#glSub").textContent=`${played.length} games${miss?` · ${miss} missed`:""} · bold = well above season average`;
+  const gs=played.map(x=>val(x,C[0])).filter(v=>v!=null);
+  $("#glSub").textContent=`${gs.length?`Started ${gs.reduce((a,b)=>a+b,0)} of ${gs.length}`:`${played.length} games`}${miss?` · ${miss} missed`:""}`;
   $("#glog").innerHTML=`<div class="glw"><table class="glog"><thead><tr><th>Game</th>${C.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${l5.length?`<tr class="avg"><td>Last ${l5.length} avg</td>${C.map(c=>`<td>${avg(c)}</td>`).join("")}</tr>`:""}${html.join("")}</tbody></table></div>${past.length>10?`<button class="btn more" id="glMore">${S.glAll?"Show last 10":"Show all "+past.length+" games"}</button>`:""}`;
 }
 
