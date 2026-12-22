@@ -729,7 +729,7 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
 .tbig{display:flex;align-items:baseline;gap:10px;margin-top:10px}.trk{font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1}
 .td{display:inline-flex;gap:3px;align-items:center;font-weight:700;font-size:13px;white-space:nowrap}.td.up{color:var(--good)}.td.dn{color:var(--bad)}.td.mu{color:var(--mute);font-weight:500}
 svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.tchart{margin-top:12px;min-height:170px;touch-action:pan-y}
+.tchart{margin-top:12px;min-height:170px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .trend .tg{stroke:var(--line);stroke-width:1}
 .trend .tl{fill:var(--mute);font-size:11px;font-family:inherit;font-weight:500}
 .trend .tln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
@@ -1699,8 +1699,12 @@ function syncSegs(root=document){root.querySelectorAll(".seg").forEach(seg=>{con
 window.addEventListener("resize",()=>{SEGPOS.clear();document.querySelectorAll(".seg .thumb").forEach(t=>t.remove());syncSegs()});
 function pageSlide(sel,d){if(calm())return;document.querySelectorAll(sel).forEach(el=>el.animate([{transform:`translateX(${d*40}px)`,opacity:0},{transform:"translateX(0)",opacity:1}],{duration:300,easing:IOS}))}
 function stagger(sel,root=document){if(isMobile())return;root.querySelectorAll(sel).forEach(el=>{const cls=el.classList.contains("cats")?"pulse":"stagger";el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);clearTimeout(el._st);el._st=setTimeout(()=>el.classList.remove(cls),900)})}
+/* a finger on the rank chart: redraws wait until it lifts, or the chart under it would be swapped out mid-drag */
+const SCRUB={on:false,redo:false};
+function scrubEnd(){SCRUB.on=false;if(SCRUB.redo){SCRUB.redo=false;setTimeout(()=>{if(SCRUB.on)SCRUB.redo=true;else render()},0)}}
+document.addEventListener("touchstart",e=>{if(e.touches.length===1)SCRUB.on=false},{passive:true,capture:true});
 function render(){
-  if(!D)return;CACHE={};
+  if(!D)return;if(SCRUB.on){SCRUB.redo=true;return}CACHE={};
   document.querySelectorAll("#range button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===S.range));
   $("#chips").innerHTML=CATS.map((c,i)=>`<button data-c="${i}" aria-pressed="${S.punt.has(i)}">${c}</button>`).join("");
   $("#puntBtn").setAttribute("aria-pressed",S.punt.size>0||$("#punt").classList.contains("open"));
@@ -2794,16 +2798,18 @@ function drawTrend(card){const el=card.querySelector(".tchart"),t=trendData(card
   svg.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")return;if(e.pointerType!=="mouse"){try{svg.setPointerCapture(e.pointerId)}catch(_){}}show(pos(e))});
   svg.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;if(e.pointerType==="mouse"||e.buttons||svg.hasPointerCapture&&svg.hasPointerCapture(e.pointerId))show(pos(e))});
   ["pointerup","pointercancel","pointerleave"].forEach(k=>svg.addEventListener(k,e=>{if(k==="pointerleave"&&e.pointerType!=="mouse")return;if(e.pointerType==="touch"&&tl)return;hide()}));
-  /* touch: a mostly sideways drag (or a short hold) locks into scrubbing, so following the line up or down never turns into
-     a page scroll that drops the point; a drag that starts vertical scrolls the page as usual */
-  let tl=null;const tEnd=()=>{if(!tl)return;clearTimeout(tl.tm);tl=null;hide()};
-  svg.addEventListener("touchstart",e=>{if(e.touches.length>1){tEnd();return}const q=e.touches[0];clearTimeout(tl&&tl.tm);tl={x:q.clientX,y:q.clientY,lock:null,tm:setTimeout(()=>{if(tl&&!tl.lock)tl.lock="h"},200)};show(q.clientX-svg.getBoundingClientRect().left)},{passive:true});
-  svg.addEventListener("touchmove",e=>{if(!tl)return;const q=e.touches[0];
-    if(!tl.lock){const dx=Math.abs(q.clientX-tl.x),dy=Math.abs(q.clientY-tl.y);if(dx<5&&dy<5)return;clearTimeout(tl.tm);tl.lock=dx>=dy*.7?"h":"v"}
+  /* touch: any drag that isn't clearly up/down (or a short hold) locks into scrubbing and keeps the point until that finger lifts;
+     only a clearly vertical first move scrolls the page. A second finger is ignored */
+  let tl=null;const mine=l=>tl&&[...l].find(q=>q.identifier===tl.id);
+  const tEnd=()=>{if(!tl)return;clearTimeout(tl.tm);tl=null;hide();scrubEnd()};
+  const tUp=e=>{if(tl&&!mine(e.touches))tEnd()};
+  svg.addEventListener("touchstart",e=>{if(tl&&mine(e.touches))return;const q=e.changedTouches[0];tl={id:q.identifier,x:q.clientX,y:q.clientY,lock:null,tm:setTimeout(()=>{if(tl&&!tl.lock)tl.lock="h"},120)};SCRUB.on=true;show(q.clientX-svg.getBoundingClientRect().left)},{passive:true});
+  svg.addEventListener("touchmove",e=>{const q=mine(e.touches);if(!q)return;
+    if(!tl.lock){const dx=Math.abs(q.clientX-tl.x),dy=Math.abs(q.clientY-tl.y);if(dx<4&&dy<8)return;clearTimeout(tl.tm);tl.lock=dy>dx*2?"v":"h"}
     if(tl.lock==="v"){tEnd();return}
     if(e.cancelable)e.preventDefault();e.stopPropagation();show(q.clientX-svg.getBoundingClientRect().left)},{passive:false});
-  svg.addEventListener("touchend",tEnd,{passive:true});svg.addEventListener("touchcancel",tEnd,{passive:true});
-  if(!el._ro&&window.ResizeObserver){let lw=W;el._ro=new ResizeObserver(()=>{const nw=Math.round(el.clientWidth);if(nw&&Math.abs(nw-lw)>2){lw=nw;drawTrend(card)}});el._ro.observe(el)}}
+  svg.addEventListener("touchend",tUp,{passive:true});svg.addEventListener("touchcancel",tUp,{passive:true});
+  if(!el._ro&&window.ResizeObserver){let lw=W;el._ro=new ResizeObserver(()=>{const nw=Math.round(el.clientWidth);if(nw&&Math.abs(nw-lw)>2&&!SCRUB.on){lw=nw;drawTrend(card)}});el._ro.observe(el)}}
 function rerenderTrend(btn){const c=btn.closest(".trc");if(!c)return;const w=document.createElement("div");w.innerHTML=trendCard(c.dataset.trend);const n=w.firstElementChild;if(!n)return;const op=c.querySelector("details")&&c.querySelector("details").open;c.replaceWith(n);if(op)n.querySelector("details").open=true;drawTrend(n)}
 function drawTrends(root=document){root.querySelectorAll(".trc[data-trend]").forEach(drawTrend)}
 function noteCard(name){const n=ME.notes.get(name);
@@ -3128,6 +3134,17 @@ pagerInit();
 boot(true);
 /* a home-screen app can sit suspended for days: refresh the data when it comes back */
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-loadedAt>15*60e3)boot(false)});
+/* ...and its code: a suspended app keeps running the page it was opened with, so compare it with the published one and
+   reload when they differ. Only right after opening or coming back, never once the screen has been touched */
+{const own=[...document.querySelectorAll("style,script:not([src])")].map(e=>e.textContent).filter(t=>t.length>2000);let last=0,touched=false;
+  addEventListener("pointerdown",()=>{touched=true},{passive:true,capture:true});
+  const fresh=async()=>{if(Date.now()-last<5*60e3||!navigator.onLine)return;last=Date.now();touched=false;
+    try{const r=await fetch(location.pathname+location.search,{cache:"no-cache"});if(!r.ok)return;const t=await r.text();
+      if(!t.includes("</html>")||own.every(x=>t.includes(x)))return;
+      if(touched||document.hidden||/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||"")){last=0;return}
+      if(Date.now()-(+sessionStorage.getItem("hoops-rl")||0)<10*60e3)return;sessionStorage.setItem("hoops-rl",Date.now());location.reload()}catch(e){last=0}};
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")fresh()});
+  addEventListener("pageshow",e=>{if(e.persisted)fresh()});setTimeout(fresh,1500)}
 }
 </script>
 </body>
