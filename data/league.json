@@ -1,5 +1,5 @@
 {
- "updated": 1798040481104,
+ "updated": 1798051214068,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -22,7 +22,7 @@
     },
     {
      "slot": "G",
-     "name": "Kevin Porter Jr.",
+     "name": "VJ Edgecombe",
      "el": "G"
     },
     {
@@ -37,8 +37,8 @@
     },
     {
      "slot": "C",
-     "name": "Aday Mara",
-     "el": "C"
+     "name": "Alperen \u015eeng\u00fcn",
+     "el": "F,C"
     },
     {
      "slot": "Util",
@@ -47,18 +47,22 @@
     },
     {
      "slot": "Util",
-     "name": "VJ Edgecombe",
-     "el": "G"
+     "name": "Day'Ron Sharpe",
+     "el": "C"
     },
     {
      "slot": "Util",
-     "name": "Day'Ron Sharpe",
-     "el": "C",
-     "st": "Q"
+     "name": "Walker Kessler",
+     "el": "C"
     },
     {
      "slot": "BN",
-     "name": "Walker Kessler",
+     "name": "Kevin Porter Jr.",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Aday Mara",
      "el": "C"
     },
     {
@@ -66,11 +70,6 @@
      "name": "Tari Eason",
      "el": "G,F",
      "st": "Q"
-    },
-    {
-     "slot": "BN",
-     "name": "Alperen \u015eeng\u00fcn",
-     "el": "F,C"
     },
     {
      "slot": "BN",
@@ -345,7 +344,7 @@
      "slot": "G",
      "name": "Ja Morant",
      "el": "G",
-     "st": "D"
+     "st": "O"
     },
     {
      "slot": "G",
@@ -365,7 +364,8 @@
     {
      "slot": "C",
      "name": "Anthony Davis",
-     "el": "F,C"
+     "el": "F,C",
+     "st": "Q"
     },
     {
      "slot": "Util",
@@ -390,7 +390,8 @@
     {
      "slot": "BN",
      "name": "Zion Williamson",
-     "el": "F,C"
+     "el": "F,C",
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -515,12 +516,12 @@
     },
     {
      "slot": "F",
-     "name": "Miles Bridges",
-     "el": "F"
+     "name": "Austin Reaves",
+     "el": "G,F"
     },
     {
      "slot": "F",
-     "name": "Austin Reaves",
+     "name": "Duncan Robinson",
      "el": "G,F"
     },
     {
@@ -545,12 +546,13 @@
     },
     {
      "slot": "BN",
-     "name": "Brandon Ingram",
-     "el": "G,F"
+     "name": "Miles Bridges",
+     "el": "F",
+     "st": "Q"
     },
     {
      "slot": "BN",
-     "name": "Duncan Robinson",
+     "name": "Brandon Ingram",
      "el": "G,F"
     },
     {
@@ -934,7 +936,7 @@
      "slot": "Util",
      "name": "Terrence Shannon Jr.",
      "el": "G,F",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -973,8 +975,8 @@
    "games": {
     "1": {
      "played": 9,
-     "max": 32,
-     "left": 23
+     "max": 31,
+     "left": 22
     },
     "10": {
      "played": 9,
@@ -1026,8 +1028,8 @@
     },
     "8": {
      "played": 10,
-     "max": 30,
-     "left": 20
+     "max": 35,
+     "left": 25
     }
    },
    "totals": {
@@ -1074,8 +1076,8 @@
     },
     "12": {
      "played": 10,
-     "max": 30,
-     "left": 20
+     "max": 27,
+     "left": 17
     }
    },
    "totals": {
