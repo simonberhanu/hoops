@@ -3,8 +3,9 @@ missing past days of ranks, and export data/history.json (rank trends and movers
 
   python scripts/save_history.py [--backfill]
 
---backfill also fetches season-to-date and two-week ranks for every past day that the
-database doesn't have yet (needs $RANKINGS_URL). Safe to run any number of times."""
+--backfill also fetches season-to-date and two-week ranks for every past day, and month and
+week ranks for the days their trends show, when the database doesn't have them yet
+(needs $RANKINGS_URL). Safe to run any number of times."""
 import datetime as dt, html, json, os, re, sys, time
 from zoneinfo import ZoneInfo
 
@@ -37,6 +38,10 @@ UPSERT_RANK = """insert into rank_daily (day, win, player, team, pos, rank, valu
 values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
 on conflict (day, win, player) do update set team=excluded.team, pos=excluded.pos, rank=excluded.rank,
   value=excluded.value, g=excluded.g, cats=excluded.cats, stats=excluded.stats"""
+
+
+# The month and week trends only show their own window: the last 31 and 8 days.
+TAIL = {"m1": 31, "w1": 8}
 
 
 def save_today(cur):
@@ -93,7 +98,8 @@ def save_today(cur):
 
 
 def backfill(cur, limit_days=200):
-    """Fill in past days: season-to-date ranks as of each day, and the two weeks ending that day."""
+    """Fill in past days: season-to-date ranks as of each day, and the month,
+    two weeks and week ending that day (month and week only for the days in TAIL)."""
     if not os.environ.get("RANKINGS_URL"):
         print("RANKINGS_URL not set, skipping backfill")
         return
@@ -102,14 +108,21 @@ def backfill(cur, limit_days=200):
     h = fr.session()
     h = fr.post(h, "DateFilterControl", dict(fr.WANT, DateFilterControl="DateRange"))
     start = dt.date.fromisoformat(fr.season_start(h) or f"{SEASON}-10-20")
-    cur.execute("select day from rank_daily where win='season' group by day having count(*) > 100")
-    have = {r[0] for r in cur.fetchall()}
+    cur.execute("select win, day from rank_daily group by win, day having count(*) > 100")
+    have = set(cur.fetchall())
     first = start + dt.timedelta(days=6)  # a week of games before ranks mean much
     want = [first + dt.timedelta(days=i) for i in range((TODAY - first).days)]
-    todo = [d for d in want if d not in have][:limit_days]
+    # days each window covers before its last day, the same as the site's own month and week filters
+    back = {"season": None, "m1": 30, "w2": 13, "w1": 7}
+
+    def missing(d):
+        return [w for w in back if (w, d) not in have and (w not in TAIL or (TODAY - d).days < TAIL[w])]
+
+    todo = [d for d in want if missing(d)][:limit_days]
     print(len(todo), "past days to backfill")
     for d in todo:
-        for win, s in (("season", start), ("w2", max(start, d - dt.timedelta(days=13)))):
+        for win in missing(d):
+            s = start if back[win] is None else max(start, d - dt.timedelta(days=back[win]))
             h, players = fr.date_range(h, s.isoformat(), d.isoformat())
             if len(players) < 100:
                 print("skip", d, win, len(players))
@@ -240,13 +253,13 @@ def export_weeks(cur):
 
 
 def export(cur, out):
-    """Daily season and two-week rank series for every player ranked in the top 400 lately
-    or on a roster, plus the biggest movers over the past 7 days."""
+    """Daily rank series (season and two weeks in full, month and week for the days in TAIL)
+    for every player ranked in the top 400 lately or on a roster, plus the biggest movers over the past 7 days."""
     cur.execute("""with recent as (
           select distinct player from rank_daily where day >= current_date - 14 and rank <= 400
           union select distinct player from roster_daily where day >= current_date - 3)
         select r.player, r.win, r.day, r.rank from rank_daily r join recent using (player)
-        where r.win in ('season','w2') order by r.player, r.win, r.day""")
+        where r.win in ('season','m1','w2','w1') order by r.player, r.win, r.day""")
     days = set()
     series = {}
     for player, win, day, rank in cur.fetchall():
@@ -263,7 +276,7 @@ def export(cur, out):
             arr = [None] * len(days)
             for d, r in pts.items():
                 arr[idx[d]] = r
-            entry[win] = arr
+            entry[win] = arr[-TAIL[win]:] if win in TAIL else arr
         players[name] = entry
 
     def moved(win, back=7):
