@@ -1,5 +1,5 @@
 {
- "updated": 1798029975431,
+ "updated": 1798040481104,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -167,7 +167,7 @@
      "slot": "IL",
      "name": "Jakob Poeltl",
      "el": "C",
-     "st": "O"
+     "st": "Q"
     }
    ],
    "record": "33-39-0",
@@ -510,12 +510,7 @@
     },
     {
      "slot": "G",
-     "name": "Darius Garland",
-     "el": "G"
-    },
-    {
-     "slot": "F",
-     "name": "Anthony Black",
+     "name": "Desmond Bane",
      "el": "G,F"
     },
     {
@@ -524,22 +519,32 @@
      "el": "F"
     },
     {
+     "slot": "F",
+     "name": "Austin Reaves",
+     "el": "G,F"
+    },
+    {
      "slot": "C",
      "name": "Victor Wembanyama",
      "el": "C"
     },
     {
      "slot": "Util",
-     "name": "Desmond Bane",
+     "name": "Darius Garland",
+     "el": "G"
+    },
+    {
+     "slot": "Util",
+     "name": "Anthony Black",
      "el": "G,F"
     },
     {
      "slot": "Util",
-     "name": "Austin Reaves",
-     "el": "G,F"
+     "name": "Alex Sarr",
+     "el": "C"
     },
     {
-     "slot": "Util",
+     "slot": "BN",
      "name": "Brandon Ingram",
      "el": "G,F"
     },
@@ -547,11 +552,6 @@
      "slot": "BN",
      "name": "Duncan Robinson",
      "el": "G,F"
-    },
-    {
-     "slot": "BN",
-     "name": "Alex Sarr",
-     "el": "C"
     },
     {
      "slot": "BN",
@@ -667,13 +667,12 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Stephen Curry",
-     "el": "G",
-     "st": "O"
+     "name": "Dyson Daniels",
+     "el": "G,F"
     },
     {
      "slot": "G",
-     "name": "Ja'Kobe Walter",
+     "name": "Darius Acuff Jr.",
      "el": "G"
     },
     {
@@ -683,12 +682,12 @@
     },
     {
      "slot": "F",
-     "name": "Tristan da Silva",
+     "name": "Mikal Bridges",
      "el": "F"
     },
     {
      "slot": "C",
-     "name": "Isaiah Hartenstein",
+     "name": "Nikola Joki\u0107",
      "el": "C"
     },
     {
@@ -698,33 +697,34 @@
     },
     {
      "slot": "Util",
-     "name": "DeMar DeRozan",
-     "el": "F"
-    },
-    {
-     "slot": "Util",
-     "name": "Mikal Bridges",
-     "el": "F"
-    },
-    {
-     "slot": "BN",
      "name": "James Harden",
      "el": "G"
     },
     {
-     "slot": "BN",
-     "name": "Darius Acuff Jr.",
-     "el": "G"
+     "slot": "Util",
+     "name": "Stephen Curry",
+     "el": "G",
+     "st": "Q"
     },
     {
      "slot": "BN",
-     "name": "Nikola Joki\u0107",
+     "name": "Tristan da Silva",
+     "el": "F"
+    },
+    {
+     "slot": "BN",
+     "name": "DeMar DeRozan",
+     "el": "F"
+    },
+    {
+     "slot": "BN",
+     "name": "Isaiah Hartenstein",
      "el": "C"
     },
     {
      "slot": "BN",
-     "name": "Dyson Daniels",
-     "el": "G,F"
+     "name": "Ja'Kobe Walter",
+     "el": "G"
     },
     {
      "slot": "IL",
@@ -1213,8 +1213,8 @@
    "games": {
     "9": {
      "played": 11,
-     "max": 30,
-     "left": 19
+     "max": 32,
+     "left": 21
     },
     "11": {
      "played": 6,
