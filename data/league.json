@@ -1,5 +1,5 @@
 {
- "updated": 1798051214068,
+ "updated": 1798061429470,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -154,7 +154,8 @@
     {
      "slot": "BN",
      "name": "Charles Bassey",
-     "el": "C"
+     "el": "C",
+     "st": "P"
     },
     {
      "slot": "IL",
@@ -342,14 +343,13 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Ja Morant",
-     "el": "G",
-     "st": "O"
+     "name": "Josh Giddey",
+     "el": "G"
     },
     {
      "slot": "G",
-     "name": "Josh Giddey",
-     "el": "G"
+     "name": "Devin Vassell",
+     "el": "G,F"
     },
     {
      "slot": "F",
@@ -358,29 +358,35 @@
     },
     {
      "slot": "F",
+     "name": "Giannis Antetokounmpo",
+     "el": "F,C"
+    },
+    {
+     "slot": "C",
+     "name": "Cameron Boozer",
+     "el": "F,C"
+    },
+    {
+     "slot": "Util",
      "name": "Morez Johnson Jr.",
      "el": "F"
     },
     {
-     "slot": "C",
+     "slot": "Util",
      "name": "Anthony Davis",
      "el": "F,C",
      "st": "Q"
     },
     {
      "slot": "Util",
-     "name": "Giannis Antetokounmpo",
-     "el": "F,C"
-    },
-    {
-     "slot": "Util",
-     "name": "Cameron Boozer",
-     "el": "F,C"
-    },
-    {
-     "slot": "Util",
      "name": "Zaccharie Risacher",
      "el": "F"
+    },
+    {
+     "slot": "BN",
+     "name": "Ja Morant",
+     "el": "G",
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -396,12 +402,8 @@
     {
      "slot": "BN",
      "name": "Kelly Oubre Jr.",
-     "el": "F"
-    },
-    {
-     "slot": "BN",
-     "name": "Devin Vassell",
-     "el": "G,F"
+     "el": "F",
+     "st": "Q"
     },
     {
      "slot": "IL",
@@ -430,8 +432,8 @@
     },
     {
      "slot": "G",
-     "name": "Jared McCain",
-     "el": "G"
+     "name": "Zach LaVine",
+     "el": "G,F"
     },
     {
      "slot": "F",
@@ -455,29 +457,30 @@
     },
     {
      "slot": "Util",
-     "name": "Kyrie Irving",
-     "el": "G",
-     "st": "O"
-    },
-    {
-     "slot": "Util",
-     "name": "Naji Marshall",
-     "el": "G,F"
-    },
-    {
-     "slot": "BN",
      "name": "Jamal Murray",
      "el": "G"
     },
     {
-     "slot": "BN",
+     "slot": "Util",
      "name": "Michael Porter Jr.",
      "el": "G,F"
     },
     {
      "slot": "BN",
-     "name": "Zach LaVine",
-     "el": "G,F"
+     "name": "Jared McCain",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Naji Marshall",
+     "el": "G,F",
+     "st": "Q"
+    },
+    {
+     "slot": "BN",
+     "name": "Kyrie Irving",
+     "el": "G",
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -536,13 +539,18 @@
     },
     {
      "slot": "Util",
-     "name": "Anthony Black",
-     "el": "G,F"
+     "name": "Alex Sarr",
+     "el": "C"
     },
     {
      "slot": "Util",
-     "name": "Alex Sarr",
-     "el": "C"
+     "name": "Domantas Sabonis",
+     "el": "F,C"
+    },
+    {
+     "slot": "BN",
+     "name": "Anthony Black",
+     "el": "G,F"
     },
     {
      "slot": "BN",
@@ -559,12 +567,6 @@
      "slot": "BN",
      "name": "Jeremiah Fears",
      "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Domantas Sabonis",
-     "el": "F,C",
-     "st": "Q"
     },
     {
      "slot": "IL",
@@ -904,7 +906,7 @@
     },
     {
      "slot": "G",
-     "name": "Buddy Hield",
+     "name": "Dylan Harper",
      "el": "G,F"
     },
     {
@@ -934,24 +936,24 @@
     },
     {
      "slot": "Util",
+     "name": "Rudy Gobert",
+     "el": "C"
+    },
+    {
+     "slot": "BN",
+     "name": "Buddy Hield",
+     "el": "G,F"
+    },
+    {
+     "slot": "BN",
      "name": "Terrence Shannon Jr.",
      "el": "G,F",
      "st": "O"
     },
     {
      "slot": "BN",
-     "name": "Rudy Gobert",
-     "el": "C"
-    },
-    {
-     "slot": "BN",
      "name": "Andrew Nembhard",
      "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Dylan Harper",
-     "el": "G,F"
     },
     {
      "slot": "BN",
@@ -1076,8 +1078,8 @@
     },
     "12": {
      "played": 10,
-     "max": 27,
-     "left": 17
+     "max": 31,
+     "left": 21
     }
    },
    "totals": {
@@ -1124,8 +1126,8 @@
     },
     "5": {
      "played": 12,
-     "max": 30,
-     "left": 18
+     "max": 33,
+     "left": 21
     }
    },
    "totals": {
@@ -1167,8 +1169,8 @@
    "games": {
     "6": {
      "played": 13,
-     "max": 33,
-     "left": 20
+     "max": 39,
+     "left": 26
     },
     "7": {
      "played": 11,
