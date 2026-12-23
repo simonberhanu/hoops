@@ -1,5 +1,5 @@
 {
- "updated": 1798019081497,
+ "updated": 1798029975431,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -778,23 +778,18 @@
     },
     {
      "slot": "Util",
-     "name": "Jonathan Kuminga",
-     "el": "F"
-    },
-    {
-     "slot": "Util",
-     "name": "Jamal Shead",
-     "el": "G"
-    },
-    {
-     "slot": "BN",
      "name": "OG Anunoby",
      "el": "F"
     },
     {
-     "slot": "BN",
+     "slot": "Util",
      "name": "Amen Thompson",
      "el": "G,F"
+    },
+    {
+     "slot": "BN",
+     "name": "Jonathan Kuminga",
+     "el": "F"
     },
     {
      "slot": "BN",
