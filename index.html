@@ -1187,14 +1187,15 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .plq{margin-top:12px}.plq[hidden]{display:none}
 #plMode button{padding:0 6px;flex:1 1 auto}
 #plList:has(.rdh){overflow:clip}
-.rdh,.t2{display:grid;align-items:center;column-gap:10px;grid-template-columns:26px 30px minmax(150px,1fr) minmax(430px,1.4fr);padding:0 16px;border-bottom:1px solid var(--line)}
-.rdh{position:sticky;top:0;z-index:3;grid-template-columns:auto minmax(150px,1fr) minmax(430px,1.4fr);min-height:38px;background:var(--bg)}
+.rdh,.t2{display:grid;align-items:center;column-gap:10px;grid-template-columns:62px 30px minmax(0,1fr) clamp(340px,52%,640px);padding:0 16px;border-bottom:1px solid var(--line)}
+.rdh{position:sticky;top:0;z-index:3;grid-template-columns:auto minmax(0,1fr) clamp(340px,52%,640px);min-height:38px;background:var(--bg)}
 .rdh>b{font-size:14px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}.rdr{font-size:12px;font-weight:600;color:var(--mute)}
 .t2c{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px}
 .rdh .t2c>*{padding:0;border:0;background:none;min-height:38px;display:grid;place-items:center;font-size:10px;font-weight:700;color:var(--mute)}.rdh .t2c>[aria-pressed=true]{color:var(--acc)}
 /* rows off screen skip layout, so 200 of them stay as light as 40 */
 .t2{height:42px;cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 42px}.t2:active{background:var(--sf)}@media (hover:hover){.t2:hover{background:var(--sf)}}
-.t2k{font-size:13px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.t2k small{font-size:11px;font-weight:700;order:-1}.t2k .up{color:var(--good)}.t2k .dn{color:var(--bad)}
+.t2k{display:flex;justify-content:flex-end;align-items:baseline;gap:8px;font-size:13px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
 .t2 .av{width:28px;height:28px}.t2 .av .fx{inset:-2.5px}.t2 .av .ph{font-size:10px}
 .t2n{display:flex;align-items:center;gap:6px;min-width:0}.t2n b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.t2n .inj{flex:none}.t2n .s{display:none}.t2.me b,.t2.me .t2k{color:var(--acc)}
 .t2m{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);flex:none}
@@ -1202,9 +1203,9 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .badge.top{margin:0}.d.mu{padding:0;margin:0;border:0;border-radius:0;background:none}
 .plq{height:42px}.plq input{padding:0;min-height:0;font-size:16px}
 @media (max-width:899px){
-  .rdh,.t2{column-gap:5px;padding:0 8px;grid-template-columns:21px 24px minmax(0,1fr) 232px}.rdh{top:-6px;grid-template-columns:minmax(0,1fr) 232px}.rdh>b{padding-left:8px}
+  .rdh,.t2{column-gap:4px;padding:0 8px;grid-template-columns:23px 24px minmax(0,1fr) 232px}.rdh{top:-6px;grid-template-columns:minmax(0,1fr) 232px}.rdh>b{padding-left:8px}
   .rdr,.t2m,.t2n .l,.t2c .tp,.t2 .inj em{display:none}.t2n .s{display:inline}.t2n{gap:3px}.t2n b{font-size:12.5px;letter-spacing:-.035em}
-  .t2k{font-size:12px;letter-spacing:-.03em}.t2 .av{width:24px;height:24px}.t2 .av .ph{font-size:9px}
+  .t2k{flex-direction:column;align-items:center;gap:1px;line-height:1.05;font-size:12px;letter-spacing:-.03em}.t2k small{order:0;font-size:9px;letter-spacing:-.04em;white-space:nowrap}.t2 .av{width:24px;height:24px}.t2 .av .ph{font-size:9px}
   .t2c{grid-template-columns:repeat(9,minmax(0,1fr));gap:2px}.t2 .c em{font-size:10px;letter-spacing:-.045em}.rdh .t2c>*{font-size:9px}
 }
 </style>
@@ -1905,16 +1906,24 @@ function vTop(){
   $("#plTools").innerHTML=withTools(filterPill(),()=>sortBar("top",PKEYS,PSORT,`${items.length} player${items.length===1?"":"s"}`));
   const byRank=s.k==="rank",dup=new Map(),last=x=>prepNm(x);
   c.list.forEach(p=>{if(p.rank<=TOPN)dup.set(last(p.name),(dup.get(last(p.name))||0)+1)});
+  // spots moved: in Season, over the past week (same as Movers); in 1M / 2W / 1W, against the season rank
+  const hist=(HX()||{}).players||{},week=S.range==="season";
+  const moved=p=>{if(!week){const z=look(ctx("season").idx,p.name);return z?z.rank-p.rank:null}
+    if(S.punt.size)return null;const a=(hist[p.name]||{}).season;if(!a)return null;
+    let then=null;for(let j=a.length-8;j>=0&&then==null;j--)then=a[j];return then==null?null:then-p.rank};
+  const mvTag=p=>{const d=moved(p);return d?`<small class="${d>0?"up":"dn"}" title="${d>0?"Up":"Down"} ${Math.abs(d)} ${week?"in the past week":"vs season"}">${d>0?"▲":"▼"}${Math.abs(d)}</small>`:""};
+  const order=()=>{const x=sortItems(items,"top",p=>p.name);if(s.k!=="trend")return x;const m=new Map(x.map(p=>[p,moved(p)]));
+    return x.sort((a,b)=>{const u=m.get(a),v=m.get(b);return u==null||v==null?(u==null)-(v==null):(u-v)*s.d||a.rank-b.rank})};
   const line=p=>{const k=norm(p.name),o=owner.get(k),me=mine.has(k),hc=hotcold(p.name),src=photo(p.name,p.team),l=last(p.name);
     const tag=me?'<span class="otag me">YOU</span>':o?`<span class="otag" title="${esc(o.name)}">${esc(ownTag(o))}</span>`:'<span class="otag fa">FA</span>';
-    return `<div class="t2${me?" me":""}" data-pl="${esc(p.name)}" role="button" tabindex="0" aria-label="${esc(p.name)}, rank ${p.rank}"><span class="t2k">${p.rank}</span>
+    return `<div class="t2${me?" me":""}" data-pl="${esc(p.name)}" role="button" tabindex="0" aria-label="${esc(p.name)}, rank ${p.rank}"><span class="t2k">${p.rank}${mvTag(p)}</span>
 <div class="av">${hc?`<span class="fx ${hc}"></span>`:""}<div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(p.name))}'))">`:esc(ini(p.name))}</div></div>
 <div class="t2n"><b><span class="s">${esc((dup.get(l)>1?p.name[0]+". ":"")+l)}</span><span class="l">${esc(p.name)}</span></b>${injTag(p.inj,p.name,p.team)}<span class="t2m">${esc(p.pos||"")} ${tag}</span></div>
 <div class="t2c">${cells(p.cats,1.6,p,.3)}</div></div>`};
   const lab=[...CATS.map((x,i)=>`<button data-sk="top" data-sv="c${i}" aria-label="Sort by ${x}" aria-pressed="${s.k==="c"+i}">${x}</button>`)];lab.splice(2,0,'<span class="tp">3P%</span>');lab.push('<span class="tp">USG</span>');
   const head=(a,b)=>`<div class="rdh"><b>${a}</b><span class="rdr">${b}</span><div class="t2c">${lab.join("")}</div></div>`;
   let h=byRank||!items.length?"":head("By "+PSORT[s.k][0].toLowerCase().replace(/^(fg%|ft%|3pm|pts|reb|ast|stl|blk|to)$/,x=>x.toUpperCase()),""),cur=null;
-  for(const p of sortItems(items,"top",p=>p.name)){const k=rd(p);if(byRank&&k!==cur){cur=k;h+=head("Round "+k,`${(k-1)*n+1}–${Math.min(k*n,TOPN)}`)}h+=line(p)}
+  for(const p of order()){const k=rd(p);if(byRank&&k!==cur){cur=k;h+=head("Round "+k,`${(k-1)*n+1}–${Math.min(k*n,TOPN)}`)}h+=line(p)}
   // a searched player ranked past 200 still shows, under his own heading
   const past=qs.length&&!T.rd?c.list.filter(p=>p.rank>TOPN&&ok(p)).slice(0,5):[];
   if(past.length)h+=head("Past 200","")+past.map(line).join("");
