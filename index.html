@@ -1549,7 +1549,7 @@ function row(name,slot,opt={}){
   if(RG==="season"&&!S.punt.size){if(sz&&two){const v=sz.rank-two.rank;d=v>0?`<span class="d up" title="Last 2 weeks vs season">▲ ${v}</span>`:v<0?`<span class="d dn" title="Last 2 weeks vs season">▼ ${-v}</span>`:'<span class="d mu">even</span>'}}
   else if(p&&RG!=="season"){const s2=look(ctx("season").idx,name);const v=s2?s2.rank-p.rank:0;d=v>0?`<span class="d up" title="vs season">▲ ${v}</span>`:v<0?`<span class="d dn" title="vs season">▼ ${-v}</span>`:'<span class="d mu">even</span>'}
   else if(p)d=`<span class="d mu">${p.g} GP</span>`;
-  const small=p&&(RG!=="season"&&p.g<=2||opt.top&&p.g<=5)?`<span class="small" title="Small sample: ${p.g} games">${p.g}GP</span>`:"";
+  const small=p&&(RG!=="season"&&p.g<=2||opt.top&&RG==="season"&&p.g<=5)?`<span class="small" title="Small sample: ${p.g} games">${p.g}GP</span>`:"";
   const gl=opt.gw?`<span class="gw" title="Games left this week">${gamesLeft(team)}G</span>`:"";
   const sw=opt.lite||opt.top?null:catSwing(name),hcat=sw&&sw.hot.length?`<span class="hcat" title="Hot categories, last 2 weeks vs season">${ph("fire",11,"f")}${sw.hot.slice(0,2).map(i=>CATS[i]).join(" ")}</span>`:"";
   return `<div class="row${hc?" "+hc:""}${opt.cls?" "+opt.cls:""}" data-pl="${esc(name)}" role="button" tabindex="0" aria-label="Open ${esc(name)}">
