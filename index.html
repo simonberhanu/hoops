@@ -1333,6 +1333,8 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
   .rdh:not(#lgList .rdh){grid-template-columns:auto minmax(0,1fr);padding-top:8px}.rdh:not(#lgList .rdh)>b{font-size:17px}.rdh:not(#lgList .rdh) .rdr{font-size:13px}
   .rdh:not(#lgList .rdh) .t2c{grid-column:1/-1;margin:0 -6px}.rdh:not(#lgList .rdh) .t2c>*{font-size:11px;min-height:28px;letter-spacing:0}
 }
+/* the text beside the trend rank: .mu is also the minutes card, whose padding pushed the chart down during a drag */
+.pp .trc .tbig{min-height:28px}.tbig .td.mu{margin:0;padding:0;border:0;border-radius:0;background:none;display:block}
 /* hot and cold icon */
 .hci{display:inline-block;width:14px;height:14px;margin-left:5px;vertical-align:-1.5px;color:#D9480F}.hci.cold{color:#2F6FD6}.hci svg{display:block;width:100%;height:100%}h2 .hci{width:17px;height:17px;margin-left:7px;vertical-align:-2px}
 :root[data-theme=dark] .hci{color:#FF7A45}:root[data-theme=dark] .hci.cold{color:#7FB4FF}
@@ -3009,7 +3011,9 @@ const mdy=iso=>new Date(iso).toLocaleDateString([], {month:"short",day:"numeric"
 
 /* rank history */
 const HX=()=>D&&D.history;
-function series(name,win){const h=HX();if(!h)return null;const p=h.players[name]||h.players[Object.keys(h.players).find(k=>norm(k)===norm(name))];return p&&p[win]?p[win]:null}
+function series(name,win){const h=HX();if(!h)return null;const p=h.players[name]||h.players[Object.keys(h.players).find(k=>norm(k)===norm(name))];const a=p&&p[win];if(!a)return null;
+  // 1M and 1W only carry their latest days, so line them up with the end of the day list
+  return a.length<h.days.length?Array(h.days.length-a.length).fill(null).concat(a):a}
 function trendSVG(a,W=320,H=140,ghost){const pts=a.map((r,i)=>r==null?null:[i,r]).filter(Boolean);if(pts.length<2)return"";
   const all=[...a,...(ghost||[])].filter(r=>r!=null),mx=Math.max(...all),mn=Math.min(...all);
   const top=Math.max(1,Math.floor(mn/25)*25),bot=Math.max(top+25,Math.ceil(mx/25)*25);
@@ -3020,24 +3024,28 @@ function trendSVG(a,W=320,H=140,ghost){const pts=a.map((r,i)=>r==null?null:[i,r]
   const L=pts[pts.length-1],best=pts.reduce((b,p)=>p[1]<b[1]?p:b,pts[0]);
   return `<svg viewBox="0 0 ${W} ${H}" class="trend" role="img" aria-label="Rank over time">${g}${ghost?`<path d="${line(ghost)}" class="tgh"/>`:""}<path d="${line(a)}" class="tln"/><circle cx="${x(best[0])}" cy="${y(best[1])}" r="3.5" class="tbest"/><circle cx="${x(L[0])}" cy="${y(L[1])}" r="5" class="tnow"/></svg>`}
 function spark(a,W=56,H=24){const v=(a||[]).filter(r=>r!=null);if(v.length<2)return"";const mx=Math.max(...v),mn=Math.min(...v);let d="";a.forEach((r,i)=>{if(r==null)return;d+=(d?"L":"M")+(i/(a.length-1)*W).toFixed(1)+","+(2+(r-mn)/((mx-mn)||1)*(H-4)).toFixed(1)});const li=a.length-1,lv=a[li];return `<svg width="${W}" height="${H}" class="spk" aria-hidden="true"><path d="${d}"/>${lv!=null?`<circle cx="${W}" cy="${(2+(lv-mn)/((mx-mn)||1)*(H-4)).toFixed(1)}" r="2.4"/>`:""}</svg>`}
-const TRR={w2:["2W",14],m1:["1M",30],season:["Season",0]};
+/* the trend follows the page's range: Season shows season rank, 1M / 2W / 1W show the rank over that window on each of its days */
+const TRR={season:["Season","Season rank",0],m1:["1M","1M rank",31],w2:["2W","2W rank",15],w1:["1W","1W rank",8]};
 const trDay=(h,i,long)=>{const d=h.days[i];return !long&&i===h.days.length-1?"Today":new Date(d+"T12:00").toLocaleDateString([], {month:"short",day:"numeric"})};
 function trendData(name){const h=HX();if(!h)return null;const all=series(name,"season");if(!all||all.filter(r=>r!=null).length<2)return null;
-  const n=TRR[S.trR||"season"][1],lo=n?Math.max(0,all.length-n):Math.max(0,all.findIndex(r=>r!=null));
-  const w=series(name,"w2")||[];return {h,lo,s:all.slice(lo),w:all.map((_,i)=>w[i]??null).slice(lo)}}
+  const n=TRR[S.range][2],lo=n?Math.max(0,all.length-n):Math.max(0,all.findIndex(r=>r!=null));
+  let k=S.range,a=k==="season"?all:series(name,k);
+  if(!a||a.slice(lo).filter(r=>r!=null).length<2){k="season";a=all;if(a.slice(lo).filter(r=>r!=null).length<2)return null}
+  const o=k==="season"?"w2":"season",b=(o==="season"?all:series(name,o))||[];
+  return {h,lo,k,o,all:a,s:a.slice(lo),w:all.map((_,i)=>b[i]??null).slice(lo)}}
 function trendW2(){return S.trW2!=null?S.trW2:!isMobile()}
 function trendHero(t,i){const S2=t.s,last=S2.length-1;let k=last;while(k>0&&S2[k]==null)k--;
-  if(i!=null&&S2[i]!=null){const w=t.w[i];return `<span class="trk">#${S2[i]}</span><span class="td mu">season rank on ${trDay(t.h,t.lo+i,true)}${w!=null?` · 2W #${w}`:""}</span>`}
-  let j=k-7,wk=null;for(;j>=0&&wk==null;j--)wk=S2[j];const d=wk!=null?wk-S2[k]:0;
+  if(i!=null&&S2[i]!=null){const w=t.w[i];return `<span class="trk">#${S2[i]}</span><span class="td mu">${TRR[t.k][0]} rank on ${trDay(t.h,t.lo+i,true)}${w!=null?` · ${TRR[t.o][0]} #${w}`:""}</span>`}
+  let j=t.lo+k-7,wk=null;for(;j>=0&&wk==null;j--)wk=t.all[j];const d=wk!=null?wk-S2[k]:0;
   return `<span class="trk">#${S2[k]}</span>${d?`<span class="td ${d>0?"up":"dn"}">${ph(d>0?"tup":"tdn",14,"b")} ${Math.abs(d)} in 7 days</span>`:`<span class="td mu">no change this week</span>`}`}
-function trendCard(name){const t=trendData(name);if(!t)return"";const r=S.trR||"season",w2=trendW2();
+function trendCard(name){const t=trendData(name);if(!t)return"";const w2=trendW2();
   const v=t.s.map((x,i)=>[i,x]).filter(x=>x[1]!=null),best=v.reduce((b,x)=>x[1]<b[1]?x:b,v[0]),worst=v.reduce((b,x)=>x[1]>b[1]?x:b,v[0]);
   const rows=v.slice().reverse().map(([i,x])=>`<tr><td>${trDay(t.h,t.lo+i,true)}</td><td>#${x}</td><td>${t.w[i]!=null?"#"+t.w[i]:"–"}</td></tr>`).join("");
-  return `<div class="xcard trc" data-trend="${esc(name)}"><div class="xch"><b>Rank trend</b><div class="seg sm" role="group" aria-label="Trend range">${Object.entries(TRR).map(([k,[l]])=>`<button data-trw="${k}" aria-pressed="${r===k}">${l}</button>`).join("")}</div></div>
+  return `<div class="xcard trc" data-trend="${esc(name)}"><div class="xch"><b>Rank trend</b><div class="seg sm" role="group" aria-label="Trend range">${Object.entries(TRR).map(([k,[l]])=>`<button data-trw="${k}" aria-pressed="${S.range===k}">${l}</button>`).join("")}</div></div>
 <div class="tbig">${trendHero(t)}</div><p class="tsub">Best #${best[1]} · ${trDay(t.h,t.lo+best[0],true)} · Worst #${worst[1]} · ${trDay(t.h,t.lo+worst[0],true)}</p>
-<div class="tleg"><button data-trl="s" aria-pressed="true" disabled><svg width="16" height="4"><line x1="1" x2="15" y1="2" y2="2" class="k1"/></svg>Season rank</button><button data-trl="w" aria-pressed="${w2}"><svg width="16" height="4"><line x1="1" x2="15" y1="2" y2="2" class="k2"/></svg>Last 2 weeks</button></div>
+<div class="tleg"><button data-trl="s" aria-pressed="true" disabled><svg width="16" height="4"><line x1="1" x2="15" y1="2" y2="2" class="k1"/></svg>${TRR[t.k][1]}</button><button data-trl="w" aria-pressed="${w2}"><svg width="16" height="4"><line x1="1" x2="15" y1="2" y2="2" class="k2"/></svg>${TRR[t.o][1]}</button></div>
 <div class="tchart" aria-label="Rank over time. Touch or hover to see a day."></div>
-<details class="ttab"><summary><span>Season-to-date rank each day</span><b>Daily table ›</b></summary><table><thead><tr><th>Day</th><th>Season</th><th>2W</th></tr></thead><tbody>${rows}</tbody></table></details></div>`}
+<details class="ttab"><summary><span>${TRR[t.k][1]} each day</span><b>Daily table ›</b></summary><table><thead><tr><th>Day</th><th>${TRR[t.k][0]}</th><th>${TRR[t.o][0]}</th></tr></thead><tbody>${rows}</tbody></table></details></div>`}
 function drawTrend(card){const el=card.querySelector(".tchart"),t=trendData(card.dataset.trend);if(!el||!t)return;const W=Math.round(el.clientWidth);if(!W)return;
   const H=W>=500?220:170,w2=trendW2(),N=t.s.length,vals=[...t.s,...(w2?t.w:[])].filter(v=>v!=null);let mn=Math.min(...vals),mx=Math.max(...vals);
   const span=Math.max(4,mx-mn),step=[1,2,5,10,25,50,100].find(x=>span/x<=4)||100;let top=Math.floor((mn-span*.08)/step)*step,bot=Math.ceil((mx+span*.08)/step)*step;if(top<1)top=1;if(bot<=top)bot=top+step;
@@ -3050,7 +3058,7 @@ function drawTrend(card){const el=card.querySelector(".tchart"),t=trendData(card
   const segs=[];let cur=[];t.s.forEach((r,i)=>{if(r==null){if(cur.length)segs.push(cur);cur=[]}else cur.push(i)});if(cur.length)segs.push(cur);
   const area=segs.filter(sg=>sg.length>1).map(sg=>"M"+sg.map(i=>x(i).toFixed(1)+" "+y(t.s[i]).toFixed(1)).join("L")+`L${x(sg[sg.length-1]).toFixed(1)} ${pt+ih}L${x(sg[0]).toFixed(1)} ${pt+ih}Z`).join("");
   const gid="tga"+Math.random().toString(36).slice(2,7),bx=Math.min(Math.max(x(best[0]),24),iw-24);
-  el.innerHTML=`<svg width="${W}" height="${H}" class="trend" role="img" aria-label="Season rank from #${f[1]} to #${L[1]}"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ga0"/><stop offset="1" class="ga1"/></linearGradient></defs>${g}<path d="${area}" fill="url(#${gid})"/>${w2?`<path d="${path(t.w)}" class="tgh"/>`:""}<path d="${path(t.s)}" class="tln"/>
+  el.innerHTML=`<svg width="${W}" height="${H}" class="trend" role="img" aria-label="${TRR[t.k][1]} from #${f[1]} to #${L[1]}"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ga0"/><stop offset="1" class="ga1"/></linearGradient></defs>${g}<path d="${area}" fill="url(#${gid})"/>${w2?`<path d="${path(t.w)}" class="tgh"/>`:""}<path d="${path(t.s)}" class="tln"/>
 <g class="tidle"><circle cx="${x(best[0]).toFixed(1)}" cy="${y(best[1]).toFixed(1)}" r="4" class="tbest"/><text x="${bx.toFixed(1)}" y="${(y(best[1])-10).toFixed(1)}" text-anchor="middle" class="tbl">Best #${best[1]}</text><circle cx="${x(L[0]).toFixed(1)}" cy="${y(L[1]).toFixed(1)}" r="5" class="tnow"/></g>
 <g class="tscr" style="display:none"><line y1="${pt}" y2="${pt+ih}" class="tx"/><circle r="4.5" class="tdw"/><circle r="5.5" class="tds"/><g class="tpill"><rect y="${pt-30}" height="22" rx="11"/><text y="${pt-15}" text-anchor="middle"></text></g></g>
 <rect x="0" y="0" width="${iw}" height="${H}" fill="transparent" class="thit"/></svg>`;
@@ -3058,7 +3066,7 @@ function drawTrend(card){const el=card.querySelector(".tchart"),t=trendData(card
   const show=cx=>{let i=Math.round(cx/iw*(N-1));i=Math.max(0,Math.min(N-1,i));let k=i,d=0;while(t.s[k]==null&&d<N){d++;k=t.s[i+d]!=null?i+d:t.s[i-d]!=null?i-d:k}if(t.s[k]==null)return;if(k===on)return;on=k;
     idle.style.display="none";sc.style.display="";const X=x(k).toFixed(1);sc.querySelector(".tx").setAttribute("x1",X);sc.querySelector(".tx").setAttribute("x2",X);
     const ds=sc.querySelector(".tds");ds.setAttribute("cx",X);ds.setAttribute("cy",y(t.s[k]).toFixed(1));const dw=sc.querySelector(".tdw");if(w2&&t.w[k]!=null){dw.style.display="";dw.setAttribute("cx",X);dw.setAttribute("cy",y(t.w[k]).toFixed(1))}else dw.style.display="none";
-    pt_.textContent=trDay(t.h,t.lo+k,true)+(w2&&t.w[k]!=null?` · 2W #${t.w[k]}`:"");const tw=Math.max(64,pt_.getComputedTextLength()+24),px=Math.min(Math.max(x(k),tw/2),iw-tw/2);pill.setAttribute("transform",`translate(${px.toFixed(1)},0)`);pr_.setAttribute("x",(-tw/2).toFixed(1));pr_.setAttribute("width",tw.toFixed(1));pt_.setAttribute("x","0");
+    pt_.textContent=trDay(t.h,t.lo+k,true)+(w2&&t.w[k]!=null?` · ${TRR[t.o][0]} #${t.w[k]}`:"");const tw=Math.max(64,pt_.getComputedTextLength()+24),px=Math.min(Math.max(x(k),tw/2),iw-tw/2);pill.setAttribute("transform",`translate(${px.toFixed(1)},0)`);pr_.setAttribute("x",(-tw/2).toFixed(1));pr_.setAttribute("width",tw.toFixed(1));pt_.setAttribute("x","0");
     hero.innerHTML=trendHero(t,k)};
   const hide=()=>{on=null;sc.style.display="none";idle.style.display="";hero.innerHTML=trendHero(t)};
   const pos=e=>e.clientX-svg.getBoundingClientRect().left;
@@ -3249,7 +3257,7 @@ function xclick(e){
   const pf=e.target.closest("[data-pref]");if(pf){if(!pf.disabled)setPref(pf.dataset.pref);return true}
   const alo=e.target.closest("[data-alo]");if(alo){if(!alo.disabled){const v=alo.dataset.alv;setPref(null,[alo.dataset.alo,/^\d+$/.test(v)?+v:v])}return true}
   const w=e.target.closest("[data-watch]");if(w){toggleWatch(w.dataset.watch);return true}
-  const tw=e.target.closest("[data-trw]");if(tw){S.trR=tw.dataset.trw;rerenderTrend(tw);return true}
+  const tw=e.target.closest("[data-trw]");if(tw){S.range=tw.dataset.trw;save();render();if(tw.isConnected)rerenderTrend(tw);return true}
   const trl=e.target.closest("[data-trl=w]");if(trl){S.trW2=!trendW2();rerenderTrend(trl);return true}
   const mv=e.target.closest("[data-mv]");if(mv){S.mvDir=mv.dataset.mv;S.anim=true;render();return true}
   const mf=e.target.closest("[data-mvf]");if(mf){const k=mf.dataset.mvf,v=mf.dataset.mvv;S.mv[k]=k==="days"||k==="top"?+v:v;save();S.anim=true;render();renderMenu();return true}
