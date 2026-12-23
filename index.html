@@ -98,26 +98,24 @@ svg{display:block}
 .sect{padding:16px 16px 6px;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--mute);border-bottom:1px solid var(--line)}
 .slot{text-align:center;font-size:11px;font-weight:700;letter-spacing:.04em;border:1px solid var(--line);border-radius:6px;line-height:22px}
 .slot.bn{color:var(--mute)}.slot.il{color:var(--acc)}
-/* every player circle is .av > .ph > img (one component): the baseline below keeps any .ph a filled circle */
-.ph{border-radius:50%;overflow:hidden}
+/* every player photo is .av > .ph > img (one component): a rounded square with a background color per position */
+.ph{border-radius:22%;overflow:hidden}
 .ph>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
 .av{position:relative;width:42px;height:42px;isolation:isolate}
-.av .ph{position:absolute;inset:0;border-radius:50%;background:var(--sf);overflow:hidden;display:grid;place-items:center;font-weight:700;font-size:15px}
-.av .ph img{position:absolute;left:-17.5%;top:-7%;width:135%;height:135%;max-width:none;object-fit:cover;object-position:50% 12%}
-.av .lg{position:absolute;z-index:2;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
-.av .lg img{width:15px;height:15px;object-fit:contain}
+.av .ph{position:absolute;inset:0;border-radius:22%;background:var(--sf);overflow:hidden;display:grid;place-items:center;font-weight:700;font-size:15px}
+.av .ph img{position:absolute;left:-7%;top:0;width:114%;height:114%;max-width:none;object-fit:cover;object-position:50% 12%}
 /* hot / cold: glowing gradient ring (Dec 20) */
 /* the ring is masked to a thin band, so it can never cover the photo even if Safari paints it on top;
    the glow comes from the photo's shadow (a mask would clip a glow on the ring itself) */
-.av .fx{--fxw:2px;position:absolute;z-index:0;inset:-3.5px;border-radius:50%;pointer-events:none;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - var(--fxw)),#000 calc(100% - var(--fxw)));mask:radial-gradient(farthest-side,transparent calc(100% - var(--fxw)),#000 calc(100% - var(--fxw)))}
+.av .fx{--fxw:2px;position:absolute;z-index:0;inset:-3.5px;box-sizing:border-box;border:var(--fxw) solid transparent;border-radius:27%;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0)}
 .av .fx~.ph{z-index:1}
 .av .fx.hot+.ph{box-shadow:0 0 14px 2px rgba(255,95,45,.45)}.av .fx.cold+.ph{box-shadow:0 0 12px 1px rgba(110,170,255,.38)}
 /* the rings animate a custom property (gradient angle / strength), never transform or opacity: iOS Safari moves
    transform/opacity animations onto their own layer, which can be drawn over the photo a moment after load */
 @property --fxa{syntax:"<angle>";inherits:false;initial-value:210deg}
 @property --fxo{syntax:"<number>";inherits:false;initial-value:1}
-.fx.hot{background:conic-gradient(from var(--fxa),#FF3B5C,#FF7A2F,#FFB020,#FF7A2F,#FF3B5C);animation:fxspin 8s linear infinite}
-.fx.cold{background:conic-gradient(from 210deg,rgb(90 169 255/var(--fxo)),rgb(143 211 255/var(--fxo)),rgb(157 140 255/var(--fxo)),rgb(90 169 255/var(--fxo)));animation:fxcool 4s ease-in-out infinite}
+.fx.hot{background:conic-gradient(from var(--fxa),#FF3B5C,#FF7A2F,#FFB020,#FF7A2F,#FF3B5C) border-box;animation:fxspin 8s linear infinite}
+.fx.cold{background:conic-gradient(from 210deg,rgb(90 169 255/var(--fxo)),rgb(143 211 255/var(--fxo)),rgb(157 140 255/var(--fxo)),rgb(90 169 255/var(--fxo))) border-box;animation:fxcool 4s ease-in-out infinite}
 @keyframes fxspin{from{--fxa:210deg}to{--fxa:570deg}}@keyframes fxcool{0%,100%{--fxo:.7}50%{--fxo:1}}
 .who{display:flex;flex-direction:column;gap:2px}
 .nm{display:flex;align-items:center;gap:6px}
@@ -355,8 +353,6 @@ body.lock{overflow:hidden}
 .hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:6px 0 18px}
 .hero .av{width:88px;height:88px}
 .hero .av .ph{font-size:20px}
-.hero .av .lg{width:32px;height:32px;right:-2px;bottom:-2px}
-.hero .av .lg img{width:24px;height:24px}
 .hero .av .fx{inset:-5px;--fxw:2.5px}
 .hero .av:has(.fx){margin-left:6px}
 .hero h2{font-size:20px;margin-bottom:4px}
@@ -895,7 +891,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .xrow b{color:var(--ink);font-weight:600}
 .pp .hero{gap:14px;padding:4px 0 20px}
 .pp .hero .av{width:72px;height:72px}.pp .hero .av .ph{font-size:20px}
-.pp .hero .av .lg{width:26px;height:26px}.pp .hero .av .lg img{width:20px;height:20px}
+
 .pp .hero h2{font-size:20px;letter-spacing:-.01em;line-height:1.15;margin-bottom:3px}
 .pp .hero .star{width:40px;height:40px;border-radius:50%;background:none;border:1px solid var(--line)}
 .pp .hero .star svg{width:18px;height:18px}.pp .hero .star.on{background:var(--ink);border-color:var(--ink)}
@@ -989,7 +985,6 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .hsect{display:flex;align-items:center;gap:6px;padding:18px 16px 8px;font-size:15.5px;font-weight:700}
 .hsect span{font-size:13px;font-weight:600;color:var(--mute)}
 .outg .row .cats,.outg .row .badge{opacity:.45}
-.av:has(.fx) .lg{border:2px solid var(--bg)}
 /* trade offers quick add (Dec 21) */
 .qhd{display:flex;align-items:center;justify-content:space-between;margin:18px 0 4px}.qhd b{font-size:15.5px;font-weight:700}.qhd small{font-size:13px;color:var(--mute);margin-left:6px;font-weight:600}
 .qnew{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 14px;border-radius:99px;border:0;background:var(--acc);color:var(--bg);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}.qnew span{font-size:15.5px;line-height:1}
@@ -1144,7 +1139,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .pr-wl{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;min-width:0}.pr-wm,.pr-wo{display:flex;gap:10px;min-width:0;max-width:50%}.pr-wo{justify-content:flex-end}.pr-r.h .pr-wl{display:none}
 .pr-who{display:inline-flex;align-items:baseline;gap:4px;min-width:0;font-size:12.5px;font-weight:600;color:var(--mute);white-space:nowrap}.pr-who b{color:var(--ink);font-weight:700}
 .pr-who em{font-style:normal;overflow:hidden;text-overflow:ellipsis;min-width:0}.pr-who b{flex:none}.pr-who>i{font-style:normal;font-weight:700;color:var(--good)}.pr-who.up b{color:var(--good)}.pr-who.dn b{color:var(--bad)}
-.av.pr-av{flex:none;width:18px;height:18px;border-radius:50%}
+.av.pr-av{flex:none;width:18px;height:18px;border-radius:22%}
 .av.pr-av .ph{font-size:9.5px;font-weight:700;color:var(--mute)}
 .pr-plan .k.sw{background:rgba(157,140,255,.2);color:#8A76FF}.pr-plan .k.lost{background:rgba(var(--neg),.14);color:var(--bad)}.pr-plan .k.safe{background:rgba(var(--pos),.15);color:var(--good)}
 .pr-pl{margin:12px 0 4px;padding:10px 12px 8px;border-radius:14px;background:color-mix(in srgb,var(--bg) 55%,transparent)}
@@ -1259,7 +1254,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 /* generic rows, cards, badges */
 .badge,.badge.top,#list .badge{min-width:0;height:auto;padding:0;background:none;color:var(--ink)}.badge b,.pick .badge b,.sr .badge b,.wlr .badge b{font-size:16.5px;letter-spacing:-.01em}.badge s{font-size:12.5px;color:var(--mute);opacity:1}
 .sr{grid-template-columns:38px minmax(0,1fr) auto;gap:12px;padding:8px 16px;min-height:56px}.sr .av,.srow .av,.mvr2 .av,.lvp .av,.tdx-r .av,.wli .av{width:38px;height:38px}.sr .av .ph,.srow .av .ph,.mvr2 .av .ph,.lvp .av .ph,.tdx-r .av .ph{font-size:12px}
-.sr .av .lg,.srow .av .lg,.mvr2 .av .lg{display:none}.sr .meta{margin:0}
+.sr .meta{margin:0}
 .srow{grid-template-columns:38px minmax(0,1fr) auto;gap:12px;padding:8px 16px;min-height:56px}
 .mvr2{padding:8px 16px;min-height:56px}.mvc2{padding:4px 16px}
 .al{min-height:49px;padding:6px 12px}#stream>.al{border:0;background:var(--sf);border-radius:10px;margin-bottom:4px}.ai{width:27px;height:27px}
@@ -1297,7 +1292,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 /* pages and sheets */
 .pph{min-height:49px;padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:2px}.pph .x{width:40px;height:40px;background:none}
 .pp h3{font-size:15px;margin:20px 0 6px;min-height:25px}.pp h3 small{font-size:12.5px}
-.pp .hero{gap:12px;padding:4px 0 14px}.pp .hero .av{width:62px;height:62px}.pp .hero .av .ph{font-size:16px}.pp .hero .av .lg{width:18px;height:18px}.pp .hero .av .lg img{width:14px;height:14px}.pp .hero h2{font-size:20px;margin:0}
+.pp .hero{gap:12px;padding:4px 0 14px}.pp .hero .av{width:62px;height:62px}.pp .hero .av .ph{font-size:16px}.pp .hero h2{font-size:20px;margin:0}
 .own,.own.me,.own.fa{margin:0;padding:0;background:none;color:var(--mute);font-size:14px;font-weight:500}.pp .hero .star{width:40px;height:40px;border:0}.pp .hero .star.on{background:none;color:var(--acc)}
 .rks{border-width:1px 0;border-radius:0}.rkc,.rkc[aria-pressed=true]{position:relative;border:0;padding:9px 0 11px;gap:1px;background:none}.rkc .badge b{font-size:20px}.rkc .badge{margin:0}.rkc[aria-pressed=true]::after{content:"";position:absolute;left:0;right:14px;bottom:0;height:2px;background:var(--acc)}
 .pp .xcard{margin:20px 0 0}.pp .xch{margin-bottom:6px;min-height:29px}.pp .xch b{font-size:15px}.pp .trk{font-size:20px}.pp .tleg{margin-top:4px}.tchart{margin-top:6px}.xrow{min-height:49px;border-bottom:0}.xnote textarea{min-height:45px;padding:8px 10px}
@@ -1357,6 +1352,10 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
   .rdh:not(#lgList .rdh){grid-template-columns:auto minmax(0,1fr);padding-top:8px}.rdh:not(#lgList .rdh)>b{font-size:17px}.rdh:not(#lgList .rdh) .rdr{font-size:13px}
   .rdh:not(#lgList .rdh) .t2c{grid-column:1/-1;margin:0 -6px}.rdh:not(#lgList .rdh) .t2c>*{font-size:11px;min-height:28px;letter-spacing:0}
 }
+/* photo background per position */
+:root{--pG:#DFE6F7;--pF:#D8EBE8;--pC:#F4E2D9}:root[data-theme=dark]{--pG:#242E4A;--pF:#21343D;--pC:#392A27}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--pG:#242E4A;--pF:#21343D;--pC:#392A27}}
+.av .ph.pG{background:var(--pG)}.av .ph.pF{background:var(--pF)}.av .ph.pC{background:var(--pC)}
 </style>
 </head>
 <body>
@@ -1482,6 +1481,9 @@ const norm0=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase
 const NORM=new Map(),norm=s=>{let n=NORM.get(s);if(n===undefined){n=norm0(s);n=ALIAS[n]||n;if(NORM.size<5000)NORM.set(s,n)}return n};
 const fmt=v=>v==null?"–":(Math.abs(v)<.05?"0.0":(v>0?"+":"")+v.toFixed(1));
 const espn=t=>TEAM_MAP[t]||t;
+// the three-letter team names shown on screen, whichever source the code came from
+const TEAM3={GS:"GSW",NO:"NOP",NOR:"NOP",NY:"NYK",PHO:"PHX",SA:"SAS",UTAH:"UTA",WSH:"WAS"};
+const tm3=t=>TEAM3[t]||t||"";
 document.querySelectorAll(".brand").forEach(b=>b.innerHTML=b.innerHTML.replace("BALL",BALL));
 try{const p=JSON.parse(localStorage.getItem("hoops-view2")||"{}");if(p.mv&&typeof p.mv==="object"&&p.mv.v===2)Object.assign(S.mv,p.mv);if(p.tp&&typeof p.tp==="object")Object.assign(S.tp,p.tp);if(RANGES[p.range])S.range=p.range;if(p.sort)for(const k in p.sort)if(S.sort[k]&&p.sort[k]&&p.sort[k].k)S.sort[k]=p.sort[k];(p.punt||[]).forEach(i=>S.punt.add(p.co?i:SRC_ORD.indexOf(i)));if(!p.co)for(const k in S.sort)if(/^c\d$/.test(S.sort[k].k))S.sort[k].k="c"+SRC_ORD.indexOf(+S.sort[k].k.slice(1));if(!p.co&&S.hc&&p.hc&&p.hc.cat>=0)p.hc.cat=SRC_ORD.indexOf(p.hc.cat);if(p.faNeed)S.faNeed=true;if(p.hc)Object.assign(S.hc,p.hc);if(p.pmode)S.pmode=p.pmode;if(S.sort.roster.k==="slot")S.sort.roster={k:"rank",d:1};if(!S.hc.pos)S.hc.pos="All"}catch(e){}
 if(/[?&]r=/.test(location.search))history.replaceState(null,"",location.pathname+location.hash);
@@ -1660,7 +1662,6 @@ function ctx(range){
   return CACHE[key]={list:ranked,idx:index(ranked)};
 }
 function photo(name,team){const n=norm(name);const pl=D.players[n]||D.players["~"+n.split(" ").pop()+"|"+espn(team)];return pl&&pl.photo}
-function logo(team){const t=D.teams[espn(team)];return t?(isDark()?t.logoDark:t.logo):null}
 function heat(v,scale,floor){if(v==null)return "";const a=Math.abs(v)/scale;if(a<Math.max(floor||0,.28))return "";return `color:rgb(var(${v>0?"--pos":"--neg"}))${a>=.68?";font-weight:700":""}`}
 function avgTxt(p,i){if(!p)return "–";const v=p[AVG_KEY[i]];if(v==null)return "–";return i<2?(+v).toFixed(3).replace(/^0/,""):(+v).toFixed(1)}
 function tpTxt(p){return p&&p.tpp!=null?p.tpp.toFixed(3).replace(/^0/,""):"–"}
@@ -1717,7 +1718,9 @@ function ownerOf(name){const n=norm(name);if(D.league){for(const t of D.league.t
 function espnId(name,team){const n=norm(name);const pl=D.players[n]||D.players["~"+n.split(" ").pop()+"|"+espn(team)];return pl&&pl.id}
 
 /* player row: one line in the shared grid (rank and move, photo, name, categories), used by every list */
-const av0=(name,team,hc)=>{const src=photo(name,team);return `<div class="av">${hc?`<span class="fx ${hc}"></span>`:""}<div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name))}'))">`:esc(ini(name))}</div></div>`};
+/* photo background by position: guard, forward or center */
+const pz=name=>{const p=name&&look(ctx("season").idx,name),k=p&&p.pos?p.pos.slice(-1):"";return /[GFC]/.test(k)?" p"+k:""};
+const av0=(name,team,hc)=>{const src=photo(name,team);return `<div class="av">${hc?`<span class="fx ${hc}"></span>`:""}<div class="ph${pz(name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name))}'))">`:esc(ini(name))}</div></div>`};
 const mvSmall=(d,t)=>d?`<small class="${d>0?"up":"dn"}" title="${d>0?"Up":"Down"} ${Math.abs(d)} ${t}">${d>0?"▲":"▼"}${Math.abs(d)}</small>`:"";
 function rowLine(o){return `<div class="t2${o.cls?" "+o.cls:""}" data-pl="${esc(o.name)}" role="button" tabindex="0" aria-label="${esc(o.name)}${o.p?", rank "+o.p.rank:""}"><span class="t2k">${o.p?o.p.rank:"–"}${o.mv||""}</span>
 ${av0(o.name,o.team,hotcold(o.name))}
@@ -1727,14 +1730,14 @@ ${av0(o.name,o.team,hotcold(o.name))}
 function rowHead(title,note,list,cls){const s=list&&S.sort[list],b=(k,x)=>list?`<button data-sk="${list}" data-sv="${k}" aria-label="Sort by ${x}" aria-pressed="${s.k===k}">${x}</button>`:`<span>${x}</span>`;
   const lab=CATS.map((x,i)=>b("c"+i,x));lab.splice(2,0,'<span class="tp">3P%</span>');lab.push('<span class="tp">USG</span>');
   return `<div class="rdh${cls?" "+cls:""}"><b>${title}</b><span class="rdr">${note??""}</span><div class="t2c">${lab.join("")}</div></div>`}
-const nextOpp=team=>{const g=team&&teamLeft(team)[0];return g?(g[2]?"":"@")+esc(g[1]):""};
+const nextOpp=team=>{const g=team&&teamLeft(team)[0];return g?(g[2]?"vs ":"@")+esc(tm3(g[1])):""};
 function row(name,slot,opt={}){
   const RG=opt.range||S.range,p=look(ctx(RG).idx,name),sz=look(ctx("season").idx,name),two=look(ctx("w2").idx,name),b=p||sz||{},team=b.team||opt.team||"";
   // spots moved: Season shows the last 2 weeks against the season rank, the shorter ranges show themselves against it
   const o=RG==="season"?(S.punt.size?null:two):p,d=sz&&o&&o.g>=2?sz.rank-o.rank:0;
   const few=p&&RG!=="season"&&p.g<=2?`${p.g} GP`:"";
   const inj=injTag((sz||p||{}).inj,name,(sz||p||{}).team),info=few||(opt.gw?gamesLeft(team)+"G left":nextOpp(team));
-  return rowLine({name,team,p,cls:opt.cls,mv:mvSmall(d,RG==="season"?"over the last 2 weeks":"vs season"),sub:inj?inj+(opt.extra?" · "+opt.extra:""):[esc(b.pos||""),opt.extra||info].filter(Boolean).join(" · ")})}
+  return rowLine({name,team,p,cls:opt.cls,mv:mvSmall(d,RG==="season"?"over the last 2 weeks":"vs season"),sub:[esc(b.pos||""),esc(tm3(team)),inj||(opt.extra?few:info),opt.extra].filter(Boolean).join(" · ")})}
 function longOut(r){if(/^IL/.test(r.slot||""))return true;const sz=look(ctx("season").idx,r.name),I=injInfo(r.name,(sz||{}).team||"",(sz||{}).inj);return !!I&&I.kind==="out"&&I.miss>=3}
 function homeRows(roster){const sorted=sortItems(roster,"roster",r=>r.name,r=>r.slot),on=sorted.filter(r=>!longOut(r)),out=sorted.filter(longOut),r1=r=>row(r.name,r.slot);
   return rowHead("Roster",on.length,"roster")+on.map(r1).join("")+(out.length?rowHead("Out",out.length,null,"dim")+`<div class="outg">${out.map(r1).join("")}</div>`:"")}
@@ -1846,7 +1849,7 @@ function ideasHTML(){const T=tradeIdeas();if(!T)return "";
   const busy=S.give.size||S.get.size,open=S.idOpen!=null?S.idOpen:!busy,tab=S.idTab||"find";
   const head=`<div class="tdx-hd"><div><b>Trade finder</b></div>${busy||S.idOpen!=null?`<button class="tdx-tg" data-idopen aria-expanded="${open}">${open?"Hide":"Show"}</button>`:""}</div>`;
   if(!open)return `<div class="tdx">${head}</div>`;
-  const av=n=>{const p=look(ctx("season").idx,n),src=p&&photo(n,p.team);return `<div class="av"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(n))}'))">`:esc(ini(n))}</div></div>`};
+  const av=n=>{const p=look(ctx("season").idx,n),src=p&&photo(n,p.team);return `<div class="av"><div class="ph${pz(n)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(n))}'))">`:esc(ini(n))}</div></div>`};
   const row=(x,kind,sub)=>`<div class="tdx-r ${kind}" data-pl="${esc(x.name)}" role="button" tabindex="0">${av(x.name)}<div><b><span class="lab">${kind==="sell"?"SELL":"BUY"}</span>${esc(x.name)}</b><small>${esc(sub||x.why)}</small></div><div class="rk"><em class="${kind==="sell"?"up":"dn"}">2W #${x.w.rank}</em><span>Szn #${x.s.rank}</span></div></div>`;
   const seg=`<div class="tdx-seg" role="group" aria-label="Trade ideas">${[["find","By category",""],["ideas","Ideas",T.ideas.length],["sell","Sell high",T.sell.length],["buy","Buy low",T.buy.length]].map(([k,l,n])=>`<button data-idtab="${k}" aria-pressed="${tab===k}">${l}<span>${n}</span></button>`).join("")}</div>`;
   let body="";
@@ -1906,8 +1909,8 @@ function tradeHTML(c){
     why.push({t:"info",h:mv.length&&!drop?`Room: move ${mv.map(o=>esc(o.r.name)).join(", ")} to IL`:`Needs ${need} roster spot${need>1?"s":""}`,s:mv.length?`The IL spot you free up fits ${mv.map(o=>esc(o.r.name.split(" ").pop())).join(", ")} (out ~${Math.ceil(mv[0].x.I.miss)}g), so no drop needed${drop?`, plus one drop: ${dc.map(o=>esc(o.r.name)).join(", ")}`:""}.`:`You'd have to drop someone${dc.length?`, likely ${dc.map(o=>esc(o.r.name)).join(", ")}`:""}.`})}
   const card=(x,side)=>{const p=x.p,src=p?photo(x.name,p.team):null;const pct=Math.round(x.w*100);
     return `<div class="tpc" data-pl="${esc(x.name)}"><button class="tx" data-side="${side}" data-n="${esc(x.name)}" aria-label="Remove ${esc(x.name)}">${ph("x",12,"b")}</button>
-<div class="tpt"><div class="av"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:""}${esc(ini(x.name))}</div></div></div>
-<b class="tn">${esc(x.name)}</b><div class="meta"><span class="tprk">${p?"#"+p.rank:"–"}<small>${esc(SHORTR[S.range]||"")}</small></span> ${esc(p?p.team:"")}${p&&p.g<10?` · <span class="small">${p.g} GP</span>`:""} ${p?injTag(p.inj,x.name,p.team):""}</div>
+<div class="tpt"><div class="av"><div class="ph${pz(x.name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:""}${esc(ini(x.name))}</div></div></div>
+<b class="tn">${esc(x.name)}</b><div class="meta"><span class="tprk">${p?"#"+p.rank:"–"}<small>${esc(SHORTR[S.range]||"")}</small></span> ${esc(tm3(p?p.team:""))}${p&&p.g<10?` · <span class="small">${p.g} GP</span>`:""} ${p?injTag(p.inj,x.name,p.team):""}</div>
 <div class="tgl${x.plays<x.left?" miss":""}">${x.plays<x.left?`Plays ~${x.plays} of ${x.left} left`:`${x.left} games left`}</div></div>`};
   const col=(xs,side,lab,team)=>`<div class="tcol ${side}"><div class="tch"><span>${lab}</span><small>${esc(team||"")}</small></div>${xs.length?xs.map(x=>card(x,side)).join(""):`<div class="tpc none">Pick a player below</div>`}</div>`;
   const sg=sideStats(G),sr=sideStats(R);const pct=v=>v==null?"–":v.toFixed(3).replace(/^0/,""),num=v=>v==null?"–":(+v).toFixed(1);
@@ -2123,7 +2126,7 @@ function vTop(){
   const order=()=>{const x=sortItems(items,"top",p=>p.name);if(s.k!=="trend")return x;const m=new Map(x.map(p=>[p,moved(p)]));
     return x.sort((a,b)=>{const u=m.get(a),v=m.get(b);return u==null||v==null?(u==null)-(v==null):(u-v)*s.d||a.rank-b.rank})};
   const line=p=>{const k=norm(p.name),o=owner.get(k),me=mine.has(k),l=last(p.name),inj=injTag(p.inj,p.name,p.team);
-    return rowLine({name:p.name,team:p.team,p,cls:me?"me":"",short:(dup.get(l)>1?p.name[0]+". ":"")+l,mv:mvSmall(moved(p),week?"in the past week":"vs season"),sub:`${inj||esc(p.pos||"")} · ${me?"You":o?`<span title="${esc(o.name)}">${esc(ownTag(o))}</span>`:"FA"}`})};
+    return rowLine({name:p.name,team:p.team,p,cls:me?"me":"",short:(dup.get(l)>1?p.name[0]+". ":"")+l,mv:mvSmall(moved(p),week?"in the past week":"vs season"),sub:`${[esc(p.pos||""),esc(tm3(p.team)),inj].filter(Boolean).join(" · ")} · ${me?"You":o?`<span title="${esc(o.name)}">${esc(ownTag(o))}</span>`:"FA"}`})};
   const head=(a,b)=>rowHead(a,b,"top");
   let h=byRank||!items.length?"":head("By "+PSORT[s.k][0].toLowerCase().replace(/^(fg%|ft%|3pm|pts|reb|ast|stl|blk|to)$/,x=>x.toUpperCase()),""),cur=null;
   for(const p of order()){const k=rd(p);if(byRank&&k!==cur){cur=k;h+=head("Round "+k,`${(k-1)*n+1}–${Math.min(k*n,TOPN)}`)}h+=line(p)}
@@ -2192,7 +2195,7 @@ function vSchedule(){
   const prevDay=d=>{const x=new Date(d);x.setDate(x.getDate()-1);return ymd(x)};
   const body=items.map(x=>{const n=x.n;const sched=SCHED[espn(x.team)];
     return `<tr class="${/^IL/.test(x.r.slot)?"il":""}"><td><div class="p" data-pl="${esc(x.r.name)}">${esc(shortName(x.r.name))}</div></td>${x.g.map((g,i)=>{if(!g)return "<td></td>";const w=x.w[i],out=w<.5,q=!out&&w<1&&x.code&&/^[QD]$/.test(x.code)?x.code:"";
-      return `<td><span class="g${ymd(days[i])<today?" past":""}${out?" gx":sched&&sched.get(prevDay(days[i]))?" b2b":""}" title="${g[2]?"vs":"@"} ${esc(g[1])}${out?" · out":q?" · "+YFULL[q].toLowerCase():""}">${g[2]?"":"@"}${esc(g[1])}${q?`<i class="gq">${q}</i>`:""}</span></td>`}).join("")}<td class="tot">${n}</td></tr>`}).join("");
+      return `<td><span class="g${ymd(days[i])<today?" past":""}${out?" gx":sched&&sched.get(prevDay(days[i]))?" b2b":""}" title="${g[2]?"vs":"@"} ${esc(tm3(g[1]))}${out?" · out":q?" · "+YFULL[q].toLowerCase():""}">${g[2]?"":"@"}${esc(tm3(g[1]))}${q?`<i class="gq">${q}</i>`:""}</span></td>`}).join("")}<td class="tot">${n}</td></tr>`}).join("");
   // open spots: the same lineup fill week prep uses (positions, injuries, players due back from IL)
   const me=myTeam(),pool=me?prepPool(me,days):[],LS=lineupSlots(),nS=Object.values(LS).reduce((a,b)=>a+b,0);
   const open=days.map((d,i)=>ymd(d)<today?0:Math.max(0,nS-startDay(pool.filter(x=>x.av[i]>=.5),LS).length));
@@ -2208,7 +2211,7 @@ function vSchedule(){
   const dn=["Mo","Tu","We","Th","Fr","Sa","Su"];
   $("#stream").innerHTML=`<div class="sh"><b>Streamers</b><small>Free agents who play on your open days</small></div>
 ${dc?`<button class="al" data-pl="${esc(dc.r.name)}"><span class="ai drop">${ph("x",16,"b")}</span><span class="at">Make room by dropping <b>${esc(shortName(dc.r.name))}</b> #${dc.p.rank}</span>${ph("next",14,"b")}</button>`:""}
-<div class="list">${st.map(x=>{const src=photo(x.p.name,x.p.team),lg=logo(x.p.team);return `<div class="srow" data-pl="${esc(x.p.name)}" role="button" tabindex="0"><div class="av"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(x.p.name))}'))">`:esc(ini(x.p.name))}</div>${lg?`<div class="lg"><img src="${esc(lg)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>`:""}</div><div class="who"><div class="nm"><b>${esc(x.p.name)}</b></div><div class="days">${x.use.map((u,i)=>`<span class="${u?"on":""}">${dn[i]}</span>`).join("")}</div></div><div class="badge${x.p.rank<=25?" top":""}"><s>#</s><b>${x.p.rank}</b></div></div>`}).join("")}</div>`;
+<div class="list">${st.map(x=>{const src=photo(x.p.name,x.p.team);return `<div class="srow" data-pl="${esc(x.p.name)}" role="button" tabindex="0"><div class="av"><div class="ph${pz(x.p.name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(x.p.name))}'))">`:esc(ini(x.p.name))}</div></div><div class="who"><div class="nm"><b>${esc(x.p.name)}</b></div><div class="days">${x.use.map((u,i)=>`<span class="${u?"on":""}">${dn[i]}</span>`).join("")}</div></div><div class="badge${x.p.rank<=25?" top":""}"><s>#</s><b>${x.p.rank}</b></div></div>`}).join("")}</div>`;
 }
 
 
@@ -2363,7 +2366,7 @@ function prepHTML(lw,days,open){if(!D.league||lw==null||days.every(d=>ymd(d)<etD
   const rows=cs.map((c,i)=>{const [k,l]=tag(c.p),c0=R.now.cs[i].p,lw=c.pa!=null&&c.pb!=null&&((c.pa>c.pb)!==(c.k==="to")),dp=c.p!=null&&c0!=null?c.p-c0:0;
     return `<div class="pr-r ${k}" data-prcat role="button" tabindex="0" aria-expanded="false" title="Tap to see who decides it"><span class="ya${lw?" yb":""}">${f(c.pa,c.k)}</span><span class="yc">${c.lab}</span><span class="yo${!lw?" yb":""}">${f(c.pb,c.k)}</span><span class="ybar"><i style="width:${Math.round((c.p??0)*100)}%"></i>${Math.abs(dp)>=.04?`<b style="left:${Math.round(c0*100)}%"></b>`:""}</span><span class="ypc">${c.p==null?"–":pctTxt(c.p)}${dp>=.04?`<small>+${Math.round(dp*100)}</small>`:""}</span><span class="ytg">${l}</span>
 <span class="pr-wl"><span class="pr-wm">${prepWho(A,c.k).map(r=>prepChip(r,c.k)).join("")}</span><span class="pr-wo">${prepWho(R.B,c.k).map(r=>prepChip(r,c.k)).join("")}</span></span></div>`}).join("");
-  const av=(x,dim)=>{const src=photo(x.name,x.p.team);return `<span class="av pr-av${dim?" dim":""}"><span class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(x.name))}'))">`:esc(ini(x.name))}</span></span>`};
+  const av=(x,dim)=>{const src=photo(x.name,x.p.team);return `<span class="av pr-av${dim?" dim":""}"><span class="ph${pz(x.name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(x.name))}'))">`:esc(ini(x.name))}</span></span>`};
   const lift=m=>{const g=m.use.reduce((a,b)=>a+b,0),top=m.gain.map((d,i)=>[d,i]).filter(([d])=>d>=.03).sort((a,b)=>b[0]-a[0]).slice(0,2);
     return top.length?top.map(([d,i])=>`${MU[i][0]} <em>+${Math.round(d*100)}</em>`).join(" "):g+"G"};
   // moves grouped by day: the odds before and after that day, and a tap on a move opens the other ways to play it
@@ -2537,7 +2540,7 @@ function irInfo(name,team){const e=irEntry(name,team);if(!e)return null;
     if(!backSet&&(ret?g[0]>=ret:true)){backSet=true;return why==="mgmt"&&dtd&&i===1&&b2bWith(next[0])===1?"q":"r"}return "u"});
   if(states[0]==="q"&&why==="mgmt"&&b2bWith(next[0])===1&&states[1]==="r")states[1]="q";
   const retG=ret&&ret>today?all.find(g=>g[0]>=ret):null;
-  const opp=g=>(g[2]?"vs ":"@")+g[1];
+  const opp=g=>(g[2]?"vs ":"@")+tm3(g[1]);
   const miss=states.filter(x=>x==="o").length,maybe=states.filter(x=>x==="q").length;
   const left=all.filter(g=>!g[5]&&g[0]>=today),lost=ofs?left.length:ret&&out?Math.max(left.filter(g=>g[0]<ret).length,miss)+maybe*.5:miss+maybe*.5;
   return {e,st,yc,far,out,dtd,ofs,why,next,states,ret,retG,b2bWith,opp,left:left.length,lost}}
@@ -2634,7 +2637,7 @@ function muCard(name,team,opt={}){const W=muWhy(name,team);if(!W)return "";
   const sz=look(ctx("season").idx,name),one=look(ctx("w1").idx,name),R=W.role;
   const top=(ic,v,d,u,lab)=>`<span aria-label="${lab}">${ph(ic,16,"f")}${v}${u}<em class="${d>=0?"up":"dn"}">${muSg(d,0)}</em></span>`;
   const hd=!opt.flat&&sz&&one&&one.g>=2&&one.min!=null&&sz.min!=null?`<div class="mu-hd">${top("timer",Math.round(one.min),one.min-sz.min," min","Minutes, last week vs season")}${one.usg!=null&&sz.usg!=null?top("ball",Math.round(one.usg),one.usg-sz.usg,"%","Usage, last week vs season"):""}<small>1W</small></div>`:"";
-  const face=(id,n,code)=>{const p=idPl(id),src=p&&p.photo;return `<button class="mu-av" data-pl="${esc(n)}" aria-label="${esc(n)}"><div class="av"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(n))}'))">`:esc(ini(n))}</div></div>${code?`<i class="mu-c">${code}</i>`:""}</button>`};
+  const face=(id,n,code)=>{const p=idPl(id),src=p&&p.photo;return `<button class="mu-av" data-pl="${esc(n)}" aria-label="${esc(n)}"><div class="av"><div class="ph${pz(n)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(n))}'))">`:esc(ini(n))}</div></div>${code?`<i class="mu-c">${code}</i>`:""}</button>`};
   const line=(pic,head,sub,v,u,c)=>`<div class="mu-r">${pic}<div class="mu-b"><b>${esc(head)}</b>${sub?`<small>${esc(sub)}</small>`:""}</div><span class="mu-v ${c||""}">${v}<small>${u}</small></span></div>`;
   const lasts=x=>x.ofs?"Out for season":x.noRet?"No return date":!x.back?"":x.n?`~${x.n} more game${x.n>1?"s":""} · back ${alWhen(x.back[0])}`:"Back "+alWhen(x.back[0]);
   const rows=[];
@@ -2676,7 +2679,7 @@ async function liveBox(g,force){if(!g||g.state==="pre")return null;const c=LV.bo
 function pinfo(name,nba){const n=norm(name);return D.players[n]||D.players["~"+n.split(" ").pop()+"|"+espn(nba||"")]||null}
 const tipTxt=iso=>new Date(iso).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
 function gStatus(g,ab){if(!g)return {cls:"none",t:"No game",s:""};
-  const me=g.tm.find(x=>x.ab===ab)||g.tm[0],op=g.tm.find(x=>x!==me)||{ab:""};const vs=(me.home?"vs ":"@ ")+op.ab;
+  const me=g.tm.find(x=>x.ab===ab)||g.tm[0],op=g.tm.find(x=>x!==me)||{ab:""};const vs=(me.home?"vs ":"@ ")+tm3(op.ab);
   if(g.state==="pre")return {cls:"pre",t:tipTxt(g.date),s:vs};
   const sc=`${me.score??0}–${op.score??0}`;
   if(g.state==="post")return {cls:"fin",t:(me.score>op.score?"W ":"L ")+sc,s:vs,res:me.score>op.score?"W":"L"};
@@ -2749,8 +2752,8 @@ function sbRow(p,week){const name=p.name,src=p.pi&&p.pi.photo,st=gStatus(p.g,p.a
   const line=week?w:p.line;
   const right=week?(w&&w.gp?`<div class="mn"><b>${w.gp}</b><span>GP</span></div>`:'<div class="mn dim">–</div>'):line?`<div class="mn"><b>${esc(String(line.min).replace(/:\d\d$/,""))}</b><span>MIN</span></div>`:'<div class="mn dim">–</div>';
   const live=!week&&st.cls==="live"&&!p.dnp;
-  return `<div class="lvp${live?" live":""}${p.active?"":" bn"}" data-pl="${esc(name)}"><div class="lvt"><div class="av"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:""}${esc(ini(name))}</div></div>
-<div class="lvn"><b>${esc(name)}</b><div class="sub"><span class="lvslot">${esc(p.slot)}</span>${week?`<span class="lvgm">${esc(p.ab||"")}</span>`:status}</div></div>${right}</div>${sbCellsHTML(line,name,week)}</div>`}
+  return `<div class="lvp${live?" live":""}${p.active?"":" bn"}" data-pl="${esc(name)}"><div class="lvt"><div class="av"><div class="ph${pz(name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:""}${esc(ini(name))}</div></div>
+<div class="lvn"><b>${esc(name)}</b><div class="sub"><span class="lvslot">${esc(p.slot)}</span>${week?`<span class="lvgm">${esc(tm3(p.ab))}</span>`:status}</div></div>${right}</div>${sbCellsHTML(line,name,week)}</div>`}
 function vLive(){const T=sbTeams();$("#ppTitle").textContent="Scoreboard";
   if(!T||!T[0]||!T[1]){$("#ppBody").innerHTML='<div class="hero"><div><h2 id="ppName">Scoreboard</h2><p class="sub">No matchup data yet. It fills in at the next hourly refresh.</p></div></div>';return}
   const [A,B]=T,M=matchCalc();
@@ -2764,7 +2767,7 @@ function vLive(){const T=sbTeams();$("#ppTitle").textContent="Scoreboard";
   const ids=new Set();const gms=[];for(const t of T)for(const p of t.players)if(p.g&&!ids.has(p.g.id)){ids.add(p.g.id);gms.push(p.g)}
   const ord={in:0,pre:1,post:2};gms.sort((x,y)=>(ord[x.state]-ord[y.state])||x.date.localeCompare(y.date));
   const chip=g=>{const[a,b]=g.tm.find(x=>!x.home)?[g.tm.find(x=>!x.home),g.tm.find(x=>x.home)]:g.tm;const st=gStatus(g,a.ab);
-    return `<div class="gm ${st.cls}">${st.cls==="live"?'<i class="ld"></i>':""}<b>${esc(st.cls==="fin"?"Final":st.t)}</b><span>${esc(a.ab)} ${g.state==="pre"?"@":a.score??""} ${g.state==="pre"?"":"· "}${esc(b.ab)} ${g.state==="pre"?"":b.score??""}</span></div>`};
+    return `<div class="gm ${st.cls}">${st.cls==="live"?'<i class="ld"></i>':""}<b>${esc(st.cls==="fin"?"Final":st.t)}</b><span>${esc(tm3(a.ab))} ${g.state==="pre"?"@":a.score??""} ${g.state==="pre"?"":"· "}${esc(tm3(b.ab))} ${g.state==="pre"?"":b.score??""}</span></div>`};
   const ago=LV.last?Math.max(0,Math.round((Date.now()-LV.last)/1000)):null;
   const days=(D.score.days||[]),di=days.indexOf(etDay());
   $("#ppBody").innerHTML=`<div class="lv">
@@ -2801,7 +2804,7 @@ function vPlayer(){
   if(!D||!S.player)return;const name=S.player;S.ppTeam=null;
   const RK=["season","m1","w2","w1"],R=RK.map(r=>look(ctx(r).idx,name));const [sz,mo,two,one]=R;const base=sz||mo||two||one;
   const real=base?base.name:name;
-  const team=(base||{}).team||"",pos=(base||{}).pos||"",hc=hotcold(real),src=photo(real,team),lg=logo(team);
+  const team=(base||{}).team||"",pos=(base||{}).pos||"",hc=hotcold(real),src=photo(real,team);
   $("#ppTitle").textContent=real;
   if(!base){$("#ppBody").innerHTML=`<div class="hero"><div><h2 id="ppName">${esc(name)}</h2><p class="sub">No ranking data for this player yet.</p></div></div>`;return}
   const own=ownerOf(real),me=myTeam();const mine=own&&(own.id===-1||(me&&own.id===me.id));
@@ -2821,8 +2824,8 @@ function vPlayer(){
   const dayHead=`<div class="wkr"><span></span>${weekDays(0).map(d=>`<span class="dy${ymd(d)===today?" today":""}">${d.toLocaleDateString([], {weekday:"short"}).slice(0,2)}</span>`).join("")}</div>`;
   const trade=own&&!mine?`<button class="btn" data-trade="${esc(real)}" data-tm="${own.id}">Check a trade for ${esc(real.split(" ")[0])}</button>`:mine&&D.league?`<button class="btn" data-trade="${esc(real)}" data-tm="-2">Check a trade sending ${esc(real.split(" ")[0])} away</button>`:"";
   $("#ppBody").innerHTML=`
-<div class="hero wst"><div class="av">${hc?`<span class="fx ${hc}"></span>`:""}<div class="ph">${src?`<img src="${esc(src)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(ini(real))}'))">`:esc(ini(real))}</div>${lg?`<div class="lg"><img src="${esc(lg)}" alt="${esc(team)}" onerror="this.parentNode.remove()"></div>`:""}</div>
-<div><h2 id="ppName">${esc(real)}</h2><div class="meta">${esc(team)} · ${esc(pos)} ${injTag(base.inj,real,team)} ${hc?`<span class="tag${hc==="cold"?" cold":""}">${hc==="hot"?"HOT":"COLD"}</span>`:""}</div>${ownChip}</div>${starBtn(real)}</div>
+<div class="hero wst"><div class="av">${hc?`<span class="fx ${hc}"></span>`:""}<div class="ph${pz(real)}">${src?`<img src="${esc(src)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(ini(real))}'))">`:esc(ini(real))}</div></div>
+<div><h2 id="ppName">${esc(real)}</h2><div class="meta">${esc(tm3(team))} · ${esc(pos)} ${injTag(base.inj,real,team)} ${hc?`<span class="tag${hc==="cold"?" cold":""}">${hc==="hot"?"HOT":"COLD"}</span>`:""}</div>${ownChip}</div>${starBtn(real)}</div>
 ${injCard(real,team)}<div class="rks">${rkc("season",sz,"Season")}${rkc("m1",mo,"1M")}${rkc("w2",two,"2W")}${rkc("w1",one,"1W")}</div>
 ${muCard(real,team)}${trendCard(real)}${noteCard(real)}
 <h3><span>Hot categories</span><small>last 2 weeks vs season</small></h3>${hcs}
@@ -2880,7 +2883,7 @@ function drawLog(log,sz){
   const past=[...log.map(fromLog),...rows.filter(r=>r.kind==="dnp"&&r.day!==today)].sort((a,b)=>b.date.localeCompare(a.date));
   const pastShown=S.glAll?past:past.slice(0,10);
   const md=iso=>new Date(iso.length>10?iso:iso+"T12:00:00-05:00").toLocaleDateString([], {month:"short",day:"numeric",timeZone:"America/New_York"});
-  const first=(r,sub,cls)=>`<td>${md(r.date)} <span class="op">${r.at?"@":""}${esc(r.opp)}</span><small class="${cls||""}">${sub}</small></td>`;
+  const first=(r,sub,cls)=>`<td>${md(r.date)} <span class="op">${r.at?"@":""}${esc(tm3(r.opp))}</span><small class="${cls||""}">${sub}</small></td>`;
   const blank=`<td colspan="${C.length}"></td>`;
   const html=[];
   for(const r of up){const d=new Date(r.date);const t=r.date.length>10?`${d.toLocaleDateString([], {weekday:"short"})} ${tipTxt(r.date)}`:"";r.date=r.day;html.push(`<tr class="up">${first(r,esc(t))}${blank}</tr>`)}
@@ -2917,8 +2920,8 @@ function addRecent(n){try{localStorage.setItem("hoops-recent",JSON.stringify([n,
 function sRow(name,q){const c=ctx(S.range),p=look(c.idx,name),sz=look(ctx("season").idx,name),b=p||sz||{};const team=b.team||"";
   const own=ownerOf(name),me=myTeam(),mine=own&&(own.id===-1||(me&&own.id===me.id));
   const tag=mine?'<span class="otag me">YOU</span>':own?`<span class="otag" title="${esc(own.name)}">${esc(ownTag(own))}</span>`:'<span class="otag fa">FA</span>';
-  const src=photo(name,team),lg=logo(team),hc=hotcold(name);
-  return `<button class="sr" data-spl="${esc(name)}"><div class="av">${hc?`<span class="fx ${hc}"></span>`:""}<div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name))}'))">`:esc(ini(name))}</div>${lg?`<div class="lg"><img src="${esc(lg)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>`:""}</div><div class="who"><b>${hl(name,q)}</b><div class="meta">${tag}${esc(team)}${b.pos?" · "+esc(b.pos):""} ${injTag(b.inj,name,team)}${hc?` <span class="tag${hc==="cold"?" cold":""}">${hc==="hot"?"HOT":"COLD"}</span>`:""}</div></div><div class="badge${p&&p.rank<=25?" top":""}${p?"":" none"}">${p?`<s>#</s><b>${p.rank}</b>`:"<b>–</b>"}</div></button>`}
+  const src=photo(name,team),hc=hotcold(name);
+  return `<button class="sr" data-spl="${esc(name)}"><div class="av">${hc?`<span class="fx ${hc}"></span>`:""}<div class="ph${pz(name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name))}'))">`:esc(ini(name))}</div></div><div class="who"><b>${hl(name,q)}</b><div class="meta">${tag}${esc(tm3(team))}${b.pos?" · "+esc(b.pos):""} ${injTag(b.inj,name,team)}${hc?` <span class="tag${hc==="cold"?" cold":""}">${hc==="hot"?"HOT":"COLD"}</span>`:""}</div></div><div class="badge${p&&p.rank<=25?" top":""}${p?"":" none"}">${p?`<s>#</s><b>${p.rank}</b>`:"<b>–</b>"}</div></button>`}
 function drawSearch(){const q=$("#q").value;$("#qx").hidden=!q;let h="";
   if(!q.trim()){const rc=recent().filter(n=>look(ctx("season").idx,n)||ownerOf(n));
     const cs=ctx("season"),cw=ctx("w2"),taken=rostered();
@@ -3111,9 +3114,9 @@ function vMovers(){const h=HX();S.mvDir=S.mvDir||"up";const M=S.mv,win=({7:"1W",
   $("#plTools").innerHTML=withTools(filterPill(),()=>sortBar("mv",Object.keys(MVSORT),MVSORT,""));
   const up=S.mvDir==="up";
   $("#plList").innerHTML=`<div class="mvtop">${sw}<span>${cnt}</span></div>`+(items.length?`<div class="mvhd" aria-hidden="true"><span></span><span>Player</span><span>Trend · ${win}</span><span>${ago} → Now</span><span>Move</span></div>`+items.slice(0,60).map(m=>{const tag=m.isMine?'<span class="otag me">YOU</span>':m.own?"":'<span class="otag fa">FA</span>';
-    const team=m.p?m.p.team:"",a=m.a.slice(-Math.max(15,M.days+1)),src=photo(m.name,team),lg=logo(team);
-    return `<div class="mvr2" data-pl="${esc(m.name)}" role="button" tabindex="0" aria-label="Open ${esc(m.name)}"><div class="av"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(m.name))}'))">`:esc(ini(m.name))}</div>${lg?`<div class="lg"><img src="${esc(lg)}" alt="${esc(team)}" loading="lazy" onerror="this.parentNode.remove()"></div>`:""}</div>
-<div class="who"><div class="nm"><b>${esc(m.name)}</b>${tag}</div><div class="meta">${esc([team,m.p&&m.p.pos].filter(Boolean).join(" · "))}<span class="was"> · was #${m.then}</span> ${m.p?injTag(m.p.inj,m.name,team):""}</div></div>
+    const team=m.p?m.p.team:"",a=m.a.slice(-Math.max(15,M.days+1)),src=photo(m.name,team);
+    return `<div class="mvr2" data-pl="${esc(m.name)}" role="button" tabindex="0" aria-label="Open ${esc(m.name)}"><div class="av"><div class="ph${pz(m.name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(m.name))}'))">`:esc(ini(m.name))}</div></div>
+<div class="who"><div class="nm"><b>${esc(m.name)}</b>${tag}</div><div class="meta">${esc([tm3(team),m.p&&m.p.pos].filter(Boolean).join(" · "))}<span class="was"> · was #${m.then}</span> ${m.p?injTag(m.p.inj,m.name,team):""}</div></div>
 <span class="mvs ${up?"up":"dn"}">${spark(a,72,24)}</span><div class="mvrk"><span class="then">#${m.then} →</span><b>#${m.now}</b></div><span class="mvd2 ${up?"up":"dn"}">${up?"▲":"▼"} ${Math.abs(m.delta)}</span></div>`}).join(""):'<div class="empty">No players match these filters.</div>')}
 
 /* Team › season so far + watchlist */
@@ -3128,7 +3131,7 @@ function watchCard(){if(!signedIn()||!ME.watch.size)return"";const c=ctx("season
   const items=[...ME.watch.keys()].map(n=>{const p=look(c.idx,n),a=series(n,"season")||[],v=a.filter(x=>x!=null),wk=v.length>7?v[v.length-8]:null;return {n,p,d:p&&wk!=null?wk-p.rank:null}}).sort((a,b)=>(a.p?a.p.rank:1e4)-(b.p?b.p.rank:1e4));
   return `<div class="hsec"><div><b>Watchlist</b><small>${items.length} player${items.length>1?"s":""}</small></div></div><div class="wls">${items.map(({n,p,d})=>{const o=owner.get(norm(n)),fa=!o,mine=o&&me&&o.id===me.id,R=D.injreport?irInfo(n,p&&p.team):null,I=injInfo(n,p&&p.team),out=R?true:I&&I.kind==="out",q=!R&&I&&I.kind==="q",src=p&&photo(n,p.team);
     const st=out?`<span class="wlo">${R?R.yc:/^\d+g$/.test(I.lab)&&+I.lab.slice(0,-1)<3||I.lab==="1g"?"O":I.lab==="Season"?"OFS":"INJ"}</span>`:q?`<span class="wlo">${I.lab==="D"?"D":"Q"}</span>`:fa?'<span class="wlf">Free agent</span>':mine?'<span class="wlf me">Yours</span>':`<span>${esc(o.name)}</span>`;
-    return `<button class="wli" data-pl="${esc(n)}"><div class="av sm"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(n))}'))">`:esc(ini(n))}</div></div><b>${esc(lastName(n))}</b><span class="wlr2"><em>${p?"#"+p.rank:"–"}</em>${d?`<span class="${d>0?"up":"dn"}">${d>0?"▲":"▼"}${Math.abs(d)}</span>`:""}</span><small>${st}</small></button>`}).join("")}</div>`}
+    return `<button class="wli" data-pl="${esc(n)}"><div class="av sm"><div class="ph${pz(n)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(n))}'))">`:esc(ini(n))}</div></div><b>${esc(lastName(n))}</b><span class="wlr2"><em>${p?"#"+p.rank:"–"}</em>${d?`<span class="${d>0?"up":"dn"}">${d>0?"▲":"▼"}${Math.abs(d)}</span>`:""}</span><small>${st}</small></button>`}).join("")}</div>`}
 
 
 /* ---------- trade offers: quick add (Dec 21) ---------- */
@@ -3341,7 +3344,7 @@ function alertsRead(ids){const L=ME.alerts||[];const t=ids?L.filter(a=>ids.inclu
 function alDay(iso){const d=new Date(iso),t=new Date();const k=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();const diff=Math.round((k(t)-k(d))/864e5);return diff===0?"Today":diff===1?"Yesterday":d.toLocaleDateString([], {weekday:"long",month:"short",day:"numeric"})}
 function alAgo(iso){const s=(Date.now()-new Date(iso))/1e3;return s<3600?Math.max(1,Math.round(s/60))+"m ago":s<86400?Math.round(s/3600)+"h ago":Math.round(s/86400)+"d ago"}
 function alAv(name,kind,sz=42){const p=look(ctx("season").idx,name||"")||{},src=name?photo(name,p.team):null,k=AK[kind];
-  return `<div class="av alav" style="width:${sz}px;height:${sz}px"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name||"?"))}'))">`:esc(ini(name||"?"))}</div>${k?`<i class="alk ${k[2]}">${ph(k[0],11,"f")}</i>`:""}</div>`}
+  return `<div class="av alav" style="width:${sz}px;height:${sz}px"><div class="ph${pz(name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name||"?"))}'))">`:esc(ini(name||"?"))}</div>${k?`<i class="alk ${k[2]}">${ph(k[0],11,"f")}</i>`:""}</div>`}
 function vAlerts(){if(!D)return;
   if(S.al==="list"){$("#ppTitle").textContent="Alerts";const L=ME.alerts;
     if(!signedIn()){$("#ppBody").innerHTML=`<h2 class="alh">Alerts</h2><button class="xrow" data-signin="alerts"><span>Sign in to see your alerts</span><b>Sign in</b></button>`;return}
@@ -3359,7 +3362,7 @@ ${G.old.length?`<button class="alold" data-alold aria-expanded="${!!S.alOld}">${
   if(same.some(x=>!x.read))setTimeout(()=>alertsRead(same.map(x=>+x.id)),400);
   const sz=look(ctx("season").idx,name),two=look(ctx("w2").idx,name),base=sz||two||{},team=base.team||"",pos=base.pos||"";
   const own=name?ownerOf(name):null,me=myTeam(),mine=own&&(own.id===-1||(me&&own.id===me.id));
-  const who=name?`<button class="alwho" data-pl="${esc(name)}">${alAv(name,null,52)}<span class="alw"><b>${esc(name)}</b><small>${esc([team,pos,mine?"Your team":own?own.name:"Free agent"].filter(Boolean).join(" · "))}</small></span>${alVal(V)}</button>`:"";
+  const who=name?`<button class="alwho" data-pl="${esc(name)}">${alAv(name,null,52)}<span class="alw"><b>${esc(name)}</b><small>${esc([tm3(team),pos,mine?"Your team":own?own.name:"Free agent"].filter(Boolean).join(" · "))}</small></span>${alVal(V)}</button>`:"";
   const strip=cells=>`<div class="rks alstrip">${cells.map(([l,v,c,on])=>`<div class="rkc"${on?' aria-pressed="true"':""}><small>${l}</small><div class="badge"><b class="${c||""}">${v}</b></div></div>`).join("")}</div>`;
   let body="";
   if(a.kind==="hot_fa"||a.kind==="rank"){
