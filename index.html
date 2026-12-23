@@ -1899,7 +1899,7 @@ function tradeHTML(c){
     why.push({t:"info",h:mv.length&&!drop?`Room: move ${mv.map(o=>esc(o.r.name)).join(", ")} to IL`:`Needs ${need} roster spot${need>1?"s":""}`,s:mv.length?`The IL spot you free up fits ${mv.map(o=>esc(o.r.name.split(" ").pop())).join(", ")} (out ~${Math.ceil(mv[0].x.I.miss)}g), so no drop needed${drop?`, plus one drop: ${dc.map(o=>esc(o.r.name)).join(", ")}`:""}.`:`You'd have to drop someone${dc.length?`, likely ${dc.map(o=>esc(o.r.name)).join(", ")}`:""}.`})}
   const card=(x,side)=>{const p=x.p,src=p?photo(x.name,p.team):null;const pct=Math.round(x.w*100);
     return `<div class="tpc" data-pl="${esc(x.name)}"><button class="tx" data-side="${side}" data-n="${esc(x.name)}" aria-label="Remove ${esc(x.name)}">${ph("x",12,"b")}</button>
-<div class="tpt"><div class="av"><div class="ph${pz(x.name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:""}${esc(ini(x.name))}</div></div></div>
+<div class="tpt"><div class="av"><div class="ph${pz(x.name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(x.name))}'))">`:esc(ini(x.name))}</div></div></div>
 <b class="tn">${esc(x.name)}</b><div class="meta"><span class="tprk">${p?"#"+p.rank:"–"}<small>${esc(SHORTR[S.range]||"")}</small></span> ${esc(tm3(p?p.team:""))}${p&&p.g<10?` · <span class="small">${p.g} GP</span>`:""} ${p?injTag(p.inj,x.name,p.team):""}</div>
 <div class="tgl${x.plays<x.left?" miss":""}">${x.plays<x.left?`Plays ~${x.plays} of ${x.left} left`:`${x.left} games left`}</div></div>`};
   const col=(xs,side,lab,team)=>`<div class="tcol ${side}"><div class="tch"><span>${lab}</span><small>${esc(team||"")}</small></div>${xs.length?xs.map(x=>card(x,side)).join(""):`<div class="tpc none">Pick a player below</div>`}</div>`;
@@ -2742,7 +2742,7 @@ function sbRow(p,week){const name=p.name,src=p.pi&&p.pi.photo,st=gStatus(p.g,p.a
   const line=week?w:p.line;
   const right=week?(w&&w.gp?`<div class="mn"><b>${w.gp}</b><span>GP</span></div>`:'<div class="mn dim">–</div>'):line?`<div class="mn"><b>${esc(String(line.min).replace(/:\d\d$/,""))}</b><span>MIN</span></div>`:'<div class="mn dim">–</div>';
   const live=!week&&st.cls==="live"&&!p.dnp;
-  return `<div class="lvp${live?" live":""}${p.active?"":" bn"}" data-pl="${esc(name)}"><div class="lvt"><div class="av"><div class="ph${pz(name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:""}${esc(ini(name))}</div></div>
+  return `<div class="lvp${live?" live":""}${p.active?"":" bn"}" data-pl="${esc(name)}"><div class="lvt"><div class="av"><div class="ph${pz(name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name))}'))">`:esc(ini(name))}</div></div>
 <div class="lvn"><b>${esc(name)}</b><div class="sub"><span class="lvslot">${esc(p.slot)}</span>${week?`<span class="lvgm">${esc(tm3(p.ab))}</span>`:status}</div></div>${right}</div>${sbCellsHTML(line,name,week)}</div>`}
 function vLive(){const T=sbTeams();$("#ppTitle").textContent="Scoreboard";
   if(!T||!T[0]||!T[1]){$("#ppBody").innerHTML='<div class="hero"><div><h2 id="ppName">Scoreboard</h2><p class="sub">No matchup data yet. It fills in at the next hourly refresh.</p></div></div>';return}
