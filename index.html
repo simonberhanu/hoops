@@ -697,6 +697,9 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
 .tmk-a button{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .tmk-a button>span{flex:1;min-width:0}.tmk-a button b{display:block;font-size:14.5px;font-weight:700}.tmk-a button small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tmk-a .av{width:36px;height:36px;flex:none}.tmk-a em{font-style:normal;font-weight:700;color:rgb(var(--pos));font-variant-numeric:tabular-nums}
+.tbal button{display:block;width:100%;padding:12px 0;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.tbal-p{display:flex;align-items:center;justify-content:space-between;gap:8px}.tbal-p>div{min-width:0;display:grid;gap:6px}.tbal-p .qp{flex:none}.tbal .tfp+.tfp{margin:0}.tbal .tfx{margin-top:9px}
+.tbal .tfp em{flex:none;width:32px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--bad)}.tbal .tfp:last-child em{color:var(--good)}.tbal .tfp small{display:inline}
 .tcmp{margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:4px 10px 8px}
 .tcmp table{width:100%;border-collapse:collapse;font-size:15px}
 .tcmp th,.tcmp td{padding:7px 4px;text-align:center;border-bottom:1px solid var(--line)}.tcmp tr:last-child td,.tcmp tr:last-child th{border-bottom:0}
@@ -1811,6 +1814,28 @@ function marketWhy(x){
     out.push([`${Math.round(w.min)} minutes vs ${Math.round(s.min)}`,dm<0?"Fewer minutes than usual":x.mates.length?[isOut.length?`${list(isOut)} out, back by ${alWhen(last)}`:"",q.length?`${list(q)} questionable`:""].filter(Boolean).join(" · "):"No teammate injury behind it, so it could stick"])}
   if(x.kind!=="hot"&&x.kind!=="cold"&&m&&m.g>=5&&Math.abs(s.rank-m.rank)>=15)out.push([`#${m.rank} last month vs #${s.rank} season`,m.rank<s.rank?"Trending up, so the price is rising":"Slipping, so don't pay the season price"]);
   return out}
+/* One more player from each side, same partner, so the trade lands on Close call or a small win. Same value math as the verdict. */
+function balanceTrades(G,R,c){
+  const me=myTeam(),ot=D.league.teams.find(t=>t.id===S.trTeam);if(!me||!ot||!G.length||!R.length||G.length>2||R.length>2)return [];
+  const sum=l=>l.reduce((a,x)=>a+x.ros,0),rg=sum(G),rr=sum(R),d0=rr-rg,fair=sc=>Math.max(4,.12*sc),sc0=Math.max(Math.abs(rg),Math.abs(rr),1);
+  if(d0>=-.08*sc0&&d0<=fair(sc0))return [];
+  const keep=keepSet(),pool=(t,used,mine)=>t.roster.filter(r=>!used.has(r.name)&&!longOut(r)&&!(mine&&keep.has(r.name))).map(r=>rosOf(r.name,c)).filter(x=>x.p&&x.p.g>=(S.range==="season"?5:1)&&x.p.rank<=175);
+  const mine=pool(me,S.give,true),his=pool(ot,S.get),use=CATS.map((_,i)=>i).filter(i=>!S.punt.has(i)),b=rosRanks(c),a0=rosRanks(c,S.give,S.get),net0=use.reduce((q,i)=>q+b[i]-a0[i],0),kind=new Map(),K=n=>{if(!kind.has(n))kind.set(n,marketOf(n).kind);return kind.get(n)},res=[];
+  for(const g of mine)for(const r of his){const a=rg+g.ros,z=rr+r.ros,d=z-a,sc=Math.max(Math.abs(a),Math.abs(z),1);
+    if(d<-.08*sc||d>fair(sc)||Math.abs(d)>=Math.abs(d0))continue;
+    const af=rosRanks(c,new Set([...S.give,g.name]),new Set([...S.get,r.name])),net=use.reduce((q,i)=>q+b[i]-af[i],0),ch=use.map(i=>({i,b:b[i],a:af[i]})).filter(q=>q.a!==q.b).sort((p,q)=>(q.b-q.a)-(p.b-p.a));
+    if(d0<0&&net<net0)continue; // never fix the value by costing more category places than the trade already does
+    res.push({t:ot,give:[...S.give,g.name],get:[...S.get,r.name],g,r,d,ch,net,score:net+(K(g.name)==="hot"?1.5:K(g.name)==="cold"?-1.5:0)+(/cold|shot/.test(K(r.name))?1.5:K(r.name)==="hot"?-1.5:0)-Math.abs(r.ros-g.ros)*.08+Math.min(0,d)*.5})}
+  res.sort((x,y)=>y.score-x.score);const out=[],ug=new Set(),ur=new Set();
+  for(const pass of [0,1])for(const x of res){if(out.length>=3)break;if(ur.has(x.r.name)||(!pass&&ug.has(x.g.name)))continue;ug.add(x.g.name);ur.add(x.r.name);out.push(x)}
+  return out}
+let BAL={key:"",out:[]};
+function balanceHTML(G,R,c){const key=[S.range,[...S.punt],S.trTeam,[...S.give],"/",[...S.get],[...keepSet()],D.league.updated,D.updated,etDay()].join("|");
+  if(BAL.key!==key)BAL={key,out:balanceTrades(G,R,c)};const l=S._bal=BAL.out;if(!l.length)return "";
+  const pl=(x,lab)=>`<div class="tfp"><em>${lab}</em>${av0(x.name,x.p.team)}<b>${esc(prepNm(x.name))}</b><small>#${x.p.rank}</small></div>`;
+  return `<div class="tmk tbal"><div class="tmk-t"><b>Balance it with ${esc(l[0].t.name)}</b><small>Add one player from each side</small></div>${l.map((x,i)=>{const lab=Math.abs(x.d)/Math.max(...[x.give,x.get].map(n=>Math.abs(n.reduce((a,q)=>a+rosOf(q,c).ros,0))),1)<.08?["Close call","q"]:["Take it","up"];
+    const show=x.ch.length>4?[...x.ch.slice(0,2),...x.ch.slice(-2)]:x.ch;
+    return `<button data-bal="${i}" aria-label="Add ${esc(x.g.name)} to give and ${esc(x.r.name)} to get"><div class="tbal-p"><div>${pl(x.g,"Give")}${pl(x.r,"Get")}</div><span class="qp ${lab[1]}">${lab[0]} ${fmt(x.d)}</span></div>${show.length?`<div class="tfx">${show.map(q=>`<span class="${q.a<q.b?"up":"dn"}"><i>${CATS[q.i]}</i>${q.b}<s>→</s>${q.a}</span>`).join("")}</div>`:""}</button>`}).join("")}</div>`}
 function marketHTML(G,R){
   const g=G.map(x=>marketOf(x.name)),r=R.map(x=>marketOf(x.name));if([...g,...r].every(x=>x.kind==="na"))return "";
   const cs=ctx("season"),ros=l=>l.reduce((a,x)=>a+rosOf(x.name,cs).ros,0),rg=ros(g),rr=ros(r),d=rr-rg,low=d/Math.max(Math.abs(rg),Math.abs(rr),1)<-.08;
@@ -1826,7 +1851,7 @@ function marketHTML(G,R){
   let alt="";S._alts=[];
   if(low&&g.length===1&&hot.length){const a=g[0],cap=a.tv+.25*(a.w.value-a.tv),seen=new Set();
     S._alts=((tradeIdeas()||{}).buy||[]).filter(b=>b.tv<=cap&&b.w.rank>=a.w.rank+25&&!S.get.has(b.name)).map(b=>({b,v:ros([b])-rg})).filter(q=>q.v>Math.abs(rg)*.08).sort((p,q)=>q.b.tv-p.b.tv).filter(q=>!seen.has(q.b.t.id)&&seen.add(q.b.t.id)).slice(0,3).map(q=>({t:q.b.t,give:[a.name],get:[q.b.name],v:q.v,b:q.b}));
-    if(S._alts.length)alt=`<div class="tmk-a"><small>Ask for one of these instead</small>${S._alts.map((q,i)=>`<button data-alt="${i}">${av0(q.b.name,q.b.s.team)}<span><b>${esc(q.b.name)}</b><small>Season #${q.b.s.rank}, 2W #${q.b.w.rank} · ${esc(q.t.name)}</small></span><em>${fmt(q.v)}</em></button>`).join("")}</div>`}
+    if(S._alts.length)alt=`<div class="tmk-a"><small>Or ask another team for</small>${S._alts.map((q,i)=>`<button data-alt="${i}">${av0(q.b.name,q.b.s.team)}<span><b>${esc(q.b.name)}</b><small>Season #${q.b.s.rank}, 2W #${q.b.w.rank} · ${esc(q.t.name)}</small></span><em>${fmt(q.v)}</em></button>`).join("")}</div>`}
   return `<div class="tmk">${take?`<div class="tmk-t"><b>${esc(take[0])}</b><small>${esc(take[1])}</small></div>`:""}${g.map(x=>one(x,true)).join("")}${r.map(x=>one(x,false)).join("")}${alt}</div>`}
 function tradeIdeas(){const me=myTeam();if(!D.league||!me)return null;
   const cs=ctx("season"),cm=ctx("m1"),cw=ctx("w2"),owner=new Map();D.league.teams.forEach(t=>t.roster.forEach(r=>owner.set(norm(r.name),t)));
@@ -1912,6 +1937,7 @@ function ideaClick(e){
   const fc=e.target.closest("[data-fcat]");if(fc){const k=+fc.dataset.fcat,cur=finderCats().need;S.fcats=cur.includes(k)?cur.filter(x=>x!==k):[...cur,k].slice(-2);render();return true}
   const load=(team,give,get)=>{S.trTeam=team;S.give=new Set(give);S.get=new Set(get);S.idOpen=false;render();const r=$("#trRes");if(r)r.scrollIntoView({behavior:"smooth",block:"start"});return true};
   const f=e.target.closest("[data-find]");if(f){const x=(S._finds||[])[+f.dataset.find];return x?load(x.t.id,x.give,x.get):true}
+  const bl=e.target.closest("[data-bal]");if(bl){const x=(S._bal||[])[+bl.dataset.bal];return x?load(x.t.id,x.give,x.get):true}
   const al=e.target.closest("[data-alt]");if(al){const x=(S._alts||[])[+al.dataset.alt];return x?load(x.t.id,x.give,x.get):true}
   const i=e.target.closest("[data-idea]");if(i){const x=(S._ideas||[])[+i.dataset.idea];return x?load(x.b.t.id,[x.a.name],[x.b.name]):true}
   return false}
@@ -1969,7 +1995,7 @@ function tradeHTML(c){
   return `<div class="tverd ${vcls}"><div><small>Verdict</small><b>${verdict}</b></div>${!S.give.size||!S.get.size?"":`<div class="tvn"><small>Rest of season</small><div class="tvb"><span class="${d>0?"up":d<0?"dn":""}">${fmt(d)}</span></div></div>`}
 ${!S.give.size||!S.get.size?"":(()=>{const mx=Math.max(Math.abs(rosR),Math.abs(rosG),1),w=v=>Math.max(2,Math.round(Math.max(0,v)/mx*100));return `<div class="tvv"><div><small>Get</small><span class="tvg"><i style="width:${w(rosR)}%"></i></span><b>${rosR.toFixed(1)}</b></div><div><small>Give</small><span class="tvr"><i style="width:${w(rosG)}%"></i></span><b>${rosG.toFixed(1)}</b></div></div>`})()}</div>
 ${tradeSaveRow()}<div class="tcols">${col(G,"give","You give",me&&me.name)}${col(R,"get","You get",ot&&ot.name)}</div>
-${G.length&&R.length?marketHTML(G,R):""}
+${G.length&&R.length?balanceHTML(G,R,c)+marketHTML(G,R):""}
 ${G.length&&R.length?`<div class="tcmp"><table><thead><tr><th>Give</th><th></th><th>Get</th><th class="yr">Your rank</th></tr></thead><tbody>${rows}</tbody></table><p class="hint">Per-game averages. Your rank counts every roster for the rest of the season, adjusted for injuries.</p></div>`:""}
 ${why.length?`<ul class="twhy">${why.map(w=>`<li class="w-${w.t}">${ph(ico[w.t],15,"f")}<div><b>${w.h}</b><small>${w.s}</small></div></li>`).join("")}</ul>`:""}`;
 }
