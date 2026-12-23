@@ -1,5 +1,5 @@
 {
- "updated": 1797974908246,
+ "updated": 1797986667259,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -74,9 +74,8 @@
     },
     {
      "slot": "BN",
-     "name": "Kawhi Leonard",
-     "el": "G,F",
-     "st": "O"
+     "name": "Nikola Vu\u010devi\u0107",
+     "el": "C"
     },
     {
      "slot": "IL",
@@ -146,14 +145,12 @@
     {
      "slot": "BN",
      "name": "Mikel Brown Jr.",
-     "el": "G",
-     "st": "P"
+     "el": "G"
     },
     {
      "slot": "BN",
      "name": "Trey Murphy III",
-     "el": "G,F",
-     "st": "P"
+     "el": "G,F"
     },
     {
      "slot": "BN",
@@ -170,7 +167,7 @@
      "slot": "IL",
      "name": "Jakob Poeltl",
      "el": "C",
-     "st": "Q"
+     "st": "O"
     }
    ],
    "record": "33-39-0",
@@ -264,13 +261,13 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Cedric Coward",
-     "el": "G,F"
+     "name": "Tyrese Maxey",
+     "el": "G"
     },
     {
      "slot": "G",
-     "name": "Tyrese Maxey",
-     "el": "G"
+     "name": "Kevin Huerter",
+     "el": "G,F"
     },
     {
      "slot": "F",
@@ -285,7 +282,8 @@
     {
      "slot": "C",
      "name": "Ivica Zubac",
-     "el": "C"
+     "el": "C",
+     "st": "Q"
     },
     {
      "slot": "Util",
@@ -304,6 +302,12 @@
     },
     {
      "slot": "BN",
+     "name": "Cedric Coward",
+     "el": "G,F",
+     "st": "Q"
+    },
+    {
+     "slot": "BN",
      "name": "Kevin Durant",
      "el": "G,F"
     },
@@ -316,11 +320,6 @@
      "slot": "BN",
      "name": "Lauri Markkanen",
      "el": "F"
-    },
-    {
-     "slot": "BN",
-     "name": "Quentin Grimes",
-     "el": "G,F"
     },
     {
      "slot": "IL",
@@ -346,7 +345,7 @@
      "slot": "G",
      "name": "Ja Morant",
      "el": "G",
-     "st": "Q"
+     "st": "D"
     },
     {
      "slot": "G",
@@ -436,8 +435,7 @@
     {
      "slot": "F",
      "name": "John Collins",
-     "el": "F,C",
-     "st": "Q"
+     "el": "F,C"
     },
     {
      "slot": "C",
@@ -629,7 +627,8 @@
     {
      "slot": "BN",
      "name": "Moussa Diabat\u00e9",
-     "el": "F,C"
+     "el": "F,C",
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -726,7 +725,7 @@
      "slot": "IL",
      "name": "Dillon Brooks",
      "el": "F",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "IL",
@@ -842,7 +841,8 @@
     {
      "slot": "F",
      "name": "LeBron James",
-     "el": "F"
+     "el": "F",
+     "st": "O"
     },
     {
      "slot": "C",
@@ -933,7 +933,8 @@
     {
      "slot": "Util",
      "name": "Terrence Shannon Jr.",
-     "el": "G,F"
+     "el": "G,F",
+     "st": "Q"
     },
     {
      "slot": "BN",
@@ -965,290 +966,44 @@
   {
    "a": 1,
    "b": 10,
-   "score": [
-    6,
-    3
-   ],
-   "games": {
-    "1": {
-     "played": 8,
-     "max": 32,
-     "left": 24
-    },
-    "10": {
-     "played": 5,
-     "max": 30,
-     "left": 25
-    }
-   },
-   "totals": {
-    "1": {
-     "fgma": "28/61",
-     "fgp": ".459",
-     "ftma": "20/30",
-     "ftp": ".667",
-     "tpm": "6",
-     "pts": "82",
-     "reb": "55",
-     "ast": "16",
-     "stl": "8",
-     "blk": "5",
-     "to": "15"
-    },
-    "10": {
-     "fgma": "26/54",
-     "fgp": ".481",
-     "ftma": "11/19",
-     "ftp": ".579",
-     "tpm": "8",
-     "pts": "71",
-     "reb": "26",
-     "ast": "8",
-     "stl": "3",
-     "blk": "2",
-     "to": "5"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   },
   {
    "a": 2,
    "b": 8,
-   "score": [
-    5,
-    4
-   ],
-   "games": {
-    "2": {
-     "played": 6,
-     "max": 34,
-     "left": 28
-    },
-    "8": {
-     "played": 8,
-     "max": 33,
-     "left": 25
-    }
-   },
-   "totals": {
-    "2": {
-     "fgma": "31/65",
-     "fgp": ".477",
-     "ftma": "22/28",
-     "ftp": ".786",
-     "tpm": "5",
-     "pts": "89",
-     "reb": "50",
-     "ast": "26",
-     "stl": "5",
-     "blk": "6",
-     "to": "14"
-    },
-    "8": {
-     "fgma": "47/114",
-     "fgp": ".412",
-     "ftma": "19/32",
-     "ftp": ".594",
-     "tpm": "19",
-     "pts": "132",
-     "reb": "49",
-     "ast": "37",
-     "stl": "7",
-     "blk": "4",
-     "to": "23"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   },
   {
    "a": 3,
    "b": 12,
-   "score": [
-    1,
-    7
-   ],
-   "games": {
-    "3": {
-     "played": 7,
-     "max": 31,
-     "left": 24
-    },
-    "12": {
-     "played": 8,
-     "max": 30,
-     "left": 22
-    }
-   },
-   "totals": {
-    "3": {
-     "fgma": "38/100",
-     "fgp": ".380",
-     "ftma": "19/23",
-     "ftp": ".826",
-     "tpm": "12",
-     "pts": "107",
-     "reb": "20",
-     "ast": "25",
-     "stl": "4",
-     "blk": "2",
-     "to": "15"
-    },
-    "12": {
-     "fgma": "55/107",
-     "fgp": ".514",
-     "ftma": "21/26",
-     "ftp": ".808",
-     "tpm": "16",
-     "pts": "147",
-     "reb": "46",
-     "ast": "37",
-     "stl": "7",
-     "blk": "3",
-     "to": "15"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   },
   {
    "a": 4,
    "b": 5,
-   "score": [
-    4,
-    5
-   ],
-   "games": {
-    "4": {
-     "played": 8,
-     "max": 35,
-     "left": 27
-    },
-    "5": {
-     "played": 8,
-     "max": 30,
-     "left": 22
-    }
-   },
-   "totals": {
-    "4": {
-     "fgma": "37/92",
-     "fgp": ".402",
-     "ftma": "21/32",
-     "ftp": ".656",
-     "tpm": "11",
-     "pts": "106",
-     "reb": "44",
-     "ast": "23",
-     "stl": "9",
-     "blk": "5",
-     "to": "14"
-    },
-    "5": {
-     "fgma": "30/73",
-     "fgp": ".411",
-     "ftma": "26/32",
-     "ftp": ".813",
-     "tpm": "9",
-     "pts": "95",
-     "reb": "38",
-     "ast": "29",
-     "stl": "6",
-     "blk": "8",
-     "to": "13"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   },
   {
    "a": 6,
    "b": 7,
-   "score": [
-    2,
-    5
-   ],
-   "games": {
-    "6": {
-     "played": 7,
-     "max": 37,
-     "left": 30
-    },
-    "7": {
-     "played": 8,
-     "max": 38,
-     "left": 30
-    }
-   },
-   "totals": {
-    "6": {
-     "fgma": "33/81",
-     "fgp": ".407",
-     "ftma": "13/14",
-     "ftp": ".929",
-     "tpm": "11",
-     "pts": "90",
-     "reb": "28",
-     "ast": "19",
-     "stl": "1",
-     "blk": "3",
-     "to": "11"
-    },
-    "7": {
-     "fgma": "40/80",
-     "fgp": ".500",
-     "ftma": "19/23",
-     "ftp": ".826",
-     "tpm": "12",
-     "pts": "111",
-     "reb": "28",
-     "ast": "20",
-     "stl": "11",
-     "blk": "3",
-     "to": "12"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   },
   {
    "a": 9,
    "b": 11,
-   "score": [
-    6,
-    3
-   ],
-   "games": {
-    "9": {
-     "played": 8,
-     "max": 29,
-     "left": 21
-    },
-    "11": {
-     "played": 5,
-     "max": 19,
-     "left": 14
-    }
-   },
-   "totals": {
-    "9": {
-     "fgma": "44/110",
-     "fgp": ".400",
-     "ftma": "30/36",
-     "ftp": ".833",
-     "tpm": "15",
-     "pts": "133",
-     "reb": "32",
-     "ast": "38",
-     "stl": "10",
-     "blk": "4",
-     "to": "14"
-    },
-    "11": {
-     "fgma": "22/52",
-     "fgp": ".423",
-     "ftma": "20/22",
-     "ftp": ".909",
-     "tpm": "8",
-     "pts": "72",
-     "reb": "20",
-     "ast": "21",
-     "stl": "3",
-     "blk": "1",
-     "to": "5"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   }
  ],
  "sched": {
@@ -1306,6 +1061,22 @@
   ]
  },
  "adds": {
+  "4": [
+   [
+    "2026-12-22",
+    "Kevin Huerter"
+   ]
+  ],
+  "1": [
+   [
+    "2026-12-22",
+    "Nikola Vu\u010devi\u0107"
+   ],
+   [
+    "2026-12-21",
+    "Kawhi Leonard"
+   ]
+  ],
   "3": [
    [
     "2026-12-22",
@@ -1358,12 +1129,6 @@
    [
     "2026-12-21",
     "Tre Jones"
-   ]
-  ],
-  "1": [
-   [
-    "2026-12-21",
-    "Kawhi Leonard"
    ]
   ]
  },
