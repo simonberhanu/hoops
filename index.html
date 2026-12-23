@@ -686,6 +686,17 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
 .tgl{margin-top:8px;font-size:12.5px;font-weight:700;color:var(--mute)}.tgl.miss{color:var(--hot)}
 .tpl{margin-top:8px}.tpl .bar{height:5px;border-radius:3px;background:var(--sf);overflow:hidden}.tpl .bar i{display:block;height:100%;background:var(--ink);border-radius:3px}
 .tpl span{display:block;font-size:11px;font-weight:600;color:var(--mute);margin-top:4px}
+.tmk{margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:0 12px}
+.tmk small{display:block;font-size:13px;color:var(--mute);line-height:1.35}
+.tmk-t{padding:12px 0}.tmk-t b{display:block;font-size:16px;font-weight:700;line-height:1.25;margin-bottom:2px}
+.tmk-p,.tmk-a{padding:12px 0;border-top:1px solid var(--line)}.tmk>:first-child{border-top:0}
+.tmk-n{display:flex;align-items:center;justify-content:space-between;gap:8px}.tmk-n b{font-size:15px;font-weight:700}.tmk-n .qp{flex:none}
+.tmk-r{display:grid;grid-template-columns:repeat(4,1fr);margin:8px 0 2px}.tmk-r i{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--mute)}
+.tmk-r b{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}.tmk-r b.up{color:rgb(var(--pos))}.tmk-r b.dn{color:rgb(var(--neg))}
+.tmk-w{margin-top:8px}.tmk-w b{display:block;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.tmk-a button{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.tmk-a button>span{flex:1;min-width:0}.tmk-a button b{display:block;font-size:14.5px;font-weight:700}.tmk-a button small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmk-a .av{width:36px;height:36px;flex:none}.tmk-a em{font-style:normal;font-weight:700;color:rgb(var(--pos));font-variant-numeric:tabular-nums}
 .tcmp{margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:4px 10px 8px}
 .tcmp table{width:100%;border-collapse:collapse;font-size:15px}
 .tcmp th,.tcmp td{padding:7px 4px;text-align:center;border-bottom:1px solid var(--line)}.tcmp tr:last-child td,.tcmp tr:last-child th{border-bottom:0}
@@ -1771,12 +1782,58 @@ function vTrade(){
 
 /* ---------- trade ideas: sell high / buy low (Dec 21) ---------- */
 const f3=v=>v==null?"–":v.toFixed(3).replace(/^0/,"");
+/* Is a player's price running ahead of (hot) or behind (cold, or just a cold shot) his real level, and what is behind it?
+   A jump is suspect when most of it is shooting, threes, steals and blocks, or when it rides on minutes from teammates who are due back. */
+const SWING=[0,1,2,6,7],BULK=[3,4,5];
+function marketOf(name){
+  const s=look(ctx("season").idx,name),w=look(ctx("w2").idx,name),m=look(ctx("m1").idx,name),o=look(ctx("w1").idx,name);
+  const x={name,s,w,m,o,kind:"even",why:[]};if(!s||!w||s.g<10||w.g<3)return {...x,kind:"na"};
+  const tv=s.value*.7+(m?m.value:s.value)*.3,d=w.value-tv,dm=w.min-s.min,dc=w.cats.map((v,i)=>S.punt.has(i)?0:(v||0)-(s.cats[i]||0));
+  const pos=dc.reduce((a,v)=>a+Math.max(0,v),0),share=pos?SWING.reduce((a,i)=>a+Math.max(0,dc[i]),0)/pos:0;
+  const W=dm>=3?muWhy(name,s.team):null,mates=[];
+  if(W){W.R.forEach(r=>{if(r.dm>=1.5&&r.back&&!r.ofs)mates.push({last:r.last,out:r.out,back:r.back[0]})});
+    const r=W.role;if(r&&r.up&&r.who&&r.who.why==="out"&&!r.ofs&&r.back&&!mates.some(q=>q.last===r.last))mates.push({last:r.last,out:!!(r.I&&r.I.out),back:r.back[0]})}
+  Object.assign(x,{tv,d,dm,dc,share,mates});
+  const fgd=w.fgp-s.fgp;
+  if(d>.08&&w.rank<=s.rank-20&&(dm<5||share>=.5||mates.length))x.kind="hot";
+  else if(d<-.1&&w.rank>=s.rank+25&&dm>-4)x.kind="cold";
+  else if(fgd<=-.025&&w.fga>=9&&Math.abs(dm)<3)x.kind="shot";
+  return x}
+const MKST=["fgp","ftp","tpm","pts","reb","ast","stl","blk","to"],MKNM=["FG","FT","3PM","PTS","REB","AST","STL","BLK","TO"];
+function marketWhy(x){
+  const {s,w,m,o,dc,dm}=x,out=[],v=(p,i)=>i<2?f3(p[MKST[i]]):p[MKST[i]].toFixed(1),pair=i=>`${MKNM[i]} ${v(w,i)} vs ${v(s,i)}`;
+  const list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+  if(x.kind==="hot"||x.kind==="cold"){const sg=x.kind==="hot"?1:-1,by=(a,b)=>sg*(dc[b]-dc[a]),luck=SWING.filter(i=>sg*dc[i]>.2).sort(by),bulk=BULK.filter(i=>sg*dc[i]>.2).sort(by);
+    const tot=dc.reduce((a,q)=>a+Math.max(0,sg*q),0),ls=tot?luck.reduce((a,i)=>a+sg*dc[i],0)/tot:0,main=ls>=.5||!bulk.length?luck:bulk;
+    if(main.length)out.push([main.slice(0,2).map(pair).join(" · "),main===luck?`${Math.round(ls*100)}% of the ${w.g}-game ${sg>0?"jump":"drop"} is streaky stats`:`A ${w.g}-game ${sg>0?"jump":"drop"} in volume, so part of it could stick`])}
+  else if(x.kind==="shot"){out.push([pair(0),`Same ${Math.round(w.min)} minutes, so the shot should come back${o&&o.g>=2&&o.fgp>=s.fgp?`. Already ${f3(o.fgp)} this week`:""}`])}
+  if(Math.abs(dm)>=3){const last=x.mates.reduce((a,q)=>q.back>a?q.back:a,""),isOut=x.mates.filter(q=>q.out).map(q=>q.last),q=x.mates.filter(q=>!q.out).map(q=>q.last);
+    out.push([`${Math.round(w.min)} minutes vs ${Math.round(s.min)}`,dm<0?"Fewer minutes than usual":x.mates.length?[isOut.length?`${list(isOut)} out, back by ${alWhen(last)}`:"",q.length?`${list(q)} questionable`:""].filter(Boolean).join(" · "):"No teammate injury behind it, so it could stick"])}
+  if(x.kind!=="hot"&&x.kind!=="cold"&&m&&m.g>=5&&Math.abs(s.rank-m.rank)>=15)out.push([`#${m.rank} last month vs #${s.rank} season`,m.rank<s.rank?"Trending up, so the price is rising":"Slipping, so don't pay the season price"]);
+  return out}
+function marketHTML(G,R){
+  const g=G.map(x=>marketOf(x.name)),r=R.map(x=>marketOf(x.name));if([...g,...r].every(x=>x.kind==="na"))return "";
+  const cs=ctx("season"),ros=l=>l.reduce((a,x)=>a+rosOf(x.name,cs).ros,0),rg=ros(g),rr=ros(r),d=rr-rg,low=d/Math.max(Math.abs(rg),Math.abs(rr),1)<-.08;
+  const nm=l=>l.map(x=>muLast(x.name)).join(" and "),hot=g.filter(x=>x.kind==="hot"),gc=g.filter(x=>x.kind==="cold"),rh=r.filter(x=>x.kind==="hot"),rc=r.filter(x=>x.kind==="cold"||x.kind==="shot");
+  const take=hot.length?(low?[`Right time to sell ${nm(hot)}, but ask for more`,`Even on season numbers, you give up more than ${nm(r)} ${r.length>1?"are":"is"} worth.`]:[`Good time to sell ${nm(hot)}`,"You come out fine even if the hot stretch ends."])
+    :rh.length?[`You'd pay top price for ${nm(rh)}`,"The last two weeks run well ahead of the season."]
+    :gc.length?[`You'd sell ${nm(gc)} at a low`,"The last two weeks run well behind the season."]
+    :rc.length?(low?[`${nm(rc)} could bounce back, but the price is high`,"You give up more on season numbers."]:[`Good time to buy ${nm(rc)}`,"You get more on season numbers too."]):null;
+  const lab=(x,give)=>({hot:give?["Sell high","up"]:["Buying high","dn"],cold:give?["Selling low","dn"]:["Buy low","up"],shot:give?["Cold shot",""]:["Slight buy low","up"],even:["Fair price",""],na:["Too few games",""]})[x.kind];
+  const strip=x=>x.s?`<div class="tmk-r">${[["Season",x.s],["1M",x.m],["2W",x.w],["1W",x.o]].map(([l,p],i)=>{const k=p&&i?x.s.rank-p.rank:0;return `<span><i>${l}</i><b class="${k>=15?"up":k<=-15?"dn":""}">${p?"#"+p.rank:"–"}</b></span>`}).join("")}</div>`:"";
+  const one=(x,give)=>{const [t,c]=lab(x,give);return `<div class="tmk-p"><div class="tmk-n"><b>${esc(x.name)}</b><span class="qp ${c}">${t}</span></div>${strip(x)}${x.kind==="na"?"":marketWhy(x).map(([h,q])=>`<div class="tmk-w"><b>${esc(h)}</b><small>${esc(q)}</small></div>`).join("")}</div>`};
+  // selling high for too little: buy-low players a manager could plausibly give up for him
+  let alt="";S._alts=[];
+  if(low&&g.length===1&&hot.length){const a=g[0],cap=a.tv+.25*(a.w.value-a.tv),seen=new Set();
+    S._alts=((tradeIdeas()||{}).buy||[]).filter(b=>b.tv<=cap&&b.w.rank>=a.w.rank+25&&!S.get.has(b.name)).map(b=>({b,v:ros([b])-rg})).filter(q=>q.v>Math.abs(rg)*.08).sort((p,q)=>q.b.tv-p.b.tv).filter(q=>!seen.has(q.b.t.id)&&seen.add(q.b.t.id)).slice(0,3).map(q=>({t:q.b.t,give:[a.name],get:[q.b.name],v:q.v,b:q.b}));
+    if(S._alts.length)alt=`<div class="tmk-a"><small>Ask for one of these instead</small>${S._alts.map((q,i)=>`<button data-alt="${i}">${av0(q.b.name,q.b.s.team)}<span><b>${esc(q.b.name)}</b><small>Season #${q.b.s.rank}, 2W #${q.b.w.rank} · ${esc(q.t.name)}</small></span><em>${fmt(q.v)}</em></button>`).join("")}</div>`}
+  return `<div class="tmk">${take?`<div class="tmk-t"><b>${esc(take[0])}</b><small>${esc(take[1])}</small></div>`:""}${g.map(x=>one(x,true)).join("")}${r.map(x=>one(x,false)).join("")}${alt}</div>`}
 function tradeIdeas(){const me=myTeam();if(!D.league||!me)return null;
   const cs=ctx("season"),cm=ctx("m1"),cw=ctx("w2"),owner=new Map();D.league.teams.forEach(t=>t.roster.forEach(r=>owner.set(norm(r.name),t)));
   const info=n=>{const s=look(cs.idx,n),w=look(cw.idx,n),m=look(cm.idx,n);if(!s||!w||s.g<10||w.g<3)return null;const tv=s.value*.7+(m?m.value:s.value)*.3;return {name:n,s,w,m,tv,d:w.value-tv,t:owner.get(norm(n))}};
-  const sell=me.roster.map(r=>info(r.name)).filter(x=>x&&x.d>.08&&x.w.rank<=x.s.rank-20&&x.w.min-x.s.min<5).sort((a,b)=>b.d-a.d);
+  const sell=me.roster.map(r=>info(r.name)).filter(x=>x&&marketOf(x.name).kind==="hot").sort((a,b)=>b.d-a.d);
   sell.forEach(x=>{const fg=x.w.fgp-x.s.fgp,mi=Math.abs(x.w.min-x.s.min)<1.5;
-    x.why=fg>=.03?`Shooting ${f3(x.w.fgp)} vs ${f3(x.s.fgp)}${mi?", same minutes":x.w.min-x.s.min>=2?", minutes up to "+Math.round(x.w.min):""}`:x.w.tpm-x.s.tpm>=.8?`3PM ${x.w.tpm.toFixed(1)} vs ${x.s.tpm.toFixed(1)}`:`Same ${Math.round(x.w.min)} minutes, production spiked`});
+    x.why=fg>=.03?`Shooting ${f3(x.w.fgp)} vs ${f3(x.s.fgp)}${mi?", same minutes":x.w.min-x.s.min>=2?", minutes up to "+Math.round(x.w.min):""}`:x.w.tpm-x.s.tpm>=.8?`3PM ${x.w.tpm.toFixed(1)} vs ${x.s.tpm.toFixed(1)}`:x.w.min-x.s.min>=2?`Minutes up to ${Math.round(x.w.min)}, may not last`:`Same ${Math.round(x.w.min)} minutes, production spiked`});
   const buy=D.league.teams.filter(t=>t.id!==me.id).flatMap(t=>t.roster.map(r=>info(r.name))).filter(x=>{if(!x||x.d>-.1||x.s.rank>120||x.w.rank<x.s.rank+25||x.s.min-x.w.min>=4)return false;const I=injInfo(x.name,x.s.team,x.s.inj);return !(I&&I.kind==="out")}).sort((a,b)=>a.d-b.d);
   buy.forEach(x=>{const fg=x.s.fgp-x.w.fgp;x.why=fg>=.04?`Shooting ${f3(x.w.fgp)} vs ${f3(x.s.fgp)}, ${x.w.min-x.s.min>=2?"minutes up to "+Math.round(x.w.min):"still "+Math.round(x.w.min)+" min"}`:`Same ${Math.round(x.w.min)} minutes, cold stretch`});
   const used=new Set(),ideas=[];
@@ -1845,16 +1902,17 @@ function ideasHTML(){const T=tradeIdeas();if(!T)return "";
   let body="";
   if(tab==="find")body=finderHTML();
   else if(tab==="ideas")body=T.ideas.length?T.ideas.map((x,i)=>`<div class="tdx-c">${row(x.a,"sell")}<div class="tdx-x"><i></i>for · from ${esc(x.b.t.name)}</div>${row(x.b,"buy")}<div class="tdx-f"><span class="qp up">${x.v.lab} ${fmt(x.v.d)}</span><small>They get 2W #${x.a.w.rank} for #${x.b.w.rank}</small><button data-idea="${i}">Check ›</button></div></div>`).join(""):`<p class="tdx-n">No pairing gains value right now. Check the Sell high and Buy low lists.</p>`;
-  else if(tab==="sell")body=T.sell.length?`<div class="tdx-l">${T.sell.map(x=>row(x,"sell")).join("")}</div>`:`<p class="tdx-n">None of your players is running hot without a minutes jump.</p>`;
+  else if(tab==="sell")body=T.sell.length?`<div class="tdx-l">${T.sell.map(x=>row(x,"sell")).join("")}</div>`:`<p class="tdx-n">None of your players is on a hot stretch that looks shaky.</p>`;
   else body=T.buy.length?`<div class="tdx-l">${T.buy.slice(0,15).map(x=>row(x,"buy",x.t.name+" · "+x.why)).join("")}</div>`:`<p class="tdx-n">No buy-low targets right now.</p>`;
   S._ideas=T.ideas;
-  return `<div class="tdx">${head}${seg}${body}<p class="tdx-n">Sell high: your players ranked far better over 2 weeks than their season, without a minutes jump to back it up. Buy low: players on other teams ranked far worse lately, with their minutes intact. Verdicts use rest-of-season value.</p></div>`}
+  return `<div class="tdx">${head}${seg}${body}<p class="tdx-n">Sell high: your players ranked far better over 2 weeks than their season, on a jump that may not last. Buy low: players on other teams ranked far worse lately, with their minutes intact. Verdicts use rest-of-season value.</p></div>`}
 function ideaClick(e){
   const t=e.target.closest("[data-idtab]");if(t){S.idTab=t.dataset.idtab;render();return true}
   if(e.target.closest("[data-idopen]")){const busy=S.give.size||S.get.size;S.idOpen=!(S.idOpen!=null?S.idOpen:!busy);render();return true}
   const fc=e.target.closest("[data-fcat]");if(fc){const k=+fc.dataset.fcat,cur=finderCats().need;S.fcats=cur.includes(k)?cur.filter(x=>x!==k):[...cur,k].slice(-2);render();return true}
   const load=(team,give,get)=>{S.trTeam=team;S.give=new Set(give);S.get=new Set(get);S.idOpen=false;render();const r=$("#trRes");if(r)r.scrollIntoView({behavior:"smooth",block:"start"});return true};
   const f=e.target.closest("[data-find]");if(f){const x=(S._finds||[])[+f.dataset.find];return x?load(x.t.id,x.give,x.get):true}
+  const al=e.target.closest("[data-alt]");if(al){const x=(S._alts||[])[+al.dataset.alt];return x?load(x.t.id,x.give,x.get):true}
   const i=e.target.closest("[data-idea]");if(i){const x=(S._ideas||[])[+i.dataset.idea];return x?load(x.b.t.id,[x.a.name],[x.b.name]):true}
   return false}
 /* rest-of-season view of a player: per-game value and the games he's expected to play */
@@ -1911,6 +1969,7 @@ function tradeHTML(c){
   return `<div class="tverd ${vcls}"><div><small>Verdict</small><b>${verdict}</b></div>${!S.give.size||!S.get.size?"":`<div class="tvn"><small>Rest of season</small><div class="tvb"><span class="${d>0?"up":d<0?"dn":""}">${fmt(d)}</span></div></div>`}
 ${!S.give.size||!S.get.size?"":(()=>{const mx=Math.max(Math.abs(rosR),Math.abs(rosG),1),w=v=>Math.max(2,Math.round(Math.max(0,v)/mx*100));return `<div class="tvv"><div><small>Get</small><span class="tvg"><i style="width:${w(rosR)}%"></i></span><b>${rosR.toFixed(1)}</b></div><div><small>Give</small><span class="tvr"><i style="width:${w(rosG)}%"></i></span><b>${rosG.toFixed(1)}</b></div></div>`})()}</div>
 ${tradeSaveRow()}<div class="tcols">${col(G,"give","You give",me&&me.name)}${col(R,"get","You get",ot&&ot.name)}</div>
+${G.length&&R.length?marketHTML(G,R):""}
 ${G.length&&R.length?`<div class="tcmp"><table><thead><tr><th>Give</th><th></th><th>Get</th><th class="yr">Your rank</th></tr></thead><tbody>${rows}</tbody></table><p class="hint">Per-game averages. Your rank counts every roster for the rest of the season, adjusted for injuries.</p></div>`:""}
 ${why.length?`<ul class="twhy">${why.map(w=>`<li class="w-${w.t}">${ph(ico[w.t],15,"f")}<div><b>${w.h}</b><small>${w.s}</small></div></li>`).join("")}</ul>`:""}`;
 }
