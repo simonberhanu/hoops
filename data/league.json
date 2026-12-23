@@ -1,5 +1,5 @@
 {
- "updated": 1798008685744,
+ "updated": 1798019081497,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -99,13 +99,13 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Dejounte Murray",
+     "name": "Nickeil Alexander-Walker",
      "el": "G"
     },
     {
      "slot": "G",
-     "name": "Isaiah Joe",
-     "el": "G,F"
+     "name": "Jalen Suggs",
+     "el": "G"
     },
     {
      "slot": "F",
@@ -119,12 +119,12 @@
     },
     {
      "slot": "C",
-     "name": "Charles Bassey",
+     "name": "Kel'el Ware",
      "el": "C"
     },
     {
      "slot": "Util",
-     "name": "Payton Pritchard",
+     "name": "Mikel Brown Jr.",
      "el": "G"
     },
     {
@@ -134,28 +134,28 @@
     },
     {
      "slot": "Util",
-     "name": "Jalen Suggs",
-     "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Kel'el Ware",
-     "el": "C"
-    },
-    {
-     "slot": "BN",
-     "name": "Mikel Brown Jr.",
-     "el": "G"
-    },
-    {
-     "slot": "BN",
      "name": "Trey Murphy III",
      "el": "G,F"
     },
     {
      "slot": "BN",
-     "name": "Nickeil Alexander-Walker",
+     "name": "Dejounte Murray",
      "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Payton Pritchard",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Isaiah Joe",
+     "el": "G,F"
+    },
+    {
+     "slot": "BN",
+     "name": "Charles Bassey",
+     "el": "C"
     },
     {
      "slot": "IL",
@@ -179,18 +179,34 @@
    "roster": [
     {
      "slot": "G",
+     "name": "Luka Don\u010di\u0107",
+     "el": "G"
+    },
+    {
+     "slot": "G",
+     "name": "Jalen Brunson",
+     "el": "G",
+     "st": "Q"
+    },
+    {
+     "slot": "F",
      "name": "Kyshawn George",
      "el": "G,F"
     },
     {
-     "slot": "G",
-     "name": "Bennett Stirtz",
-     "el": "G"
+     "slot": "F",
+     "name": "Jalen Green",
+     "el": "G,F"
     },
     {
-     "slot": "F",
-     "name": "RJ Barrett",
-     "el": "G,F"
+     "slot": "C",
+     "name": "Jaren Jackson Jr.",
+     "el": "F,C"
+    },
+    {
+     "slot": "Util",
+     "name": "Coby White",
+     "el": "G"
     },
     {
      "slot": "Util",
@@ -199,6 +215,21 @@
     },
     {
      "slot": "Util",
+     "name": "Jrue Holiday",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "RJ Barrett",
+     "el": "G,F"
+    },
+    {
+     "slot": "BN",
+     "name": "Bennett Stirtz",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
      "name": "Ayo Dosunmu",
      "el": "G"
     },
@@ -207,37 +238,6 @@
      "name": "Keegan Murray",
      "el": "F",
      "st": "O"
-    },
-    {
-     "slot": "BN",
-     "name": "Luka Don\u010di\u0107",
-     "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Jalen Green",
-     "el": "G,F"
-    },
-    {
-     "slot": "BN",
-     "name": "Coby White",
-     "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Jrue Holiday",
-     "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Jaren Jackson Jr.",
-     "el": "F,C"
-    },
-    {
-     "slot": "BN",
-     "name": "Jalen Brunson",
-     "el": "G",
-     "st": "Q"
     },
     {
      "slot": "IL",
@@ -505,12 +505,12 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Brandon Ingram",
-     "el": "G,F"
+     "name": "Brandin Podziemski",
+     "el": "G"
     },
     {
      "slot": "G",
-     "name": "Brandin Podziemski",
+     "name": "Darius Garland",
      "el": "G"
     },
     {
@@ -520,24 +520,13 @@
     },
     {
      "slot": "F",
-     "name": "Duncan Robinson",
-     "el": "G,F"
+     "name": "Miles Bridges",
+     "el": "F"
     },
     {
      "slot": "C",
-     "name": "Alex Sarr",
+     "name": "Victor Wembanyama",
      "el": "C"
-    },
-    {
-     "slot": "Util",
-     "name": "Jeremiah Fears",
-     "el": "G"
-    },
-    {
-     "slot": "Util",
-     "name": "Domantas Sabonis",
-     "el": "F,C",
-     "st": "Q"
     },
     {
      "slot": "Util",
@@ -545,24 +534,35 @@
      "el": "G,F"
     },
     {
-     "slot": "BN",
-     "name": "Darius Garland",
-     "el": "G"
+     "slot": "Util",
+     "name": "Austin Reaves",
+     "el": "G,F"
+    },
+    {
+     "slot": "Util",
+     "name": "Brandon Ingram",
+     "el": "G,F"
     },
     {
      "slot": "BN",
-     "name": "Miles Bridges",
-     "el": "F"
+     "name": "Duncan Robinson",
+     "el": "G,F"
     },
     {
      "slot": "BN",
-     "name": "Victor Wembanyama",
+     "name": "Alex Sarr",
      "el": "C"
     },
     {
      "slot": "BN",
-     "name": "Austin Reaves",
-     "el": "G,F"
+     "name": "Jeremiah Fears",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Domantas Sabonis",
+     "el": "F,C",
+     "st": "Q"
     },
     {
      "slot": "IL",
@@ -586,27 +586,27 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Jaylen Brown",
-     "el": "G,F"
+     "name": "Donovan Mitchell",
+     "el": "G"
     },
     {
      "slot": "G",
+     "name": "Derrick White",
+     "el": "G"
+    },
+    {
+     "slot": "F",
      "name": "Cooper Flagg",
      "el": "G,F"
     },
     {
      "slot": "F",
-     "name": "Grayson Allen",
+     "name": "Jaylen Brown",
      "el": "G,F"
     },
     {
-     "slot": "F",
-     "name": "Naz Reid",
-     "el": "F,C"
-    },
-    {
      "slot": "C",
-     "name": "Paul Reed",
+     "name": "Naz Reid",
      "el": "F,C"
     },
     {
@@ -621,29 +621,29 @@
     },
     {
      "slot": "Util",
+     "name": "Paul George",
+     "el": "F"
+    },
+    {
+     "slot": "BN",
      "name": "Julian Champagnie",
      "el": "F"
     },
     {
      "slot": "BN",
-     "name": "Donovan Mitchell",
-     "el": "G"
+     "name": "Paul Reed",
+     "el": "F,C"
+    },
+    {
+     "slot": "BN",
+     "name": "Grayson Allen",
+     "el": "G,F"
     },
     {
      "slot": "BN",
      "name": "Moussa Diabat\u00e9",
      "el": "F,C",
      "st": "O"
-    },
-    {
-     "slot": "BN",
-     "name": "Derrick White",
-     "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Paul George",
-     "el": "F"
     },
     {
      "slot": "IL",
@@ -1031,8 +1031,8 @@
     },
     "8": {
      "played": 10,
-     "max": 33,
-     "left": 23
+     "max": 30,
+     "left": 20
     }
    },
    "totals": {
