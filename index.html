@@ -104,27 +104,12 @@ svg{display:block}
 .av{position:relative;width:42px;height:42px;isolation:isolate}
 .av .ph{position:absolute;inset:0;border-radius:22%;background:var(--sf);overflow:hidden;display:grid;place-items:center;font-weight:700;font-size:15px}
 .av .ph img{position:absolute;left:-7%;top:0;width:114%;height:114%;max-width:none;object-fit:cover;object-position:50% 12%}
-/* hot / cold: glowing gradient ring (Dec 20) */
-/* the ring is masked to a thin band, so it can never cover the photo even if Safari paints it on top;
-   the glow comes from the photo's shadow (a mask would clip a glow on the ring itself) */
-.av .fx{--fxw:2px;position:absolute;z-index:0;inset:-3.5px;box-sizing:border-box;border:var(--fxw) solid transparent;border-radius:27%;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0)}
-.av .fx~.ph{z-index:1}
-.av .fx.hot+.ph{box-shadow:0 0 14px 2px rgba(255,95,45,.45)}.av .fx.cold+.ph{box-shadow:0 0 12px 1px rgba(110,170,255,.38)}
-/* the rings animate a custom property (gradient angle / strength), never transform or opacity: iOS Safari moves
-   transform/opacity animations onto their own layer, which can be drawn over the photo a moment after load */
-@property --fxa{syntax:"<angle>";inherits:false;initial-value:210deg}
-@property --fxo{syntax:"<number>";inherits:false;initial-value:1}
-.fx.hot{background:conic-gradient(from var(--fxa),#FF3B5C,#FF7A2F,#FFB020,#FF7A2F,#FF3B5C) border-box;animation:fxspin 8s linear infinite}
-.fx.cold{background:conic-gradient(from 210deg,rgb(90 169 255/var(--fxo)),rgb(143 211 255/var(--fxo)),rgb(157 140 255/var(--fxo)),rgb(90 169 255/var(--fxo))) border-box;animation:fxcool 4s ease-in-out infinite}
-@keyframes fxspin{from{--fxa:210deg}to{--fxa:570deg}}@keyframes fxcool{0%,100%{--fxo:.7}50%{--fxo:1}}
 .who{display:flex;flex-direction:column;gap:2px}
 .nm{display:flex;align-items:center;gap:6px}
 .nm b{font-size:15.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);flex-wrap:wrap}
 .inj{font-size:11px;font-weight:700;color:var(--hot)}.inj.q{color:var(--hot)}.inj .ir{font-style:normal;color:var(--acc)}
 .small{font-size:11px;font-weight:600;color:var(--mute);border:1px dashed var(--line);border-radius:4px;padding:0 4px}
-.tag{flex:none;display:inline-flex;align-items:center;padding:3px 8px;border-radius:99px;background:linear-gradient(90deg,#FF3B5C,#FF8A2F);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.08em;line-height:1.1}
-.tag.cold{background:linear-gradient(90deg,#4F9BFF,#9D8CFF)}
 .rk{display:flex;flex-direction:column;align-items:center;gap:3px}
 .badge{min-width:52px;height:40px;padding:7px 6px 0;border-radius:10px;background:var(--sf);display:flex;align-items:baseline;justify-content:center;gap:1px}
 .badge.top{background:var(--acc);color:var(--bg)}
@@ -353,8 +338,6 @@ body.lock{overflow:hidden}
 .hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:6px 0 18px}
 .hero .av{width:88px;height:88px}
 .hero .av .ph{font-size:20px}
-.hero .av .fx{inset:-5px;--fxw:2.5px}
-.hero .av:has(.fx){margin-left:6px}
 .hero h2{font-size:20px;margin-bottom:4px}
 .hero .meta{font-size:14.5px}
 .own{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 10px;border-radius:999px;background:var(--sf);font-size:13px;font-weight:600}
@@ -811,7 +794,6 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 @media (max-width:899px){
   /* only the current tab is painted; its neighbours appear the moment a finger touches the pages */
   .pages:not(.swiping)>.view:not(.cur):not(.nb):not(#v-trade):not(#v-matchup),body.lock .pages>.view:not(.cur):not(#v-trade):not(#v-matchup){visibility:hidden}
-  .pages>.view:not(.cur) .fx,.pages>.view:not(.cur) .tag:before,body.lock .pages .fx,body.lock .pages .tag:before{animation-play-state:paused}
 }
 @media (max-width:899px){
   .pushing .chrome,.pushing .tabbar,.pushing .srchIsle{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -1191,7 +1173,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .t2{height:42px;cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 42px}.t2:active{background:var(--sf)}@media (hover:hover){.t2:hover{background:var(--sf)}}
 .t2k small{font-size:12.5px;font-weight:700;order:-1}.t2k .up{color:var(--good)}.t2k .dn{color:var(--bad)}
 .t2k{display:flex;justify-content:flex-end;align-items:baseline;gap:8px;font-size:14.5px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
-.t2 .av{width:28px;height:28px}.t2 .av .fx{inset:-2.5px}.t2 .av .ph{font-size:11px}
+.t2 .av{width:28px;height:28px}.t2 .av .ph{font-size:11px}
 .t2n{display:flex;align-items:center;gap:6px;min-width:0}.t2n b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.t2n .inj{flex:none}.t2n .s{display:none}.t2.me b,.t2.me .t2k{color:var(--acc)}
 .t2m{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);flex:none}
 .t2 .c{height:26px;border-radius:5px}.t2 .c i{display:none}.t2 .c em{display:block;font-size:12.5px}
@@ -1261,7 +1243,6 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .pick{padding:6px 0;gap:10px;min-height:52px}.plus{width:31px;height:31px;position:relative}.plus::after{content:"";position:absolute;inset:-8px}
 .box,.res{border:0;border-radius:0;padding:0}.res{margin-top:10px}.tr{gap:16px}
 .tdx{margin:4px 0 12px}.tdx-hd{margin:0 0 4px}.tdx-c{border-radius:12px;padding:12px;margin-bottom:8px}.tdx-r{grid-template-columns:38px minmax(0,1fr) auto}.tdx-x{margin:2px 0 2px 13px}.tdx-x i{height:10px}.tdx-f{margin-top:6px;padding-top:6px}.tdx>.tdx-n{display:none}.tdx-l .tdx-r{padding:6px 0}
-.tag{padding:2px 6px;font-size:10px}
 .fr button{min-height:36px;padding:0 10px}.btn{min-height:47px}.acts{margin-top:16px}.acts .btn,.pp .acts .btn{min-height:52px;font-size:15.5px;border-radius:12px}
 .mi{min-height:54px}.mh small svg{display:inline-block;vertical-align:-2px}.mg button{min-height:38px;padding:0 11px;display:inline-flex;align-items:center;gap:5px}.done{min-height:47px;margin-top:12px}
 .mset{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}@media(min-width:900px){.mset{display:none}}
@@ -1273,7 +1254,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .hc{background:none;padding:2px 8px 2px 0}.g.b2b{border-radius:0}.ttab{margin:0}.ttab summary{min-height:31px}
 .pp .hero .meta,.pp .hero .own{display:inline-flex;vertical-align:middle}.pp .hero .own::before{content:"·";margin:0 6px 0 5px}
 .mvtop{display:flex;align-items:center;justify-content:space-between;padding:0 16px}.mvtop .plm{flex:none;gap:14px}.mvtop span{font-size:13px;color:var(--mute)}
-.otag,.otag.me,.otag.fa{background:none;padding:0;font-size:12.5px;font-weight:600;letter-spacing:0;color:var(--mute)}.otag.me{color:var(--acc)}.sr .tag{display:none}.sr .otag::after{content:" ·"}
+.otag,.otag.me,.otag.fa{background:none;padding:0;font-size:12.5px;font-weight:600;letter-spacing:0;color:var(--mute)}.otag.me{color:var(--acc)}.sr .otag::after{content:" ·"}
 .wls{gap:18px;padding-block:0}.wli,.wli:hover{display:flex;flex-direction:row;align-items:center;gap:6px;width:auto;min-width:0;min-height:40px;padding:0;background:none;border:0}.wli .av{display:none}.wli b{font-size:14.5px;font-weight:600;max-width:none}.wli .wlr2{margin:0;font-size:14px;color:var(--mute)}.wli small{display:none}.wli small:has(.wlo){display:block;margin:0}
 .hbtn{background:none;padding:0 2px;min-height:34px;color:var(--acc);font-size:14px;font-weight:600}.qrow{padding:6px 0;min-height:52px;border:0}.qi{width:29px;height:29px}.hsec{min-height:31px}
 .alr .alav.av{width:38px!important;height:38px!important}.alwho{margin-top:2px;padding:4px 0}.alwho .alav.av{width:40px!important;height:45px!important}.alwho .alw b{font-size:16px}.aldb{margin:4px 0 0}.alstrip{margin-top:8px}
@@ -1352,6 +1333,10 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
   .rdh:not(#lgList .rdh){grid-template-columns:auto minmax(0,1fr);padding-top:8px}.rdh:not(#lgList .rdh)>b{font-size:17px}.rdh:not(#lgList .rdh) .rdr{font-size:13px}
   .rdh:not(#lgList .rdh) .t2c{grid-column:1/-1;margin:0 -6px}.rdh:not(#lgList .rdh) .t2c>*{font-size:11px;min-height:28px;letter-spacing:0}
 }
+/* hot and cold icon */
+.hci{display:inline-block;width:14px;height:14px;margin-left:5px;vertical-align:-1.5px;color:#D9480F}.hci.cold{color:#2F6FD6}.hci svg{display:block;width:100%;height:100%}h2 .hci{width:17px;height:17px;margin-left:7px;vertical-align:-2px}
+:root[data-theme=dark] .hci{color:#FF7A45}:root[data-theme=dark] .hci.cold{color:#7FB4FF}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hci{color:#FF7A45}:root:not([data-theme=light]) .hci.cold{color:#7FB4FF}}
 /* photo background per position */
 :root{--pG:#DFE6F7;--pF:#D8EBE8;--pC:#F4E2D9}:root[data-theme=dark]{--pG:#242E4A;--pF:#21343D;--pC:#392A27}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--pG:#242E4A;--pF:#21343D;--pC:#392A27}}
@@ -1720,11 +1705,14 @@ function espnId(name,team){const n=norm(name);const pl=D.players[n]||D.players["
 /* player row: one line in the shared grid (rank and move, photo, name, categories), used by every list */
 /* photo background by position: guard, forward or center */
 const pz=name=>{const p=name&&look(ctx("season").idx,name),k=p&&p.pos?p.pos.slice(-1):"";return /[GFC]/.test(k)?" p"+k:""};
-const av0=(name,team,hc)=>{const src=photo(name,team);return `<div class="av">${hc?`<span class="fx ${hc}"></span>`:""}<div class="ph${pz(name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name))}'))">`:esc(ini(name))}</div></div>`};
+const av0=(name,team)=>{const src=photo(name,team);return `<div class="av"><div class="ph${pz(name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name))}'))">`:esc(ini(name))}</div></div>`};
+/* hot or cold over the last 2 weeks: a small icon after the player name */
+const SNOW='<path d="M227.65,149.14a12,12,0,0,1-8.79,14.51l-20.67,5.08,5.4,20.16a12,12,0,0,1-23.18,6.22l-7.29-27.2L140,148.78V187l20.48,20.48a12,12,0,0,1-17,17L128,209l-15.51,15.52a12,12,0,0,1-17-17L116,187V148.78L82.88,167.91l-7.29,27.2a12,12,0,0,1-23.18-6.22l5.4-20.16-20.67-5.08a12,12,0,1,1,5.72-23.3l27.89,6.85L104,128,70.75,108.8l-27.89,6.85A11.8,11.8,0,0,1,40,116a12,12,0,0,1-2.85-23.65l20.67-5.08-5.4-20.16a12,12,0,0,1,23.18-6.22l7.29,27.2L116,107.21V69L95.52,48.48a12,12,0,0,1,17-17L128,47l15.51-15.52a12,12,0,1,1,17,17L140,69v38.24l33.12-19.12,7.29-27.2a12,12,0,0,1,23.18,6.22l-5.4,20.16,20.67,5.08A12,12,0,0,1,216,116a11.8,11.8,0,0,1-2.87-.35l-27.89-6.85L152,128l33.25,19.2,27.89-6.85A12,12,0,0,1,227.65,149.14Z"/>';
+const hcIcon=hc=>hc?`<i class="hci ${hc}" role="img" aria-label="${hc==="hot"?"Hot":"Cold"} over the last 2 weeks">${hc==="hot"?ph("fire",14,"f"):`<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${SNOW}</svg>`}</i>`:"";
 const mvSmall=(d,t)=>d?`<small class="${d>0?"up":"dn"}" title="${d>0?"Up":"Down"} ${Math.abs(d)} ${t}">${d>0?"▲":"▼"}${Math.abs(d)}</small>`:"";
 function rowLine(o){return `<div class="t2${o.cls?" "+o.cls:""}" data-pl="${esc(o.name)}" role="button" tabindex="0" aria-label="${esc(o.name)}${o.p?", rank "+o.p.rank:""}"><span class="t2k">${o.p?o.p.rank:"–"}${o.mv||""}</span>
-${av0(o.name,o.team,hotcold(o.name))}
-<div class="t2n"><b><span class="s">${esc(o.short||prepNm(o.name))}</span><span class="l">${esc(o.name)}</span></b><span class="t2m">${o.sub||""}</span></div>
+${av0(o.name,o.team)}
+<div class="t2n"><b><span class="s">${esc(o.short||prepNm(o.name))}</span><span class="l">${esc(o.name)}</span>${hcIcon(hotcold(o.name))}</b><span class="t2m">${o.sub||""}</span></div>
 <div class="t2c">${cells(o.p?o.p.cats:null,1.6,o.p,.3)}</div></div>`}
 /* the header above those rows: a title, a count and the category names (tap one to sort) */
 function rowHead(title,note,list,cls){const s=list&&S.sort[list],b=(k,x)=>list?`<button data-sk="${list}" data-sv="${k}" aria-label="Sort by ${x}" aria-pressed="${s.k===k}">${x}</button>`:`<span>${x}</span>`;
@@ -2824,8 +2812,8 @@ function vPlayer(){
   const dayHead=`<div class="wkr"><span></span>${weekDays(0).map(d=>`<span class="dy${ymd(d)===today?" today":""}">${d.toLocaleDateString([], {weekday:"short"}).slice(0,2)}</span>`).join("")}</div>`;
   const trade=own&&!mine?`<button class="btn" data-trade="${esc(real)}" data-tm="${own.id}">Check a trade for ${esc(real.split(" ")[0])}</button>`:mine&&D.league?`<button class="btn" data-trade="${esc(real)}" data-tm="-2">Check a trade sending ${esc(real.split(" ")[0])} away</button>`:"";
   $("#ppBody").innerHTML=`
-<div class="hero wst"><div class="av">${hc?`<span class="fx ${hc}"></span>`:""}<div class="ph${pz(real)}">${src?`<img src="${esc(src)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(ini(real))}'))">`:esc(ini(real))}</div></div>
-<div><h2 id="ppName">${esc(real)}</h2><div class="meta">${esc(tm3(team))} · ${esc(pos)} ${injTag(base.inj,real,team)} ${hc?`<span class="tag${hc==="cold"?" cold":""}">${hc==="hot"?"HOT":"COLD"}</span>`:""}</div>${ownChip}</div>${starBtn(real)}</div>
+<div class="hero wst"><div class="av"><div class="ph${pz(real)}">${src?`<img src="${esc(src)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(ini(real))}'))">`:esc(ini(real))}</div></div>
+<div><h2 id="ppName">${esc(real)}${hcIcon(hc)}</h2><div class="meta">${esc(tm3(team))} · ${esc(pos)} ${injTag(base.inj,real,team)}</div>${ownChip}</div>${starBtn(real)}</div>
 ${injCard(real,team)}<div class="rks">${rkc("season",sz,"Season")}${rkc("m1",mo,"1M")}${rkc("w2",two,"2W")}${rkc("w1",one,"1W")}</div>
 ${muCard(real,team)}${trendCard(real)}${noteCard(real)}
 <h3><span>Hot categories</span><small>last 2 weeks vs season</small></h3>${hcs}
@@ -2921,7 +2909,7 @@ function sRow(name,q){const c=ctx(S.range),p=look(c.idx,name),sz=look(ctx("seaso
   const own=ownerOf(name),me=myTeam(),mine=own&&(own.id===-1||(me&&own.id===me.id));
   const tag=mine?'<span class="otag me">YOU</span>':own?`<span class="otag" title="${esc(own.name)}">${esc(ownTag(own))}</span>`:'<span class="otag fa">FA</span>';
   const src=photo(name,team),hc=hotcold(name);
-  return `<button class="sr" data-spl="${esc(name)}"><div class="av">${hc?`<span class="fx ${hc}"></span>`:""}<div class="ph${pz(name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name))}'))">`:esc(ini(name))}</div></div><div class="who"><b>${hl(name,q)}</b><div class="meta">${tag}${esc(tm3(team))}${b.pos?" · "+esc(b.pos):""} ${injTag(b.inj,name,team)}${hc?` <span class="tag${hc==="cold"?" cold":""}">${hc==="hot"?"HOT":"COLD"}</span>`:""}</div></div><div class="badge${p&&p.rank<=25?" top":""}${p?"":" none"}">${p?`<s>#</s><b>${p.rank}</b>`:"<b>–</b>"}</div></button>`}
+  return `<button class="sr" data-spl="${esc(name)}"><div class="av"><div class="ph${pz(name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name))}'))">`:esc(ini(name))}</div></div><div class="who"><b>${hl(name,q)}${hcIcon(hc)}</b><div class="meta">${tag}${esc(tm3(team))}${b.pos?" · "+esc(b.pos):""} ${injTag(b.inj,name,team)}</div></div><div class="badge${p&&p.rank<=25?" top":""}${p?"":" none"}">${p?`<s>#</s><b>${p.rank}</b>`:"<b>–</b>"}</div></button>`}
 function drawSearch(){const q=$("#q").value;$("#qx").hidden=!q;let h="";
   if(!q.trim()){const rc=recent().filter(n=>look(ctx("season").idx,n)||ownerOf(n));
     const cs=ctx("season"),cw=ctx("w2"),taken=rostered();
