@@ -1,5 +1,5 @@
 {
- "updated": 1797986667259,
+ "updated": 1797997374593,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -109,17 +109,17 @@
     },
     {
      "slot": "F",
-     "name": "Aaron Gordon",
-     "el": "F,C"
-    },
-    {
-     "slot": "F",
      "name": "Collin Murray-Boyles",
      "el": "F,C"
     },
     {
+     "slot": "F",
+     "name": "Karl-Anthony Towns",
+     "el": "F,C"
+    },
+    {
      "slot": "C",
-     "name": "Kel'el Ware",
+     "name": "Charles Bassey",
      "el": "C"
     },
     {
@@ -139,8 +139,8 @@
     },
     {
      "slot": "BN",
-     "name": "Karl-Anthony Towns",
-     "el": "F,C"
+     "name": "Kel'el Ware",
+     "el": "C"
     },
     {
      "slot": "BN",
@@ -378,6 +378,11 @@
      "el": "F,C"
     },
     {
+     "slot": "Util",
+     "name": "Zaccharie Risacher",
+     "el": "F"
+    },
+    {
      "slot": "BN",
      "name": "Toumani Camara",
      "el": "F"
@@ -444,11 +449,6 @@
     },
     {
      "slot": "Util",
-     "name": "Tre Jones",
-     "el": "G"
-    },
-    {
-     "slot": "Util",
      "name": "Shai Gilgeous-Alexander",
      "el": "G"
     },
@@ -457,6 +457,11 @@
      "name": "Kyrie Irving",
      "el": "G",
      "st": "O"
+    },
+    {
+     "slot": "Util",
+     "name": "Naji Marshall",
+     "el": "G,F"
     },
     {
      "slot": "BN",
@@ -531,7 +536,8 @@
     {
      "slot": "Util",
      "name": "Domantas Sabonis",
-     "el": "F,C"
+     "el": "F,C",
+     "st": "Q"
     },
     {
      "slot": "Util",
@@ -541,8 +547,7 @@
     {
      "slot": "BN",
      "name": "Darius Garland",
-     "el": "G",
-     "st": "P"
+     "el": "G"
     },
     {
      "slot": "BN",
@@ -1061,6 +1066,40 @@
   ]
  },
  "adds": {
+  "5": [
+   [
+    "2026-12-22",
+    "Zaccharie Risacher"
+   ],
+   [
+    "2026-12-21",
+    "Matisse Thybulle"
+   ]
+  ],
+  "6": [
+   [
+    "2026-12-22",
+    "Naji Marshall"
+   ],
+   [
+    "2026-12-21",
+    "Tre Jones"
+   ]
+  ],
+  "2": [
+   [
+    "2026-12-22",
+    "Charles Bassey"
+   ],
+   [
+    "2026-12-22",
+    "Isaiah Joe"
+   ],
+   [
+    "2026-12-21",
+    "Jakob Poeltl"
+   ]
+  ],
   "4": [
    [
     "2026-12-22",
@@ -1087,16 +1126,6 @@
     "Keegan Murray"
    ]
   ],
-  "2": [
-   [
-    "2026-12-22",
-    "Isaiah Joe"
-   ],
-   [
-    "2026-12-21",
-    "Jakob Poeltl"
-   ]
-  ],
   "10": [
    [
     "2026-12-22",
@@ -1113,22 +1142,10 @@
     "Ja'Kobe Walter"
    ]
   ],
-  "5": [
-   [
-    "2026-12-21",
-    "Matisse Thybulle"
-   ]
-  ],
   "8": [
    [
     "2026-12-21",
     "Julian Champagnie"
-   ]
-  ],
-  "6": [
-   [
-    "2026-12-21",
-    "Tre Jones"
    ]
   ]
  },
