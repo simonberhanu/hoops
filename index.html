@@ -1368,6 +1368,48 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .rcs .rdh{grid-template-columns:auto minmax(0,1fr);column-gap:6px;padding:8px 14px 0}.rcs .rdh>b{font-size:17px}.rcs .rdh .tp{display:none}.rcs .t2c{grid-column:1/-1;margin:0 -6px;grid-template-columns:repeat(9,minmax(0,1fr))}.rcs .rdh .t2c>*{min-height:28px}
 @media (min-width:900px){.pp .rcs{margin:0 0 14px;border:0}.t2.rcp{height:auto;min-height:78px;padding:8px 14px 5px;grid-template-columns:36px 40px minmax(0,1fr);row-gap:2px}.rcp .av{width:40px;height:40px}.rcp .t2k{justify-content:flex-start}.rcp .t2n{display:block;padding-left:4px}.rcp .t2n .l{display:inline}.rcp .t2n .t2m{display:block}.t2.rci{min-height:64px;padding:8px 14px;grid-template-columns:36px 40px minmax(0,1fr) auto}}
 @media (max-width:899px){.t2.rci:not(.lg){min-height:64px;grid-template-columns:36px 40px minmax(0,1fr) auto;padding:8px 14px}.t2.rcp:not(.lg) .c em{font-size:13.5px;letter-spacing:-.03em}}
+/* recap announcement */
+@property --n{syntax:"<integer>";inherits:true;initial-value:0}
+.ann{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom));background:rgba(6,5,12,0);transition:background-color .3s;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+.ann.up{background:rgba(6,5,12,.5)}.ann.out{background:rgba(6,5,12,0)}.ann:focus{outline:none}
+.anc{--c:var(--bg);position:relative;width:min(100%,372px);padding:0 20px 4px;border-radius:26px;background:var(--c);color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.3);opacity:0;transform:translateY(44px) scale(.9);transition:transform .52s cubic-bezier(.2,1.3,.4,1),opacity .2s}
+:root[data-theme=dark] .anc{--c:#1D1A2E}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .anc{--c:#1D1A2E}}
+.ann.up .anc{opacity:1;transform:none}.ann.out .anc{opacity:0;transform:translateY(16px) scale(.96);transition:transform .2s ease-in,opacity .18s}
+.anc button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:left}.anq{position:absolute;z-index:2;top:4px;right:4px;width:44px;height:44px;display:grid;place-items:center;color:var(--mute)!important}
+.anc small{font-size:12.5px;color:var(--mute);white-space:nowrap}.anh small,.ank small{display:flex;align-items:center;gap:5px}.ant{padding:18px 0 14px;font-size:20px;font-weight:700;letter-spacing:-.025em}
+.anh{position:relative;display:flex;align-items:center;width:calc(100% + 40px);height:158px;margin:0 -20px;padding:0 16px 0 190px;border-radius:26px 26px 0 0;clip-path:inset(-60px 0 0 0)}
+.anh.pG{background:var(--pG)!important}.anh.pF{background:var(--pF)!important}.anh.pC{background:var(--pC)!important}
+.anh img{position:absolute;left:79px;bottom:0;height:188px;max-width:none;margin-left:-129px;transform-origin:50% 100%}.anh:not(:has(img)){padding-left:20px}
+.anh span{min-width:0;flex:1}.anh strong{display:block;margin-top:3px;font-size:18.5px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.anh b{display:block;margin-top:5px;font-size:50px;font-weight:700;letter-spacing:-.055em;line-height:1;font-variant-numeric:tabular-nums}.anh b i{margin-left:5px;font-style:normal;font-size:14px;font-weight:700;letter-spacing:0;color:var(--mute)}.anh em{display:block;margin-top:2px;font-style:normal;font-size:13.5px;font-weight:500;color:var(--mute)}
+.anr{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:13px;align-items:center;width:100%;padding:12px 0}.anr+.anr,.anf{border-top:1px solid color-mix(in srgb,var(--ink) 9%,transparent)!important}
+.anc .av{flex:none;width:50px;height:50px;margin:0}.anc .av .ph{width:100%;height:100%}
+.ank b{display:block;margin-top:1px;font-size:16.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.anx{text-align:right;white-space:nowrap}.anx b{display:block;font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}.anx i{margin-left:3px;font-style:normal;font-size:11.5px;font-weight:600;letter-spacing:0;color:var(--mute)}
+.anh small svg{color:var(--acc)}.anl small svg{color:var(--cold)}.ans small svg{color:var(--good)}.anj small svg{color:var(--hot)}.anl .anx b{color:var(--bad)}.ans .anx b{color:var(--good)}
+.anc s{--n:var(--to);text-decoration:none}.anc s::after{counter-reset:n var(--n);content:counter(n)}
+.anj{grid-template-columns:minmax(0,1fr) auto}.ano{display:flex}.anc .ano .av{width:34px;height:34px}.ano .av+.av{margin-left:-7px}.ano .ph{box-shadow:0 0 0 2px var(--c)}
+.anf{display:block;width:100%;height:52px;font-size:15px!important;font-weight:700!important;text-align:center!important}
+.anh,.anr,.anf,.anq{transition:opacity .15s}.anc button:active{opacity:.6}.anc button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:10px}
+@media (max-width:350px){.ann{padding-left:12px;padding-right:12px}.anh{height:140px;padding-left:156px}.anh img{height:164px;left:62px;margin-left:-113px}.anh strong{font-size:16.5px}.anh b{font-size:42px}.anh small svg{display:none}.anr{gap:10px;padding:9px 0}.ank b{font-size:15.5px}}
+@media (prefers-reduced-motion:no-preference){
+  .anc{--sp:cubic-bezier(.2,1.5,.4,1)}.anr:nth-of-type(3){--i:0}.anr:nth-of-type(4){--i:1}.anr:nth-of-type(5){--i:2}
+  /* he rises out of the card, his number counts up and lands with a bump, then the rows follow */
+  .ann.up .anh img{animation:anris .62s cubic-bezier(.2,1.25,.4,1) both .16s,anbr 4.5s ease-in-out infinite 1.4s}
+  .ann.up .anh :is(small,strong,em){animation:anu .4s cubic-bezier(.2,.8,.2,1) both .26s}.ann.up .anh strong{animation-delay:.31s}.ann.up .anh em{animation-delay:.42s}
+  .ann.up .anh b{transform-origin:0 70%;animation:anu .3s both .34s,anbp .38s ease-out 1.2s}.ann.up .anh s{animation:ann .86s cubic-bezier(.2,.7,.3,1) both .36s}
+  .ann.up .anr{animation:anu .46s cubic-bezier(.2,.9,.25,1) both calc(.44s + var(--i,0)*.09s)}
+  .ann.up .anr>.av,.ann.up .ano .av{animation:anpop .5s var(--sp) both calc(.5s + var(--i,0)*.09s)}
+  .ann.up .anx s{animation:ann .7s cubic-bezier(.2,.7,.3,1) both calc(.52s + var(--i,0)*.09s)}
+  .ann.up .ano .av:nth-child(2){animation-delay:.74s}.ann.up .ano .av:nth-child(3){animation-delay:.8s}.ann.up .ano .av:nth-child(4){animation-delay:.86s}
+  .ann.up small svg{animation:anpop .5s var(--sp) both calc(.6s + var(--i,0)*.09s)}
+  .ann.up .anh small svg{animation:anpop .5s var(--sp) both .5s,antw 4.5s ease-in-out infinite 1.6s}
+  .ann.up .ans small svg{transform-origin:50% 90%;animation:anpop .5s var(--sp) both .7s,anfk 2.2s ease-in-out infinite 1.4s}
+  .ann.up .anf{animation:anu .4s both .72s}
+}
+@media (prefers-reduced-motion:reduce){.ann,.anc{transition:none!important}}
+@keyframes ann{from{--n:0}}@keyframes anu{from{opacity:0;transform:translateY(12px)}}@keyframes anpop{from{opacity:0;transform:scale(.4)}}@keyframes anbp{40%{transform:scale(1.1)}}
+@keyframes anris{from{opacity:0;transform:translateY(55%)}}@keyframes anbr{50%{transform:scale(1.018)}}@keyframes antw{0%,72%,100%{transform:none}86%{transform:scale(1.25) rotate(72deg)}}@keyframes anfk{0%,100%{transform:none}35%{transform:scale(1.05,1.14) rotate(-4deg)}70%{transform:scale(.97,1.04) rotate(4deg)}}
 </style>
 </head>
 <body>
@@ -1656,6 +1698,7 @@ function pagerInit(){const pg=pagesEl();
 function route(){const h=decodeURIComponent(location.hash.slice(1));
   if(h==="live"){S.live=true;S.rc=null;S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();liveTick();return}
   S.live=false;S.al=null;S.rc=null;
+  if(h==="news"){history.replaceState(null,"","#roster");S.player=null;S.teamPg=null;closeSheet();showView("roster");const R=rcDays()[0];if(R&&!$("#ann"))annOpen(R);return}
   if(h==="recap"){S.rc=S.rcDay||"last";S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();return}
   if(h==="alerts"||/^a\/\d+$/.test(h)){S.al=h==="alerts"?"list":+h.slice(2);S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();alertsLoad(true);return}
   if(h.startsWith("p/")||h.startsWith("t/")){if(h[0]==="p"){S.player=h.slice(2);S.teamPg=null}else{S.teamPg=+h.slice(2);S.player=null}if(!shown)showView(S.view);openSheet();return}
@@ -3518,11 +3561,51 @@ ${also.length?`<h3><span>Also</span></h3>${also.map((x,i)=>`<button class="alr a
 /* ---------- daily recap: the last finished game day (data/recap.json), opens by itself once per day ---------- */
 const RCL=["min","fgm","fga","ftm","fta","tpm","pts","reb","ast","stl","blk","to"];
 const rcDays=()=>((D&&D.recap)||{}).days||[];
-function recapPop(){const d=rcDays()[0];if(!d||!$("#sheet").hidden||S.menu||!$("#srch").hidden)return;
-  if((new Date(etDay()+"T12:00:00")-new Date(d.d+"T12:00:00"))/864e5>1)return;
-  let seen="";try{seen=localStorage.getItem("hoops-recap")||""}catch(e){}
-  const h=location.hash.slice(1);if(seen>=d.d||(h&&!isTab(h)))return;
-  S.rcDay=null;location.hash="recap"}
+/* the announcement: the day on one card over the dimmed app. It opens by itself once per game day */
+const annSeen=d=>{try{if(d)localStorage.setItem("hoops-pop",d);return localStorage.getItem("hoops-pop")||""}catch(e){return "9"}};
+const rcAgo=d=>Math.round((new Date(etDay()+"T12:00:00")-new Date(d+"T12:00:00"))/864e5);
+function recapPop(){const d=rcDays()[0];if(!d||annSeen()>=d.d||$("#ann")||!$("#sheet").hidden||S.menu||!$("#srch").hidden)return;
+  const h=location.hash.slice(1);if(rcAgo(d.d)>3||(h&&!isTab(h)))return;
+  annOpen(d)}
+const ANU=["FG","FT","3PM","PTS","REB","AST","STL","BLK"];
+// the number a game is remembered for, plus one line of context: a big scoring night, else whatever stood out most;
+// for a letdown the points against his average, else the shooting
+function annStat(x,low){const l=Object.fromEntries(RCL.map((k,i)=>[k,x.l[i]])),c=SRC_ORD.map(i=>x.c[i]),v=[l.fgm+"/"+l.fga,l.ftm+"/"+l.fta,l.tpm,l.pts,l.reb,l.ast,l.stl,l.blk],u=i=>v[i]+" "+ANU[i];
+  if(low){const p=look(ctx("season").idx,x.n);if(p&&p.pts&&l.pts<=.75*p.pts)return [v[3],"PTS","usually "+Math.round(p.pts)];return l.fga>=8?[v[0],"FG",u(3)]:[v[3],"PTS",u(0)]}
+  const o=[2,3,4,5,6,7].sort((a,b)=>c[b]-c[a]),k=l.pts>=25?3:o[0];
+  return [v[k],ANU[k],o.filter(i=>i!==k&&v[i]>0).slice(0,2).sort((a,b)=>a-b).map(u).join(" · ")]}
+const annNum=(n,u)=>`<b>${/^\d+$/.test(n)?`<s style="--to:${n}" aria-label="${n}"></s>`:n}<i>${u}</i></b>`;
+function annRow(x,ic,label,low){const [n,u,sub]=annStat(x,low);
+  return `<button class="anr ${low?"anl":"ans"}" data-anp="${esc(x.n)}">${av0(x.n,x.t)}<span class="ank"><small>${ph(ic,14,"f")}${label}</small><b>${esc(x.n.length>21?shortName(x.n):x.n)}</b></span><span class="anx">${annNum(n,u)}<small>${sub}</small></span></button>`}
+// the top player leads the card, his cutout photo standing a little taller than it
+function annTop(x,label){const [n,u,sub]=annStat(x),src=photo(x.n,x.t);
+  return `<button class="anh${pz(x.n)}" data-anp="${esc(x.n)}">${src?`<img src="${esc(src)}" alt="" onerror="this.remove()">`:""}<span><small>${ph("star",14,"f")}${label}</small><strong>${esc(x.n)}</strong>${annNum(n,u)}<em>${sub}</em></span></button>`}
+function annHTML(R){const t=R.top[0],l=R.low[0],s=R.stream[0],yrs=x=>rcMine(x.n)?" · yours":"",n=rcAgo(R.d),D0=new Date(R.d+"T12:00:00"),J=R.inj,
+    day=n<1?"Tonight":n<2?"Last night":D0.toLocaleDateString([],{weekday:"long"});
+  return `<div class="anc${t?"":" no"}"><button class="anq" aria-label="Close">${ph("x",16,"b")}</button>${t?annTop(t,rcMine(t.n)?"Best · yours":day+"'s best"):`<div class="ant">${day}</div>`}
+${l?annRow(l,"tdn","Letdown"+yrs(l),1):""}${s?annRow(s,"fire","Stream"+(yrs(s)||(ownerOf(s.n)?" · taken":""))):""}
+${J.length?`<button class="anr anj" data-anf><span class="ank"><small>${ph("aid",14,"f")}Injuries</small><b>${J.slice(0,2).map(x=>esc(muLast(x.n))).join(", ")}${J.length>2?" +"+(J.length-2):""}</b></span><span class="ano">${J.slice(0,4).map(x=>av0(x.n,x.t)).join("")}</span></button>`:""}
+<button class="anf" data-anf>Full recap</button></div>`}
+function annOpen(R){const el=document.createElement("div");el.id="ann";el.className="ann";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Daily recap");el.tabIndex=-1;
+  el.innerHTML=annHTML(R);const box=el.querySelector(".anc"),back=document.activeElement;let shut=false,moved=-1e3;
+  const close=then=>{if(shut)return;shut=true;annSeen(R.d);document.removeEventListener("keydown",key,true);el.classList.add("out");if(then)then();
+    setTimeout(()=>{el.remove();if($("#sheet").hidden)document.body.classList.remove("lock");if(!then&&back&&back.focus)back.focus({preventScroll:true})},calm()?0:220)};
+  const key=e=>{if(e.key==="Escape")close();else if(e.key==="Tab"){const f=[...el.querySelectorAll("button")],i=f.indexOf(document.activeElement);f[(i+(e.shiftKey?(i<0?0:-1):1)+f.length)%f.length].focus()}else return;e.preventDefault();e.stopPropagation()};
+  el.addEventListener("click",e=>{e.stopPropagation();if(performance.now()-moved<350)return;const p=e.target.closest("[data-anp]");
+    if(e.target.closest(".anq")||!e.target.closest(".anc"))close();
+    else if(p)close(()=>{location.hash="p/"+encodeURIComponent(p.dataset.anp)});
+    else if(e.target.closest("[data-anf]"))close(()=>{S.rcDay=R.d;location.hash="recap"})});
+  // pull the card down to dismiss it
+  let d=null;el.addEventListener("touchstart",e=>{d=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,t:performance.now(),v:0,on:null}:null},{passive:true});
+  el.addEventListener("touchmove",e=>{if(!d||shut)return;const x=e.touches[0].clientX-d.x,y=e.touches[0].clientY-d.y;if(d.on==null&&Math.hypot(x,y)>9)d.on=y>Math.abs(x);if(d.on==null)return;if(e.cancelable)e.preventDefault();if(!d.on)return;d.v=Math.max(0,y);box.style.transition="none";box.style.transform=`translateY(${d.v}px)`},{passive:false});
+  const drop=()=>{if(!d)return;const q=d;d=null;if(!q.on||shut)return;moved=performance.now();box.style.transition="";if(q.v>90||(q.v>30&&q.v/(performance.now()-q.t)>.5)){box.style.transform=`translateY(${q.v+40}px)`;close();return}box.style.transform=""};
+  el.addEventListener("touchend",drop);el.addEventListener("touchcancel",drop);
+  document.addEventListener("keydown",key,true);
+  // wait briefly for the photos so the card arrives complete
+  const im=[...el.querySelectorAll("img")];im.forEach(i=>i.loading="eager");
+  Promise.race([Promise.all(im.map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,1200))]).then(()=>{
+    if(!$("#sheet").hidden||S.menu||!$("#srch").hidden||$("#ann")){document.removeEventListener("keydown",key,true);return}
+    document.body.appendChild(el);document.body.classList.add("lock");void el.offsetWidth;el.classList.add("up");el.focus({preventScroll:true})})}
 // one game's line in the category grid; base = the player's own season values to color against, instead of the league's
 function rcCells(x,base){const l=Object.fromEntries(RCL.map((k,i)=>[k,x.l[i]])),c=SRC_ORD.map(i=>x.c[i]);
   const v=[l.fgm+"/"+l.fga,l.ftm+"/"+l.fta,l.tpm,l.pts,l.reb,l.ast,l.stl,l.blk,l.to],none=[!l.fga,!l.fta];
@@ -3538,7 +3621,7 @@ function rcInj(x){const part=x.ill?"Illness":x.ty||"Injury",how=x.how==="left"?`
   return `<div class="t2 rcp rci${rcMine(x.n)?" me":""}" data-pl="${esc(x.n)}" role="button" tabindex="0" aria-label="${esc(x.n)}">${rcWho(x,esc(`${tm3(x.t)} · ${part}, ${how}`))}<span class="rcst"><b>${esc(x.code)}</b>${back?`<small>est. ${back}</small>`:""}</span></div>`}
 function vRecap(){if(!D)return;const L=rcDays(),i=Math.max(0,L.findIndex(d=>d.d===S.rc)),R=L[i];$("#ppTitle").textContent="Daily recap";
   if(!R){$("#ppBody").innerHTML='<p class="empty">The first recap lands after the next game day.</p>';return}
-  if(!i)try{localStorage.setItem("hoops-recap",R.d)}catch(e){}
+  if(!i)annSeen(R.d);
   const day=new Date(R.d+"T12:00:00").toLocaleDateString([], {weekday:"long"}),nav=(d,l,ic)=>`<button class="ib" ${d?`data-rcd="${d.d}"`:"disabled"} aria-label="${l}">${ph(ic,17,"b")}</button>`;
   const sec=(t,note,h,cls)=>h?`<div class="list rcs${cls?" "+cls:""}">${cls==="plain"?`<div class="rdh"><b>${t}</b><span class="rdr">${note}</span></div>`:rowHead(t,note)}${h}</div>`:"";
   const st=R.stream[0],own=st&&ownerOf(st.n),nx=st&&nextOpp(st.t),rest=R.stream.slice(1);
