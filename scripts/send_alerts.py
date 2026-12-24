@@ -333,7 +333,7 @@ def main():
         news = recap_push(cur)
         if news:
             data = json.dumps({"title": news[0], "body": news[1], "tag": "recap", "url": APP + "#recap"})
-            sent += sum(push(ep, sk, data) for ep, sk, prefs in subs if (prefs or {}).get("recap", True))
+            sent += sum(push(ep, sk, data) for ep, sk, prefs in subs if ((prefs or {}).get("th") or {}).get("ret") != 5)  # 5 = switched off
             cur.execute("""insert into app_config (key, value) values ('recap_sent', %s)
                 on conflict (key) do update set value=excluded.value""", (news[2],))
             conn.commit()

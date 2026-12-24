@@ -3329,11 +3329,14 @@ const ALOPT={injury:[["inj","filter","Which statuses",[["all","Any"],["out","Out
   minutes:[["min_win","clock","Compare over",[["g3","3 games"],["w1","1 week"],["w2","2 weeks"]]],["min","sort","Minutes change",[[2,"±2 min"],[3,"±3 min"],[5,"±5 min"]]]],
   hot_fa:[["fa","filter","Rank over 2 weeks",[[50,"Top 50"],[100,"Top 100"],[150,"Top 150"]]]],
   rank:[["rk","tdn","Spots lost",[[15,"15+"],[25,"25+"],[40,"40+"]]]]};
+// the daily recap switch is one setting for all your devices, on by default: stored as th.ret (5 = off)
+const recapOn=pr=>((pr&&pr.th)||{}).ret!==5;
 const alGet=(pr,o)=>o==="min_win"?(pr&&pr.min_win)||ALDEF.min_win:((pr&&pr.th)||{})[o]??ALDEF[o];
-const ALSUB={recap:()=>"Mornings after game days",injury:g=>(g("inj")==="out"?"Out only":"Any status")+" · your players & watchlist",ret:()=>"Cleared to play · your player may lose minutes",minutes:g=>`±${g("min")} min · ${MWL[g("min_win")]} vs season`,hot_fa:g=>`Top ${g("fa")} over 2 weeks`,rank:g=>`Falls ${g("rk")}+ spots in a week`};
+const ALSUB={recap:()=>"Mornings after game days · all your devices",injury:g=>(g("inj")==="out"?"Out only":"Any status")+" · your players & watchlist",ret:()=>"Cleared to play · your player may lose minutes",minutes:g=>`±${g("min")} min · ${MWL[g("min_win")]} vs season`,hot_fa:g=>`Top ${g("fa")} over 2 weeks`,rank:g=>`Falls ${g("rk")}+ spots in a week`};
 async function setPref(k,opt){const has=ME.push&&ME.push.sub;
-  const cur=Object.assign({recap:true,injury:false,ret:false,minutes:false,hot_fa:false,rank:false},has?ME.push.prefs||{}:{});
-  if(opt){const [o,v]=opt;if(alGet(cur,o)===v)return;if(o==="min_win")cur.min_win=v;else cur.th=Object.assign({},cur.th,{[o]:v})}else cur[k]=!cur[k];
+  const cur=Object.assign({injury:false,ret:false,minutes:false,hot_fa:false,rank:false},has?ME.push.prefs||{}:{});
+  if(opt){const [o,v]=opt;if(alGet(cur,o)===v)return;if(o==="min_win")cur.min_win=v;else cur.th=Object.assign({},cur.th,{[o]:v})}
+  else if(k==="recap")cur.th=Object.assign({},cur.th,{ret:has&&recapOn(cur)?5:1});else cur[k]=!cur[k];
   ME.err="";ME.busy=true;renderMenu();
   try{if(!Object.values(cur).some(Boolean)){if(has){await api("/push?endpoint="+encodeURIComponent(ME.push.sub.endpoint),{method:"DELETE"});await ME.push.sub.unsubscribe()}ME.push={sub:null}}else await pushOn(cur)}catch(e){ME.err=e.message}
   ME.busy=false;renderMenu()}
@@ -3345,7 +3348,7 @@ function acctMenu(m){
     return `<div class="mh"><b>${up?"Create your account":"Sign in"}</b><small>${m.then==="note"?"Notes":m.then==="trade"?"Your trade history":m.then==="watch"?"Your watchlist":"Watchlist, notes and trades"} sync across your devices</small></div>
 <form class="acf" id="acForm" novalidate><input id="acEmail" type="email" autocomplete="email" placeholder="Email" required><input id="acPw" type="password" autocomplete="${up?"new-password":"current-password"}" placeholder="Password (8+ characters)" minlength="8" required>
 ${ME.err?`<p class="aerr">${esc(ME.err)}</p>`:""}<button class="btn done" type="submit"${ME.busy?" disabled":""}>${ME.busy?"…":up?"Create account":"Sign in"}</button></form>`}
-  const P=ME.push,on=k=>!!(P&&P.sub&&P.prefs&&(k==="recap"?P.prefs[k]!==false:P.prefs[k]));
+  const P=ME.push,on=k=>!!(P&&P.sub&&P.prefs&&(k==="recap"?recapOn(P.prefs):P.prefs[k]));
   const can=PUSH_OK()&&(standalone()||!/iP(hone|ad|od)/.test(navigator.userAgent));
   return `<div class="mh"><b>Alerts</b><small>${ph("cloud",14)} ${esc(ME.user?ME.user.email:"Signed in")}</small></div>
 ${ALERTS.map(([k,ic,t])=>{const g=o=>alGet(P&&P.prefs,o),opts=AL_EDIT&&on(k)?ALOPT[k]:null;
