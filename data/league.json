@@ -1,5 +1,5 @@
 {
- "updated": 1798095120906,
+ "updated": 1798105515222,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -97,13 +97,13 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Nickeil Alexander-Walker",
+     "name": "Dejounte Murray",
      "el": "G"
     },
     {
      "slot": "G",
-     "name": "Jalen Suggs",
-     "el": "G"
+     "name": "Isaiah Joe",
+     "el": "G,F"
     },
     {
      "slot": "F",
@@ -117,12 +117,12 @@
     },
     {
      "slot": "C",
-     "name": "Kel'el Ware",
+     "name": "Charles Bassey",
      "el": "C"
     },
     {
      "slot": "Util",
-     "name": "Mikel Brown Jr.",
+     "name": "Payton Pritchard",
      "el": "G"
     },
     {
@@ -132,28 +132,28 @@
     },
     {
      "slot": "Util",
+     "name": "Jalen Suggs",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Kel'el Ware",
+     "el": "C"
+    },
+    {
+     "slot": "BN",
+     "name": "Mikel Brown Jr.",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
      "name": "Trey Murphy III",
      "el": "G,F"
     },
     {
      "slot": "BN",
-     "name": "Dejounte Murray",
+     "name": "Nickeil Alexander-Walker",
      "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Payton Pritchard",
-     "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Isaiah Joe",
-     "el": "G,F"
-    },
-    {
-     "slot": "BN",
-     "name": "Charles Bassey",
-     "el": "C"
     },
     {
      "slot": "IL",
@@ -270,12 +270,12 @@
     },
     {
      "slot": "F",
-     "name": "Cedric Coward",
+     "name": "Klay Thompson",
      "el": "G,F"
     },
     {
      "slot": "F",
-     "name": "Kevin Durant",
+     "name": "Aaron Nesmith",
      "el": "G,F"
     },
     {
@@ -300,12 +300,12 @@
     },
     {
      "slot": "BN",
-     "name": "Klay Thompson",
+     "name": "Cedric Coward",
      "el": "G,F"
     },
     {
      "slot": "BN",
-     "name": "Aaron Nesmith",
+     "name": "Kevin Durant",
      "el": "G,F"
     },
     {
