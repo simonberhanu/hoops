@@ -1,5 +1,5 @@
 {
- "updated": 1798137387115,
+ "updated": 1798147752391,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -381,12 +381,6 @@
     },
     {
      "slot": "BN",
-     "name": "Ja Morant",
-     "el": "G",
-     "st": "O"
-    },
-    {
-     "slot": "BN",
      "name": "Zion Williamson",
      "el": "F,C",
      "st": "O"
@@ -397,8 +391,14 @@
      "el": "G"
     },
     {
-     "slot": "IL",
+     "slot": "BN",
      "name": "Anthony Edwards",
+     "el": "G",
+     "st": "O"
+    },
+    {
+     "slot": "IL",
+     "name": "Ja Morant",
      "el": "G",
      "st": "O"
     },
@@ -835,7 +835,7 @@
      "slot": "F",
      "name": "LeBron James",
      "el": "F",
-     "st": "O"
+     "st": "P"
     },
     {
      "slot": "C",
@@ -936,7 +936,7 @@
      "slot": "BN",
      "name": "Terrence Shannon Jr.",
      "el": "G,F",
-     "st": "O"
+     "st": "Q"
     },
     {
      "slot": "BN",
@@ -965,8 +965,8 @@
    "games": {
     "1": {
      "played": 17,
-     "max": 31,
-     "left": 14
+     "max": 33,
+     "left": 16
     },
     "10": {
      "played": 17,
@@ -1210,8 +1210,8 @@
     },
     "11": {
      "played": 14,
-     "max": 20,
-     "left": 6
+     "max": 22,
+     "left": 8
     }
    },
    "totals": {
