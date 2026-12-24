@@ -1309,6 +1309,11 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .tfx{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}.tfx i{font-style:normal;font-weight:500;color:var(--mute);margin-right:4px}.tfx s{text-decoration:none;opacity:.55;margin:0 1px}.tfx .up{color:var(--good)}.tfx .dn{color:var(--bad)}.tfx .mr{color:var(--mute)}.tfm{margin-bottom:4px}.tfm span{color:var(--mute);font-weight:500}.tfm i,.tfm b{color:var(--ink);font-weight:700}.tfm em{font-style:normal;font-weight:600}
 .tdx>.tdx-n.tfn{display:block;font-size:14.5px;padding:10px 0}
 @media(min-width:900px){.tfc{max-width:640px}.tfr{max-width:640px}}
+.tmore{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:47px;margin:0 0 8px;border:0;border-radius:12px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;touch-action:manipulation}.tmore svg{color:var(--acc)}.tmore small{font-size:13px;font-weight:500;color:var(--mute)}.tmore:active{transform:scale(.985)}.tcols+.tmore{margin:10px 0}
+.trw{display:flex;align-items:center;gap:10px;min-width:0;flex:1}.trw .av{flex:none;width:40px;height:40px}.trw>div:last-child{min-width:0}.trw b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tdx-hd .trw small{display:block;margin:0;font-weight:500}.tdx-hd:has(.trw){margin-bottom:10px}.tdx-hd .tdx-tg{flex:none}
+#trIdeas{scroll-margin-top:calc(110px + env(safe-area-inset-top))}
+.tbtn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 12px;border:0;border-radius:99px;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;touch-action:manipulation}.tbtn svg{color:var(--acc)}.tbtn:active{transform:scale(.96)}
+@media(min-width:900px){.tmore{max-width:640px}.tdx-hd:has(.trw){max-width:640px}}
 /* scoreboard */
 .lvhero{padding:13px 14px;border-radius:12px}.lvhero .logo{width:31px;height:31px;border-radius:8px;font-size:13px}.lvhero .odds{margin-top:8px}.lvhero .bar{height:4px}.lvhero .odds .l{margin-top:4px}
 .lvh{margin:20px 0 6px}.lvh h3{margin:0}.lvcats{border:0;border-radius:0}.lvcats .cr{height:39px}.lvcats .cr.w,.lvcats .cr.l{background:none}.lvcats .v{padding:0 2px;font-size:15.5px}.lvcats .k{flex-direction:row;justify-content:center;gap:6px;font-size:12.5px;font-weight:600}.lvcats .k .lvod,.lvcats .k .lvod.w,.lvcats .k .lvod.l{margin:0;padding:0;background:none;font-size:12.5px}
@@ -1451,7 +1456,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
   <div class="scrim" data-close></div>
   <div class="ppx" id="ppx"><div class="ppgap" aria-hidden="true"></div>
   <article class="pp" id="pp" role="dialog" aria-modal="true" aria-labelledby="ppName">
-    <header class="pph"><button class="x" data-close aria-label="Close"></button><span class="t" id="ppTitle"></span></header>
+    <header class="pph"><button class="x" data-close aria-label="Close"></button><span class="t" id="ppTitle"></span><span id="ppAct"></span></header>
     <div id="ppBody"></div>
   </article>
   </div>
@@ -1861,80 +1866,96 @@ function tradeIdeas(){const me=myTeam();if(!D.league||!me)return null;
     x.why=fg>=.03?`Shooting ${f3(x.w.fgp)} vs ${f3(x.s.fgp)}${mi?", same minutes":x.w.min-x.s.min>=2?", minutes up to "+Math.round(x.w.min):""}`:x.w.tpm-x.s.tpm>=.8?`3PM ${x.w.tpm.toFixed(1)} vs ${x.s.tpm.toFixed(1)}`:x.w.min-x.s.min>=2?`Minutes up to ${Math.round(x.w.min)}, may not last`:`Same ${Math.round(x.w.min)} minutes, production spiked`});
   const buy=D.league.teams.filter(t=>t.id!==me.id).flatMap(t=>t.roster.map(r=>info(r.name))).filter(x=>{if(!x||x.d>-.1||x.s.rank>120||x.w.rank<x.s.rank+25||x.s.min-x.w.min>=4)return false;const I=injInfo(x.name,x.s.team,x.s.inj);return !(I&&I.kind==="out")}).sort((a,b)=>a.d-b.d);
   buy.forEach(x=>{const fg=x.s.fgp-x.w.fgp;x.why=fg>=.04?`Shooting ${f3(x.w.fgp)} vs ${f3(x.s.fgp)}, ${x.w.min-x.s.min>=2?"minutes up to "+Math.round(x.w.min):"still "+Math.round(x.w.min)+" min"}`:`Same ${Math.round(x.w.min)} minutes, cold stretch`});
-  const used=new Set(),ideas=[];
-  for(const a of sell){let best=null;for(const b of buy){if(used.has(b.t.id)||b.tv<=a.tv||b.w.rank<a.w.rank+25)continue;const v=quickVerdict([a.name],[b.name]);if(v&&v.d>0&&v.cls==="up"&&(!best||v.d>best.v.d))best={a,b,v}}
-    if(best){used.add(best.b.t.id);ideas.push(best)}if(ideas.length>=4)break}
+  const all=[],ideas=[],cnt=new Map(),C=k=>cnt.get(k)||0;
+  for(const a of sell)for(const b of buy){if(b.tv<=a.tv||b.w.rank<a.w.rank+25)continue;const v=quickVerdict([a.name],[b.name]);if(v&&v.d>0&&v.cls==="up")all.push({a,b,v})}
+  all.sort((x,y)=>y.v.d-x.v.d);
+  for(const x of all){if(C(x.b.name)||C(x.a.name)>=3||C("t"+x.b.t.id)>=3)continue;[x.b.name,x.a.name,"t"+x.b.t.id].forEach(k=>cnt.set(k,C(k)+1));ideas.push(x);if(ideas.length>=16)break}
   return {sell,buy,ideas}}
 /* ---------- trade finder: pick up to two categories, get fair trades that raise them (Dec 23) ---------- */
 let FIND={key:"",out:[]};
 function finderCats(){const rk=rosRanks(ctx(S.range)),ok=CATS.map((_,i)=>i).filter(i=>!S.punt.has(i));
   let need=(S.fcats||[]).filter(i=>ok.includes(i));if(!need.length&&!S.fcats)need=[...ok].sort((a,b)=>rk[b]-rk[a]).slice(0,1);
   return {rk,need}}
+/* The finder can be about one player: trades that send him away when he's mine, or bring him in when he isn't. */
+const TRPAGE=6;
+function tradeFor(n){const me=myTeam(),own=ownerOf(n),mine=!!(own&&me&&own.id===me.id);S.trFor=n;S.trN=0;S.idOpen=true;S.give=new Set(mine?[n]:[]);S.get=new Set(mine?[]:[n]);if(own&&!mine)S.trTeam=own.id}
+function trWho(){const me=myTeam(),own=S.trFor&&ownerOf(S.trFor);return own&&me?{n:S.trFor,mine:own.id===me.id,t:own}:null}
+const sameTrade=x=>x.give.length===S.give.size&&x.get.length===S.get.size&&x.give.every(n=>S.give.has(n))&&x.get.every(n=>S.get.has(n));
 /* Fair = the trade check says Take it or Close call, the other side gives up little rest-of-season value, and nobody is asked for a much better star.
-   Same number of players both ways, so no one has to drop or add. */
-function findTrades(need){
-  const me=myTeam();if(!D.league||!me||!need.length)return [];
-  const key=[S.range,[...S.punt],need,D.league.updated,D.updated,etDay()].join("|");if(FIND.key===key)return FIND.out;
-  const c=ctx(S.range),ts=D.league.teams,n=ts.length,use=CATS.map((_,i)=>i).filter(i=>!S.punt.has(i));
-  const all=new Map(ts.map(t=>[t.id,t.roster.map(r=>{const x=rosOf(r.name,c);return {n:r.name,x,cats:CATS.map((_,i)=>x.p?(x.p.cats[i]||0)*x.w:0),ok:!!x.p&&x.p.g>=(S.range==="season"?5:1)&&x.p.rank<=150&&!longOut(r)}})]));
+   Same number of players both ways, so no one has to drop or add. Best value for me first. */
+function findTrades(need,who){
+  const me=myTeam();if(!D.league||!me||(!need.length&&!who))return [];
+  const key=[who?who.n:"",[...keepSet()],S.range,[...S.punt],need,D.league.updated,D.updated,etDay()].join("|");if(FIND.key===key)return FIND.out;
+  const c=ctx(S.range),ts=D.league.teams,n=ts.length,use=CATS.map((_,i)=>i).filter(i=>!S.punt.has(i)),keep=who?keepSet():new Set();
+  const all=new Map(ts.map(t=>[t.id,t.roster.map(r=>{const x=rosOf(r.name,c);return {n:r.name,x,cats:CATS.map((_,i)=>x.p?(x.p.cats[i]||0)*x.w:0),ok:!!x.p&&(who&&norm(r.name)===norm(who.n)||x.p.g>=(S.range==="season"?5:1)&&x.p.rank<=150&&!longOut(r)&&!(t.id===me.id&&keep.has(r.name)))}})]));
   const sums=new Map(ts.map(t=>[t.id,CATS.map((_,i)=>all.get(t.id).reduce((a,o)=>a+o.cats[i],0))]));
   const sides=list=>{const l=list.filter(o=>o.ok),out=l.map(o=>({ps:[o],ros:o.x.ros,cats:o.cats}));
     for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++)out.push({ps:[l[i],l[j]],ros:l[i].x.ros+l[j].x.ros,cats:CATS.map((_,k)=>l[i].cats[k]+l[j].cats[k])});return out};
   const rank=(id,vals,other,ov)=>use.reduce((o,i)=>{o[i]=1+ts.filter(t=>t.id!==id&&(t.id===other?ov:sums.get(t.id))[i]>vals[i]).length;return o},{});
   const best=o=>Math.max(...o.ps.map(p=>p.x.ros)),ST=["","","tpm","pts","reb","ast","stl","blk","to"],MIN=[0,0,.5,2,1,.8,.2,.2,.3];
-  const mine=sums.get(me.id),mySides=sides(all.get(me.id)),res=[];
-  for(const t of ts){if(t.id===me.id)continue;
+  const has=o=>o.ps.some(p=>norm(p.n)===norm(who.n));
+  const mine=sums.get(me.id),mySides=sides(all.get(me.id)).filter(o=>!who||!who.mine||has(o)),res=[];
+  for(const t of ts){if(t.id===me.id||(who&&!who.mine&&t.id!==who.t.id))continue;
     const th=sums.get(t.id),b=rank(me.id,mine),tb=rank(t.id,th);
-    if(!need.some(i=>tb[i]<=n/2))continue;
-    for(const g of mySides)for(const r of sides(all.get(t.id))){
+    if(need.length&&!need.some(i=>tb[i]<=n/2))continue;
+    const his=sides(all.get(t.id)).filter(o=>!who||who.mine||has(o));
+    for(const g of mySides)for(const r of his){
       if(r.ps.length!==g.ps.length)continue;
       const d=r.ros-g.ros,sc=Math.max(Math.abs(g.ros),Math.abs(r.ros),1);
-      if(d<-.08*sc||d>Math.max(4,.12*sc)||best(r)>best(g)*1.15+4)continue;
+      if(d<-.08*sc||d>Math.max(4,.12*sc)||(!(who&&!who.mine)&&best(r)>best(g)*1.15+4))continue;
       if(need.some(i=>r.cats[i]-g.cats[i]<=0))continue;
       const mv=mine.map((v,i)=>v-g.cats[i]+r.cats[i]),tv=th.map((v,i)=>v+g.cats[i]-r.cats[i]);
       const a=rank(me.id,mv,t.id,tv);if(need.some(i=>a[i]>b[i]))continue;
-      const ta=rank(t.id,tv,me.id,mv),net=use.reduce((s,i)=>s+b[i]-a[i],0);if(net<1)continue;
+      const ta=rank(t.id,tv,me.id,mv),net=use.reduce((s,i)=>s+b[i]-a[i],0);if(net<(who?0:1))continue;
       const tnet=use.reduce((s,i)=>s+tb[i]-ta[i],0);
       if(tnet<-7||!use.some(i=>ta[i]<tb[i]))continue;
       const pg=need.reduce((o,i)=>{if(i>1)o[i]=r.ps.reduce((s,p)=>s+(p.x.p[ST[i]]||0),0)-g.ps.reduce((s,p)=>s+(p.x.p[ST[i]]||0),0);return o},{});
       if(need.some(i=>i>1?(i===8?-pg[i]:pg[i])<MIN[i]-1e-9:a[i]>=b[i]))continue;
-      const gain=need.reduce((s,i)=>s+b[i]-a[i],0);if(!gain&&net<2)continue;
+      const gain=need.reduce((s,i)=>s+b[i]-a[i],0);if(!who&&!gain&&net<2)continue;
       const lift=need.reduce((s,i)=>s+r.cats[i]-g.cats[i],0);
       res.push({t,give:g.ps.map(o=>o.n),get:r.ps.map(o=>o.n),gp:g.ps,rp:r.ps,d,b,a,tb,ta,gain,net,tnet,pg,score:(gain?6:0)+gain*2+lift+net*.7+Math.max(-4,Math.min(2,tnet))*.6-(g.ps.length+r.ps.length-2)*.7-Math.max(0,d)*.1})}}
-  res.sort((x,y)=>y.score-x.score);
-  const out=[],teams={},give={},get=new Set();
-  for(const x of res){if((teams[x.t.id]||0)>=2||x.get.some(k=>get.has(k))||x.give.some(k=>(give[k]||0)>=2))continue;
-    teams[x.t.id]=(teams[x.t.id]||0)+1;x.get.forEach(k=>get.add(k));x.give.forEach(k=>give[k]=(give[k]||0)+1);out.push(x);if(out.length>=6)break}
+  // one-for-one deals get in first, they are the easiest to offer. Variety: a player can only come up so often, and no team fills the list
+  res.sort((x,y)=>who?x.give.length-y.give.length||y.d-x.d:y.score-x.score);
+  const out=[],cnt=new Map(),C=k=>cnt.get(k)||0,most=who?{team:who.mine?4:99,get:2,give:who.mine?3:4}:{team:4,get:1,give:5};
+  for(const x of res){if(C("t"+x.t.id)>=most.team||x.get.some(k=>!(who&&k===who.n)&&C(k)>=most.get)||x.give.some(k=>!(who&&k===who.n)&&C(k)>=most.give))continue;
+    ["t"+x.t.id,...x.get,...x.give].forEach(k=>cnt.set(k,C(k)+1));out.push(x);if(out.length>=24)break}
+  out.sort((x,y)=>(y.gain>0)-(x.gain>0)||y.d-x.d); // by category: trades that move you up in it come first
   FIND={key,out};return out}
-function finderHTML(){const {rk,need}=finderCats(),n=D.league.teams.length,list=findTrades(need);S._finds=list;
-  const pick=`<div class="tfc" role="group" aria-label="Categories to improve">${CATS.map((c,i)=>`<button data-fcat="${i}" aria-pressed="${need.includes(i)}"${S.punt.has(i)?" disabled":""} aria-label="${c}, you rank ${ord(rk[i])}"><i>${c}</i><b style="${heat((n+1)/2-rk[i],(n-1)/2)}">${ord(rk[i])}</b></button>`).join("")}</div>`;
+/* the button under a list that shows the next few trades */
+const moreBtn=(shown,total)=>total>shown?`<button class="tmore" data-trmore>${ph("trade",16)}More trades<small>${total-shown}</small></button>`:"";
+function finderHTML(who){const f=who?{rk:null,need:[]}:finderCats(),{rk,need}=f,n=D.league.teams.length,every=findTrades(need,who).filter(x=>!sameTrade(x)),list=every.slice(0,TRPAGE+(S.trN||0));S._finds=list;
+  const pick=who?"":`<div class="tfc" role="group" aria-label="Categories to improve">${CATS.map((c,i)=>`<button data-fcat="${i}" aria-pressed="${need.includes(i)}"${S.punt.has(i)?" disabled":""} aria-label="${c}, you rank ${ord(rk[i])}"><i>${c}</i><b style="${heat((n+1)/2-rk[i],(n-1)/2)}">${ord(rk[i])}</b></button>`).join("")}</div>`;
   const pl=o=>`<div class="tfp">${av0(o.n,o.x.p.team)}<b>${esc(prepNm(o.n))}</b><small>#${o.x.p.rank}</small></div>`;
   const go=(x,i)=>x.a[i]===x.b[i]?`stays ${ord(x.a[i])}`:`${ord(x.b[i])}<s>→</s>${ord(x.a[i])}`;
   const main=(x,i)=>`<span class="on"><i>${CATS[i]}</i>${x.pg[i]!=null?`<b>${fmt(x.pg[i]).replace("-","−")}</b> a game · `:""}<em class="${x.a[i]<x.b[i]?"up":""}">${go(x,i)}</em></span>`;
   const chg=(x,i)=>`<span class="${x.a[i]<x.b[i]?"up":"dn"}"><i>${CATS[i]}</i>${x.b[i]}<s>→</s>${x.a[i]}</span>`;
   const card=(x,k)=>{const v=quickVerdict(x.give,x.get),top=need.filter(i=>x.tb[i]<=n/2).sort((p,q)=>x.tb[p]-x.tb[q])[0];
     const ch=CATS.map((_,i)=>i).filter(i=>!need.includes(i)&&x.a[i]!=null&&x.a[i]!==x.b[i]).sort((p,q)=>Math.abs(x.b[q]-x.a[q])-Math.abs(x.b[p]-x.a[p])),top4=ch.slice(0,ch.length===5?5:4).sort((p,q)=>(x.b[q]-x.a[q])-(x.b[p]-x.a[p]));
-    return `<button class="tfr" data-find="${k}" aria-label="Check trade: give ${esc(x.give.join(", "))}, get ${esc(x.get.join(", "))}"><div class="tfh"><b>${esc(x.t.name)}</b><small>${ord(x.tb[top])} in ${CATS[top]}</small><span class="qp ${v.cls}">${v.lab} ${fmt(v.d).replace("-","−")}</span></div>
-<div class="tfs"><div><em>Give</em>${x.gp.map(pl).join("")}</div><div><em>Get</em>${x.rp.map(pl).join("")}</div></div><div class="tfx tfm">${need.map(i=>main(x,i)).join("")}</div><div class="tfx">${top4.map(i=>chg(x,i)).join("")}${ch.length>top4.length?`<span class="mr">+${ch.length-top4.length}</span>`:""}</div></button>`};
-  return pick+(!need.length?`<p class="tdx-n tfn">Tap a category you want to improve.</p>`:list.length?list.map(card).join(""):`<p class="tdx-n tfn">No fair trade raises ${need.map(i=>CATS[i]).join(" and ")} right now.${need.length>1?" Try one category at a time.":""}</p>`)}
+    return `<button class="tfr" data-find="${k}" aria-label="Check trade: give ${esc(x.give.join(", "))}, get ${esc(x.get.join(", "))}"><div class="tfh"><b>${esc(x.t.name)}</b>${top!=null?`<small>${ord(x.tb[top])} in ${CATS[top]}</small>`:""}<span class="qp ${v.cls}">${v.lab} ${fmt(v.d).replace("-","−")}</span></div>
+<div class="tfs"><div><em>Give</em>${x.gp.map(pl).join("")}</div><div><em>Get</em>${x.rp.map(pl).join("")}</div></div>${need.length?`<div class="tfx tfm">${need.map(i=>main(x,i)).join("")}</div>`:""}<div class="tfx">${top4.map(i=>chg(x,i)).join("")}${ch.length>top4.length?`<span class="mr">+${ch.length-top4.length}</span>`:""}</div></button>`};
+  return pick+(who&&!list.length?`<p class="tdx-n tfn">No fair trade ${who.mine?"sends "+esc(prepNm(who.n))+" away":"brings in "+esc(prepNm(who.n))} without hurting your team right now. Build your own below.</p>`:!who&&!need.length?`<p class="tdx-n tfn">Tap a category you want to improve.</p>`:list.length?list.map(card).join("")+moreBtn(list.length,every.length):`<p class="tdx-n tfn">No fair trade raises ${need.map(i=>CATS[i]).join(" and ")} right now.${need.length>1?" Try one category at a time.":""}</p>`)}
 function ideasHTML(){const T=tradeIdeas();if(!T)return "";
-  const busy=S.give.size||S.get.size,open=S.idOpen!=null?S.idOpen:!busy,tab=S.idTab||"find";
-  const head=`<div class="tdx-hd"><div><b>Trade finder</b></div>${busy||S.idOpen!=null?`<button class="tdx-tg" data-idopen aria-expanded="${open}">${open?"Hide":"Show"}</button>`:""}</div>`;
+  const busy=S.give.size||S.get.size,open=S.idOpen!=null?S.idOpen:!busy,tab=S.idTab||"find",who=trWho();
+  const head=`<div class="tdx-hd">${who?`<div class="trw">${av0(who.n,(look(ctx("season").idx,who.n)||{}).team)}<div><b>${who.mine?"Trade "+esc(prepNm(who.n))+" away":"Trade for "+esc(prepNm(who.n))}</b><small>Best value first</small></div></div><button class="tdx-tg" data-trall>All trades</button>`:`<div><b>Trade finder</b></div>`}${(who?!open:busy||S.idOpen!=null)?`<button class="tdx-tg" data-idopen aria-expanded="${open}">${open?"Hide":"Show"}</button>`:""}</div>`;
   if(!open)return `<div class="tdx">${head}</div>`;
+  if(who)return `<div class="tdx">${head}${finderHTML(who)}</div>`;
   const av=n=>{const p=look(ctx("season").idx,n),src=p&&photo(n,p.team);return `<div class="av"><div class="ph${pz(n)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(n))}'))">`:esc(ini(n))}</div></div>`};
   const row=(x,kind,sub)=>`<div class="tdx-r ${kind}" data-pl="${esc(x.name)}" role="button" tabindex="0">${av(x.name)}<div><b><span class="lab">${kind==="sell"?"SELL":"BUY"}</span>${esc(x.name)}</b><small>${esc(sub||x.why)}</small></div><div class="rk"><em class="${kind==="sell"?"up":"dn"}">2W #${x.w.rank}</em><span>Szn #${x.s.rank}</span></div></div>`;
   const seg=`<div class="tdx-seg" role="group" aria-label="Trade ideas">${[["find","By category",""],["ideas","Ideas",T.ideas.length],["sell","Sell high",T.sell.length],["buy","Buy low",T.buy.length]].map(([k,l,n])=>`<button data-idtab="${k}" aria-pressed="${tab===k}">${l}<span>${n}</span></button>`).join("")}</div>`;
   let body="";
   if(tab==="find")body=finderHTML();
-  else if(tab==="ideas")body=T.ideas.length?T.ideas.map((x,i)=>`<div class="tdx-c">${row(x.a,"sell")}<div class="tdx-x"><i></i>for · from ${esc(x.b.t.name)}</div>${row(x.b,"buy")}<div class="tdx-f"><span class="qp up">${x.v.lab} ${fmt(x.v.d)}</span><small>They get 2W #${x.a.w.rank} for #${x.b.w.rank}</small><button data-idea="${i}">Check ›</button></div></div>`).join(""):`<p class="tdx-n">No pairing gains value right now. Check the Sell high and Buy low lists.</p>`;
+  else if(tab==="ideas")body=T.ideas.length?T.ideas.slice(0,TRPAGE+(S.trN||0)).map((x,i)=>`<div class="tdx-c">${row(x.a,"sell")}<div class="tdx-x"><i></i>for · from ${esc(x.b.t.name)}</div>${row(x.b,"buy")}<div class="tdx-f"><span class="qp up">${x.v.lab} ${fmt(x.v.d)}</span><small>They get 2W #${x.a.w.rank} for #${x.b.w.rank}</small><button data-idea="${i}">Check ›</button></div></div>`).join("")+moreBtn(TRPAGE+(S.trN||0),T.ideas.length):`<p class="tdx-n">No pairing gains value right now. Check the Sell high and Buy low lists.</p>`;
   else if(tab==="sell")body=T.sell.length?`<div class="tdx-l">${T.sell.map(x=>row(x,"sell")).join("")}</div>`:`<p class="tdx-n">None of your players is on a hot stretch that looks shaky.</p>`;
   else body=T.buy.length?`<div class="tdx-l">${T.buy.slice(0,15).map(x=>row(x,"buy",x.t.name+" · "+x.why)).join("")}</div>`:`<p class="tdx-n">No buy-low targets right now.</p>`;
   S._ideas=T.ideas;
   return `<div class="tdx">${head}${seg}${body}<p class="tdx-n">Sell high: your players ranked far better over 2 weeks than their season, on a jump that may not last. Buy low: players on other teams ranked far worse lately, with their minutes intact. Verdicts use rest-of-season value.</p></div>`}
 function ideaClick(e){
-  const t=e.target.closest("[data-idtab]");if(t){S.idTab=t.dataset.idtab;render();return true}
+  const t=e.target.closest("[data-idtab]");if(t){S.idTab=t.dataset.idtab;S.trN=0;render();return true}
+  if(e.target.closest("[data-trmore]")){S.trN=(S.trN||0)+TRPAGE;render();return true}
+  if(e.target.closest("[data-trall]")){S.trFor=null;S.trN=0;S.idOpen=true;render();return true}
+  const ma=e.target.closest("[data-trlist]");if(ma){S.trFor=ma.dataset.trlist||null;S.trN=0;S.idOpen=true;render();const r=$("#trIdeas");if(r)r.scrollIntoView({behavior:"smooth",block:"start"});return true}
   if(e.target.closest("[data-idopen]")){const busy=S.give.size||S.get.size;S.idOpen=!(S.idOpen!=null?S.idOpen:!busy);render();return true}
-  const fc=e.target.closest("[data-fcat]");if(fc){const k=+fc.dataset.fcat,cur=finderCats().need;S.fcats=cur.includes(k)?cur.filter(x=>x!==k):[...cur,k].slice(-2);render();return true}
+  const fc=e.target.closest("[data-fcat]");if(fc){S.trN=0;const k=+fc.dataset.fcat,cur=finderCats().need;S.fcats=cur.includes(k)?cur.filter(x=>x!==k):[...cur,k].slice(-2);render();return true}
   const load=(team,give,get)=>{S.trTeam=team;S.give=new Set(give);S.get=new Set(get);S.idOpen=false;render();const r=$("#trRes");if(r)r.scrollIntoView({behavior:"smooth",block:"start"});return true};
   const f=e.target.closest("[data-find]");if(f){const x=(S._finds||[])[+f.dataset.find];return x?load(x.t.id,x.give,x.get):true}
   const bl=e.target.closest("[data-bal]");if(bl){const x=(S._bal||[])[+bl.dataset.bal];return x?load(x.t.id,x.give,x.get):true}
@@ -1957,6 +1978,9 @@ function sideStats(xs){const t={fgm:0,fga:0,ftm:0,fta:0,tpm:0,pts:0,reb:0,ast:0,
   for(const x of xs){const p=x.p;if(!p)continue;t.fgm+=(p.fgp||0)*(p.fga||0);t.fga+=p.fga||0;t.ftm+=(p.ftp||0)*(p.fta||0);t.fta+=p.fta||0;for(const k of ["tpm","pts","reb","ast","stl","blk","to"])t[k]+=p[k]||0}
   return [t.fga?t.fgm/t.fga:null,t.fta?t.ftm/t.fta:null,t.tpm,t.pts,t.reb,t.ast,t.stl,t.blk,t.to]}
 const SHORTR={season:"Season",m1:"1M",w2:"2W",w1:"1W"};
+/* on a loaded trade: back to the list for the player it is about, else the one I give or get, else the whole finder */
+function moreFor(){const w=trWho(),n=w&&(S.give.has(w.n)||S.get.has(w.n))?w.n:S.give.size===1?[...S.give][0]:S.get.size===1?[...S.get][0]:"";
+  return `<button class="tmore" data-trlist="${esc(n)}">${ph("trade",16)}More trades${n?(S.give.has(n)?" sending ":" for ")+esc(prepNm(n)):""}</button>`}
 function tradeHTML(c){
   const me=myTeam(),ot=D.league.teams.find(t=>t.id===S.trTeam);
   const G=[...S.give].map(n=>rosOf(n,c)),R=[...S.get].map(n=>rosOf(n,c));
@@ -1995,7 +2019,7 @@ function tradeHTML(c){
   return `<div class="tverd ${vcls}"><div><small>Verdict</small><b>${verdict}</b></div>${!S.give.size||!S.get.size?"":`<div class="tvn"><small>Rest of season</small><div class="tvb"><span class="${d>0?"up":d<0?"dn":""}">${fmt(d)}</span></div></div>`}
 ${!S.give.size||!S.get.size?"":(()=>{const mx=Math.max(Math.abs(rosR),Math.abs(rosG),1),w=v=>Math.max(2,Math.round(Math.max(0,v)/mx*100));return `<div class="tvv"><div><small>Get</small><span class="tvg"><i style="width:${w(rosR)}%"></i></span><b>${rosR.toFixed(1)}</b></div><div><small>Give</small><span class="tvr"><i style="width:${w(rosG)}%"></i></span><b>${rosG.toFixed(1)}</b></div></div>`})()}</div>
 ${tradeSaveRow()}<div class="tcols">${col(G,"give","You give",me&&me.name)}${col(R,"get","You get",ot&&ot.name)}</div>
-${G.length&&R.length?balanceHTML(G,R,c)+marketHTML(G,R):""}
+${G.length&&R.length?moreFor()+balanceHTML(G,R,c)+marketHTML(G,R):""}
 ${G.length&&R.length?`<div class="tcmp"><table><thead><tr><th>Give</th><th></th><th>Get</th><th class="yr">Your rank</th></tr></thead><tbody>${rows}</tbody></table><p class="hint">Per-game averages. Your rank counts every roster for the rest of the season, adjusted for injuries.</p></div>`:""}
 ${why.length?`<ul class="twhy">${why.map(w=>`<li class="w-${w.t}">${ph(ico[w.t],15,"f")}<div><b>${w.h}</b><small>${w.s}</small></div></li>`).join("")}</ul>`:""}`;
 }
@@ -2873,7 +2897,7 @@ function openPlayer(name){S.glAll=false;S.depth++;location.hash="p/"+encodeURICo
 function openTeam(id){S.depth++;location.hash="t/"+id}
 function closePlayer(){S.navDir=-1;if(S.depth>0){S.depth--;history.back()}else location.hash=S.view}
 let sheetKey=null;
-function vSheet(){if(S.live)vLive();else if(S.al!=null)vAlerts();else if(S.player)vPlayer();else if(S.teamPg!=null)vTeam()}
+function vSheet(){$("#ppAct").innerHTML="";if(S.live)vLive();else if(S.al!=null)vAlerts();else if(S.player)vPlayer();else if(S.teamPg!=null)vTeam()}
 const split=v=>{const m=/^(\d+)-(\d+)$/.exec(v||"");return m?[+m[1],+m[2]]:[0,0]};
 function vPlayer(){
   if(!D||!S.player)return;const name=S.player;S.ppTeam=null;
@@ -2897,7 +2921,7 @@ function vPlayer(){
   const wk=(off,lab)=>{const days=weekDays(off),g=games(team,days);const n=g.filter((x,i)=>x&&(off>0||ymd(days[i])>=today)).length;
     return `<div class="wkr"><span class="wl">${lab}<br><span style="font-weight:500">${n} G${off===0?" left":""}</span></span>${g.map((x,i)=>x?`<span class="g${ymd(days[i])<today?" past":""}${sm&&sm.get(prev(days[i]))?" b2b":""}">${x[2]?"":"@"}${esc(x[1])}</span>`:'<span class="no"></span>').join("")}</div>`};
   const dayHead=`<div class="wkr"><span></span>${weekDays(0).map(d=>`<span class="dy${ymd(d)===today?" today":""}">${d.toLocaleDateString([], {weekday:"short"}).slice(0,2)}</span>`).join("")}</div>`;
-  const trade=own&&!mine?`<button class="btn" data-trade="${esc(real)}" data-tm="${own.id}">Check a trade for ${esc(real.split(" ")[0])}</button>`:mine&&D.league?`<button class="btn" data-trade="${esc(real)}" data-tm="-2">Check a trade sending ${esc(real.split(" ")[0])} away</button>`:"";
+  $("#ppAct").innerHTML=own&&me?`<button class="tbtn" data-trade="${esc(real)}" aria-label="${mine?"Trades sending":"Trades for"} ${esc(real)}${mine?" away":""}">${ph("trade",17)}Trade</button>`:"";
   $("#ppBody").innerHTML=`
 <div class="hero wst"><div class="av"><div class="ph${pz(real)}">${src?`<img src="${esc(src)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(ini(real))}'))">`:esc(ini(real))}</div></div>
 <div><h2 id="ppName">${esc(real)}${hcIcon(hc)}</h2><div class="meta">${esc(tm3(team))} · ${esc(pos)} ${injTag(base.inj,real,team)}</div>${ownChip}</div>${starBtn(real)}</div>
@@ -2907,8 +2931,7 @@ ${muCard(real,team)}${trendCard(real)}${noteCard(real)}
 <h3><span>Per game</span></h3>${prof}
 <h3><span>Schedule</span><small>red underline = back-to-back</small></h3>${dayHead}${wk(0,"This wk")}${wk(1,"Next wk")}
 <h3><span>Minutes</span><small id="minSub">last 15 games</small></h3><div id="minChart"><div class="skel"></div></div>
-<h3><span>Game log</span><small id="glSub"></small></h3><div id="glog"><div class="skel"></div></div>
-${trade?`<div class="acts">${trade}</div>`:""}`;
+<h3><span>Game log</span><small id="glSub"></small></h3><div id="glog"><div class="skel"></div></div>`;
   drawTrends($("#ppBody"));
   const id=espnId(real,team);S.glArgs={ab:(pinfo(real,team)||{}).team||espn(team),id,log:[],sz};
   if(!id){$("#minChart").innerHTML=$("#glog").innerHTML='<p class="hint">Game log isn\'t available for this player.</p>';return}
@@ -3040,7 +3063,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-close]")){closePlayer();return}
   const rc=e.target.closest(".rkc[data-r]");if(rc){S.range=rc.dataset.r;save();render();return}
   if(e.target.closest("#glMore")){S.glAll=!S.glAll;vPlayer();return}
-  const ta=e.target.closest("[data-trade]");if(ta){const n=ta.dataset.trade,t=+ta.dataset.tm;if(t===-2)S.give.add(n);else{S.trTeam=t;S.get.clear();S.get.add(n)}S.player=null;S.teamPg=null;S.depth=0;history.replaceState(null,"","#trade");closeSheet();showView("trade");return}
+  const ta=e.target.closest("[data-trade]");if(ta){tradeFor(ta.dataset.trade);S.player=null;S.teamPg=null;S.depth=0;history.replaceState(null,"","#trade");closeSheet();showView("trade");return}
   const c=e.target.closest("#chips [data-c]");if(c){const i=+c.dataset.c;S.punt.has(i)?S.punt.delete(i):S.punt.add(i);save();S.anim=true;render();return}
   if(e.target.closest("#puntBtn")){$("#punt").classList.toggle("open");render();headerMetrics();return}
   const tm=e.target.closest("[data-team]");if(tm){const id=+tm.dataset.team;S.open=S.open===id?null:id;render();return}
@@ -3054,7 +3077,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-sbbench]")){S.sbBench=!S.sbBench;vLive();return}
   const pl=e.target.closest("[data-pl]");if(pl){openPlayer(pl.dataset.pl);return}
   const tp=e.target.closest("[data-tp]");if(tp){openTeam(+tp.dataset.tp);return}
-  const tw=e.target.closest("[data-trade-team]");if(tw){S.trTeam=+tw.dataset.tradeTeam;S.get.clear();S.player=null;S.teamPg=null;S.depth=0;history.replaceState(null,"","#trade");closeSheet();showView("trade");return}
+  const tw=e.target.closest("[data-trade-team]");if(tw){S.trTeam=+tw.dataset.tradeTeam;S.trFor=null;S.get.clear();S.player=null;S.teamPg=null;S.depth=0;history.replaceState(null,"","#trade");closeSheet();showView("trade");return}
   const tt=e.target.closest("[data-trt]");if(tt){S.trTeam=+tt.dataset.trt;S.get.clear();render();return}
   const f=e.target.closest("[data-hf]");if(f){const k=f.dataset.hf,v=f.dataset.hv;if(k==="need"){S.faNeed=v==="1";S.sort.fa=S.faNeed?{k:"fit",d:-1}:{k:"rank",d:1}}else S.hc[k]=k==="cat"||k==="min"?+v:v;save();S.anim=true;render();return}
 });
@@ -3256,7 +3279,7 @@ function qaClick(e){
   const t=e.target.closest("[data-qteam]");if(t){S.qa.team=+t.dataset.qteam;S.qa.get.clear();renderMenu();return true}
   const pk=e.target.closest("[data-qp]");if(pk){const set=pk.dataset.qp==="give"?S.qa.give:S.qa.get,n=pk.dataset.n;set.has(n)?set.delete(n):set.add(n);renderMenu();return true}
   if(e.target.closest("[data-qsave]")){qaSave();return true}
-  if(e.target.closest("[data-qfull]")){S.trTeam=S.qa.team;S.give=new Set(S.qa.give);S.get=new Set(S.qa.get);closeMenu();location.hash="trade";return true}
+  if(e.target.closest("[data-qfull]")){S.trFor=null;S.idOpen=null;S.trTeam=S.qa.team;S.give=new Set(S.qa.give);S.get=new Set(S.qa.get);closeMenu();location.hash="trade";return true}
   return false}
 
 /* Trade check › save + history */
@@ -3276,7 +3299,7 @@ function tradeLog(){if(!signedIn())return ME.trades.length?"":`<button class="xc
 async function setTradeStatus(id,status){const t=ME.trades.find(x=>x.id===id);if(!t)return;
   if(status==="delete"){ME.trades=ME.trades.filter(x=>x.id!==id);meSave();closeMenu();render();try{await api("/trades/"+id,{method:"DELETE"})}catch(e){}return}
   t.status=status;meSave();closeMenu();render();try{await api("/trades/"+id,{method:"PATCH",body:{status}})}catch(e){}}
-function recheckTrade(id){const t=ME.trades.find(x=>x.id===id);if(!t)return;S.give=new Set(t.give);S.get=new Set(t.get);if(t.partner_team_id)S.trTeam=t.partner_team_id;render();window.scrollTo({top:0,behavior:"smooth"})}
+function recheckTrade(id){const t=ME.trades.find(x=>x.id===id);if(!t)return;S.trFor=null;S.idOpen=null;S.give=new Set(t.give);S.get=new Set(t.get);if(t.partner_team_id)S.trTeam=t.partner_team_id;render();window.scrollTo({top:0,behavior:"smooth"})}
 
 /* toast */
 let toastT;function toast(msg){let el=$("#toast");if(!el){el=document.createElement("div");el.id="toast";el.setAttribute("role","status");document.body.appendChild(el)}el.textContent=msg;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),2200)}
