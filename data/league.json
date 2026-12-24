@@ -1,5 +1,5 @@
 {
- "updated": 1798126882561,
+ "updated": 1798137387115,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -57,11 +57,6 @@
     },
     {
      "slot": "BN",
-     "name": "Kevin Porter Jr.",
-     "el": "G"
-    },
-    {
-     "slot": "BN",
      "name": "Aday Mara",
      "el": "C"
     },
@@ -74,6 +69,11 @@
      "slot": "BN",
      "name": "Nikola Vu\u010devi\u0107",
      "el": "C"
+    },
+    {
+     "slot": "BN",
+     "name": "Donte DiVincenzo",
+     "el": "G,F"
     },
     {
      "slot": "IL",
@@ -365,11 +365,6 @@
     },
     {
      "slot": "Util",
-     "name": "Morez Johnson Jr.",
-     "el": "F"
-    },
-    {
-     "slot": "Util",
      "name": "Zaccharie Risacher",
      "el": "F"
     },
@@ -531,7 +526,8 @@
     {
      "slot": "Util",
      "name": "Darius Garland",
-     "el": "G"
+     "el": "G",
+     "st": "Q"
     },
     {
      "slot": "Util",
@@ -635,15 +631,14 @@
     },
     {
      "slot": "BN",
-     "name": "Grayson Allen",
-     "el": "G,F",
-     "st": "Q"
-    },
-    {
-     "slot": "BN",
      "name": "Moussa Diabat\u00e9",
      "el": "F,C",
      "st": "O"
+    },
+    {
+     "slot": "BN",
+     "name": "Zach Edey",
+     "el": "C"
     },
     {
      "slot": "IL",
@@ -1119,8 +1114,8 @@
     },
     "5": {
      "played": 20,
-     "max": 33,
-     "left": 13
+     "max": 32,
+     "left": 12
     }
    },
    "totals": {
@@ -1304,6 +1299,30 @@
   ]
  },
  "adds": {
+  "8": [
+   [
+    "2026-12-24",
+    "Zach Edey"
+   ],
+   [
+    "2026-12-21",
+    "Julian Champagnie"
+   ]
+  ],
+  "1": [
+   [
+    "2026-12-24",
+    "Donte DiVincenzo"
+   ],
+   [
+    "2026-12-22",
+    "Nikola Vu\u010devi\u0107"
+   ],
+   [
+    "2026-12-21",
+    "Kawhi Leonard"
+   ]
+  ],
   "7": [
    [
     "2026-12-23",
@@ -1332,10 +1351,6 @@
    [
     "2026-12-22",
     "Bennett Stirtz"
-   ],
-   [
-    "2026-12-21",
-    "Keegan Murray"
    ]
   ],
   "6": [
@@ -1368,16 +1383,6 @@
     "Kevin Huerter"
    ]
   ],
-  "1": [
-   [
-    "2026-12-22",
-    "Nikola Vu\u010devi\u0107"
-   ],
-   [
-    "2026-12-21",
-    "Kawhi Leonard"
-   ]
-  ],
   "10": [
    [
     "2026-12-22",
@@ -1392,12 +1397,6 @@
    [
     "2026-12-22",
     "Ja'Kobe Walter"
-   ]
-  ],
-  "8": [
-   [
-    "2026-12-21",
-    "Julian Champagnie"
    ]
   ]
  },
