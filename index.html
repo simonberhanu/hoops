@@ -1102,7 +1102,6 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .tdx-seg{display:flex;gap:6px;margin:0 0 10px;overflow-x:auto;scrollbar-width:none}.tdx-seg::-webkit-scrollbar{display:none}
 .tdx-seg button{flex:none;min-height:32px;padding:0 12px;border-radius:99px;border:0;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--mute);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .tdx-seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.tdx-seg button span{opacity:.6;margin-left:5px;font-weight:600}
-.tdx-c{border-radius:18px;background:var(--sf);padding:12px;margin-bottom:10px}
 .tdx-r{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;cursor:pointer}
 .tdx-r .av{width:40px;height:40px}
 .tdx-r b{display:block;font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1111,11 +1110,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .tdx-r .rk em.up{color:var(--good)}.tdx-r .rk em.dn{color:var(--bad)}
 .tdx-r .lab{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:2px 6px;border-radius:5px;margin-right:6px;vertical-align:1px}
 .tdx-r.sell .lab{background:rgba(var(--neg),.16);color:var(--bad)}.tdx-r.buy .lab{background:rgba(var(--pos),.16);color:var(--good)}
-.tdx-x{display:flex;align-items:center;gap:8px;margin:7px 0 7px 14px;color:var(--mute);font-size:12.5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tdx-x i{flex:none;width:12px;height:18px;border-left:1.5px dashed var(--line)}
-.tdx-f{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
-.tdx-f .qp{flex:none}.tdx-f small{flex:1;font-size:12.5px;color:var(--mute);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tdx-f button{flex:none;min-height:34px;padding:0 13px;border-radius:99px;border:0;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
-.tdx-f button:active,.tdx-seg button:active,.tdx-tg:active{transform:scale(.96)}
+.tdx-seg button:active,.tdx-tg:active{transform:scale(.96)}
 .tdx-l .tdx-r{padding:10px 2px;border-bottom:1px solid var(--line)}.tdx-l .tdx-r:last-child{border-bottom:0}
 #trRes{scroll-margin-top:calc(130px + env(safe-area-inset-top))}
 .tdx-n{font-size:12.5px;color:var(--mute);margin:4px 2px 0;line-height:1.4}
@@ -1256,7 +1251,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .al{min-height:49px;padding:6px 12px}#stream>.al{border:0;background:var(--sf);border-radius:10px;margin-bottom:4px}.ai{width:27px;height:27px}
 .pick{padding:6px 0;gap:10px;min-height:52px}.plus{width:31px;height:31px;position:relative}.plus::after{content:"";position:absolute;inset:-8px}
 .box,.res{border:0;border-radius:0;padding:0}.res{margin-top:10px}.tr{gap:16px}
-.tdx{margin:4px 0 12px}.tdx-hd{margin:0 0 4px}.tdx-c{border-radius:12px;padding:12px;margin-bottom:8px}.tdx-r{grid-template-columns:38px minmax(0,1fr) auto}.tdx-x{margin:2px 0 2px 13px}.tdx-x i{height:10px}.tdx-f{margin-top:6px;padding-top:6px}.tdx>.tdx-n{display:none}.tdx-l .tdx-r{padding:6px 0}
+.tdx{margin:4px 0 12px}.tdx-hd{margin:0 0 4px}.tdx-r{grid-template-columns:38px minmax(0,1fr) auto}.tdx>.tdx-n{display:none}.tdx-l .tdx-r{padding:6px 0}
 .fr button{min-height:36px;padding:0 10px}.btn{min-height:47px}.acts{margin-top:16px}.acts .btn,.pp .acts .btn{min-height:52px;font-size:15.5px;border-radius:12px}
 .mi{min-height:54px}.mh small svg{display:inline-block;vertical-align:-2px}.mg button{min-height:38px;padding:0 11px;display:inline-flex;align-items:center;gap:5px}.done{min-height:47px;margin-top:12px}
 .mset{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}@media(min-width:900px){.mset{display:none}}
@@ -1301,19 +1296,21 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .tfc button{border:0;border-radius:9px;background:none;color:var(--ink);font:inherit;padding:7px 0;min-height:52px;cursor:pointer;touch-action:manipulation}
 .tfc i{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:var(--mute)}.tfc b{display:block;font-size:14.5px;font-weight:600;margin-top:2px}
 .tfc button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 22%,transparent)}.tfc button[aria-pressed=true] i{color:var(--ink)}.tfc button:disabled{opacity:.3}
-.tfr{display:block;width:100%;border:0;border-radius:12px;background:var(--sf);color:var(--ink);font:inherit;text-align:left;padding:11px 12px;margin-bottom:8px;cursor:pointer;touch-action:manipulation}.tfr:active{transform:scale(.985)}
-.tfh{display:flex;align-items:baseline;gap:7px}.tfh>b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfh small{flex:none;font-size:12.5px;color:var(--mute)}.tfh .qp{flex:none;margin-left:auto}
-.tfs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}.tfs em{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:4px}
 .tfp{display:flex;gap:7px;align-items:center;min-width:0}.tfp+.tfp{margin-top:5px}.tfp .av{flex:none;width:29px;height:29px}.tfp .av .ph{font-size:11px;background:var(--chip)}
 .tfp b{font-size:15.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfp small{flex:none;font-size:12.5px;color:var(--mute)}
 .tfx{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}.tfx i{font-style:normal;font-weight:500;color:var(--mute);margin-right:4px}.tfx s{text-decoration:none;opacity:.55;margin:0 1px}.tfx .up{color:var(--good)}.tfx .dn{color:var(--bad)}.tfx .mr{color:var(--mute)}.tfm{margin-bottom:4px}.tfm span{color:var(--mute);font-weight:500}.tfm i,.tfm b{color:var(--ink);font-weight:700}.tfm em{font-style:normal;font-weight:600}
 .tdx>.tdx-n.tfn{display:block;font-size:14.5px;padding:10px 0}
-@media(min-width:900px){.tfc{max-width:640px}.tfr{max-width:640px}}
-.tmore{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:47px;margin:0 0 8px;border:0;border-radius:12px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;touch-action:manipulation}.tmore svg{color:var(--acc)}.tmore small{font-size:13px;font-weight:500;color:var(--mute)}.tmore:active{transform:scale(.985)}.tcols+.tmore{margin:10px 0}
-.trw{display:flex;align-items:center;gap:10px;min-width:0;flex:1}.trw .av{flex:none;width:40px;height:40px}.trw>div:last-child{min-width:0}.trw b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tdx-hd .trw small{display:block;margin:0;font-weight:500}.tdx-hd:has(.trw){margin-bottom:10px}.tdx-hd .tdx-tg{flex:none}
+@media(min-width:900px){.tfc{max-width:640px}}
+.tfw{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:11px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}.tfw:active{opacity:.6}.tfw:last-child{border-bottom:0}
+.tfa{display:flex;width:62px}.tfa .av{flex:none;width:34px;height:34px}.tfa .av+.av{margin-left:-6px}.tfa.one,.tfa.one .av{width:38px;height:38px}.tfa .av+.av .ph{box-shadow:0 0 0 2px var(--bg)}
+.tfb{min-width:0}.tfb b,.tfb small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfb b{font-size:15.5px;font-weight:600}.tfb small{font-size:13px;color:var(--mute);margin-top:1px}.tfb .tfx{margin-top:4px;flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+.tfw>em{font-style:normal;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}.tfw>em.up{color:var(--good)}.tfw>em.q{color:var(--mute)}
+.tmore{display:block;width:100%;min-height:44px;margin:4px 0 0;border:0;background:none;color:var(--acc);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;touch-action:manipulation}.tmore:active{opacity:.6}
+.tback{display:flex;align-items:center;gap:5px;min-height:40px;font-weight:600;cursor:pointer}
+.trw{display:flex;align-items:center;gap:12px;min-width:0;flex:1}.trw .av{flex:none;width:44px;height:44px}.trw>div:last-child{min-width:0}.trw b,.trw small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tdx-hd .trw b{font-size:17px}.tdx-hd .trw small{margin:1px 0 0;font-weight:500}.tdx-hd .ib{background:none;color:var(--mute);margin-right:-10px}
 #trIdeas{scroll-margin-top:calc(110px + env(safe-area-inset-top))}
-.tbtn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 12px;border:0;border-radius:99px;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;touch-action:manipulation}.tbtn svg{color:var(--acc)}.tbtn:active{transform:scale(.96)}
-@media(min-width:900px){.tmore{max-width:640px}.tdx-hd:has(.trw){max-width:640px}}
+#ppAct{display:flex;flex:none}#ppAct .ib,#ppAct .star.on{width:44px;height:44px;border:0;background:none;color:var(--ink)}#ppAct .star.on{color:var(--acc)}
+@media(min-width:900px){.tmore,.tfw,.tdx-hd:has(.trw){max-width:640px}}
 /* scoreboard */
 .lvhero{padding:13px 14px;border-radius:12px}.lvhero .logo{width:31px;height:31px;border-radius:8px;font-size:13px}.lvhero .odds{margin-top:8px}.lvhero .bar{height:4px}.lvhero .odds .l{margin-top:4px}
 .lvh{margin:20px 0 6px}.lvh h3{margin:0}.lvcats{border:0;border-radius:0}.lvcats .cr{height:39px}.lvcats .cr.w,.lvcats .cr.l{background:none}.lvcats .v{padding:0 2px;font-size:15.5px}.lvcats .k{flex-direction:row;justify-content:center;gap:6px;font-size:12.5px;font-weight:600}.lvcats .k .lvod,.lvcats .k .lvod.w,.lvcats .k .lvod.l{margin:0;padding:0;background:none;font-size:12.5px}
@@ -1785,6 +1782,7 @@ function vTrade(){
   $("#trLog").innerHTML=tradeLog();
   $("#trIdeas").innerHTML=ideasHTML();
   if(!S.give.size&&!S.get.size){$("#trRes").innerHTML=`<div class="trempty">${ph("trade",22)}<div><b>Build a trade</b><p>Pick players on both sides below.</p></div></div>`;return}
+  if(trWho()&&S.idOpen&&!(S.give.size&&S.get.size)){$("#trRes").innerHTML=`<div class="tdx-hd"><div><b>Build your own</b></div></div>`;return}
   $("#trRes").innerHTML=tradeHTML(c);
 }
 
@@ -1922,29 +1920,27 @@ function findTrades(need,who){
   out.sort((x,y)=>(y.gain>0)-(x.gain>0)||y.d-x.d); // by category: trades that move you up in it come first
   FIND={key,out};return out}
 /* the button under a list that shows the next few trades */
-const moreBtn=(shown,total)=>total>shown?`<button class="tmore" data-trmore>${ph("trade",16)}More trades<small>${total-shown}</small></button>`:"";
+const moreBtn=(shown,total)=>total>shown?`<button class="tmore" data-trmore>More trades</button>`:"";
 function finderHTML(who){const f=who?{rk:null,need:[]}:finderCats(),{rk,need}=f,n=D.league.teams.length,every=findTrades(need,who).filter(x=>!sameTrade(x)),list=every.slice(0,TRPAGE+(S.trN||0));S._finds=list;
   const pick=who?"":`<div class="tfc" role="group" aria-label="Categories to improve">${CATS.map((c,i)=>`<button data-fcat="${i}" aria-pressed="${need.includes(i)}"${S.punt.has(i)?" disabled":""} aria-label="${c}, you rank ${ord(rk[i])}"><i>${c}</i><b style="${heat((n+1)/2-rk[i],(n-1)/2)}">${ord(rk[i])}</b></button>`).join("")}</div>`;
-  const pl=o=>`<div class="tfp">${av0(o.n,o.x.p.team)}<b>${esc(prepNm(o.n))}</b><small>#${o.x.p.rank}</small></div>`;
-  const go=(x,i)=>x.a[i]===x.b[i]?`stays ${ord(x.a[i])}`:`${ord(x.b[i])}<s>→</s>${ord(x.a[i])}`;
-  const main=(x,i)=>`<span class="on"><i>${CATS[i]}</i>${x.pg[i]!=null?`<b>${fmt(x.pg[i]).replace("-","−")}</b> a game · `:""}<em class="${x.a[i]<x.b[i]?"up":""}">${go(x,i)}</em></span>`;
-  const chg=(x,i)=>`<span class="${x.a[i]<x.b[i]?"up":"dn"}"><i>${CATS[i]}</i>${x.b[i]}<s>→</s>${x.a[i]}</span>`;
-  const card=(x,k)=>{const v=quickVerdict(x.give,x.get),top=need.filter(i=>x.tb[i]<=n/2).sort((p,q)=>x.tb[p]-x.tb[q])[0];
-    const ch=CATS.map((_,i)=>i).filter(i=>!need.includes(i)&&x.a[i]!=null&&x.a[i]!==x.b[i]).sort((p,q)=>Math.abs(x.b[q]-x.a[q])-Math.abs(x.b[p]-x.a[p])),top4=ch.slice(0,ch.length===5?5:4).sort((p,q)=>(x.b[q]-x.a[q])-(x.b[p]-x.a[p]));
-    return `<button class="tfr" data-find="${k}" aria-label="Check trade: give ${esc(x.give.join(", "))}, get ${esc(x.get.join(", "))}"><div class="tfh"><b>${esc(x.t.name)}</b>${top!=null?`<small>${ord(x.tb[top])} in ${CATS[top]}</small>`:""}<span class="qp ${v.cls}">${v.lab} ${fmt(v.d).replace("-","−")}</span></div>
-<div class="tfs"><div><em>Give</em>${x.gp.map(pl).join("")}</div><div><em>Get</em>${x.rp.map(pl).join("")}</div></div>${need.length?`<div class="tfx tfm">${need.map(i=>main(x,i)).join("")}</div>`:""}<div class="tfx">${top4.map(i=>chg(x,i)).join("")}${ch.length>top4.length?`<span class="mr">+${ch.length-top4.length}</span>`:""}</div></button>`};
-  return pick+(who&&!list.length?`<p class="tdx-n tfn">No fair trade ${who.mine?"sends "+esc(prepNm(who.n))+" away":"brings in "+esc(prepNm(who.n))} without hurting your team right now. Build your own below.</p>`:!who&&!need.length?`<p class="tdx-n tfn">Tap a category you want to improve.</p>`:list.length?list.map(card).join("")+moreBtn(list.length,every.length):`<p class="tdx-n tfn">No fair trade raises ${need.map(i=>CATS[i]).join(" and ")} right now.${need.length>1?" Try one category at a time.":""}</p>`)}
+  // one flat row per trade: who comes in (or, for a player you want, who goes out), the partner, the value and the biggest category moves
+  const row=(x,k)=>{const get=who&&!who.mine,ps=get?x.gp:x.rp,rest=(get?x.rp:x.gp).filter(o=>!who||norm(o.n)!==norm(who.n)).map(o=>esc(prepNm(o.n))).join(" + "),v=quickVerdict(x.give,x.get);
+    const sub=!who?`for ${rest} · ${esc(x.t.name)}`:get?(rest?`and get ${rest} too`:"straight up"):esc(x.t.name)+(rest?` · add ${rest}`:"");
+    const ch=CATS.map((_,i)=>i).filter(i=>x.a[i]!=null&&x.a[i]!==x.b[i]&&!need.includes(i)),mv=i=>x.b[i]-x.a[i],up=ch.filter(i=>mv(i)>0).sort((p,q)=>mv(q)-mv(p)).slice(0,need.length?1:2),dn=ch.filter(i=>mv(i)<0).sort((p,q)=>mv(p)-mv(q)).slice(0,1);
+    return `<button class="tfw" data-find="${k}" aria-label="Check trade: give ${esc(x.give.join(", "))}, get ${esc(x.get.join(", "))}"><span class="tfa">${ps.map(o=>av0(o.n,o.x.p.team)).join("")}</span><span class="tfb"><b>${ps.map(o=>esc(prepNm(o.n))).join(" + ")}</b><small>${sub}</small><span class="tfx">${[...need,...up,...dn].map(i=>`<span class="${x.a[i]<x.b[i]?"up":x.a[i]>x.b[i]?"dn":""}"><i>${CATS[i]}</i>${x.a[i]===x.b[i]?fmt(x.pg[i]).replace("-","−"):`${x.b[i]}<s>→</s>${x.a[i]}`}</span>`).join("")}</span></span><em class="${v.cls}">${fmt(v.d).replace("-","−")}</em></button>`};
+  return pick+(who&&!list.length?`<p class="tdx-n tfn">No fair trade ${who.mine?"sends "+esc(prepNm(who.n))+" away":"brings in "+esc(prepNm(who.n))} without hurting your team right now. Build your own below.</p>`:!who&&!need.length?`<p class="tdx-n tfn">Tap a category you want to improve.</p>`:list.length?list.map(row).join("")+moreBtn(list.length,every.length):`<p class="tdx-n tfn">No fair trade raises ${need.map(i=>CATS[i]).join(" and ")} right now.${need.length>1?" Try one category at a time.":""}</p>`)}
 function ideasHTML(){const T=tradeIdeas();if(!T)return "";
   const busy=S.give.size||S.get.size,open=S.idOpen!=null?S.idOpen:!busy,tab=S.idTab||"find",who=trWho();
-  const head=`<div class="tdx-hd">${who?`<div class="trw">${av0(who.n,(look(ctx("season").idx,who.n)||{}).team)}<div><b>${who.mine?"Trade "+esc(prepNm(who.n))+" away":"Trade for "+esc(prepNm(who.n))}</b><small>Best value first</small></div></div><button class="tdx-tg" data-trall>All trades</button>`:`<div><b>Trade finder</b></div>`}${(who?!open:busy||S.idOpen!=null)?`<button class="tdx-tg" data-idopen aria-expanded="${open}">${open?"Hide":"Show"}</button>`:""}</div>`;
-  if(!open)return `<div class="tdx">${head}</div>`;
+  // with a trade open, the finder folds into one link back to the list
+  if(!open)return S.give.size&&S.get.size?moreFor():`<div class="tdx"><div class="tdx-hd"><div><b>Trade finder</b></div><button class="tdx-tg" data-idopen aria-expanded="false">Show</button></div></div>`;
+  const head=who?`<div class="tdx-hd">${`<div class="trw">${av0(who.n,(look(ctx("season").idx,who.n)||{}).team)}<div><b>${who.mine?"Trade "+esc(prepNm(who.n)):"Get "+esc(prepNm(who.n))}</b><small>${who.mine?"What you could get back":"What you could offer "+esc(who.t.name)}</small></div></div>`}<button class="ib" data-trall aria-label="Close and see all trades">${ph("x",17)}</button></div>`:`<div class="tdx-hd"><div><b>Trade finder</b></div></div>`;
   if(who)return `<div class="tdx">${head}${finderHTML(who)}</div>`;
   const av=n=>{const p=look(ctx("season").idx,n),src=p&&photo(n,p.team);return `<div class="av"><div class="ph${pz(n)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(n))}'))">`:esc(ini(n))}</div></div>`};
   const row=(x,kind,sub)=>`<div class="tdx-r ${kind}" data-pl="${esc(x.name)}" role="button" tabindex="0">${av(x.name)}<div><b><span class="lab">${kind==="sell"?"SELL":"BUY"}</span>${esc(x.name)}</b><small>${esc(sub||x.why)}</small></div><div class="rk"><em class="${kind==="sell"?"up":"dn"}">2W #${x.w.rank}</em><span>Szn #${x.s.rank}</span></div></div>`;
   const seg=`<div class="tdx-seg" role="group" aria-label="Trade ideas">${[["find","By category",""],["ideas","Ideas",T.ideas.length],["sell","Sell high",T.sell.length],["buy","Buy low",T.buy.length]].map(([k,l,n])=>`<button data-idtab="${k}" aria-pressed="${tab===k}">${l}<span>${n}</span></button>`).join("")}</div>`;
   let body="";
   if(tab==="find")body=finderHTML();
-  else if(tab==="ideas")body=T.ideas.length?T.ideas.slice(0,TRPAGE+(S.trN||0)).map((x,i)=>`<div class="tdx-c">${row(x.a,"sell")}<div class="tdx-x"><i></i>for · from ${esc(x.b.t.name)}</div>${row(x.b,"buy")}<div class="tdx-f"><span class="qp up">${x.v.lab} ${fmt(x.v.d)}</span><small>They get 2W #${x.a.w.rank} for #${x.b.w.rank}</small><button data-idea="${i}">Check ›</button></div></div>`).join("")+moreBtn(TRPAGE+(S.trN||0),T.ideas.length):`<p class="tdx-n">No pairing gains value right now. Check the Sell high and Buy low lists.</p>`;
+  else if(tab==="ideas")body=T.ideas.length?T.ideas.slice(0,TRPAGE+(S.trN||0)).map((x,i)=>`<button class="tfw" data-idea="${i}" aria-label="Check trade: give ${esc(x.a.name)}, get ${esc(x.b.name)}"><span class="tfa one">${av0(x.b.name,x.b.s.team)}</span><span class="tfb"><b>${esc(x.b.name)}</b><small>for ${esc(prepNm(x.a.name))} · ${esc(x.b.t.name)}</small><span class="tfx"><span><i>Season</i>#${x.b.s.rank}</span><span class="dn"><i>2W</i>#${x.b.w.rank}</span></span></span><em class="up">${fmt(x.v.d)}</em></button>`).join("")+moreBtn(TRPAGE+(S.trN||0),T.ideas.length):`<p class="tdx-n">No pairing gains value right now. Check the Sell high and Buy low lists.</p>`;
   else if(tab==="sell")body=T.sell.length?`<div class="tdx-l">${T.sell.map(x=>row(x,"sell")).join("")}</div>`:`<p class="tdx-n">None of your players is on a hot stretch that looks shaky.</p>`;
   else body=T.buy.length?`<div class="tdx-l">${T.buy.slice(0,15).map(x=>row(x,"buy",x.t.name+" · "+x.why)).join("")}</div>`:`<p class="tdx-n">No buy-low targets right now.</p>`;
   S._ideas=T.ideas;
@@ -1952,11 +1948,11 @@ function ideasHTML(){const T=tradeIdeas();if(!T)return "";
 function ideaClick(e){
   const t=e.target.closest("[data-idtab]");if(t){S.idTab=t.dataset.idtab;S.trN=0;render();return true}
   if(e.target.closest("[data-trmore]")){S.trN=(S.trN||0)+TRPAGE;render();return true}
-  if(e.target.closest("[data-trall]")){S.trFor=null;S.trN=0;S.idOpen=true;render();return true}
-  const ma=e.target.closest("[data-trlist]");if(ma){S.trFor=ma.dataset.trlist||null;S.trN=0;S.idOpen=true;render();const r=$("#trIdeas");if(r)r.scrollIntoView({behavior:"smooth",block:"start"});return true}
+  if(e.target.closest("[data-trall]")){S.trFor=null;S.trN=0;S.idOpen=true;if(!(S.give.size&&S.get.size)){S.give.clear();S.get.clear()}render();return true}
+  const ma=e.target.closest("[data-trlist]");if(ma){if(S.trList){S.trList=false;S.give.clear();S.get.clear();if(ma.dataset.trlist)tradeFor(ma.dataset.trlist)}S.trFor=ma.dataset.trlist||null;S.trN=0;S.idOpen=true;render();const r=$("#trIdeas");if(r)r.scrollIntoView({behavior:"smooth",block:"start"});return true}
   if(e.target.closest("[data-idopen]")){const busy=S.give.size||S.get.size;S.idOpen=!(S.idOpen!=null?S.idOpen:!busy);render();return true}
   const fc=e.target.closest("[data-fcat]");if(fc){S.trN=0;const k=+fc.dataset.fcat,cur=finderCats().need;S.fcats=cur.includes(k)?cur.filter(x=>x!==k):[...cur,k].slice(-2);render();return true}
-  const load=(team,give,get)=>{S.trTeam=team;S.give=new Set(give);S.get=new Set(get);S.idOpen=false;render();const r=$("#trRes");if(r)r.scrollIntoView({behavior:"smooth",block:"start"});return true};
+  const load=(team,give,get)=>{S.trTeam=team;S.give=new Set(give);S.get=new Set(get);S.trList=true;S.idOpen=false;render();const r=$("#trIdeas");if(r)r.scrollIntoView({behavior:"smooth",block:"start"});return true};
   const f=e.target.closest("[data-find]");if(f){const x=(S._finds||[])[+f.dataset.find];return x?load(x.t.id,x.give,x.get):true}
   const bl=e.target.closest("[data-bal]");if(bl){const x=(S._bal||[])[+bl.dataset.bal];return x?load(x.t.id,x.give,x.get):true}
   const al=e.target.closest("[data-alt]");if(al){const x=(S._alts||[])[+al.dataset.alt];return x?load(x.t.id,x.give,x.get):true}
@@ -1978,9 +1974,9 @@ function sideStats(xs){const t={fgm:0,fga:0,ftm:0,fta:0,tpm:0,pts:0,reb:0,ast:0,
   for(const x of xs){const p=x.p;if(!p)continue;t.fgm+=(p.fgp||0)*(p.fga||0);t.fga+=p.fga||0;t.ftm+=(p.ftp||0)*(p.fta||0);t.fta+=p.fta||0;for(const k of ["tpm","pts","reb","ast","stl","blk","to"])t[k]+=p[k]||0}
   return [t.fga?t.fgm/t.fga:null,t.fta?t.ftm/t.fta:null,t.tpm,t.pts,t.reb,t.ast,t.stl,t.blk,t.to]}
 const SHORTR={season:"Season",m1:"1M",w2:"2W",w1:"1W"};
-/* on a loaded trade: back to the list for the player it is about, else the one I give or get, else the whole finder */
+/* above a loaded trade: back to the list for the player it is about, else the one I give or get, else the whole finder */
 function moreFor(){const w=trWho(),n=w&&(S.give.has(w.n)||S.get.has(w.n))?w.n:S.give.size===1?[...S.give][0]:S.get.size===1?[...S.get][0]:"";
-  return `<button class="tmore" data-trlist="${esc(n)}">${ph("trade",16)}More trades${n?(S.give.has(n)?" sending ":" for ")+esc(prepNm(n)):""}</button>`}
+  return `<button class="lnk tback" data-trlist="${esc(n)}">${ph("back",14,"b")}More trades${n?" for "+esc(prepNm(n)):""}</button>`}
 function tradeHTML(c){
   const me=myTeam(),ot=D.league.teams.find(t=>t.id===S.trTeam);
   const G=[...S.give].map(n=>rosOf(n,c)),R=[...S.get].map(n=>rosOf(n,c));
@@ -2019,7 +2015,7 @@ function tradeHTML(c){
   return `<div class="tverd ${vcls}"><div><small>Verdict</small><b>${verdict}</b></div>${!S.give.size||!S.get.size?"":`<div class="tvn"><small>Rest of season</small><div class="tvb"><span class="${d>0?"up":d<0?"dn":""}">${fmt(d)}</span></div></div>`}
 ${!S.give.size||!S.get.size?"":(()=>{const mx=Math.max(Math.abs(rosR),Math.abs(rosG),1),w=v=>Math.max(2,Math.round(Math.max(0,v)/mx*100));return `<div class="tvv"><div><small>Get</small><span class="tvg"><i style="width:${w(rosR)}%"></i></span><b>${rosR.toFixed(1)}</b></div><div><small>Give</small><span class="tvr"><i style="width:${w(rosG)}%"></i></span><b>${rosG.toFixed(1)}</b></div></div>`})()}</div>
 ${tradeSaveRow()}<div class="tcols">${col(G,"give","You give",me&&me.name)}${col(R,"get","You get",ot&&ot.name)}</div>
-${G.length&&R.length?moreFor()+balanceHTML(G,R,c)+marketHTML(G,R):""}
+${G.length&&R.length?balanceHTML(G,R,c)+marketHTML(G,R):""}
 ${G.length&&R.length?`<div class="tcmp"><table><thead><tr><th>Give</th><th></th><th>Get</th><th class="yr">Your rank</th></tr></thead><tbody>${rows}</tbody></table><p class="hint">Per-game averages. Your rank counts every roster for the rest of the season, adjusted for injuries.</p></div>`:""}
 ${why.length?`<ul class="twhy">${why.map(w=>`<li class="w-${w.t}">${ph(ico[w.t],15,"f")}<div><b>${w.h}</b><small>${w.s}</small></div></li>`).join("")}</ul>`:""}`;
 }
@@ -2921,10 +2917,10 @@ function vPlayer(){
   const wk=(off,lab)=>{const days=weekDays(off),g=games(team,days);const n=g.filter((x,i)=>x&&(off>0||ymd(days[i])>=today)).length;
     return `<div class="wkr"><span class="wl">${lab}<br><span style="font-weight:500">${n} G${off===0?" left":""}</span></span>${g.map((x,i)=>x?`<span class="g${ymd(days[i])<today?" past":""}${sm&&sm.get(prev(days[i]))?" b2b":""}">${x[2]?"":"@"}${esc(x[1])}</span>`:'<span class="no"></span>').join("")}</div>`};
   const dayHead=`<div class="wkr"><span></span>${weekDays(0).map(d=>`<span class="dy${ymd(d)===today?" today":""}">${d.toLocaleDateString([], {weekday:"short"}).slice(0,2)}</span>`).join("")}</div>`;
-  $("#ppAct").innerHTML=own&&me?`<button class="tbtn" data-trade="${esc(real)}" aria-label="${mine?"Trades sending":"Trades for"} ${esc(real)}${mine?" away":""}">${ph("trade",17)}Trade</button>`:"";
+  $("#ppAct").innerHTML=(own&&me?`<button class="ib" data-trade="${esc(real)}" aria-label="${mine?"Trades sending":"Trades for"} ${esc(real)}${mine?" away":""}">${ph("trade",21)}</button>`:"")+starBtn(real);
   $("#ppBody").innerHTML=`
 <div class="hero wst"><div class="av"><div class="ph${pz(real)}">${src?`<img src="${esc(src)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(ini(real))}'))">`:esc(ini(real))}</div></div>
-<div><h2 id="ppName">${esc(real)}${hcIcon(hc)}</h2><div class="meta">${esc(tm3(team))} · ${esc(pos)} ${injTag(base.inj,real,team)}</div>${ownChip}</div>${starBtn(real)}</div>
+<div><h2 id="ppName">${esc(real)}${hcIcon(hc)}</h2><div class="meta">${esc(tm3(team))} · ${esc(pos)} ${injTag(base.inj,real,team)}</div>${ownChip}</div></div>
 ${injCard(real,team)}<div class="rks">${rkc("season",sz,"Season")}${rkc("m1",mo,"1M")}${rkc("w2",two,"2W")}${rkc("w1",one,"1W")}</div>
 ${muCard(real,team)}${trendCard(real)}${noteCard(real)}
 <h3><span>Hot categories</span><small>last 2 weeks vs season</small></h3>${hcs}
@@ -3070,7 +3066,7 @@ document.addEventListener("click",e=>{
   const wkb=e.target.closest("[data-wk]");if(wkb){const d=+wkb.dataset.wk;S.wk+=d;render();pageSlide("#sched,#stream",d);return}
   if(e.target.closest("#wkPrev")){S.wk--;render();pageSlide("#sched,#stream",-1);return}
   if(e.target.closest("#wkNext")){S.wk++;render();pageSlide("#sched,#stream",1);return}
-  const pk=e.target.closest("[data-side]");if(pk){const set=pk.dataset.side==="give"?S.give:S.get;const n=pk.dataset.n;set.has(n)?set.delete(n):set.add(n);render();return}
+  const pk=e.target.closest("[data-side]");if(pk){const set=pk.dataset.side==="give"?S.give:S.get;const n=pk.dataset.n;S.trList=false;set.has(n)?set.delete(n):set.add(n);render();return}
   if(e.target.closest("[data-live]")){e.preventDefault();openLive();return}
   {const b=e.target.closest("[data-sbs]");if(b){S.sbSide=+b.dataset.sbs;vLive();return}}
   {const b=e.target.closest("[data-sbw]");if(b){S.sbWeek=+b.dataset.sbw;vLive();return}}
