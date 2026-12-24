@@ -7,6 +7,8 @@ database, so there's nothing to configure.
 import base64, datetime as dt, json, os, re, sys, unicodedata
 from urllib.parse import quote
 
+from zoneinfo import ZoneInfo
+
 import psycopg
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ec
@@ -272,6 +274,28 @@ def find(cur):
                    (f"📉 {short_name(p)} ▼ {now - then}", f"#{then} → #{now} season rank · 7 days"))
 
 
+def recap_push(cur):
+    """(title, body, day) for the daily recap, once per game day, from 8 AM to 2 PM Eastern the morning after."""
+    now = dt.datetime.now(ZoneInfo("America/New_York"))
+    days = (load("recap.json") or {}).get("days") or []
+    if not days or not 8 <= now.hour < 14 or days[0]["d"] != (now.date() - dt.timedelta(days=1)).isoformat():
+        return None
+    r = days[0]
+    cur.execute("select value from app_config where key='recap_sent'")
+    row = cur.fetchone()
+    if row and row[0] >= r["d"]:
+        return None
+    last = lambda x: short_name(x["n"]).split(" ")[-1]
+    pts, reb, ast = (r["top"][0]["l"][i] for i in (6, 7, 8))
+    line = [f"🔥 {last(r['top'][0])} {pts}/{reb}/{ast}"]
+    if r["stream"]:
+        line.append(f"➕ {last(r['stream'][0])}")
+    hurt = [last(x) for x in r["inj"] if x["how"] != "out"][:2]
+    if hurt:
+        line.append("🚑 " + ", ".join(hurt))
+    return "📰 Daily recap", " · ".join(line), r["d"]
+
+
 def main():
     url = os.environ.get("DATABASE_URL")
     if not url:
@@ -293,6 +317,26 @@ def main():
         if not subs:
             return
         sent = 0
+
+        def push(endpoint, sk, data):
+            try:
+                webpush({"endpoint": endpoint, "keys": sk}, data, vapid_private_key=k["vapid_private"],
+                        vapid_claims={"sub": "https://simonberhanu.github.io"}, ttl=6 * 3600)
+                return 1
+            except WebPushException as e:
+                code = e.response.status_code if e.response is not None else None
+                if code in (404, 410):  # the device unsubscribed
+                    cur.execute("delete from push_subscription where endpoint=%s", (endpoint,))
+                print("push failed:", code)
+                return 0
+
+        news = recap_push(cur)
+        if news:
+            data = json.dumps({"title": news[0], "body": news[1], "tag": "recap", "url": APP + "#recap"})
+            sent += sum(push(ep, sk, data) for ep, sk, prefs in subs if (prefs or {}).get("recap", True))
+            cur.execute("""insert into app_config (key, value) values ('recap_sent', %s)
+                on conflict (key) do update set value=excluded.value""", (news[2],))
+            conn.commit()
         for aid, kind, player, title, body in new[:MAX_PER_RUN]:
             data = json.dumps({"title": title, "body": body, "tag": f"{kind}:{player}",
                                "url": APP + "#a/" + str(aid)})
@@ -301,15 +345,7 @@ def main():
                 # "ret" (teammate cleared) follows the injury switch until a device saves its own choice
                 if not (pr.get(kind) if kind in pr or kind != "ret" else pr.get("injury")):
                     continue
-                try:
-                    webpush({"endpoint": endpoint, "keys": sk}, data, vapid_private_key=k["vapid_private"],
-                            vapid_claims={"sub": "https://simonberhanu.github.io"}, ttl=6 * 3600)
-                    sent += 1
-                except WebPushException as e:
-                    code = e.response.status_code if e.response is not None else None
-                    if code in (404, 410):  # the device unsubscribed
-                        cur.execute("delete from push_subscription where endpoint=%s", (endpoint,))
-                    print("push failed:", code)
+                sent += push(endpoint, sk, data)
             cur.execute("update alert set sent_at=now() where id=%s", (aid,))
         conn.commit()
         print(sent, "notifications sent")

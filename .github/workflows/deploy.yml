@@ -56,6 +56,10 @@ jobs:
         run: |
           if [ -z "$LEAGUE_URL" ]; then echo "LEAGUE_URL secret not set, skipping"; exit 0; fi
           python scripts/fetch_league.py data/league.json
+      - name: Build the daily recap once a game day is over
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: python scripts/build_recap.py data
       - name: Fetch this week's lineups and stat lines for the scoreboard
         continue-on-error: true
         env:

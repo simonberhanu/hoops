@@ -6,6 +6,7 @@ Both are classified from the report's wording; none of that wording is stored. R
 history come from data/schedule.json and the box score cache data/box3.json
 (a player listed in a box score played that game)."""
 import datetime, json, os, re, sys, time, urllib.request
+from zoneinfo import ZoneInfo
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "data"
 URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
@@ -41,6 +42,22 @@ def designation(i):
         return m.group(1)[0].upper()
     return "O" if st.startswith("out") else None
 
+EXIT = re.compile(r"won't return|(did not|didn't|never) return|\b(left|leaving|exit(ed|ing)?|departed|tweak(ed)?|injured|hurt|suffered|sustained)\b")
+DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+
+def hurt_day(i):
+    """The day of the game he got hurt in, when the report says he left one or was injured in it."""
+    try:
+        d = datetime.datetime.fromisoformat((i.get("date") or "").replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York")).date()
+    except ValueError:
+        return None
+    txt = " ".join([i.get("shortComment") or "", i.get("longComment") or ""]).lower()
+    for s in re.split(r"(?<=[.!?])\s+", txt):
+        day = re.search(r"\b(" + "|".join(DAYS) + r")\b", s)
+        if day and EXIT.search(s):
+            return (d - datetime.timedelta(days=(d.weekday() - DAYS.index(day.group(1))) % 7)).isoformat()
+    return None
+
 def history(team, pid):
     games = [g for g in sched.get(team, []) if g[5] and g[4] in played]
     gp = [[g[0], int(pid in played[g[4]])] for g in games[-8:]]
@@ -64,7 +81,7 @@ for t in rep.get("injuries", []):
             "n": a.get("displayName"), "t": team, "st": i.get("status"), "d": (i.get("date") or "")[:10],
             "fs": ((d.get("fantasyStatus") or {}).get("abbreviation")), "ty": d.get("type"),
             "des": designation(i), "dt": d.get("detail"), "sd": d.get("side"), "ret": d.get("returnDate"),
-            "why": reason(i), "gp": gp, "b2b": b2b}
+            "why": reason(i), "hd": hurt_day(i), "gp": gp, "b2b": b2b}
 if not out:
     sys.exit("No injuries parsed")
 json.dump({"updated": int(time.time() * 1000), "p": out}, open(f"{OUT}/injreport.json", "w"), separators=(",", ":"))
