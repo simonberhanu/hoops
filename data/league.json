@@ -1,5 +1,5 @@
 {
- "updated": 1798072990224,
+ "updated": 1798083812477,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -153,8 +153,7 @@
     {
      "slot": "BN",
      "name": "Charles Bassey",
-     "el": "C",
-     "st": "P"
+     "el": "C"
     },
     {
      "slot": "IL",
@@ -204,7 +203,8 @@
     {
      "slot": "Util",
      "name": "Coby White",
-     "el": "G"
+     "el": "G",
+     "st": "Q"
     },
     {
      "slot": "Util",
@@ -280,8 +280,7 @@
     {
      "slot": "C",
      "name": "Ivica Zubac",
-     "el": "C",
-     "st": "Q"
+     "el": "C"
     },
     {
      "slot": "Util",
@@ -399,8 +398,7 @@
     {
      "slot": "BN",
      "name": "Kelly Oubre Jr.",
-     "el": "F",
-     "st": "Q"
+     "el": "F"
     },
     {
      "slot": "IL",
@@ -476,7 +474,7 @@
      "slot": "BN",
      "name": "Naji Marshall",
      "el": "G,F",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -552,8 +550,7 @@
     {
      "slot": "BN",
      "name": "Miles Bridges",
-     "el": "F",
-     "st": "Q"
+     "el": "F"
     },
     {
      "slot": "BN",
@@ -705,8 +702,7 @@
     {
      "slot": "Util",
      "name": "Stephen Curry",
-     "el": "G",
-     "st": "Q"
+     "el": "G"
     },
     {
      "slot": "BN",
