@@ -184,6 +184,7 @@ async function route(req) {
       if (!/^https:\/\//.test(ep) || !body.keys || !body.keys.p256dh || !body.keys.auth) return json(req, { error: "Bad subscription" }, 400);
       const prefs = {};
       for (const k of ["injury", "ret", "minutes", "hot_fa", "rank"]) prefs[k] = !!(body.prefs || {})[k];
+      prefs.recap = (body.prefs || {}).recap !== false; // on unless switched off
       // window for minutes & usage alerts: last 3 games, last week or last 2 weeks (one setting per user)
       const win = (body.prefs || {}).min_win;
       if (["g3", "w1", "w2"].includes(win)) prefs.min_win = win;
