@@ -1361,12 +1361,12 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .av .ph.pG{background:var(--pG)}.av .ph.pF{background:var(--pF)}.av .ph.pC{background:var(--pC)}
 /* daily recap */
 .rq{--hl:color-mix(in srgb,var(--ink) 9%,transparent)}.rq button{border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.rq .alh{margin:2px 0 8px}
-.rq u{text-decoration:none;font-weight:600;color:var(--acc)}.rq small{color:var(--mute)}
+.rq small{color:var(--mute)}.rq-o{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}.rq .rq-o,.anc .rq-o{color:color-mix(in srgb,var(--ink) 82%,transparent)}.rq .rq-o.me,.anc .rq-o.me{color:var(--acc);font-weight:600}.rq-h .rq-o,.anc .rq-o{margin-top:1px;font-size:13.5px}.anc .rq-o{display:block;font-size:13px}
 .rq-d{display:flex;margin:0 -8px 4px}.rq-d button{flex:1 1 0;max-width:72px;height:56px;padding:0;text-align:center;opacity:.6}.rq-d small{display:block;font-size:12px;font-weight:500}.rq-d b{display:grid;place-items:center;width:32px;height:32px;margin:1px auto 0;border-radius:10px;font-size:16.5px;font-weight:700;letter-spacing:-.02em}.rq-d [aria-pressed=true]{opacity:1}.rq-d [aria-pressed=true] b{background:var(--ink);color:var(--bg)}
 .rq-s{flex:0 0 100%;width:100%;padding:44px 16px 0;scroll-snap-align:start;scroll-snap-stop:always}.rq-s.rk-inj{padding-top:6px}
 .rq .rk-top svg{color:var(--acc)}.rq .rk-low svg{color:var(--cold)}.rq .rk-stream svg{color:var(--good)}.rq .rk-inj svg{color:var(--hot)}.rq .rq-p svg{color:inherit}
 .rq-h{position:relative;margin:0 0 4px;border-radius:22px;background:var(--sf)}.rq-h.pG{background:var(--pG)}.rq-h.pF{background:var(--pF)}.rq-h.pC{background:var(--pC)}
-.rq-h>button{position:relative;display:block;width:100%;height:142px;padding:16px 170px 0 18px}
+.rq-h>button{position:relative;display:block;width:100%;min-height:142px;padding:16px 170px 11px 18px}
 .rq-h img{position:absolute;right:-26px;bottom:0;height:166px;max-width:none;transform-origin:50% 100%}.rq-h:not(:has(img))>button{padding-right:18px}
 .rq-h strong{display:block;font-size:18.5px;font-weight:700;letter-spacing:-.03em;line-height:1.12}.rq-h b{font-variant-numeric:tabular-nums}.rq-h button>b{display:block;margin-top:5px;font-size:48px;font-weight:700;letter-spacing:-.055em;line-height:1}.rq-h button>b i{margin-left:5px;font-style:normal;font-size:14px;letter-spacing:0;color:var(--mute)}.rq-h.lo button>b{color:var(--bad)}
 .rq-h em{display:block;margin-top:3px;font-style:normal;font-size:13.5px;font-weight:500;color:var(--mute);white-space:nowrap}
@@ -1402,7 +1402,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .ann.up .anc{opacity:1;transform:none}.ann.out .anc{opacity:0;transform:translateY(16px) scale(.96);transition:transform .2s ease-in,opacity .18s}
 .anc button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:left}.anq{position:absolute;z-index:2;top:4px;right:4px;width:44px;height:44px;display:grid;place-items:center;color:var(--mute)!important}
 .anc small{font-size:12.5px;color:var(--mute);white-space:nowrap}.anh small,.ank small{display:flex;align-items:center;gap:5px}.ant{padding:18px 0 14px;font-size:20px;font-weight:700;letter-spacing:-.025em}
-.anh{position:relative;display:flex;align-items:center;width:calc(100% + 40px);height:158px;margin:0 -20px;padding:0 16px 0 190px;border-radius:26px 26px 0 0}
+.anh{position:relative;display:flex;align-items:center;width:calc(100% + 40px);min-height:158px;margin:0 -20px;padding:10px 16px 10px 190px;border-radius:26px 26px 0 0}
 .anh.pG{background:var(--pG)!important}.anh.pF{background:var(--pF)!important}.anh.pC{background:var(--pC)!important}
 .anh img{position:absolute;left:79px;bottom:0;height:188px;max-width:none;margin-left:-129px;transform-origin:50% 100%}.anh:not(:has(img)){padding-left:20px}
 .anh span{min-width:0;flex:1}.anh strong{display:block;margin-top:3px;font-size:18.5px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
@@ -1416,7 +1416,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .anj{grid-template-columns:minmax(0,1fr) auto}.ano{display:flex}.anc .ano .av{width:34px;height:34px}.ano .av+.av{margin-left:-7px}.ano .ph{box-shadow:0 0 0 2px var(--c)}
 .anf{display:block;width:100%;height:52px;font-size:15px!important;font-weight:700!important;text-align:center!important}
 .anh,.anr,.anf,.anq{transition:opacity .15s}.anc button:active{opacity:.6}.anc button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:10px}
-@media (max-width:350px){.ann{padding-left:12px;padding-right:12px}.anh{height:140px;padding-left:156px}.anh img{height:164px;left:62px;margin-left:-113px}.anh strong{font-size:16.5px}.anh b{font-size:42px}.anh small svg{display:none}.anr{gap:10px;padding:9px 0}.ank b{font-size:15.5px}}
+@media (max-width:350px){.ann{padding-left:12px;padding-right:12px}.anh{min-height:140px;padding-left:156px}.anh img{height:164px;left:62px;margin-left:-113px}.anh strong{font-size:16.5px}.anh b{font-size:42px}.anh small svg{display:none}.anr{gap:10px;padding:9px 0}.ank b{font-size:15.5px}}
 @media (prefers-reduced-motion:no-preference){
   .anc{--sp:cubic-bezier(.2,1.5,.4,1)}.anr:nth-of-type(3){--i:0}.anr:nth-of-type(4){--i:1}.anr:nth-of-type(5){--i:2}
   /* he rises out of the card, his number counts up and lands with a bump, then the rows follow */
@@ -3608,14 +3608,14 @@ function countUp(root,first=360,gap=90){if(calm())return;
     if(more&&root.isConnected)requestAnimationFrame(tick)};
   if(L.length)requestAnimationFrame(tick)}
 function annRow(x,ic,label,low){const [n,u,sub]=annStat(x,low);
-  return `<button class="anr ${low?"anl":"ans"}" data-anp="${esc(x.n)}">${av0(x.n,x.t)}<span class="ank"><small>${ph(ic,14,"f")}${label}</small><b>${esc(x.n.length>21?shortName(x.n):x.n)}</b></span><span class="anx">${annNum(n,u)}<small>${sub}</small></span></button>`}
+  return `<button class="anr ${low?"anl":"ans"}" data-anp="${esc(x.n)}">${av0(x.n,x.t)}<span class="ank"><small>${ph(ic,14,"f")}${label}</small><b>${esc(x.n.length>21?shortName(x.n):x.n)}</b>${rcOwn(x.n)}</span><span class="anx">${annNum(n,u)}<small>${sub}</small></span></button>`}
 // the top player leads the card, his cutout photo standing a little taller than it
 function annTop(x,label){const [n,u,sub]=annStat(x),src=photo(x.n,x.t);
-  return `<button class="anh${pz(x.n)}" data-anp="${esc(x.n)}">${src?`<i class="an-cut"><img src="${esc(src)}" alt="" onerror="this.remove()"></i>`:""}<span><small>${ph("star",14,"f")}${label}</small><strong>${esc(x.n)}</strong>${annNum(n,u)}<em>${sub}</em></span></button>`}
-function annHTML(R){const t=R.top[0],l=R.low[0],s=R.stream[0],yrs=x=>rcMine(x.n)?" · yours":"",n=rcAgo(R.d),D0=new Date(R.d+"T12:00:00"),J=R.inj,
+  return `<button class="anh${pz(x.n)}" data-anp="${esc(x.n)}">${src?`<i class="an-cut"><img src="${esc(src)}" alt="" onerror="this.remove()"></i>`:""}<span><small>${ph("star",14,"f")}${label}</small><strong>${esc(x.n)}</strong>${rcOwn(x.n)}${annNum(n,u)}<em>${sub}</em></span></button>`}
+function annHTML(R){const t=R.top[0],l=R.low[0],s=R.stream[0],n=rcAgo(R.d),D0=new Date(R.d+"T12:00:00"),J=R.inj,
     day=n<1?"Tonight":n<2?"Last night":D0.toLocaleDateString([],{weekday:"long"});
-  return `<div class="anc${t?"":" no"}"><button class="anq" aria-label="Close">${ph("x",16,"b")}</button>${t?annTop(t,rcMine(t.n)?"Best · yours":day+"'s best"):`<div class="ant">${day}</div>`}
-${l?annRow(l,"tdn","Letdown"+yrs(l),1):""}${s?annRow(s,"fire","Stream"+(yrs(s)||(ownerOf(s.n)?" · taken":""))):""}
+  return `<div class="anc${t?"":" no"}"><button class="anq" aria-label="Close">${ph("x",16,"b")}</button>${t?annTop(t,day+"'s best"):`<div class="ant">${day}</div>`}
+${l?annRow(l,"tdn","Letdown",1):""}${s?annRow(s,"fire","Stream"):""}
 ${J.length?`<button class="anr anj" data-anf="inj"><span class="ank"><small>${ph("aid",14,"f")}Injuries</small><b>${J.slice(0,2).map(x=>esc(muLast(x.n))).join(", ")}${J.length>2?" +"+(J.length-2):""}</b></span><span class="ano">${J.slice(0,4).map(x=>av0(x.n,x.t)).join("")}</span></button>`:""}
 <button class="anf" data-anf>Full recap</button></div>`}
 function annOpen(R){const el=document.createElement("div");el.id="ann";el.className="ann";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Daily recap");el.tabIndex=-1;
@@ -3650,16 +3650,17 @@ function rcFull(x,low){const p=look(ctx("season").idx,x.n),v=rcVals(x),h=rcHeat(
 // points plus the two categories that made (or sank) the game
 function rcThree(x,low){const v=rcVals(x),h=rcHeat(x,low),o=[0,1,2,4,5,6,7].filter(i=>v[i]!=="–"&&(low||v[i]>0||i<2)).sort((a,b)=>low?h[a]-h[b]:h[b]-h[a]).slice(0,2).concat(3).sort((a,b)=>a-b);
   return `<span class="rq-t">${o.map(i=>`<span><b style="${rcTint(h[i])}">${v[i]}</b><i>${CATS[i].replace("%","")}</i></span>`).join("")}</span>`}
-const rcYou=x=>rcMine(x.n)?'<u>Yours</u> · ':"";
-const rcSub=x=>rcYou(x)+esc([tm3(x.t),rcOpp(x.o)].join(" · "));
-function rcFree(x){const o=ownerOf(x.n),nx=nextOpp(x.t);return `${o&&!rcMine(x.n)?"Taken":`<u>${o?"Yours":"Free agent"}</u>`} · ${nx?"next "+nx:esc(tm3(x.t))}`}
+// the fantasy team he's on; yours stands out
+function rcOwn(n){const o=ownerOf(n);return !D.league&&!o?"":`<small class="rq-o${rcMine(n)?" me":""}">${esc(o?o.name:"Free agent")}</small>`}
+const rcSub=x=>esc([tm3(x.t),rcOpp(x.o)].join(" · "));
+function rcNext(x){const nx=nextOpp(x.t);return esc(tm3(x.t))+(nx?" · next "+nx:"")}
 const rcName=(n,m)=>esc(n.length>m?shortName(n):n);
 function rcHero(x,sub,low){const st=annStat(x,low),src=photo(x.n,x.t);
-  return `<div class="rq-h${pz(x.n)}${low?" lo":""}"><button data-pl="${esc(x.n)}">${src?`<i class="an-cut"><img src="${esc(src)}" alt="" onerror="this.remove()"></i>`:""}<strong>${esc(x.n)}</strong>${annNum(st[0],st[1])}<em>${sub}</em></button>${rcFull(x,low)}</div>`}
-function rcRow(x,sub,low){return `<div class="rq-r"><button class="rq-b" data-rcx aria-expanded="false">${av0(x.n,x.t)}<span class="rq-w"><b>${rcName(x.n,18)}</b><small>${sub}</small></span>${rcThree(x,low)}</button><div class="rq-f"><div>${rcFull(x,low)}<button class="rq-p" data-pl="${esc(x.n)}">${x.l[0]} min · ${esc(tm3(x.t))} ${rcOpp(x.o)}<span>Player ${ph("next",11,"b")}</span></button></div></div></div>`}
+  return `<div class="rq-h${pz(x.n)}${low?" lo":""}"><button data-pl="${esc(x.n)}">${src?`<i class="an-cut"><img src="${esc(src)}" alt="" onerror="this.remove()"></i>`:""}<strong>${esc(x.n)}</strong>${rcOwn(x.n)}${annNum(st[0],st[1])}<em>${sub}</em></button>${rcFull(x,low)}</div>`}
+function rcRow(x,sub,low){return `<div class="rq-r"><button class="rq-b" data-rcx aria-expanded="false">${av0(x.n,x.t)}<span class="rq-w"><b>${rcName(x.n,18)}</b>${rcOwn(x.n)}<small>${sub}</small></span>${rcThree(x,low)}</button><div class="rq-f"><div>${rcFull(x,low)}<button class="rq-p" data-pl="${esc(x.n)}">${x.l[0]} min · ${esc(tm3(x.t))} ${rcOpp(x.o)}<span>Player ${ph("next",11,"b")}</span></button></div></div></div>`}
 function rcInj(x){const part=x.ill?"Illness":x.ty||"Injury",how=x.how==="left"?`left after ${x.min} min`:x.how==="hurt"?"hurt in the game":"sat out";
   const back=x.code!=="OFS"&&x.ret&&x.ret>=etDay()?IRMD(x.ret):"";
-  return `<div class="rq-r"><button class="rq-b" data-pl="${esc(x.n)}">${av0(x.n,x.t)}<span class="rq-w"><b>${rcName(x.n,22)}</b><small>${rcYou(x)}${esc(`${part} · ${how}`)}</small></span><span class="rq-i"><b>${esc(x.code)}</b>${back?`<small>est. ${back}</small>`:""}</span></button></div>`}
+  return `<div class="rq-r"><button class="rq-b" data-pl="${esc(x.n)}">${av0(x.n,x.t)}<span class="rq-w"><b>${rcName(x.n,22)}</b>${rcOwn(x.n)}<small>${esc(`${part} · ${how}`)}</small></span><span class="rq-i"><b>${esc(x.code)}</b>${back?`<small>est. ${back}</small>`:""}</span></button></div>`}
 const RCT=[["top","star","Top"],["low","tdn","Letdowns"],["stream","fire","Streams"],["inj","aid","Injuries"]];
 // the tabs are pages in a native sideways scroller; the underline follows the finger
 function rcSwipe(go){const v=$(".rq-v"),bar=$(".rq-k"),u=bar.querySelector(".rq-u"),P=[...v.children],B=P.map(p=>bar.querySelector(`[data-rct="${p.dataset.k}"]`));let cur=-1,raf=0,W=0,X=[];
@@ -3677,9 +3678,9 @@ function vRecap(){if(!D)return;const L=rcDays(),i=Math.max(0,L.findIndex(d=>d.d=
   if(!i)annSeen(R.d);
   const D0=d=>new Date(d+"T12:00:00"),go=S.rcAt!==R.d;S.rcAt=R.d;
   const strip=`<div class="rq-d" role="group" aria-label="Game day">${L.slice().reverse().map(d=>`<button data-rcd="${d.d}" aria-pressed="${d===R}"><small>${D0(d.d).toLocaleDateString([],{weekday:"short"})}</small><b>${D0(d.d).getDate()}</b></button>`).join("")}</div>`;
-  const lo=x=>{const u=annStat(x,1);return rcYou(x)+(u[2].startsWith("usually")?u[2]+" "+u[1]:esc(tm3(x.t)+" · "+rcOpp(x.o)))};
+  const lo=x=>{const u=annStat(x,1);return esc(tm3(x.t))+" · "+(u[2].startsWith("usually")?u[2]+" "+u[1]:esc(rcOpp(x.o)))};
   const list=(a,sub,low)=>a.length?rcHero(a[0],sub(a[0]),low)+a.slice(1).map(x=>rcRow(x,sub(x),low)).join(""):"";
-  const H={top:list(R.top,rcSub),low:list(R.low,lo,1),stream:list(R.stream,rcFree),inj:R.inj.map(rcInj).join("")};
+  const H={top:list(R.top,rcSub),low:list(R.low,lo,1),stream:list(R.stream,rcNext),inj:R.inj.map(rcInj).join("")};
   for(const x of [R.low[0],R.stream[0]])if(x&&photo(x.n,x.t))new Image().src=photo(x.n,x.t); // the other tabs' big photos, ready before the tap
   $("#ppBody").innerHTML=`<div class="rq${go?" go":""}"><h2 class="alh">${D0(R.d).toLocaleDateString([],{weekday:"long"})}<small>${R.g.length} game${R.g.length>1?"s":""}</small></h2>${strip}
 <div class="rq-k" role="group" aria-label="Section">${RCT.map(([k,ic,l])=>`<button class="rk-${k}" data-rct="${k}" aria-pressed="false"${H[k]?"":" disabled"}>${ph(ic,17,"f")}<span>${l}</span></button>`).join("")}<i class="rq-u"></i></div><div class="rq-v">${RCT.filter(([k])=>H[k]).map(([k])=>`<section class="rq-s rk-${k}" data-k="${k}">${H[k]}</section>`).join("")}</div></div>`;rcSwipe(go)}
