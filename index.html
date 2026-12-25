@@ -1447,6 +1447,24 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 @media (prefers-reduced-motion:reduce){.ann,.anc{transition:none!important}}
 @keyframes anu{from{opacity:0;transform:translateY(12px)}}@keyframes anpop{from{opacity:0;transform:scale(.4)}}@keyframes anbp{40%{transform:scale(1.1)}}
 @keyframes anris{from{opacity:0;transform:translateY(55%)}}@keyframes anbr{50%{transform:scale(1.018)}}@keyframes antw{0%,72%,100%{transform:none}86%{transform:scale(1.25) rotate(72deg)}}@keyframes anfk{0%,100%{transform:none}35%{transform:scale(1.05,1.14) rotate(-4deg)}70%{transform:scale(.97,1.04) rotate(4deg)}}
+/* sunday closer */
+.cl-card{display:flex;align-items:center;gap:11px;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:linear-gradient(100deg,color-mix(in srgb,var(--acc) 20%,transparent),color-mix(in srgb,var(--acc) 6%,transparent));color:var(--ink);text-decoration:none}:root[data-theme=light] .cl-card{background:var(--sf)}@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .cl-card{background:var(--sf)}}@media (prefers-reduced-motion:reduce){.cl-b i{transition:none}}.cl-card>svg{flex:none;color:var(--mute)}
+.cl-ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc)}
+.cl-t{flex:1;min-width:0}.cl-t b,.cl-t small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cl-t b{font-size:16px;font-weight:700;letter-spacing:-.02em}.cl-t small{margin-top:1px;font-size:13px;font-weight:500;color:var(--mute)}
+.cl .up{color:var(--good)}.cl .dn{color:var(--bad)}
+.cl-o{display:flex;gap:12px;margin:10px 0 2px}.cl-o span{flex:1;min-width:0}.cl-o b{display:block;font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}.cl-o small{display:block;margin-top:1px;font-size:12.5px}
+.cl-h{display:flex;align-items:baseline;justify-content:space-between;margin-top:24px;padding-bottom:7px;border-bottom:1px solid var(--hl);font-size:12.5px;font-weight:500;color:var(--mute)}.cl-h b{font-size:15px;font-weight:700;color:var(--ink)}
+.rq .cl-m{display:flex;align-items:center;gap:12px;width:100%;padding:11px 0;border-bottom:1px solid var(--hl)}.cl-m .av{width:46px;height:46px;margin:0}.cl-m .av .ph{width:100%;height:100%}.cl-av{flex:none}.cl-m:not(.on) :is(.cl-av,.cl-t){opacity:.45}
+.cl-g{display:flex;gap:12px;margin-top:3px;font-size:13px;font-weight:500;color:var(--mute);white-space:nowrap}.cl-g em{font-style:normal;font-weight:700}
+.cl-ck{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);color:transparent}.cl-m.on .cl-ck{border-color:var(--acc);background:var(--acc);color:var(--bg)}
+.cl-c{border-bottom:1px solid var(--hl)}.rq .cl-cr{display:flex;align-items:center;width:100%;min-height:46px;padding:0;font-variant-numeric:tabular-nums}.cl-cr>b{flex:none;width:44px;font-size:14px;font-weight:600}.cl-v{flex:none;display:flex;width:104px;align-items:baseline;font-size:15px;color:var(--mute)}.cl-v em{flex:1;font-style:normal}.cl-v em:first-child{text-align:right}.cl-v em.w{color:var(--ink);font-weight:700}.cl-v s{margin:0 6px;text-decoration:none;font-size:12.5px;opacity:.7}
+.cl-b{position:relative;flex:1;height:6px;margin:0 4px 0 14px;border-radius:3px;background:var(--hl)}.cl-b i{display:block;height:100%;border-radius:3px;background:var(--acc);transition:width .35s cubic-bezier(.32,.72,0,1)}.cl-b u{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink)}
+.cl-cr strong{flex:none;width:46px;text-align:right;font-size:16px;font-weight:700}
+.cl-c p{margin:0 0 8px;font-size:13.5px;color:var(--mute)}.cl-c .cl-w{padding-bottom:12px}.cl-w{display:grid;grid-template-columns:1fr 1fr;gap:20px}.cl-w>span{display:grid;gap:6px;align-content:start}.cl [hidden]{display:none}.cl-p{cursor:pointer;display:flex;align-items:center;gap:8px;font-size:14px}.cl-p .av{flex:none;width:28px;height:28px;margin:0}.cl-p .av .ph{width:100%;height:100%;font-size:10px}.cl-p small{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:500;color:var(--ink)}.cl-p b{font-weight:700;font-variant-numeric:tabular-nums}
+.cl-x{display:flex;align-items:center;gap:10px;min-height:42px;border-bottom:1px solid var(--hl);font-size:14.5px}.cl-x b{font-weight:600}.cl-x:last-child{border:0}
+.cl-k{display:flex;align-items:center;gap:6px}.cl-k u{width:2px;height:11px;border-radius:1px;background:var(--ink)}
+.mcard:has(+.cl-card){margin-bottom:8px}
+.cl-l{padding:10px 0 0}.cl-l>span>small{font-size:13px}.cl-l .cl-p b{font-size:13.5px;color:var(--mute);font-weight:600}
 </style>
 </head>
 <body>
@@ -1733,8 +1751,9 @@ function pagerInit(){const pg=pagesEl();
   matchMedia("(max-width:899px)").addEventListener("change",()=>{if(!D)return;const v=S.view;shown=null;VIEWS.forEach(([k])=>pageEl(k).style.transform="");showView(v)});
   if(document.fonts)document.fonts.ready.then(headerMetrics);headerMetrics()}
 function route(){const h=decodeURIComponent(location.hash.slice(1));
-  if(h==="live"){S.live=true;S.rc=null;S.race=false;S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();liveTick();return}
-  S.live=false;S.al=null;S.rc=null;S.race=false;
+  if(h==="live"){S.live=true;S.rc=null;S.race=false;S.close=false;S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();liveTick();return}
+  S.live=false;S.al=null;S.rc=null;S.race=false;S.close=false;
+  if(h==="closer"){S.close=true;S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();liveTick();return}
   if(h==="news"){history.replaceState(null,"","#roster");S.player=null;S.teamPg=null;closeSheet();showView("roster");const R=rcDays()[0];if(R&&!$("#ann"))annOpen(R);return}
   if(h==="race"){S.race=true;S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();return}
   if(h==="recap"){S.rc=S.rcDay||"last";S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();return}
@@ -2136,7 +2155,7 @@ function render(){
   $("#puntBtn").setAttribute("aria-pressed",S.punt.size>0||$("#punt").classList.contains("open"));
   ({roster:vRoster,players:vPlayers,league:vLeague,schedule:vSchedule,matchup:vMatchup,trade:vTrade})[S.view]();
   VIEWS.forEach(([k])=>{if(k!==S.view)dirty.add(k)});dirty.delete(S.view);flushDirty();
-  if((S.player||S.teamPg!=null||S.al!=null||S.rc!=null||S.race)&&!$("#sheet").hidden)vSheet();
+  if((S.player||S.teamPg!=null||S.al!=null||S.rc!=null||S.race||S.close)&&!$("#sheet").hidden)vSheet();
   drawHead(S.view);
   if(S.menu)renderMenu();
   syncSegs();
@@ -2262,7 +2281,7 @@ function oddsCells(cats){return cats.map(c=>`<div class="c${c.p==null?" off":""}
 function dropCands(roster,n=2){const c=ctx("season");
   return roster.filter(r=>!/^IL/.test(r.slot)).map(r=>({r,p:look(c.idx,r.name)})).filter(x=>x.p&&!/^INJ/.test(x.p.inj||"")&&hotcold(x.r.name)!=="hot"&&!((minDelta(x.r.name)||0)>=3)).sort((a,b)=>a.p.value-b.p.value).slice(0,n)}
 function bestFA(n=1){const taken=rostered(),c=ctx("season");return c.list.filter(p=>!taken.has(norm(p.name))&&!/^INJ/.test(p.inj||"")).slice(0,n)}
-function muCardHTML(){const M=matchCalc();if(M)M.live2=anyLive()&&(sbTeams()||[]).some(t=>t&&t.players.some(p=>p.active&&p.g&&p.g.state==="in"));return M?`<a class="mcard" href="#live" data-live><div class="mtop"><small>vs</small><b>${esc(M.opp.name)}</b>${M.live2?'<span class="mlive"><i class="ld"></i>LIVE</span>':""}<strong>${M.live[0]}-${M.live[1]}${M.live[2]?"-"+M.live[2]:""}</strong><span class="wp" title="Chance to win">${pctTxt(M.winP)}</span></div><div class="mcats">${muCells(M.cats)}</div></a>`:""}
+function muCardHTML(){const M=matchCalc();if(M)M.live2=anyLive()&&(sbTeams()||[]).some(t=>t&&t.players.some(p=>p.active&&p.g&&p.g.state==="in"));return M?`<a class="mcard" href="#live" data-live><div class="mtop"><small>vs</small><b>${esc(M.opp.name)}</b>${M.live2?'<span class="mlive"><i class="ld"></i>LIVE</span>':""}<strong>${M.live[0]}-${M.live[1]}${M.live[2]?"-"+M.live[2]:""}</strong><span class="wp" title="Chance to win">${pctTxt(M.winP)}</span></div><div class="mcats">${muCells(M.cats)}</div></a>${clCard()}`:""}
 function vRoster(){
   const t=myTeam(),roster=rosterOf(t);
   $("#teamName").textContent=t?t.name:(D.rosterFile.team||"My team");
@@ -2463,10 +2482,11 @@ function startDay(list,L){const slots=Object.entries(L).flatMap(([k,n])=>Array(n
   const put=(x,seen)=>{for(let s=0;s<slots.length;s++){if(seen[s]||!(slots[s]==="Util"||x.el.includes(slots[s])))continue;seen[s]=1;if(!own[s]||put(own[s],seen)){own[s]=x;return true}}return false};
   for(const x of list.slice().sort((a,b)=>b.p.value-a.p.value))put(x,[]);return own.filter(Boolean)}
 // projected week totals: this week's totals so far (live week) plus per-game averages times the games each player starts
-function weekProj(list,days,base){const L=lineupSlots(),n=Object.values(L).reduce((a,b)=>a+b,0),today=etDay();
-  const P={out:{},vr:{},gp:0,fgm:0,fga:0,ftm:0,fta:0,open:[],on:[],st:new Map()};PCNT.forEach(k=>{P.out[k]=0;P.vr[k]=0});
+const weekNew=()=>{const P={out:{},vr:{},gp:0,fgm:0,fga:0,ftm:0,fta:0,open:[],on:[],st:new Map()};PCNT.forEach(k=>{P.out[k]=0;P.vr[k]=0});return P};
+function weekProj(list,days,base){const L=lineupSlots(),n=Object.values(L).reduce((a,b)=>a+b,0),today=etDay(),P=weekNew();
   days.forEach((d,i)=>{const on=startDay(list.filter(x=>x.av[i]>=.5&&i>=x.from&&i<=x.to),L);P.on.push(on);P.open.push(ymd(d)<today?0:n-on.length);on.forEach(x=>P.st.set(x,(P.st.get(x)||0)+x.av[i]))});
-  for(const [x,g] of P.st){const p=x.p;P.gp+=g;PCNT.forEach(k=>{P.out[k]+=(p[k]||0)*g;P.vr[k]+=(p[k]||0)*g*DISP[k]});P.fgm+=(p.fgp||0)*(p.fga||0)*g;P.fga+=(p.fga||0)*g;P.ftm+=(p.ftp||0)*(p.fta||0)*g;P.fta+=(p.fta||0)*g}
+  return weekSum(P,base)}
+function weekSum(P,base){for(const [x,g] of P.st){const p=x.p;P.gp+=g;PCNT.forEach(k=>{P.out[k]+=(p[k]||0)*g;P.vr[k]+=(p[k]||0)*g*DISP[k]});P.fgm+=(p.fgp||0)*(p.fga||0)*g;P.fga+=(p.fga||0)*g;P.ftm+=(p.ftp||0)*(p.fta||0)*g;P.fta+=(p.fta||0)*g}
   const fgaP=P.fga,ftaP=P.fta;
   if(base){PCNT.forEach(k=>P.out[k]+=base[k]||0);P.fgm+=base.fgm;P.fga+=base.fga;P.ftm+=base.ftm;P.fta+=base.fta}
   P.out.fgp=P.fga?P.fgm/P.fga:null;P.out.ftp=P.fta?P.ftm/P.fta:null;
@@ -2610,7 +2630,7 @@ function openSheet(){
   if(sh.dataset.closing){stopSheetAnims();delete sh.dataset.closing}
   sh.hidden=false;document.body.classList.add("lock");
   if(isMobile()){const ppx=$("#ppx");if(!was)delete sh.dataset.touched;if(!was||sh.dataset.swiped){const park=()=>{if(!sh.dataset.touched&&ppx.scrollLeft<ppx.clientWidth-1)ppx.scrollLeft=ppx.clientWidth};ppx.scrollLeft=ppx.clientWidth;requestAnimationFrame(park);setTimeout(park,450);if(sh.dataset.swiped&&!calm())setUnder(-ppx.clientWidth*PAR,1)}delete sh.dataset.swiped}
-  const key=S.live?"live":S.race?"race":S.rc!=null?"recap":S.al!=null?"a"+S.al:S.player?"p"+S.player:"t"+S.teamPg;const fresh=!was||key!==sheetKey;
+  const key=S.live?"live":S.race?"race":S.close?"closer":S.rc!=null?"recap":S.al!=null?"a"+S.al:S.player?"p"+S.player:"t"+S.teamPg;const fresh=!was||key!==sheetKey;
   if(fresh){pp.scrollTop=0;pp.classList.remove("scrolled")}
   sheetKey=key;vSheet();
   const dir=S.navDir||1;S.navDir=1;
@@ -2902,7 +2922,7 @@ const toTot=t=>({fgma:`${t.fgm}/${t.fga}`,fgp:t.fga?t.fgm/t.fga:"-",ftma:`${t.ft
 function sbTotals(){const T=sbTeams();if(!T||!T[0]||!T[1])return null;return {[T[0].id]:toTot(T[0].tot),[T[1].id]:toTot(T[1].tot)}}
 /* polling: every 30s while games are live, slower otherwise; only boxes that are on screen */
 function liveWanted(){const out=new Set();const sheet=!$("#sheet").hidden;
-  if(sheet&&S.live){const T=sbTeams();if(T)for(const t of T)if(t)for(const p of t.players)if(p.g&&p.g.state!=="pre")out.add(p.g)}
+  if(sheet&&(S.live||S.close)){const T=sbTeams();if(T)for(const t of T)if(t)for(const p of t.players)if(p.g&&p.g.state!=="pre")out.add(p.g)}
   else if(sheet&&S.player&&S.glArgs&&LV.games){const g=LV.games[S.glArgs.ab];if(g&&g.state!=="pre")out.add(g)}
   else if(!sheet&&S.view==="roster"){const T=sbTeams();if(T)for(const t of T)if(t)for(const p of t.players)if(p.active&&p.g&&p.g.state!=="pre")out.add(p.g)}
   return [...out]}
@@ -2918,6 +2938,7 @@ async function liveTick(){clearTimeout(LV.timer);if(!D||document.hidden)return;
   LV.timer=setTimeout(liveTick,anyLive()?30000:120000)}
 function liveRedraw(){const sheet=!$("#sheet").hidden;
   if(sheet&&S.live)vLive();
+  else if(sheet&&S.close)vClose();
   else if(sheet&&S.player&&S.glArgs&&$("#glog"))drawLog(S.glArgs.log,S.glArgs.sz);
   else if(!sheet&&S.view==="roster"&&$("#muCard"))$("#muCard").innerHTML=muCardHTML()}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&D&&Date.now()-LV.last>15000)liveTick()});
@@ -2996,7 +3017,7 @@ function openPlayer(name){S.glAll=false;S.depth++;location.hash="p/"+encodeURICo
 function openTeam(id){S.depth++;location.hash="t/"+id}
 function closePlayer(){S.navDir=-1;if(S.depth>0){S.depth--;history.back()}else location.hash=S.view}
 let sheetKey=null;
-function vSheet(){$("#ppAct").innerHTML="";if(S.live)vLive();else if(S.race)vRace();else if(S.rc!=null)vRecap();else if(S.al!=null)vAlerts();else if(S.player)vPlayer();else if(S.teamPg!=null)vTeam()}
+function vSheet(){$("#ppAct").innerHTML="";if(S.live)vLive();else if(S.race)vRace();else if(S.close)vClose();else if(S.rc!=null)vRecap();else if(S.al!=null)vAlerts();else if(S.player)vPlayer();else if(S.teamPg!=null)vTeam()}
 const split=v=>{const m=/^(\d+)-(\d+)$/.exec(v||"");return m?[+m[1],+m[2]]:[0,0]};
 function vPlayer(){
   if(!D||!S.player)return;const name=S.player;S.ppTeam=null;
@@ -3181,7 +3202,7 @@ document.addEventListener("click",e=>{
   const f=e.target.closest("[data-hf]");if(f){const k=f.dataset.hf,v=f.dataset.hv;if(k==="need"){S.faNeed=v==="1";S.sort.fa=S.faNeed?{k:"fit",d:-1}:{k:"rank",d:1}}else S.hc[k]=k==="cat"||k==="min"||k==="ok"?+v:v;save();S.anim=true;render();return}
 });
 document.addEventListener("keydown",e=>{if((e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))||(e.key==="k"&&(e.metaKey||e.ctrlKey))){e.preventDefault();openSearch();return}
-  if(e.key==="Escape"&&!$("#srch").hidden&&!(S.player||S.teamPg!=null)){closeSearch();return}if(e.key==="Escape"&&S.menu){closeMenu();return}if(e.key==="Escape"&&(S.player||S.teamPg!=null||S.al!=null||S.rc!=null||S.race)){closePlayer();return}
+  if(e.key==="Escape"&&!$("#srch").hidden&&!(S.player||S.teamPg!=null)){closeSearch();return}if(e.key==="Escape"&&S.menu){closeMenu();return}if(e.key==="Escape"&&(S.player||S.teamPg!=null||S.al!=null||S.rc!=null||S.race||S.close)){closePlayer();return}
   if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".row[data-pl],.t2[data-pl]")){e.preventDefault();openPlayer(e.target.dataset.pl)}});
 $("#pp").addEventListener("scroll",()=>$("#pp").classList.toggle("scrolled",$("#pp").scrollTop>90),{passive:true});
 
@@ -3475,7 +3496,7 @@ function xclick(e){
   const tf=e.target.closest("[data-tpf]");if(tf){const k=tf.dataset.tpf,v=tf.dataset.tpv;S.tp[k]=k==="rd"||k==="ok"?+v:v;save();S.anim=true;render();return true}
   if(e.target.closest("[data-tpreset]")){Object.assign(S.tp,{pos:"All",avail:"all",rd:0,ok:0});save();render();return true}
   if(e.target.closest("[data-mvreset]")){Object.assign(S.mv,{days:7,avail:"all",pos:"All",top:200,ok:0});save();render();renderMenu();return true}
-  if(raceClick(e))return true;
+  if(raceClick(e)||clClick(e))return true;
   if(ideaClick(e))return true;
   if(prepClick(e))return true;
   if(qaClick(e))return true;
@@ -3860,6 +3881,86 @@ function boot(first){return Promise.all(["rankings","roster","players","teams","
   if(first)route();else{render();window.scrollTo(0,y)}
   liveTick();recapPop();
 })}
+/* ---------- Sunday closer: the last day of the week, played for category wins, because the standings count every category ----------
+   Starts from the lineup that's actually set, then tries one swap at a time (start a bench player, add a free agent, sit
+   someone) and keeps the one that adds the most expected category wins, until nothing helps. Spots lock at tip-off, and
+   players in the middle of a game count for the part of it still to play. */
+const CL_GAIN=.05,CL_ADD=.1,CL_MAX=6,CL_FA=16;
+const clOn=()=>{const L=D&&D.league,sc=D&&D.score;if(!L||!sc||sc.week!==L.week)return false;const w=(L.weeks||{})[L.week];return etDay()===(w?w[1]:ymd(weekDays(0)[6]))};
+/* one team today: open spots, untipped players, and what's left for the ones already playing */
+function clSide(t,SB,day,L0){const days=weekDays(0),L={...L0},pool=prepPool(t,days),by=new Map(pool.map(x=>[norm(x.name),x])),lk=new Set(),live=[],set=new Set();
+  for(const p of SB.players){if(!p.active)continue;const G=games(p.ab,[day])[0],x=by.get(norm(p.name)),tip=p.g?p.g.state!=="pre":!!G&&tipped(G);
+    if(!tip){if(x)set.add(x);continue}
+    if(L[p.slot])L[p.slot]--;lk.add(norm(p.name));if(!x||p.dnp&&!(p.dnp==="DNP"&&p.g&&p.g.state==="in"))continue; // "DNP" mid-game can just mean he hasn't come in yet
+   
+    const mins=/^(\d+):(\d+)/.exec((p.g||{}).clock||""),q=(p.g||{}).period||1,rem=mins?+mins[1]+mins[2]/60:0;
+    const f=p.g?p.g.state==="in"?(rem+12*Math.max(0,4-q))/48:0:G[3]?Math.max(0,1-(Date.now()-Date.parse(G[3]))/9e6):0;
+    const av=p.line?1:availW(x.name,x.p,[G],[G]).w[0];if(f>0&&av>=.5)live.push({x,g:Math.min(1,f)*av,st:p.g?gStatus(p.g,p.ab).t.replace(/^(Q\d|OT) .*/,"$1"):"Live"})}
+  return {L,live,set,locked:lk.size,pool:pool.filter(x=>!lk.has(norm(x.name)))}}
+function clCalc(){const days=weekDays(0),i=6,day=days[i],me=myTeam(),opp=weekOpp(D.league.week),T=sbTeams();if(!me||!opp||!T||!T[0]||!T[1])return null;
+  // the live totals only cover the last seven days, so a two-week matchup uses the hourly ones
+  const w=(D.league.weeks||{})[D.league.week],long=w&&w[0]<ymd(days[0]),tot=sbTotals(),base0=t=>long&&liveBase(t.id)||baseOf(tot[t.id]),bA=base0(me),bB=base0(opp),on=x=>x.gs[i]&&x.av[i]>=.5;
+  const L0={...lineupSlots()};for(const id of [me.id,opp.id])for(const d of Object.values(D.score.teams[id].days)){const c={};d.forEach(r=>{if(!/^(BN|IL)/.test(r.slot))c[r.slot]=(c[r.slot]||0)+1});for(const k in c)L0[k]=Math.max(L0[k]||0,c[k])}
+  const A0=clSide(me,T[0],day,L0),B0=clSide(opp,T[1],day,L0),L=A0.L,n=Object.values(L).reduce((a,b)=>a+b,0),mine=A0.pool.filter(x=>!x.il);
+  const proj=(l,live,b)=>{const P=weekNew();live.forEach(o=>P.st.set(o.x,o.g));l.forEach(x=>P.st.set(x,x.av[i]));return weekSum(P,b)};
+  const theirs=startDay(B0.pool.filter(on),B0.L),B=proj(theirs,B0.live,bB);
+  const fits=l=>l.length<=n&&startDay(l,L).length===l.length;
+  const run=l=>{const A=proj(l,A0.live,bA),cs=prepOdds(A,B);return {l,A,cs,w:cs.reduce((a,c)=>a+(c.p||0),0)}};
+  let start=mine.filter(x=>A0.set.has(x)&&on(x));if(!fits(start))start=startDay(start,L);
+  const base=run(start),adds=(D.league.adds||{})[me.id]||[],left=Math.max(0,(D.league.maxadds||PREP_ADDS)-adds.length);
+  const c=ctx("season"),taken=rostered(),keep=keepSet(),fresh=new Set(adds.map(a=>norm(a[1])));
+  const fas=!left||!n?[]:c.list.filter(p=>!taken.has(norm(p.name))&&!/^INJ/.test(p.inj||"")&&p.rank<=300&&p.g>=5&&games(p.team,[day])[0]).map(p=>({...prepEntry(p.name,blendP(p.name)||p,null,days),fa:1})).filter(x=>!x.code&&on(x)).map(x=>({x,w:run([...start,x]).w})).sort((a,b)=>b.w-a.w).slice(0,CL_FA).map(o=>o.x);
+  // who makes room for a pickup: the lowest-ranked player who isn't starting. Nobody whose game has started, he may be locked
+  const drops=dropCands(me.roster,14).filter(d=>!keep.has(d.r.name)&&(d.p.rank>120||fresh.has(norm(d.r.name)))).sort((a,b)=>b.p.rank-a.p.rank).map(d=>mine.find(x=>x.name===d.r.name)).filter(x=>{if(!x||x.code)return false;const g=games(x.p.team,[day])[0];return !g||!tipped(g)});
+  let cur=base,used=0;const moves=[];
+  for(let k=0;k<CL_MAX&&n;k++){let best=null;
+    const tr=(o,x)=>{const l=cur.l.filter(y=>y!==o);if(x)l.push(x);const drop=x&&x.fa?drops.find(d=>!l.includes(d)&&!moves.some(m=>m.drop===d||m.x===d||m.o===d&&d!==o)):null;if(x&&x.fa&&!drop)return;
+      const r=run(l),v=r.w-cur.w-(x&&x.fa?CL_ADD-CL_GAIN:0);if(v>=CL_GAIN&&(!best||v>best.v)&&fits(l))best={r,v,mv:{k:x?x.fa?"add":"start":"sit",x,o,drop}}};
+    const inn=mine.filter(x=>on(x)&&!cur.l.includes(x)&&!moves.some(m=>m.o===x||m.drop===x)).concat(used<left?fas.filter(x=>!cur.l.includes(x)):[]);
+    for(const o of [null,...cur.l]){if(o&&moves.some(m=>m.x===o))continue;if(o)tr(o,null);for(const x of inn)tr(o,x)}
+    if(!best)break;if(best.mv.k==="add")used++;moves.push(best.mv);cur=best.r}
+  moves.forEach(m=>{m.id=[m.k,m.x&&m.x.name,m.o&&m.o.name].join("|");m.by=[m.x,m.o].filter(Boolean).map(x=>x.gs[i][3]).filter(Boolean).sort()[0]});
+  const apply=off=>{const l=moves.reduce((l,m)=>off.has(m.id)?l:l.filter(y=>y!==m.o).concat(m.x||[]),start);return run(fits(l)?l:startDay(l,L))};
+  moves.forEach(m=>{const wo=apply(new Set([m.id]));m.gain=cur.cs.map((q,h)=>(q.p||0)-(wo.cs[h].p||0))});
+  const live=[0,0,0],M=MU.map(([lab,k],h)=>{const v=t=>k==="fgp"?t.fga?t.fgm/t.fga:0:k==="ftp"?t.fta?t.ftm/t.fta:0:t[k],a=v(bA),b=v(bB),s=a===b?0:((a>b)!==(k==="to")?1:-1);if(!S.punt.has(h))live[s===1?0:s===-1?1:2]++;return {a,b,s}});
+  return {i,B,base,cur,moves,apply,live,M,left,theirs,liveA:A0.live,liveB:B0.live,late:A0.locked+B0.locked>0}}
+let CLC=null;const CLOFF=new Set();
+/* worked out again when the stats, the data or the minute change */
+function clGet(){if(!clOn())return null;const k=[D.updated,D.league.updated,D.score.updated,(D.injreport||{}).updated,LV.last,Math.floor(Date.now()/6e4),[...S.punt],[...keepSet()]].join("|");
+  if(!CLC||CLC.k!==k)CLC={k,C:clCalc()};const C=CLC.C;if(C){const off=new Set(C.moves.map(m=>m.id).filter(x=>CLOFF.has(x)));C.off=off;C.sel=off.size?C.apply(off):C.cur;C.done=!C.sel.l.length&&!C.theirs.length&&!C.liveA.length&&!C.liveB.length}return C}
+const clIn=(C,h)=>[C.base.cs[h].p,C.cur.cs[h].p].some(p=>p!=null&&p>.05&&p<.95);
+const clBy=m=>m.by?" by "+tipTxt(m.by):"";
+function clCard(){const C=clGet();if(!C)return "";const M=C.moves.filter(m=>!C.off.has(m.id)).sort((a,b)=>String(a.by).localeCompare(String(b.by))),k=MU.filter((_,h)=>clIn(C,h)).length;
+  return `<a class="cl-card" href="#closer"><span class="cl-ic">${ph("timer",18,"f")}</span><span class="cl-t"><b>Sunday closer</b><small>${C.done?"All games are in":`${k} in play · ${M.length?`${M.length} move${M.length>1?"s":""}${clBy(M[0])}`:"nothing to change"}`}</small></span>${ph("next",15,"b")}</a>`}
+function clMove(m,on){const nm=x=>esc(prepNm(x.name)),a=m.x||m.o,top=m.gain.map((d,h)=>[Math.round(d*100),h]).filter(([d])=>Math.abs(d)>=3).sort((p,q)=>Math.abs(q[0])-Math.abs(p[0])).slice(0,3);
+  const sub=[m.x&&m.o&&m.o!==m.drop?`for ${nm(m.o)}`:"",m.drop?`drop ${nm(m.drop)}`:"",m.x&&!m.o&&!m.drop?"open spot":""].filter(Boolean).join(", ");
+  return `<button class="cl-m${on?" on":""}" data-clm="${esc(m.id)}" role="switch" aria-checked="${on}"><span class="cl-av">${av0(a.name,a.p.team)}</span><span class="cl-t"><b>${{start:"Start",add:"Add",sit:"Sit"}[m.k]} ${nm(a)}</b><small>${[sub,clBy(m).trim()].filter(Boolean).join(" · ")}</small><span class="cl-g">${top.map(([d,h])=>`<span>${MU[h][0]} <em class="${d<0?"dn":"up"}">${d>0?"+":"−"}${Math.abs(d)}%</em></span>`).join("")}</span></span><span class="cl-ck">${ph("check",14,"b")}</span></button>`}
+const clP=(x,v)=>`<span class="cl-p" data-pl="${esc(x.name)}">${av0(x.name,x.p.team)}<small>${esc(prepNm(x.name))}</small><b>${v}</b></span>`;
+function clRow(C,h){const [lab,k]=MU[h],m=C.M[h],p=C.sel.cs[h].p,p0=C.base.cs[h].p,pc=k==="fgp"||k==="ftp",f=v=>pc?v.toFixed(3).replace(/^0/,""):Math.round(v),op=S.clOpen===h;
+  const d=pc?Math.abs(+m.a.toFixed(3)-+m.b.toFixed(3)):Math.abs(m.a-m.b),more=(P,b)=>{const v=P.out[k]-b;return pc?f(P.out[k]):"+"+(v<3?v.toFixed(1):Math.round(v))},who=P=>prepWho(P,k).map(r=>clP(r.x,pc?(r.v*100).toFixed(0)+"%":(+r.v).toFixed(1))).join("");
+  return `<div class="cl-c${op?" on":""}"><button class="cl-cr" data-clc="${h}" aria-expanded="${op}"><b>${lab}</b><span class="cl-v"><em class="${m.s===1?"w":""}">${f(m.a)}</em><s>v</s><em class="${m.s===-1?"w":""}">${f(m.b)}</em></span><span class="cl-b"><i style="width:${(p*100).toFixed(1)}%"></i><u style="left:${(p0*100).toFixed(1)}%"${Math.abs(p-p0)>=.02?"":" hidden"}></u></span><strong class="${p>=.6?"up":p<=.4?"dn":""}">${Math.round(p*100)}%</strong></button><div class="rq-f"><div><p>${d?`${m.a>m.b?"Up":"Down"} ${pc?f(d):d}`:"Tied"} now. ${pc?"Projected finish":"Still to come"}: you ${more(C.sel.A,m.a)}, them ${more(C.B,m.b)}.</p><div class="cl-w"><span>${who(C.sel.A)}</span><span>${who(C.B)}</span></div></div></div></div>`}
+/* update what's on screen in place, so photos don't reload and the bars slide */
+function morph(a,b){if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);return}if(a.nodeType!==1){if(a.data!==b.data)a.data=b.data;return}
+  for(const t of [...a.attributes])if(!b.hasAttribute(t.name))a.removeAttribute(t.name);for(const t of b.attributes)if(a.getAttribute(t.name)!==t.value)a.setAttribute(t.name,t.value);
+  const x=[...a.childNodes],y=[...b.childNodes];y.forEach((n,i)=>x[i]?morph(x[i],n):a.appendChild(n));x.slice(y.length).forEach(n=>n.remove())}
+function vClose(){$("#ppTitle").textContent="Sunday closer";const C=clGet(),was=$("#ppBody > .cl");
+  if(!C){$("#ppBody").innerHTML='<div class="rq"><h2 class="alh" id="ppName">Sunday closer</h2><p class="empty">Opens on the last day of the week.</p></div>';return}
+  const s=C.sel,n=C.moves.length-C.off.size,all=MU.map((_,h)=>h).filter(h=>!S.punt.has(h)),inn=all.filter(h=>clIn(C,h)).sort((a,b)=>Math.abs(C.cur.cs[a].p-.5)-Math.abs(C.cur.cs[b].p-.5)),dec=w=>all.filter(h=>!inn.includes(h)&&(C.cur.cs[h].p>=.5)===w).map(h=>MU[h][0]).join(", "),won=dec(true),lost=dec(false),ct=C.live;
+  const st=(b,l,c="")=>`<span><b${c}>${b}</b><small>${l}</small></span>`,plays=(l,live,t)=>{const N=l.length+live.length;return `<span><small>${t} ${N||"no one"} left</small>${live.map(o=>clP(o.x,esc(o.st))).join("")}${l.slice().sort((a,b)=>String(a.gs[C.i][3]).localeCompare(String(b.gs[C.i][3]))).map(x=>clP(x,x.gs[C.i][3]?tipTxt(x.gs[C.i][3]):"")).join("")}</span>`};
+  // a few players left: they matter most, so they go first. A full slate goes to the bottom
+  const lf=C.late&&!C.done?plays(s.l,C.liveA,"You have")+plays(C.theirs,C.liveB,"They have"):"",few=Math.max(s.l.length+C.liveA.length,C.theirs.length+C.liveB.length)<=3;
+  const tick=inn.some(h=>Math.abs(s.cs[h].p-C.base.cs[h].p)>=.02);
+  const html=`<div class="rq cl"><h2 class="alh" id="ppName">Sunday closer</h2><div class="cl-o">${st(ct[0]+"-"+ct[1]+(ct[2]?"-"+ct[2]:""),C.done?"Final score":"Score now")}${C.done?"":st(C.base.w.toFixed(1),"Likely wins")}${C.moves.length?st(s.w.toFixed(1),n?`With ${n} move${n>1?"s":""}`:"No moves",s.w>C.base.w+.05?' class="up"':""):""}</div>
+<div class="cl-h"><b>${C.done?"All games are in":C.moves.length>1?"Best moves":C.moves.length?"Best move":"Nothing to change"}</b><span>${C.moves.length&&C.left?`${C.left} add${C.left>1?"s":""} left`:""}</span></div><div>${C.moves.map(m=>clMove(m,!C.off.has(m.id))).join("")}</div>
+<div class="cl-w cl-l"${lf&&few?"":" hidden"}>${few?lf:""}</div>
+<div class="cl-h"${inn.length?"":" hidden"}><b>Still in play</b><span class="cl-k"${tick?"":" hidden"}><u></u>before moves</span></div><div>${inn.map(h=>clRow(C,h)).join("")}</div>
+<div class="cl-h"><b>Decided</b></div><div class="cl-x"${won?"":" hidden"}><span class="up">${ph("check",14,"b")}</span><b>${won}</b></div><div class="cl-x"${lost?"":" hidden"}><span class="dn">${ph("x",14,"b")}</span><b>${lost}</b></div>
+<div class="cl-h"${lf&&!few?"":" hidden"}><b>Left to play</b></div><div class="cl-w cl-l"${lf&&!few?"":" hidden"}>${few?"":lf}</div></div>`;
+  if(!was){$("#ppBody").innerHTML=html;return}const t=document.createElement("template");t.innerHTML=html;morph(was,t.content.firstChild)}
+function clClick(e){if(e.target.closest("[data-pl]"))return false;
+  const m=e.target.closest("[data-clm]");if(m){const k=m.dataset.clm;CLOFF.has(k)?CLOFF.delete(k):CLOFF.add(k);vClose();const c=$("#muCard");if(c)c.innerHTML=muCardHTML();return true}
+  const c=e.target.closest("[data-clc]");if(c){const h=+c.dataset.clc;S.clOpen=S.clOpen===h?null:h;vClose();return true}
+  return false}
 pagerInit();
 boot(true);
 /* a home-screen app can sit suspended for days: refresh the data when it comes back */
