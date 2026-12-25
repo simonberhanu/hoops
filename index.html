@@ -1360,14 +1360,35 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--pG:#242E4A;--pF:#21343D;--pC:#392A27}}
 .av .ph.pG{background:var(--pG)}.av .ph.pF{background:var(--pF)}.av .ph.pC{background:var(--pC)}
 /* daily recap */
-.rch{margin:2px 0 0 -2px}.rch .alhb{display:flex;margin-right:-10px}.rch .ib{width:40px;height:40px;border:0;background:none;color:var(--mute)}.rch .ib:disabled{opacity:.25}
-.rcs{margin-bottom:14px}.rcs .t2:last-child{border-bottom:0}.rcs .c em{white-space:nowrap}
-.rcst{text-align:right;justify-self:end}.rcst b{display:block;font-size:16px;font-weight:700;color:var(--hot)}.rcst small{display:block;font-size:12.5px;color:var(--mute);white-space:nowrap}
-.rcfa{color:var(--acc);font-weight:600}
-.rcnx{display:flex;align-items:center;gap:14px;padding:0 14px;min-height:44px;font-size:14px;color:var(--mute)}.rcnx button{border:0;background:none;padding:10px 0;color:var(--ink);font:inherit;font-weight:600}
-.rcs .rdh{grid-template-columns:auto minmax(0,1fr);column-gap:6px;padding:8px 14px 0}.rcs .rdh>b{font-size:17px}.rcs .rdh .tp{display:none}.rcs .t2c{grid-column:1/-1;margin:0 -6px;grid-template-columns:repeat(9,minmax(0,1fr))}.rcs .rdh .t2c>*{min-height:28px}
-@media (min-width:900px){.pp .rcs{margin:0 0 14px;border:0}.t2.rcp{height:auto;min-height:78px;padding:8px 14px 5px;grid-template-columns:36px 40px minmax(0,1fr);row-gap:2px}.rcp .av{width:40px;height:40px}.rcp .t2k{justify-content:flex-start}.rcp .t2n{display:block;padding-left:4px}.rcp .t2n .l{display:inline}.rcp .t2n .t2m{display:block}.t2.rci{min-height:64px;padding:8px 14px;grid-template-columns:36px 40px minmax(0,1fr) auto}}
-@media (max-width:899px){.t2.rci:not(.lg){min-height:64px;grid-template-columns:36px 40px minmax(0,1fr) auto;padding:8px 14px}.t2.rcp:not(.lg) .c em{font-size:13.5px;letter-spacing:-.03em}}
+.rq{--hl:color-mix(in srgb,var(--ink) 9%,transparent)}.rq button{border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.rq .alh{margin:2px 0 8px}
+.rq u{text-decoration:none;font-weight:600;color:var(--acc)}.rq small{color:var(--mute)}
+.rq-d{display:flex;margin:0 -8px 4px}.rq-d button{flex:1 1 0;max-width:72px;height:56px;padding:0;text-align:center;opacity:.6}.rq-d small{display:block;font-size:12px;font-weight:500}.rq-d b{display:grid;place-items:center;width:32px;height:32px;margin:1px auto 0;border-radius:10px;font-size:16.5px;font-weight:700;letter-spacing:-.02em}.rq-d [aria-pressed=true]{opacity:1}.rq-d [aria-pressed=true] b{background:var(--ink);color:var(--bg)}
+.rq-s{padding-top:44px}.rq-s.rk-inj{padding-top:6px}
+.rq .rk-top svg{color:var(--acc)}.rq .rk-low svg{color:var(--cold)}.rq .rk-stream svg{color:var(--good)}.rq .rk-inj svg{color:var(--hot)}.rq .rq-p svg{color:inherit}
+.rq-h{position:relative;margin:0 0 4px;border-radius:22px;background:var(--sf)}.rq-h.pG{background:var(--pG)}.rq-h.pF{background:var(--pF)}.rq-h.pC{background:var(--pC)}
+.rq-h>button{position:relative;display:block;width:100%;height:142px;padding:16px 170px 0 18px;clip-path:inset(-40px 0 0 0)}
+.rq-h img{position:absolute;right:-26px;bottom:0;height:166px;max-width:none;transform-origin:50% 100%}.rq-h:not(:has(img))>button{padding-right:18px}
+.rq-h strong{display:block;font-size:18.5px;font-weight:700;letter-spacing:-.03em;line-height:1.12}.rq-h b{font-variant-numeric:tabular-nums}.rq-h button>b{display:block;margin-top:5px;font-size:48px;font-weight:700;letter-spacing:-.055em;line-height:1}.rq-h button>b i{margin-left:5px;font-style:normal;font-size:14px;letter-spacing:0;color:var(--mute)}.rq-h.lo button>b{color:var(--bad)}
+.rq-h em{display:block;margin-top:3px;font-style:normal;font-size:13.5px;font-weight:500;color:var(--mute);white-space:nowrap}
+.rq s{--n:var(--to);text-decoration:none}.rq s::after{counter-reset:n var(--n);content:counter(n)}
+.rq-g{display:grid;grid-template-columns:22px repeat(9,minmax(0,1fr));text-align:center}.rq-g i{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--mute)}.rq-g b{display:block;margin-top:2px;font-size:14px;font-weight:600;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}.rq-g small{display:block;margin-top:1px;font-size:11.5px;letter-spacing:-.02em}
+.rq-h .rq-g{padding:10px 6px 11px 10px;border-top:1px solid var(--hl)}
+.rq-r{border-bottom:1px solid var(--hl)}.rq-s>.rq-r:last-child{border-bottom:0}
+.rq-b{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:8px 0!important}.rq-b .av{flex:none;width:46px;height:46px;margin:0}.rq-b .av .ph{width:100%;height:100%}
+.rq-w{flex:1;min-width:0}.rq-w b,.rq-w small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rq-w b{font-size:16px;font-weight:700;letter-spacing:-.02em}.rq-w small{margin-top:1px;font-size:13px}
+.rq-t{flex:none;display:flex}.rq-t span{width:42px;text-align:center}.rq-t b{display:block;font-size:16px;font-weight:600;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums}.rq-t i{font-style:normal;font-size:11px;font-weight:600;color:var(--mute)}
+.rq-i{flex:none;text-align:right}.rq-i b{display:block;font-size:17px;font-weight:700;line-height:1.2;color:var(--hot)}.rq-i small{font-size:12.5px}
+.rq-f{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.32,.72,0,1)}.rq-f>div{min-height:0;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .2s,visibility 0s .3s}.on>.rq-f{grid-template-rows:1fr}.on>.rq-f>div{visibility:visible;opacity:1;transition:opacity .25s .06s,visibility 0s}
+.rq-f .rq-g{padding-top:2px}.rq-f .rq-g b{font-size:14.5px}.rq-p{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0!important;font-size:12.5px!important;color:var(--mute)!important}.rq-p span{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:700;color:var(--ink)}
+.rq-k{display:flex;margin:8px -4px 0;border-bottom:1px solid var(--hl)}.rq-k button{position:relative;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:5px;height:44px;padding:0 4px;font-size:14px;font-weight:600;color:var(--mute)}.rq-k button:disabled{opacity:.35}.rq-k svg{width:15px;height:15px}.rq-k [aria-pressed=false] svg{color:inherit!important}.rq-k [aria-pressed=true]{color:var(--ink)}.rq-k [aria-pressed=true]::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;border-radius:2px;background:var(--ink)}
+.rq button:active{opacity:.6}.rq button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:8px}
+@media (min-width:900px){.rq-t span{width:62px}.rq-d{justify-content:flex-start}}
+@media (max-width:350px){.rq-t span{width:36px}.rq-b{gap:9px}.rq-b .av{width:40px;height:40px}.rq-g b{font-size:11.5px!important;letter-spacing:-.05em}.rq-h>button{padding-right:140px}.rq-h img{right:-44px}.rq-k span{font-size:13px}}
+@media (prefers-reduced-motion:no-preference){
+  .rq.go .rq-h img{animation:anris .6s cubic-bezier(.2,1.25,.4,1) both .1s}.rq.go .rq-h s{animation:ann .8s cubic-bezier(.2,.7,.3,1) both .15s}
+  .rq.go .rq-r{animation:anu .4s cubic-bezier(.2,.8,.2,1) both .12s}.rq.go .rq-r:nth-of-type(3){animation-delay:.17s}.rq.go .rq-r:nth-of-type(4){animation-delay:.22s}.rq.go .rq-r:nth-of-type(5){animation-delay:.27s}
+}
+@media (prefers-reduced-motion:reduce){.rq-f,.rq-f>div{transition:none!important}}
 /* recap announcement */
 @property --n{syntax:"<integer>";inherits:true;initial-value:0}
 .ann{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom));background:rgba(6,5,12,0);transition:background-color .3s;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
@@ -3432,6 +3453,8 @@ function xclick(e){
   const ts=e.target.closest("[data-tst]");if(ts){openMenu({type:"tstat",id:+ts.dataset.tst});return true}
   const tv=e.target.closest("[data-tsv]");if(tv){setTradeStatus(+tv.dataset.tid,tv.dataset.tsv);return true}
   const tr=e.target.closest("[data-tre]");if(tr){recheckTrade(+tr.dataset.tre);if(tr.dataset.go!=null){closeMenu();location.hash="trade"}return true}
+  const rt=e.target.closest("[data-rct]");if(rt){S.rcT=rt.dataset.rct;vRecap();return true}
+  const rx=e.target.closest("[data-rcx]");if(rx){const r=rx.closest(".rq-r"),on=!r.classList.contains("on");for(const o of document.querySelectorAll(".rq-r.on"))if(o!==r){o.classList.remove("on");o.querySelector(".rq-b").setAttribute("aria-expanded",false)}r.classList.toggle("on",on);rx.setAttribute("aria-expanded",on);return true}
   const rd=e.target.closest("[data-rcd]");if(rd){S.rc=S.rcDay=rd.dataset.rcd;vRecap();$("#pp").scrollTop=0;return true}
   if(e.target.closest("[data-alold]")){S.alOld=!S.alOld;vAlerts();return true}
   if(e.target.closest("[data-alall]")){alertsRead(null);return true}
@@ -3584,7 +3607,7 @@ function annHTML(R){const t=R.top[0],l=R.low[0],s=R.stream[0],yrs=x=>rcMine(x.n)
     day=n<1?"Tonight":n<2?"Last night":D0.toLocaleDateString([],{weekday:"long"});
   return `<div class="anc${t?"":" no"}"><button class="anq" aria-label="Close">${ph("x",16,"b")}</button>${t?annTop(t,rcMine(t.n)?"Best · yours":day+"'s best"):`<div class="ant">${day}</div>`}
 ${l?annRow(l,"tdn","Letdown"+yrs(l),1):""}${s?annRow(s,"fire","Stream"+(yrs(s)||(ownerOf(s.n)?" · taken":""))):""}
-${J.length?`<button class="anr anj" data-anf><span class="ank"><small>${ph("aid",14,"f")}Injuries</small><b>${J.slice(0,2).map(x=>esc(muLast(x.n))).join(", ")}${J.length>2?" +"+(J.length-2):""}</b></span><span class="ano">${J.slice(0,4).map(x=>av0(x.n,x.t)).join("")}</span></button>`:""}
+${J.length?`<button class="anr anj" data-anf="inj"><span class="ank"><small>${ph("aid",14,"f")}Injuries</small><b>${J.slice(0,2).map(x=>esc(muLast(x.n))).join(", ")}${J.length>2?" +"+(J.length-2):""}</b></span><span class="ano">${J.slice(0,4).map(x=>av0(x.n,x.t)).join("")}</span></button>`:""}
 <button class="anf" data-anf>Full recap</button></div>`}
 function annOpen(R){const el=document.createElement("div");el.id="ann";el.className="ann";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Daily recap");el.tabIndex=-1;
   el.innerHTML=annHTML(R);const box=el.querySelector(".anc"),back=document.activeElement;let shut=false,moved=-1e3;
@@ -3594,7 +3617,7 @@ function annOpen(R){const el=document.createElement("div");el.id="ann";el.classN
   el.addEventListener("click",e=>{e.stopPropagation();if(performance.now()-moved<350)return;const p=e.target.closest("[data-anp]");
     if(e.target.closest(".anq")||!e.target.closest(".anc"))close();
     else if(p)close(()=>{location.hash="p/"+encodeURIComponent(p.dataset.anp)});
-    else if(e.target.closest("[data-anf]"))close(()=>{S.rcDay=R.d;location.hash="recap"})});
+    else if(e.target.closest("[data-anf]")){const k=e.target.closest("[data-anf]").dataset.anf;close(()=>{S.rcDay=R.d;S.rcT=k||"top";location.hash="recap"})}});
   // pull the card down to dismiss it
   let d=null;el.addEventListener("touchstart",e=>{d=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,t:performance.now(),v:0,on:null}:null},{passive:true});
   el.addEventListener("touchmove",e=>{if(!d||shut)return;const x=e.touches[0].clientX-d.x,y=e.touches[0].clientY-d.y;if(d.on==null&&Math.hypot(x,y)>9)d.on=y>Math.abs(x);if(d.on==null)return;if(e.cancelable)e.preventDefault();if(!d.on)return;d.v=Math.max(0,y);box.style.transition="none";box.style.transform=`translateY(${d.v}px)`},{passive:false});
@@ -3606,30 +3629,40 @@ function annOpen(R){const el=document.createElement("div");el.id="ann";el.classN
   Promise.race([Promise.all(im.map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,1200))]).then(()=>{
     if(!$("#sheet").hidden||S.menu||!$("#srch").hidden||$("#ann")){document.removeEventListener("keydown",key,true);return}
     document.body.appendChild(el);document.body.classList.add("lock");void el.offsetWidth;el.classList.add("up");el.focus({preventScroll:true})})}
-// one game's line in the category grid; base = the player's own season values to color against, instead of the league's
-function rcCells(x,base){const l=Object.fromEntries(RCL.map((k,i)=>[k,x.l[i]])),c=SRC_ORD.map(i=>x.c[i]);
-  const v=[l.fgm+"/"+l.fga,l.ftm+"/"+l.fta,l.tpm,l.pts,l.reb,l.ast,l.stl,l.blk,l.to],none=[!l.fga,!l.fta];
-  const o=CATS.map((k,i)=>`<div class="c" style="${none[i]?"":heat(base?c[i]-(base[i]||0):c[i],3.2,.3)}" title="${k} ${v[i]}"><i>${k}</i><em>${none[i]?"–":v[i]}</em></div>`);
-  return o.join("")}
 const rcMine=n=>{const o=ownerOf(n),me=myTeam();return !!o&&(o.id===-1||(!!me&&o.id===me.id))};
-const rcWho=(x,sub)=>`<span class="t2k">${x.r||"–"}</span>${av0(x.n,x.t)}<div class="t2n"><b><span class="l">${esc(x.n)}</span></b><span class="t2m">${sub}</span></div>`;
 const rcOpp=o=>o[0]==="@"?"@"+tm3(o.slice(1)):"vs "+tm3(o.slice(3));
-function rcRow(x,o={}){const p=o.own&&look(ctx("season").idx,x.n);
-  return `<div class="t2 rcp${rcMine(x.n)?" me":""}" data-pl="${esc(x.n)}" role="button" tabindex="0" aria-label="${esc(x.n)}">${rcWho(x,o.sub||[tm3(x.t),rcOpp(x.o),x.l[0]+" min"].map(esc).join(" · "))}<div class="t2c">${rcCells(x,p&&p.cats)}</div></div>`}
+const rcVals=x=>{const l=Object.fromEntries(RCL.map((k,i)=>[k,x.l[i]]));return [l.fga?l.fgm+"/"+l.fga:"–",l.fta?l.ftm+"/"+l.fta:"–",l.tpm,l.pts,l.reb,l.ast,l.stl,l.blk,l.to]};
+// how each category went, on the rankings' scale: against the league, or for a letdown against his own season
+function rcHeat(x,low){const p=low&&look(ctx("season").idx,x.n),v=rcVals(x);return SRC_ORD.map((i,k)=>v[k]==="–"?0:x.c[i]-(p&&p.cats?p.cats[k]||0:0))}
+const rcTint=h=>h?heat(h,3.2,.3):"";
+// the full line with his season average under it
+function rcFull(x,low){const p=look(ctx("season").idx,x.n),v=rcVals(x),h=rcHeat(x,low);
+  return `<div class="rq-g"><div><i>&nbsp;</i><b>&nbsp;</b><small>avg</small></div>${CATS.map((k,i)=>`<div><i>${k}</i><b style="${rcTint(h[i])}">${v[i]}</b>${p?`<small>${avgTxt(p,i)}</small>`:""}</div>`).join("")}</div>`}
+// points plus the two categories that made (or sank) the game
+function rcThree(x,low){const v=rcVals(x),h=rcHeat(x,low),o=[0,1,2,4,5,6,7].filter(i=>v[i]!=="–"&&(low||v[i]>0||i<2)).sort((a,b)=>low?h[a]-h[b]:h[b]-h[a]).slice(0,2).concat(3).sort((a,b)=>a-b);
+  return `<span class="rq-t">${o.map(i=>`<span><b style="${rcTint(h[i])}">${v[i]}</b><i>${CATS[i].replace("%","")}</i></span>`).join("")}</span>`}
+const rcYou=x=>rcMine(x.n)?'<u>Yours</u> · ':"";
+const rcSub=x=>rcYou(x)+esc([tm3(x.t),rcOpp(x.o)].join(" · "));
+function rcFree(x){const o=ownerOf(x.n),nx=nextOpp(x.t);return `${o&&!rcMine(x.n)?"Taken":`<u>${o?"Yours":"Free agent"}</u>`} · ${nx?"next "+nx:esc(tm3(x.t))}`}
+const rcName=(n,m)=>esc(n.length>m?shortName(n):n);
+function rcHero(x,sub,low){const st=annStat(x,low),src=photo(x.n,x.t);
+  return `<div class="rq-h${pz(x.n)}${low?" lo":""}"><button data-pl="${esc(x.n)}">${src?`<img src="${esc(src)}" alt="" onerror="this.remove()">`:""}<strong>${esc(x.n)}</strong>${annNum(st[0],st[1])}<em>${sub}</em></button>${rcFull(x,low)}</div>`}
+function rcRow(x,sub,low){return `<div class="rq-r"><button class="rq-b" data-rcx aria-expanded="false">${av0(x.n,x.t)}<span class="rq-w"><b>${rcName(x.n,18)}</b><small>${sub}</small></span>${rcThree(x,low)}</button><div class="rq-f"><div>${rcFull(x,low)}<button class="rq-p" data-pl="${esc(x.n)}">${x.l[0]} min · ${esc(tm3(x.t))} ${rcOpp(x.o)}<span>Player ${ph("next",11,"b")}</span></button></div></div></div>`}
 function rcInj(x){const part=x.ill?"Illness":x.ty||"Injury",how=x.how==="left"?`left after ${x.min} min`:x.how==="hurt"?"hurt in the game":"sat out";
   const back=x.code!=="OFS"&&x.ret&&x.ret>=etDay()?IRMD(x.ret):"";
-  return `<div class="t2 rcp rci${rcMine(x.n)?" me":""}" data-pl="${esc(x.n)}" role="button" tabindex="0" aria-label="${esc(x.n)}">${rcWho(x,esc(`${tm3(x.t)} · ${part}, ${how}`))}<span class="rcst"><b>${esc(x.code)}</b>${back?`<small>est. ${back}</small>`:""}</span></div>`}
+  return `<div class="rq-r"><button class="rq-b" data-pl="${esc(x.n)}">${av0(x.n,x.t)}<span class="rq-w"><b>${rcName(x.n,22)}</b><small>${rcYou(x)}${esc(`${part} · ${how}`)}</small></span><span class="rq-i"><b>${esc(x.code)}</b>${back?`<small>est. ${back}</small>`:""}</span></button></div>`}
+const RCT=[["top","star","Top"],["low","tdn","Letdowns"],["stream","fire","Streams"],["inj","aid","Injuries"]];
 function vRecap(){if(!D)return;const L=rcDays(),i=Math.max(0,L.findIndex(d=>d.d===S.rc)),R=L[i];$("#ppTitle").textContent="Daily recap";
   if(!R){$("#ppBody").innerHTML='<p class="empty">The first recap lands after the next game day.</p>';return}
   if(!i)annSeen(R.d);
-  const day=new Date(R.d+"T12:00:00").toLocaleDateString([], {weekday:"long"}),nav=(d,l,ic)=>`<button class="ib" ${d?`data-rcd="${d.d}"`:"disabled"} aria-label="${l}">${ph(ic,17,"b")}</button>`;
-  const sec=(t,note,h,cls)=>h?`<div class="list rcs${cls?" "+cls:""}">${cls==="plain"?`<div class="rdh"><b>${t}</b><span class="rdr">${note}</span></div>`:rowHead(t,note)}${h}</div>`:"";
-  const st=R.stream[0],own=st&&ownerOf(st.n),nx=st&&nextOpp(st.t),rest=R.stream.slice(1);
-  $("#ppBody").innerHTML=`<div class="alhd rch"><h2 class="alh">${day}<small>${IRMD(R.d)} · ${R.g.length} game${R.g.length>1?"s":""}</small></h2><div class="alhb">${nav(L[i+1],"Previous game day","back")}${nav(L[i-1],"Next game day","next")}</div></div>
-${sec("Top performers","",R.top.map(x=>rcRow(x)).join(""))}
-${sec("Letdowns","vs their average",R.low.map(x=>rcRow(x,{own:1})).join(""))}
-${st?sec("Stream of the day","",rcRow(st,{sub:`<span class="rcfa">${own?esc(rcMine(st.n)?"Your team":"Added by "+own.name):"Free agent"}</span>${esc(` · ${tm3(st.t)}`)}${nx?" · next "+nx:""}`})+(rest.length?`<div class="rcnx">Next best ${rest.map(x=>`<button data-pl="${esc(x.n)}">${esc(shortName(x.n))}</button>`).join("")}</div>`:"")):""}
-${sec("Key injuries","",R.inj.map(rcInj).join(""),"plain")}`}
+  const D0=d=>new Date(d+"T12:00:00"),go=S.rcAt!==R.d+S.rcT;S.rcAt=R.d+S.rcT;
+  const strip=`<div class="rq-d" role="group" aria-label="Game day">${L.slice().reverse().map(d=>`<button data-rcd="${d.d}" aria-pressed="${d===R}"><small>${D0(d.d).toLocaleDateString([],{weekday:"short"})}</small><b>${D0(d.d).getDate()}</b></button>`).join("")}</div>`;
+  const lo=x=>{const u=annStat(x,1);return rcYou(x)+(u[2].startsWith("usually")?u[2]+" "+u[1]:esc(tm3(x.t)+" · "+rcOpp(x.o)))};
+  const list=(a,sub,low)=>a.length?rcHero(a[0],sub(a[0]),low)+a.slice(1).map(x=>rcRow(x,sub(x),low)).join(""):"";
+  const H={top:list(R.top,rcSub),low:list(R.low,lo,1),stream:list(R.stream,rcFree),inj:R.inj.map(rcInj).join("")},tab=H[S.rcT]?S.rcT:"top";
+  for(const x of [R.low[0],R.stream[0]])if(x&&photo(x.n,x.t))new Image().src=photo(x.n,x.t); // the other tabs' big photos, ready before the tap
+  $("#ppBody").innerHTML=`<div class="rq${go?" go":""}"><h2 class="alh">${D0(R.d).toLocaleDateString([],{weekday:"long"})}<small>${R.g.length} game${R.g.length>1?"s":""}</small></h2>${strip}
+<div class="rq-k" role="group" aria-label="Section">${RCT.map(([k,ic,l])=>`<button class="rk-${k}" data-rct="${k}" aria-pressed="${k===tab}"${H[k]?"":" disabled"}>${ph(ic,17,"f")}<span>${l}</span></button>`).join("")}</div><section class="rq-s rk-${tab}">${H[tab]}</section></div>`}
 const load=f=>fetch(`data/${f}.json`,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
 let loadedAt=0;
 function boot(first){return Promise.all(["rankings","roster","players","teams","league","schedule","score","injuries","history","threes","injreport","usage","recap"].map(load)).then(([rk,ro,pl,tm,lg,sc,scr,ij,hx,th,ir,us,rcp])=>{
