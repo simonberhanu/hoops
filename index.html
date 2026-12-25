@@ -402,8 +402,6 @@ body.lock{overflow:hidden}
 .more{margin:12px auto 0;display:flex}
 .acts{display:flex;gap:8px;margin-top:24px}
 .acts .btn{flex:1;justify-content:center;min-height:48px}
-.skel{height:96px;border-radius:12px;background:linear-gradient(90deg,var(--sf),var(--line),var(--sf));background-size:200% 100%;animation:sh 1.2s linear infinite}
-@keyframes sh{to{background-position:-200% 0}}
 
 /* ---------- redesign ---------- */
 .ib{flex:none;width:40px;height:40px;border-radius:12px;border:0;background:var(--sf);color:var(--ink);display:grid;place-items:center;text-decoration:none}
@@ -537,7 +535,6 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
 @keyframes outD{to{transform:translateY(60px);opacity:0}}
 @keyframes outR{to{transform:translateX(60px);opacity:0}}
 @keyframes fadeout{to{opacity:0}}
-.skel{animation:sh 1.2s linear infinite}
 @media (prefers-reduced-motion: reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 /* ---------- search ---------- */
 .hbtns{display:flex;gap:2px}
@@ -1159,7 +1156,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .pr-tabs button{border:0;background:none;border-radius:9px;padding:6px 4px;font-family:inherit;color:var(--mute);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;-webkit-tap-highlight-color:transparent}
 .pr-tabs b{font-size:14px;font-weight:700;white-space:nowrap}.pr-tabs small{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
 .pr-tabs button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}.pr-tabs button.on small{color:var(--good)}
-.pr-wait small{display:block;font-size:13px;color:var(--mute);font-weight:600}.pr-wait b{display:block;font-size:15.5px;font-weight:700;margin-top:4px;color:var(--mute)}
+.pr-wait small{display:block;font-size:13px;color:var(--mute);font-weight:600}
 .pr-none{margin:8px 0 2px;font-size:13px;color:var(--mute)}
 .pr-r.h{border-top:0;font-size:12px;color:var(--mute);font-weight:700;padding:0 0 4px}
 .pr-r .ya{text-align:right;color:var(--mute)}.pr-r .yo{color:var(--mute)}.pr-r .yb{color:var(--ink);font-weight:700}
@@ -1476,6 +1473,21 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .cl-k{display:flex;align-items:center;gap:6px}.cl-k u{width:2px;height:11px;border-radius:1px;background:var(--ink)}
 .mcard:has(+.cl-card){margin-bottom:8px}
 .cl-l{padding:10px 0 0}.cl-l>span>small{font-size:13px}.cl-l .cl-p b{font-size:13.5px;color:var(--mute);font-weight:600}
+/* ---------- loading (Dec 25): the ball from pull to refresh, spinning wherever something takes time. It fades in after a
+   moment, so a quick load never flashes. The class is doubled because lists and cards style their own spans and icons ---------- */
+.ldr.ldr{flex:none;display:inline-block;width:26px;height:26px;line-height:0;color:var(--acc);will-change:transform;animation:ldin .2s .15s both,spin .8s linear infinite}
+.ldr.ldr svg{display:block;width:100%;height:100%;color:inherit}
+.ldr.ldr.sm{width:16px;height:16px}.ldr.ldr.lg{width:38px;height:38px}
+@keyframes ldin{from{opacity:0}}@keyframes ldpu{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.ldr.ldr{animation:ldpu 1.6s ease-in-out infinite!important}}
+.ldw{display:grid;place-items:center;min-height:96px}.lderr{display:grid;justify-items:center;gap:14px;padding:30px 16px;font-size:15px;color:var(--mute);text-align:center}.lderr .btn{padding:0 18px;color:var(--ink)}
+.boot{position:fixed;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none}.boot .btn{pointer-events:auto}body:has(#boot) #pages{visibility:hidden}@media (min-width:900px){.boot{left:216px}}
+.hdl{flex:none;display:flex}.hdl .ldr{margin-right:6px}@media (min-width:900px){.chrome .hdl{display:none}}@media (max-width:899px){body:has(.chrome .hdl .ldr) .mtop .ldr{visibility:hidden}}
+.mtop .ldr{align-self:center;margin-left:2px}.cl-t .ldr{margin-top:2px;vertical-align:top}.glog .ldr{width:14px;height:14px;vertical-align:-2px}.ra-x .ldr{margin-top:2px}
+.btn .ldr.ldr,.qsave .ldr.ldr{color:inherit;animation-delay:0s}.tog .ldr.ldr{width:20px;height:20px;margin:0 11px 0 19px}.tog:has(.ldr):disabled{opacity:1}.tog i.wt::after{display:none}.mh .ldr,.alh .ldr{margin-left:8px;vertical-align:-2px}.alh .ldr{align-self:center;margin:0}
+.acf .btn .ldr{margin:auto}.acf .btn:has(.ldr){opacity:1}
+.qsave{position:relative}.qsave:has(.ldr){opacity:1;color:transparent}.qsave .ldr.ldr{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;color:var(--bg)}
+.tsave .btn:has(.ldr),.tsave .ib:has(.ldr){opacity:1}.tsave :disabled{opacity:.45}
 </style>
 </head>
 <body>
@@ -1489,7 +1501,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
   <main class="main">
     <div class="chrome" id="chrome">
     <div class="top">
-      <div class="hdt" id="hdt"></div>
+      <div class="hdt" id="hdt"></div><span class="hdl"></span>
       <div class="hbtns"><span id="hdx"></span><button class="ib" id="searchBtn" aria-label="Search players"></button></div>
     </div>
 
@@ -1514,7 +1526,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
       <div class="cats tcats" id="teamCats"></div>
       <div id="alerts"></div>
       <div id="xTeam"></div>
-      <div class="list" id="list"><div class="sect">Loading…</div></div>
+      <div class="list" id="list"></div>
     </section>
 
     <section class="view" id="v-players" hidden>
@@ -1562,6 +1574,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
     <p class="foot" id="foot"></p>
   </main>
 </div>
+<div class="boot" id="boot"><span class="ldr lg" role="status" aria-label="Loading"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2v20M5.2 4.7c2.6 2.2 4 4.6 4 7.3s-1.4 5.1-4 7.3M18.8 4.7c-2.6 2.2-4 4.6-4 7.3s1.4 5.1 4 7.3"/></svg></span></div>
 <nav class="tabbar" id="tabbar"></nav>
 <div class="bfade" aria-hidden="true"></div><button class="srchIsle" id="srchIsle" aria-label="Search players"></button>
 <div class="srch" id="srch" hidden role="dialog" aria-label="Search players"><div class="sbar"><label class="sin"><span id="qic"></span><input id="q" type="search" placeholder="Search players" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Player name"><button class="sx" id="qx" aria-label="Clear" hidden></button></label><button class="lnk" id="qcancel">Cancel</button></div><div class="sres" id="sres"></div></div>
@@ -1570,7 +1583,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
   <div class="scrim" data-close></div>
   <div class="ppx" id="ppx"><div class="ppgap" aria-hidden="true"></div>
   <article class="pp" id="pp" role="dialog" aria-modal="true" aria-labelledby="ppName">
-    <header class="pph"><button class="x" data-close aria-label="Close"></button><span class="t" id="ppTitle"></span><span id="ppAct"></span></header>
+    <header class="pph"><button class="x" data-close aria-label="Close"></button><span class="t" id="ppTitle"></span><span class="hdl"></span><span id="ppAct"></span></header>
     <div id="ppBody"></div>
   </article>
   </div>
@@ -1593,6 +1606,13 @@ const TEAM_MAP={GSW:"GS",NOR:"NO",NOP:"NO",NYK:"NY",PHO:"PHX",SAS:"SA",UTA:"UTAH
 const ALIAS={"cameron johnson":"cam johnson","alex sarr":"alexandre sarr","nic claxton":"nicolas claxton","herbert jones":"herb jones","luguentz dort":"lu dort","ronald holland":"ron holland","jimmy butler":"jimmy butler"};
 const VIEWS=[["roster","Team","team"],["players","Players","players"],["schedule","Week","schedule"],["league","League","league"],["matchup","Matchup","matchup",1],["trade","Trade","trade",1]];
 const BALL='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2v20M5.2 4.7c2.6 2.2 4 4.6 4 7.3s-1.4 5.1-4 7.3M18.8 4.7c-2.6 2.2-4 4.6-4 7.3s1.4 5.1 4 7.3"/></svg>';
+/* loading: the ball by itself, the ball in the space the content will take, and a small one in the header while data refreshes behind the page */
+const ldr=(k="",t="Loading")=>`<span class="ldr ${k}" role="status" aria-label="${t}">${BALL}</span>`;
+const ldw=(on=true,t)=>`<div class="ldw">${on?ldr("",t):""}</div>`;
+const ldErr=(t,at)=>`<div class="lderr">${t}<button class="btn" ${at}>Try again</button></div>`;
+let hdN=0;
+function hdWait(p){const draw=()=>{document.querySelectorAll(".hdl").forEach(x=>x.innerHTML=hdN?ldr("sm","Refreshing"):"");document.querySelectorAll("[data-refresh]").forEach(x=>x.classList.toggle("spin",hdN>0))},end=()=>{hdN--;if(!hdN)draw()};
+  if(!hdN++)draw();p.then(end,end);return p}
 const S={view:"roster",range:"season",punt:new Set(),faPos:"All",faNeed:false,wk:0,open:null,give:new Set(),get:new Set(),trTeam:null,player:null,teamPg:null,pmode:"avail",menu:null,depth:0,glAll:false,hc:{mode:"hot",win:"w2",avail:"all",pos:"All",cat:-1,min:3},mv:{v:2,days:7,avail:"all",pos:"All",top:200},tp:{pos:"All",avail:"all",rd:0,ok:0},tq:"",
   sort:{roster:{k:"rank",d:1},fa:{k:"rank",d:1},league:{k:"place",d:1},team:{k:"rank",d:1},opp:{k:"rank",d:1},trade:{k:"rank",d:1},sched:{k:"games",d:-1},hc:{k:"trend",d:-1},mv:{k:"move",d:-1},top:{k:"rank",d:1}}};
 let D=null;
@@ -1761,14 +1781,14 @@ function pagerInit(){const pg=pagesEl();
   addEventListener("resize",()=>{headerMetrics();if(PAGER()){const i=TABS().indexOf(tabK);pagesEl().scrollLeft=i*pageW();lensTo(i,false)}});
   matchMedia("(max-width:899px)").addEventListener("change",()=>{if(!D)return;const v=S.view;shown=null;VIEWS.forEach(([k])=>pageEl(k).style.transform="");showView(v)});
   if(document.fonts)document.fonts.ready.then(headerMetrics);headerMetrics()}
-function route(){const h=decodeURIComponent(location.hash.slice(1));
+function route(){if(!D)return;const h=decodeURIComponent(location.hash.slice(1)); // still loading: boot() comes back here with the data
   if(h==="live"){S.live=true;S.rc=null;S.race=false;S.close=false;S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();liveTick();return}
   S.live=false;S.al=null;S.rc=null;S.race=false;S.close=false;
   if(h==="closer"){S.close=true;S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();liveTick();return}
   if(h==="news"){history.replaceState(null,"","#roster");S.player=null;S.teamPg=null;closeSheet();showView("roster");const R=rcDays()[0];if(R&&!$("#ann"))annOpen(R);return}
   if(h==="race"){S.race=true;S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();return}
   if(h==="recap"){S.rc=S.rcDay||"last";S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();return}
-  if(h==="alerts"||/^a\/\d+$/.test(h)){S.al=h==="alerts"?"list":+h.slice(2);S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();alertsLoad(true);return}
+  if(h==="alerts"||/^a\/\d+$/.test(h)){S.al=h==="alerts"?"list":+h.slice(2);S.player=null;S.teamPg=null;if(!shown)showView(S.view);alertsLoad(true);openSheet();return}
   if(h.startsWith("p/")||h.startsWith("t/")){if(h[0]==="p"){S.player=h.slice(2);S.teamPg=null}else{S.teamPg=+h.slice(2);S.player=null}if(!shown)showView(S.view);openSheet();return}
   S.player=null;S.teamPg=null;S.depth=0;closeSheet();closeMenu();
   if(h==="free-agents"){S.pmode="avail";showView("players");return}if(h==="hot"||h==="top"){S.pmode=h;showView("players");return}
@@ -2135,7 +2155,7 @@ function tradeHTML(c){
     return `<tr class="${S.punt.has(i)?"off":""}"><td class="${win<0?"w":""}">${f(a)}</td><th>${lab}</th><td class="${win>0?"w":""}">${f(b)}</td><td class="yr">${ord(rb)}${ra!==rb?` <b class="${ra<rb?"up":"dn"}">→ ${ord(ra)}</b>`:""}</td></tr>`}).join("");
   const ico={inj:"info",warn:"info",up:"check",dn:"x",info:"team"};
   return `<div class="tverd ${vcls}"><div><small>Verdict</small><b>${verdict}</b></div>${!S.give.size||!S.get.size?"":`<div class="tvn"><small>Rest of season</small><div class="tvb"><span class="${d>0?"up":d<0?"dn":""}">${fmt(d)}</span></div></div>`}
-${!S.give.size||!S.get.size?"":(()=>{const mx=Math.max(Math.abs(rosR),Math.abs(rosG),1),w=v=>Math.max(2,Math.round(Math.max(0,v)/mx*100));return `<div class="tvv"><div><small>Get</small><span class="tvg"><i style="width:${w(rosR)}%"></i></span><b>${rosR.toFixed(1)}</b></div><div><small>Give</small><span class="tvr"><i style="width:${w(rosG)}%"></i></span><b>${rosG.toFixed(1)}</b></div></div>`})()}${G.length&&R.length&&raceOn()?`<div class="tfx ra-x" id="raceTr"></div>`:""}</div>
+${!S.give.size||!S.get.size?"":(()=>{const mx=Math.max(Math.abs(rosR),Math.abs(rosG),1),w=v=>Math.max(2,Math.round(Math.max(0,v)/mx*100));return `<div class="tvv"><div><small>Get</small><span class="tvg"><i style="width:${w(rosR)}%"></i></span><b>${rosR.toFixed(1)}</b></div><div><small>Give</small><span class="tvr"><i style="width:${w(rosG)}%"></i></span><b>${rosG.toFixed(1)}</b></div></div>`})()}${G.length&&R.length&&raceOn()?`<div class="tfx ra-x" id="raceTr">${ldr("sm")}</div>`:""}</div>
 ${tradeSaveRow()}<div class="tcols">${col(G,"give","You give",me&&me.name)}${col(R,"get","You get",ot&&ot.name)}</div>
 ${G.length&&R.length?balanceHTML(G,R,c)+marketHTML(G,R):""}
 ${G.length&&R.length?`<div class="tcmp"><table><thead><tr><th>Give</th><th></th><th>Get</th><th class="yr">Your rank</th></tr></thead><tbody>${rows}</tbody></table><p class="hint">Per-game averages. Your rank counts every roster for the rest of the season, adjusted for injuries.</p></div>`:""}
@@ -2292,7 +2312,7 @@ function oddsCells(cats){return cats.map(c=>`<div class="c${c.p==null?" off":""}
 function dropCands(roster,n=2){const c=ctx("season");
   return roster.filter(r=>!/^IL/.test(r.slot)).map(r=>({r,p:look(c.idx,r.name)})).filter(x=>x.p&&!/^INJ/.test(x.p.inj||"")&&hotcold(x.r.name)!=="hot"&&!((minDelta(x.r.name)||0)>=3)).sort((a,b)=>a.p.value-b.p.value).slice(0,n)}
 function bestFA(n=1){const taken=rostered(),c=ctx("season");return c.list.filter(p=>!taken.has(norm(p.name))&&!/^INJ/.test(p.inj||"")).slice(0,n)}
-function muCardHTML(){const M=matchCalc();if(M)M.live2=anyLive()&&(sbTeams()||[]).some(t=>t&&t.players.some(p=>p.active&&p.g&&p.g.state==="in"));return M?`<a class="mcard" href="#live" data-live><div class="mtop"><small>vs</small><b>${esc(M.opp.name)}</b>${M.live2?'<span class="mlive"><i class="ld"></i>LIVE</span>':""}<strong>${M.live[0]}-${M.live[1]}${M.live[2]?"-"+M.live[2]:""}</strong><span class="wp" title="Chance to win">${pctTxt(M.winP)}</span></div><div class="mcats">${muCells(M.cats)}</div></a>${clCard()}`:""}
+function muCardHTML(){const M=matchCalc();if(M)M.live2=anyLive()&&(sbTeams()||[]).some(t=>t&&t.players.some(p=>p.active&&p.g&&p.g.state==="in"));return M?`<a class="mcard" href="#live" data-live><div class="mtop"><small>vs</small><b>${esc(M.opp.name)}</b>${LV.busy?ldr("sm"):M.live2?'<span class="mlive"><i class="ld"></i>LIVE</span>':""}<strong>${M.live[0]}-${M.live[1]}${M.live[2]?"-"+M.live[2]:""}</strong><span class="wp" title="Chance to win">${pctTxt(M.winP)}</span></div><div class="mcats">${muCells(M.cats)}</div></a>${clCard()}`:""}
 function vRoster(){
   const t=myTeam(),roster=rosterOf(t);
   $("#teamName").textContent=t?t.name:(D.rosterFile.team||"My team");
@@ -2580,7 +2600,7 @@ function prepNm(n){const l=shortName(n).replace(/^\S+ /,"");return l.includes("-
 function prepChip(r,k){const pc=k==="fgp"||k==="ftp",cls=pc?(r.imp>=0?" up":" dn"):"",ln=prepNm(r.x.name);
   return `<span class="pr-who${r.x.fa?" add":""}${cls}" title="${esc(r.x.name)}">${r.x.fa?"<i>+</i>":""}<em>${esc(ln)}</em><b>${pc?(r.v*100).toFixed(0)+"%":Math.round(r.v)}</b></span>`}
 function prepHTML(lw,days,open){if(!D.league||lw==null||days.every(d=>ymd(d)<etDay()))return "";
-  const R=prepCached(lw);if(R===undefined){setTimeout(()=>{if(leagueWeek(S.wk)!==lw)return;prepCalc(lw,days);const el=$("#prep");if(el)el.innerHTML=prepHTML(lw,days,open)},60);return `<div class="pr pr-wait"><small>Matchup prep · Week ${lw}</small><b>Building streaming plans…</b></div>`}if(!R)return "";
+  const R=prepCached(lw);if(R===undefined){setTimeout(()=>{if(leagueWeek(S.wk)!==lw)return;prepCalc(lw,days);const el=$("#prep");if(el)el.innerHTML=prepHTML(lw,days,open)},60);return `<div class="pr pr-wait"><small>Matchup prep · Week ${lw}</small>${ldw(true,"Building streaming plans")}</div>`}if(!R)return "";
   const pi=Math.min(S.prepPl||0,Math.max(0,R.plans.length-1)),P0=R.plans[pi],PL=P0&&(P0.cus||P0)||{cur:R.now,plan:[],win:R.win0,rec:R.rec0,gp:R.now.A.gp};
   Object.assign(R,{cur:PL.cur,plan:PL.plan,win:PL.win,rec:PL.rec});
   const f=(v,k)=>v==null?"–":(k==="fgp"||k==="ftp")?v.toFixed(3).replace(/^0/,""):Math.round(v);
@@ -2882,7 +2902,7 @@ function muCard(name,team,opt={}){const W=muWhy(name,team);if(!W)return "";
 /* ---------- live scores ---------- */
 const NBA="https://site.api.espn.com/apis/site/v2/sports/basketball/nba";
 const etDay=(d=new Date())=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
-const LV={games:null,at:0,box:{},bat:{},prev:{},flash:{},timer:null,last:0};
+const LV={games:null,at:0,box:{},bat:{},prev:{},flash:{},timer:null,last:0,busy:false};
 const ZERO=()=>({fgm:0,fga:0,ftm:0,fta:0,tpm:0,pts:0,reb:0,ast:0,stl:0,blk:0,to:0});
 const addL=(t,l)=>{for(const k in t)if(k!=="gp")t[k]+=+l[k]||0};
 const ACTIVE=s=>!!s&&!/^(BN|IL|NA)/.test(s);
@@ -2938,9 +2958,11 @@ function liveWanted(){const out=new Set();const sheet=!$("#sheet").hidden;
   else if(!sheet&&S.view==="roster"){const T=sbTeams();if(T)for(const t of T)if(t)for(const p of t.players)if(p.active&&p.g&&p.g.state!=="pre")out.add(p.g)}
   return [...out]}
 async function liveTick(){clearTimeout(LV.timer);if(!D||document.hidden)return;
+  // the first look, or the first one after a break: the page is still missing today's stats, so say so
+  if(Date.now()-LV.last>3*60e3){LV.busy=true;liveRedraw()}
   await liveGames(true);
   await Promise.all(liveWanted().map(g=>liveBox(g,g.state==="in")));
-  LV.last=Date.now();
+  LV.last=Date.now();LV.busy=false;
   // remember what changed for the flash
   const T=sbTeams();if(T)for(const t of T)if(t)for(const p of t.players){if(!p.line)continue;const k=p.name,prev=LV.prev[k];
     if(prev){const ch=["fgm","ftm","tpm","pts","reb","ast","stl","blk","to"].filter(x=>prev[x]!==p.line[x]);if(ch.length)LV.flash[k]={ch:new Set(ch),until:Date.now()+3500}}
@@ -2948,9 +2970,10 @@ async function liveTick(){clearTimeout(LV.timer);if(!D||document.hidden)return;
   liveRedraw();
   LV.timer=setTimeout(liveTick,anyLive()?30000:120000)}
 function liveRedraw(){const sheet=!$("#sheet").hidden;
+  if(!LV.busy&&$("#muCard .ldr"))$("#muCard").innerHTML=muCardHTML();
   if(sheet&&S.live)vLive();
   else if(sheet&&S.close)vClose();
-  else if(sheet&&S.player&&S.glArgs&&$("#glog"))drawLog(S.glArgs.log,S.glArgs.sz);
+  else if(sheet&&S.player&&S.glArgs&&S.glArgs.got&&$("#glog"))drawLog(S.glArgs.log,S.glArgs.sz);
   else if(!sheet&&S.view==="roster"&&$("#muCard"))$("#muCard").innerHTML=muCardHTML()}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&D&&Date.now()-LV.last>15000)liveTick()});
 function openLive(){S.depth++;location.hash="live"}
@@ -2993,7 +3016,7 @@ function vLive(){const T=sbTeams();$("#ppTitle").textContent="Scoreboard";
   const sc=[0,0,0];cats.forEach(c=>{if(!c.off)sc[c.w===1?0:c.w===-1?1:2]++});
   const live=anyLive(),gl=t=>t.players.filter(p=>!/^IL/.test(p.slot)).reduce((a,p)=>a+(p.ab?gamesLeft(p.ab):0),0);
   const side=S.sbSide?B:A,week=S.sbWeek;
-  const rows=sbList(side,week);
+  const rows=LV.busy&&!LV.games&&!week?ldw():sbList(side,week);
   const ids=new Set();const gms=[];for(const t of T)for(const p of t.players)if(p.g&&!ids.has(p.g.id)){ids.add(p.g.id);gms.push(p.g)}
   const ord={in:0,pre:1,post:2};gms.sort((x,y)=>(ord[x.state]-ord[y.state])||x.date.localeCompare(y.date));
   const chip=g=>{const[a,b]=g.tm.find(x=>!x.home)?[g.tm.find(x=>!x.home),g.tm.find(x=>x.home)]:g.tm;const st=gStatus(g,a.ab);
@@ -3001,7 +3024,7 @@ function vLive(){const T=sbTeams();$("#ppTitle").textContent="Scoreboard";
   const ago=LV.last?Math.max(0,Math.round((Date.now()-LV.last)/1000)):null;
   const days=(D.score.days||[]),di=days.indexOf(etDay());
   $("#ppBody").innerHTML=`<div class="lv">
-<div class="lvwk"><span>Week ${esc(String(D.score.week||D.league.week||""))}${di>=0?` · Day ${di+1} of 7`:""}</span>${live?'<span class="lvlive"><i class="ld"></i>LIVE</span>':`<span>${ago!=null?"updated "+(ago<60?ago+"s":Math.round(ago/60)+"m")+" ago":""}</span>`}</div>
+<div class="lvwk"><span>Week ${esc(String(D.score.week||D.league.week||""))}${di>=0?` · Day ${di+1} of 7`:""}</span>${LV.busy?ldr("sm"):live?'<span class="lvlive"><i class="ld"></i>LIVE</span>':`<span>${ago!=null?"updated "+(ago<60?ago+"s":Math.round(ago/60)+"m")+" ago":""}</span>`}</div>
 <div class="lvhero"><div class="tms"><div class="lvtm"><div class="logo">${esc(ini(A.name))}</div><div class="n">${esc(A.name)}</div></div>
 <div class="sc"><div>${sc[0]}<span class="d">–</span>${sc[1]}</div>${sc[2]?`<span class="t">${sc[2]} TIE${sc[2]>1?"S":""}</span>`:""}</div>
 <div class="lvtm r"><div class="logo">${esc(ini(B.name))}</div><div class="n">${esc(B.name)}</div></div></div>
@@ -3023,7 +3046,9 @@ function parseLog(j){if(!j||!j.events)return [];const names=j.names||[],ev=j.eve
       for(const e of c.events||[]){const m=ev[e.eventId];if(!m)continue;const s={};names.forEach((n,i)=>s[n]=e.stats[i]);
         out.push({id:e.eventId,team:(m.team||{}).abbreviation||"",date:m.gameDate,opp:(m.opponent||{}).abbreviation||"",at:m.atVs==="@",res:m.gameResult||"",score:m.homeTeamScore!=null&&m.awayTeamScore!=null?(m.atVs==="@"?m.awayTeamScore+"-"+m.homeTeamScore:m.homeTeamScore+"-"+m.awayTeamScore):m.score||"",s})}}}
   return out.sort((a,b)=>b.date.localeCompare(a.date))}
-function gameLog(id){if(!GL[id])GL[id]=fetch(`https://site.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/${id}/gamelog`).then(r=>r.ok?r.json():null).then(parseLog).catch(()=>{delete GL[id];return null});return GL[id]}
+function gameLog(id){if(!GL[id])GL[id]=fetch(`https://site.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/${id}/gamelog`).then(r=>r.ok?r.json():null).then(parseLog).catch(()=>{delete GL[id];return null}).then(v=>{if(v&&GL[id])GL[id].ok=true;return v});return GL[id]}
+/* the space for a game log: no ball when it's already here and only waits for the page to finish sliding in */
+const logWait=id=>ldw(!(id&&GL[id]&&GL[id].ok));
 function openPlayer(name){S.glAll=false;S.depth++;location.hash="p/"+encodeURIComponent(name)}
 function openTeam(id){S.depth++;location.hash="t/"+id}
 function closePlayer(){S.navDir=-1;if(S.depth>0){S.depth--;history.back()}else location.hash=S.view}
@@ -3052,6 +3077,7 @@ function vPlayer(){
   const wk=(off,lab)=>{const days=weekDays(off),g=games(team,days);const n=g.filter((x,i)=>x&&(off>0||ymd(days[i])>=today)).length;
     return `<div class="wkr"><span class="wl">${lab}<br><span style="font-weight:500">${n} G${off===0?" left":""}</span></span>${g.map((x,i)=>x?`<span class="g${ymd(days[i])<today?" past":""}${sm&&sm.get(prev(days[i]))?" b2b":""}">${x[2]?"":"@"}${esc(x[1])}</span>`:'<span class="no"></span>').join("")}</div>`};
   const dayHead=`<div class="wkr"><span></span>${weekDays(0).map(d=>`<span class="dy${ymd(d)===today?" today":""}">${d.toLocaleDateString([], {weekday:"short"}).slice(0,2)}</span>`).join("")}</div>`;
+  const id=espnId(real,team);
   $("#ppAct").innerHTML=(own&&me?`<button class="ib" data-trade="${esc(real)}" aria-label="${mine?"Trades sending":"Trades for"} ${esc(real)}${mine?" away":""}">${ph("trade",21)}</button>`:"")+starBtn(real);
   $("#ppBody").innerHTML=`
 <div class="hero wst"><div class="av"><div class="ph${pz(real)}">${src?`<img src="${esc(src)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(ini(real))}'))">`:esc(ini(real))}</div></div>
@@ -3061,14 +3087,14 @@ ${muCard(real,team)}${trendCard(real)}${noteCard(real)}
 <h3><span>Hot categories</span><small>last 2 weeks vs season</small></h3>${hcs}
 <h3><span>Per game</span></h3>${prof}
 <h3><span>Schedule</span><small>red underline = back-to-back</small></h3>${dayHead}${wk(0,"This wk")}${wk(1,"Next wk")}
-<h3><span>Minutes</span><small id="minSub">last 15 games</small></h3><div id="minChart"><div class="skel"></div></div>
-<h3><span>Game log</span><small id="glSub"></small></h3><div id="glog"><div class="skel"></div></div>`;
+<h3><span>Minutes</span><small id="minSub">last 15 games</small></h3><div id="minChart">${logWait(id)}</div>
+<h3><span>Game log</span><small id="glSub"></small></h3><div id="glog">${logWait(id)}</div>`;
   drawTrends($("#ppBody"));
-  const id=espnId(real,team);S.glArgs={ab:(pinfo(real,team)||{}).team||espn(team),id,log:[],sz};
+  S.glArgs={ab:(pinfo(real,team)||{}).team||espn(team),id,log:[],sz};
   if(!id){$("#minChart").innerHTML=$("#glog").innerHTML='<p class="hint">Game log isn\'t available for this player.</p>';return}
   gameLog(id).then(log=>pushSettled().then(()=>log)).then(log=>{if(S.player!==name)return;
     if(!log){$("#minChart").innerHTML=$("#glog").innerHTML='<p class="hint">Couldn\'t load the game log. Check your connection.</p>';return}
-    S.glArgs.log=log;
+    S.glArgs.log=log;S.glArgs.got=true;
     if(!log.length)$("#minChart").innerHTML='<p class="hint">No games played yet this season.</p>';else drawMinutes(log,sz);
     drawLog(log,sz);
     const lg=LV.games&&LV.games[S.glArgs.ab];if(!LV.games||Date.now()-LV.at>20000||(lg&&lg.state!=="pre"&&!LV.box[lg.id]))liveTick()});
@@ -3127,7 +3153,7 @@ function drawLog(log,sz){
   // last 5, oldest to newest: filled = started, hollow = off the bench
   const f5=l5.map(started).reverse(),l5s=f5.length&&f5.every(v=>v!=null)?`<span class="gs5" role="img" aria-label="Started ${f5.reduce((a,b)=>a+b,0)} of the last ${f5.length}, oldest to newest: ${f5.map(v=>v?"started":"bench").join(", ")}">${f5.map(v=>`<i class="gsd${v?"":" bn"}"></i>`).join("")}</span>`:"";
   $("#glSub").innerHTML=gs.length?`<i class="gsd"></i>Started ${gs.reduce((a,b)=>a+b,0)} of ${gs.length}`:`${played.length} games${miss?` · ${miss} missed`:""}`;
-  $("#glog").innerHTML=`<div class="glw"><table class="glog"><thead><tr><th>Game</th>${C.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${l5.length?`<tr class="avg"><td>Last ${l5.length} avg${l5s}</td>${C.map(c=>`<td>${avg(c)}</td>`).join("")}</tr>`:""}${html.join("")}</tbody></table></div>${past.length>10?`<button class="btn more" id="glMore">${S.glAll?"Show last 10":"Show all "+past.length+" games"}</button>`:""}`;
+  $("#glog").innerHTML=`<div class="glw"><table class="glog"><thead><tr><th>Game</th>${C.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${l5.length?`<tr class="avg"><td>Last ${l5.length} avg${l5s}</td>${C.map(c=>`<td>${c[2]===4&&UG===false?ldr("sm"):avg(c)}</td>`).join("")}</tr>`:""}${html.join("")}</tbody></table></div>${past.length>10?`<button class="btn more" id="glMore">${S.glAll?"Show last 10":"Show all "+past.length+" games"}</button>`:""}`;
 }
 
 /* ---------- player search ---------- */
@@ -3223,7 +3249,7 @@ barColor();drawThemes();
 
 /* ---------- your data: sign-in, watchlist, notes, trade log, alerts (synced through the hoops API) ---------- */
 const API="https://br-morning-river-bl7bp2n1-api.compute.c-17.us-east-1.aws.neon.tech";
-const ME={token:null,user:null,watch:new Map(),notes:new Map(),trades:[],signupOpen:null,err:"",busy:false,push:null};
+const ME={token:null,user:null,watch:new Map(),notes:new Map(),trades:[],signupOpen:null,err:"",busy:false,push:null,wait:false,busyK:null,tb:null,alBusy:0,alErr:false};
 try{const c=JSON.parse(localStorage.getItem("hoops-me")||"null");if(c&&c.token){ME.token=c.token;ME.user=c.user;(c.watch||[]).forEach(w=>ME.watch.set(w.player,w));(c.notes||[]).forEach(n=>ME.notes.set(n.player,n));ME.trades=c.trades||[]}}catch(e){}
 const meSave=()=>{try{localStorage.setItem("hoops-me",JSON.stringify(ME.token?{token:ME.token,user:ME.user,watch:[...ME.watch.values()],notes:[...ME.notes.values()],trades:ME.trades}:null))}catch(e){}};
 const signedIn=()=>!!ME.token;
@@ -3233,10 +3259,10 @@ async function api(path,opt={}){
   if(r.status===401&&ME.token&&!/^\/auth\/sign-(in|up)$/.test(path)){meReset();render();drawAcct()}
   if(!r.ok)throw new Error(j.error||"Something went wrong");
   return j}
-function meReset(){ME.token=null;ME.user=null;ME.watch.clear();ME.notes.clear();ME.trades=[];ME.alerts=null;meSave();drawBell()}
+function meReset(){ME.token=null;ME.user=null;ME.watch.clear();ME.notes.clear();ME.trades=[];ME.alerts=null;ME.push=null;ME.signupOpen=false;alLoadAt=0;meSave();drawBell()}
 async function meLoad(){if(!ME.token)return;try{const j=await api("/me");ME.user=j.user;ME.watch=new Map(j.watch.map(w=>[w.player,w]));ME.notes=new Map(j.notes.map(n=>[n.player,n]));ME.trades=j.trades;meSave();render();drawAcct();alertsLoad()}catch(e){}}
 const isWatched=n=>ME.watch.has(n);
-async function toggleWatch(n){if(!signedIn()){openMenu({type:"acct",then:"watch"});return}
+async function toggleWatch(n){if(!signedIn()){openAcct("watch");return}
   const on=isWatched(n);if(on)ME.watch.delete(n);else ME.watch.set(n,{player:n,added_at:new Date().toISOString()});meSave();render();
   try{await api("/watch/"+encodeURIComponent(n),{method:on?"DELETE":"PUT"})}catch(e){if(on)ME.watch.set(n,{player:n});else ME.watch.delete(n);meSave();render()}}
 async function saveNote(n,body){body=body.trim();const had=ME.notes.get(n);if((had?had.body:"")===body)return;
@@ -3398,12 +3424,13 @@ function qaHTML(){const Q=S.qa,c=ctx(S.range),me=myTeam(),others=D.league.teams.
 <div class="qlab">Team</div><div class="qteams">${others.map(t=>`<button data-qteam="${t.id}" aria-pressed="${t.id===Q.team}">${esc(t.name)}</button>`).join("")}</div>
 <div class="qlab">You give${Q.give.size?`<em>${Q.give.size} picked</em>`:""}</div><div class="qpl">${chips(rosterOf(me),"give",Q.give)}</div>
 <div class="qlab">You get${Q.get.size?`<em>${Q.get.size} picked</em>`:""}</div><div class="qpl">${ot?chips(ot.roster,"get",Q.get):""}</div>
-<div class="qbar"><div>${v?`<small>Verdict · rest of season</small><b class="${v.cls}">${v.lab}<span>${fmt(v.d)}</span></b><button class="lnk" data-qfull>Full trade check ›</button>`:`<small>Tap players on both sides</small><b class="mu">No verdict yet</b>`}</div><button class="qsave" data-qsave${v?"":" disabled"}>Save offer</button></div></div>`}
-async function qaSave(){const Q=S.qa;if(!Q||!Q.give.size||!Q.get.size)return;
+<div class="qbar"><div>${v?`<small>Verdict · rest of season</small><b class="${v.cls}">${v.lab}<span>${fmt(v.d)}</span></b><button class="lnk" data-qfull>Full trade check ›</button>`:`<small>Tap players on both sides</small><b class="mu">No verdict yet</b>`}</div><button class="qsave" data-qsave${v&&!Q.busy?"":" disabled"}>Save offer${Q.busy?ldr("","Saving"):""}</button></div></div>`}
+async function qaSave(){const Q=S.qa;if(!Q||Q.busy||!Q.give.size||!Q.get.size)return;
   if(!signedIn()){closeMenu();toast("Sign in to save offers");openAcct("trade");return}
   const v=quickVerdict([...Q.give],[...Q.get]);
   const body={partner:Q.team,give:[...Q.give],get:[...Q.get],direction:Q.dir,status:"pending",verdict:v?v.lab:null};
-  try{const t=await api("/trades",{method:"POST",body});ME.trades.unshift(t);meSave();closeMenu();toast("Offer saved");S.qa=null;render()}catch(e){toast(e.message)}}
+  Q.busy=true;renderMenu();
+  try{const t=await api("/trades",{method:"POST",body});ME.trades.unshift(t);meSave();closeMenu();toast("Offer saved");S.qa=null;render()}catch(e){Q.busy=false;renderMenu();toast(e.message)}}
 function qaClick(e){
   if(e.target.closest("[data-qnew]")){qaOpen();return true}
   if(!S.qa)return false;
@@ -3416,11 +3443,13 @@ function qaClick(e){
 
 /* Trade check › save + history */
 function tradeSaveRow(verdict){if(!S.give.size||!S.get.size)return"";
-  return `<div class="tsave"><button class="btn" data-tlog="offered">${ph("send",15)} I offered</button><button class="btn" data-tlog="received">${ph("inbox",16)} They offered</button><button class="ib sq" data-tlog="idea" aria-label="Save as an idea">${ph("bookmark",18)}</button></div>`}
-async function logTrade(dir){if(!signedIn()){openMenu({type:"acct",then:"trade"});return}
+  const b=(k,cls,ic,l)=>`<button class="${cls}" data-tlog="${k}"${ME.tb?" disabled":""}${l?"":' aria-label="Save as an idea"'}>${ME.tb===k?ldr("sm","Saving"):ic}${l}</button>`;
+  return `<div class="tsave">${b("offered","btn",ph("send",15)," I offered")}${b("received","btn",ph("inbox",16)," They offered")}${b("idea","ib sq",ph("bookmark",18),"")}</div>`}
+async function logTrade(dir){if(ME.tb)return;if(!signedIn()){openAcct("trade");return}
   const c=ctx(S.range),html=tradeHTML(c),v=(html.match(/<small>Verdict<\/small><b>([^<]+)<\/b>/)||[])[1]||null;
   const body={partner:S.trTeam,give:[...S.give],get:[...S.get],direction:dir,status:dir==="idea"?"pending":"pending",verdict:v};
-  try{const t=await api("/trades",{method:"POST",body});ME.trades.unshift(t);meSave();toast(dir==="idea"?"Saved":"Logged in trade history");render()}catch(e){toast(e.message)}}
+  const wait=k=>{ME.tb=k;const el=$(".tsave");if(el)el.outerHTML=tradeSaveRow()};wait(dir);
+  try{const t=await api("/trades",{method:"POST",body});ME.tb=null;ME.trades.unshift(t);meSave();toast(dir==="idea"?"Saved":"Logged in trade history");render()}catch(e){wait(null);toast(e.message)}}
 const ST_LAB={pending:"Pending",accepted:"Accepted",declined:"Declined",countered:"Countered",withdrawn:"Withdrawn"};
 function tradeLog(){if(!signedIn())return ME.trades.length?"":`<button class="xcard xnote empty" data-signin="trade" style="margin-top:16px"><b>${ph("clock",16)} Trade history</b><span class="tsub">Sign in to log trades you offer or receive</span></button>`;
   if(!ME.trades.length)return"";
@@ -3458,41 +3487,41 @@ const ALOPT={injury:[["inj","filter","Which statuses",[["all","Any"],["out","Out
 const recapOn=pr=>((pr&&pr.th)||{}).ret!==5;
 const alGet=(pr,o)=>o==="min_win"?(pr&&pr.min_win)||ALDEF.min_win:((pr&&pr.th)||{})[o]??ALDEF[o];
 const ALSUB={recap:()=>"Mornings after game days · all your devices",injury:g=>(g("inj")==="out"?"Out only":"Any status")+" · your players & watchlist",ret:()=>"Cleared to play · your player may lose minutes",minutes:g=>`±${g("min")} min · ${MWL[g("min_win")]} vs season`,hot_fa:g=>`Top ${g("fa")} over 2 weeks`,rank:g=>`Falls ${g("rk")}+ spots in a week`};
-async function setPref(k,opt){const has=ME.push&&ME.push.sub;
+async function setPref(k,opt){if(ME.wait)return;const has=ME.push&&ME.push.sub;
   const cur=Object.assign({injury:false,ret:false,minutes:false,hot_fa:false,rank:false},has?ME.push.prefs||{}:{});
   if(opt){const [o,v]=opt;if(alGet(cur,o)===v)return;if(o==="min_win")cur.min_win=v;else cur.th=Object.assign({},cur.th,{[o]:v})}
   else if(k==="recap")cur.th=Object.assign({},cur.th,{ret:has&&recapOn(cur)?5:1});else cur[k]=!cur[k];
-  ME.err="";ME.busy=true;renderMenu();
+  ME.err="";ME.busy=true;ME.busyK=k||Object.keys(ALOPT).find(x=>ALOPT[x].some(q=>q[0]===opt[0]));renderMenu();
   try{if(!Object.values(cur).some(Boolean)){if(has){await api("/push?endpoint="+encodeURIComponent(ME.push.sub.endpoint),{method:"DELETE"});await ME.push.sub.unsubscribe()}ME.push={sub:null}}else await pushOn(cur)}catch(e){ME.err=e.message}
-  ME.busy=false;renderMenu()}
+  ME.busy=false;ME.busyK=null;renderMenu()}
 
 /* the account sheet */
 const ALERTS=[["recap","news","Daily recap",""],["injury","aid","Injuries","Your players and watchlist"],["ret","aid","Teammate back","When a teammate is cleared"],["minutes","timer","Minutes & usage","±3 min vs season"],["hot_fa","fire","Hot free agents","Top 100 over 2 weeks"],["rank","tdn","Rank drops","Your player falls 25+ in a week"]];
 function acctMenu(m){
-  if(!signedIn()){const up=ME.signupOpen;
+  if(!signedIn()){const up=ME.signupOpen;if(up==null)return `<div class="mh"><b>Sign in</b></div>${ldw()}`;
     return `<div class="mh"><b>${up?"Create your account":"Sign in"}</b><small>${m.then==="note"?"Notes":m.then==="trade"?"Your trade history":m.then==="watch"?"Your watchlist":"Watchlist, notes and trades"} sync across your devices</small></div>
 <form class="acf" id="acForm" novalidate><input id="acEmail" type="email" autocomplete="email" placeholder="Email" required><input id="acPw" type="password" autocomplete="${up?"new-password":"current-password"}" placeholder="Password (8+ characters)" minlength="8" required>
-${ME.err?`<p class="aerr">${esc(ME.err)}</p>`:""}<button class="btn done" type="submit"${ME.busy?" disabled":""}>${ME.busy?"…":up?"Create account":"Sign in"}</button></form>`}
+${ME.err?`<p class="aerr">${esc(ME.err)}</p>`:""}<button class="btn done" type="submit"${ME.busy?" disabled":""}>${ME.busy?ldr("",up?"Creating your account":"Signing in"):up?"Create account":"Sign in"}</button></form>`}
   const P=ME.push,on=k=>!!(P&&P.sub&&P.prefs&&(k==="recap"?recapOn(P.prefs):P.prefs[k]));
   const can=PUSH_OK()&&(standalone()||!/iP(hone|ad|od)/.test(navigator.userAgent));
-  return `<div class="mh"><b>Alerts</b><small>${ph("cloud",14)} ${esc(ME.user?ME.user.email:"Signed in")}</small></div>
+  return `<div class="mh"><b>Alerts${ME.wait&&can?ldr("sm"):""}</b><small>${ph("cloud",14)} ${esc(ME.user?ME.user.email:"Signed in")}</small></div>
 ${ALERTS.map(([k,ic,t])=>{const g=o=>alGet(P&&P.prefs,o),opts=AL_EDIT&&on(k)?ALOPT[k]:null;
-  return `<button class="tog${opts?" mw-on":""}" data-pref="${k}" aria-pressed="${on(k)}"${!can||ME.busy?" disabled":""}><span class="ti">${ph(ic,20)}</span><span class="tt"><b>${t}</b><small>${ALSUB[k](g)}</small></span><i></i></button>${opts?`<div class="mw-box">${opts.map(([o,oi,lab,vals])=>`<div class="mw-seg" role="group" aria-label="${lab}">${ph(oi,14)}${vals.map(([v,l])=>`<button data-alo="${o}" data-alv="${v}" aria-pressed="${g(o)===v}"${ME.busy?" disabled":""}>${l}</button>`).join("")}</div>`).join("")}</div>`:""}`}).join("")}
+  return `<button class="tog${opts?" mw-on":""}" data-pref="${k}" aria-pressed="${on(k)}"${!can||ME.busy?" disabled":""}><span class="ti">${ph(ic,20)}</span><span class="tt"><b>${t}</b><small>${ALSUB[k](g)}</small></span>${ME.busyK===k?ldr("","Saving"):ME.wait&&can?`<i class="wt"></i>`:"<i></i>"}</button>${opts?`<div class="mw-box">${opts.map(([o,oi,lab,vals])=>`<div class="mw-seg" role="group" aria-label="${lab}">${ph(oi,14)}${vals.map(([v,l])=>`<button data-alo="${o}" data-alv="${v}" aria-pressed="${g(o)===v}"${ME.busy?" disabled":""}>${l}</button>`).join("")}</div>`).join("")}</div>`:""}`}).join("")}
 ${ME.err?`<p class="aerr">${esc(ME.err)}</p>`:""}<p class="fine">${can?"Alerts come at most once an hour.":"Add hoops to your Home Screen to get alerts."}</p>
 <button class="btn" data-signout>${ph("signout",16)} Sign out</button>`}
-async function openAcct(then){ME.err="";openMenu({type:"acct",then});
+async function openAcct(then){ME.err="";ME.wait=signedIn()&&!ME.push;openMenu({type:"acct",then});
   if(!signedIn()){if(ME.signupOpen==null){try{ME.signupOpen=(await api("/auth/status")).signupOpen}catch(e){ME.signupOpen=false}renderMenu()}}
-  else{ME.push=await pushState();renderMenu()}}
+  else{ME.push=await pushState();ME.wait=false;renderMenu()}}
 document.addEventListener("submit",async e=>{if(e.target.id!=="acForm")return;e.preventDefault();
   const email=$("#acEmail")?$("#acEmail").value:"",password=$("#acPw")?$("#acPw").value:"";
   const vals={email,password};
   if(!/^\S+@\S+\.\S+$/.test(email.trim())||password.length<8){ME.busy=false;ME.err=password.length<8?"Use a password with at least 8 characters.":"Enter a valid email.";renderMenu();const f=$("#acEmail");if(f)f.value=email;return}
   vals.email=email.trim();
-  ME.err="";ME.busy=true;renderMenu();
-  try{const j=await api(ME.signupOpen?"/auth/sign-up":"/auth/sign-in",{method:"POST",body:vals});ME.token=j.token;ME.user=j.user;ME.signupOpen=false;meSave();ME.busy=false;const then=S.menu&&S.menu.then;
+  ME.err="";ME.busy=true;renderMenu();$("#acEmail").value=email;$("#acPw").value=password;
+  try{const j=await api(ME.signupOpen?"/auth/sign-up":"/auth/sign-in",{method:"POST",body:vals});ME.token=j.token;ME.user=j.user;ME.signupOpen=false;ME.wait=true;meSave();ME.busy=false;const then=S.menu&&S.menu.then;
     await meLoad();drawAcct();if(then==="watch"&&S.player&&!isWatched(S.player))toggleWatch(S.player);
-    ME.push=await pushState();renderMenu();toast("Signed in")}
-  catch(x){ME.busy=false;ME.err=x.message;renderMenu();const f=$("#acEmail");if(f)f.value=vals.email}});
+    ME.push=await pushState();ME.wait=false;renderMenu();toast("Signed in")}
+  catch(x){ME.busy=ME.wait=false;ME.err=x.message;renderMenu();const f=$("#acEmail");if(f)f.value=vals.email}});
 function xclick(e){
   if(e.target.closest("#acctBtn,#acctSide"))return false;
   const si=e.target.closest("[data-signin]");if(si){openAcct(si.dataset.signin);return true}
@@ -3519,6 +3548,7 @@ function xclick(e){
   const rx=e.target.closest("[data-rcx]");if(rx){const r=rx.closest(".rq-r"),on=!r.classList.contains("on");for(const o of document.querySelectorAll(".rq-r.on"))if(o!==r){o.classList.remove("on");o.querySelector(".rq-b").setAttribute("aria-expanded",false)}r.classList.toggle("on",on);rx.setAttribute("aria-expanded",on);return true}
   const rd=e.target.closest("[data-rcd]");if(rd){S.rc=S.rcDay=rd.dataset.rcd;vRecap();$("#pp").scrollTop=0;return true}
   if(e.target.closest("[data-alold]")){S.alOld=!S.alOld;vAlerts();return true}
+  if(e.target.closest("[data-alretry]")){alertsLoad(true);vAlerts();return true}
   if(e.target.closest("[data-alall]")){alertsRead(null);return true}
   const ao=e.target.closest("[data-al]");if(ao){S.depth++;location.hash="a/"+ao.dataset.al;return true}
   if(e.target.closest("[data-alset]")){openAcct();return true}
@@ -3578,8 +3608,10 @@ const alRow=(x,end)=>`<button class="alr${x.nu?" alnew":""}${end?" alend":""}" d
 // older "back in N games" alerts came from expected return dates, so they no longer count as alerts
 const alGuess=a=>a.kind==="ret"&&/ due back /.test(a.body||"");
 let alLoadAt=0;
-async function alertsLoad(force){if(!signedIn())return;if(!force&&Date.now()-alLoadAt<60e3)return;alLoadAt=Date.now();
-  try{const j=await api("/alerts");ME.alerts=(j.alerts||[]).filter(a=>!alGuess(a));drawBell();if(S.al!=null&&!$("#sheet").hidden)vAlerts()}catch(e){}}
+async function alertsLoad(force){if(!signedIn())return;if(!force&&Date.now()-alLoadAt<60e3)return;alLoadAt=Date.now();ME.alBusy++;ME.alErr=false;
+  try{const j=await api("/alerts");ME.alerts=(j.alerts||[]).filter(a=>!alGuess(a));drawBell()}catch(e){ME.alErr=true}
+  ME.alBusy--;if(S.al!=null&&!$("#sheet").hidden)vAlerts()}
+const alWait=()=>ME.alErr&&!ME.alBusy?ldErr("Couldn't load your alerts.","data-alretry"):ldw();
 // players with something new, not single alerts
 function unreadN(){return new Set((ME.alerts||[]).filter(a=>!a.read).map(a=>a.player||a.id)).size}
 function drawBell(){const n=signedIn()?unreadN():0;["#bellBtn","#bellSide"].forEach(q=>{const b=$(q);if(!b)return;b.innerHTML=ph("bell",20)+(n?`<span class="bdot">${n>9?"9+":n}</span>`:"");b.setAttribute("aria-label",n?`Alerts, ${n} unread`:"Alerts")})}
@@ -3592,16 +3624,16 @@ function alAv(name,kind,sz=42){const p=look(ctx("season").idx,name||"")||{},src=
 function vAlerts(){if(!D)return;
   if(S.al==="list"){$("#ppTitle").textContent="Alerts";const L=ME.alerts;
     if(!signedIn()){$("#ppBody").innerHTML=`<h2 class="alh">Alerts</h2><button class="xrow" data-signin="alerts"><span>Sign in to see your alerts</span><b>Sign in</b></button>`;return}
-    if(!L){$("#ppBody").innerHTML=`<h2 class="alh">Alerts</h2><div class="skel"></div>`;return}
+    if(!L){$("#ppBody").innerHTML=`<h2 class="alh">Alerts</h2>${alWait()}`;return}
     const G=alGroups(L),n=unreadN(),sec=(ic,l)=>`<div class="alsec">${ph(ic,16,"f")}${l}</div>`,rows=X=>X.map((x,i)=>alRow(x,i===X.length-1)).join("");
     let day="",O=[];if(S.alOld)G.old.forEach(a=>{const d=alDay(a.created_at);if(d!==day){O.push([d,[]]);day=d}O[O.length-1][1].push(a)});
     const fas=G.fa.slice(0,10).map(x=>`<button class="alfa${x.nu?" alnew":""}" data-al="${x.a.id}">${alAv(x.a.player,null,52)}<b>${esc(lastName(x.a.player))}</b><em>${esc(x.V.v)}</em></button>`).join("");
     const main=(G.me.length?sec("team","My team")+rows(G.me):"")+(G.watch.length?sec("star","Watchlist")+rows(G.watch):"")+(fas?sec("fire","Free agents")+`<div class="alfas">${fas}</div>`:"");
-    $("#ppBody").innerHTML=`<div class="alhd"><h2 class="alh">Alerts</h2><div class="alhb">${n?`<button class="ib alset" data-alall aria-label="Mark all read">${ph("check",18)}</button>`:""}<button class="ib alset" data-alset aria-label="Alert settings">${ph("filter",18)}</button></div></div>
+    $("#ppBody").innerHTML=`<div class="alhd"><h2 class="alh">Alerts${ME.alBusy?ldr("sm"):""}</h2><div class="alhb">${n?`<button class="ib alset" data-alall aria-label="Mark all read">${ph("check",18)}</button>`:""}<button class="ib alset" data-alset aria-label="Alert settings">${ph("filter",18)}</button></div></div>
 ${main||`<div class="alempty">${ph("check",30)}All quiet</div>`}
 ${G.old.length?`<button class="alold" data-alold aria-expanded="${!!S.alOld}">${ph("clock",18)}Earlier${G.old.some(a=>!a.read)?"<i></i>":""}<span class="alch">${ph("next",14)}</span></button>${O.map(([d,A])=>`<div class="alday">${d}</div>${rows(alMerge(A))}`).join("")}`:""}`;return}
   const a=(ME.alerts||[]).find(x=>+x.id===+S.al);$("#ppTitle").textContent=a?a.player||"Alert":"Alert";
-  if(!a){$("#ppBody").innerHTML=signedIn()?(ME.alerts?'<p class="empty">This alert is no longer available.</p>':'<div class="skel"></div>'):`<button class="xrow" data-signin="alerts"><span>Sign in to see this alert</span><b>Sign in</b></button>`;return}
+  if(!a){$("#ppBody").innerHTML=signedIn()?(ME.alerts&&!ME.alBusy&&!ME.alErr?'<p class="empty">This alert is no longer available.</p>':alWait()):`<button class="xrow" data-signin="alerts"><span>Sign in to see this alert</span><b>Sign in</b></button>`;return}
   const name=a.player||"",V=alSpec(a),same=(ME.alerts||[]).filter(x=>x===a||(name&&x.player===name));
   if(same.some(x=>!x.read))setTimeout(()=>alertsRead(same.map(x=>+x.id)),400);
   const sz=look(ctx("season").idx,name),two=look(ctx("w2").idx,name),base=sz||two||{},team=base.team||"",pos=base.pos||"";
@@ -3626,7 +3658,7 @@ ${G.old.length?`<button class="alold" data-alold aria-expanded="${!!S.alOld}">${
     if(sz&&one&&sz.min!=null&&one.min!=null){const d=one.min-sz.min;body+=strip([["Season min",(+sz.min).toFixed(1)],[wl,(+one.min).toFixed(g3?0:1),d>=0?"up":"dn",1],["Change",(d>=0?"+":"")+d.toFixed(1),d>=0?"up":"dn"]])}
     if(sz&&one&&sz.usg!=null&&one.usg!=null){const d=one.usg-sz.usg;body+=strip([["Season USG",sz.usg.toFixed(1)+"%"],[wl,one.usg.toFixed(g3?0:1)+"%",d>=0?"up":"dn",1],["Change",(d>=0?"+":"")+d.toFixed(1),d>=0?"up":"dn"]])}
     body+=muCard(name,team,{flat:1});
-    body+=`<h3><span>Minutes</span><small id="minSub">last 15 games</small></h3><div id="minChart"><div class="skel"></div></div>`;
+    body+=`<h3><span>Minutes</span><small id="minSub">last 15 games</small></h3><div id="minChart">${logWait(espnId(name,team))}</div>`;
   }else if(a.kind==="ret"){
     body+=V.mate?muCard(name,team,{flat:1}):(injCard(name,team)||"");
   }else if(a.kind==="injury"){
@@ -3694,7 +3726,7 @@ function annOpen(R){const el=document.createElement("div");el.id="ann";el.classN
   document.addEventListener("keydown",key,true);
   // wait briefly for the photos so the card arrives complete
   const im=[...el.querySelectorAll("img")];im.forEach(i=>i.loading="eager");
-  Promise.race([Promise.all(im.map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,1200))]).then(()=>{
+  hdWait(Promise.race([Promise.all(im.map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,1200))])).then(()=>{
     if(!$("#sheet").hidden||S.menu||!$("#srch").hidden||$("#ann")){document.removeEventListener("keydown",key,true);return}
     document.body.appendChild(el);document.body.classList.add("lock");void el.offsetWidth;el.classList.add("up");countUp(el);el.focus({preventScroll:true})})}
 const rcMine=n=>{const o=ownerOf(n),me=myTeam();return !!o&&(o.id===-1||(!!me&&o.id===me.id))};
@@ -3851,14 +3883,14 @@ function raceMoves(){const Q=RACE;if(Q.mv||Q.busy)return;Q.busy=true;const me=my
       const got=new Set();Q.mv=L.filter(o=>o.o.in-m0.in>=.01&&o.o.title-m0.title>=0).sort((p,q)=>(q.o.in+2*q.o.title)-(p.o.in+2*p.o.title)).filter(o=>{const k=o.x.get.filter(n=>got.has(n)).length;o.x.get.forEach(n=>got.add(n));return !k}).slice(0,5);raceDraw()};next()};setTimeout(step,300)}
 const rcMv=(l,a,b)=>{const d=Math.round(b*100)-Math.round(a*100);return `<span class="${d>0?"up":d<0?"dn":""}"><i>${l}</i>${d?rcPc(a)+"<s>→</s>":""}${rcPc(b)}</span>`};
 function raceCard(){if(!raceOn())return "";const Q=raceGet(),o=Q&&raceMe(Q.S);
-  return `<a class="mcard ra-c" href="#race"><span><b>${o?rcPc(o.in):"–"}</b><small>Make playoffs</small></span><span><b>${o?rcPc(o.title):"–"}</b><small>Win the title</small></span><span><b>${o?Math.round(o.wins):"–"}</b><small>${o?`Wins, need ~${Math.ceil(Q.S.cut)}`:"Wins"}</small></span>${ph("next",16,"b")}</a>`}
+  return `<a class="mcard ra-c" href="#race"><span><b>${o?rcPc(o.in):"–"}</b><small>Make playoffs</small></span><span><b>${o?rcPc(o.title):"–"}</b><small>Win the title</small></span><span><b>${o?Math.round(o.wins):"–"}</b><small>${o?`Wins, need ~${Math.ceil(Q.S.cut)}`:"Wins"}</small></span>${o?ph("next",16,"b"):ldr("sm")}</a>`}
 /* trade check: what the open trade does to the season */
 function raceTrade(){const el=$("#raceTr");if(!el)return;const Q=raceGet(),t=D.league.teams.find(x=>x.id===S.trTeam);if(!Q||!t)return;const g=[...S.give],r=[...S.get],k=g+">"+r;
   setTimeout(()=>{if(RACE!==Q||!el.isConnected||[...S.give]+">"+[...S.get]!==k)return;const a=raceMe(Q.S);raceDeal(t,g,r,b=>{if(el.isConnected)el.innerHTML=rcMv("Playoffs",a.in,b.in)+rcMv("Title",a.title,b.title)})},30)}
 const RAT=[["race","league","Race"],["weeks","schedule","Weeks"],["moves","trade","Moves"]];
 function vRace(){if(!D)return;$("#ppTitle").textContent="Playoff race";
   if(!raceOn()){$("#ppBody").innerHTML=`<h2 class="alh" id="ppName">Playoff race</h2><p class="empty">${D.league&&D.league.po&&D.league.week>=Math.min(...D.league.po)?"The playoffs have started.":"Odds show up with the next data refresh."}</p>`;return}
-  const Q=raceGet();if(!Q){$("#ppBody").innerHTML='<h2 class="alh" id="ppName">Playoff race</h2><div class="skel"></div>';return}
+  const Q=raceGet();if(!Q){$("#ppBody").innerHTML='<h2 class="alh" id="ppName">Playoff race</h2>'+ldw();return}
   const {R,P,S:Z}=Q,me=myTeam(),m=raceMe(Z),nm=id=>(R.L.teams.find(t=>t.id===id)||{}).name||"";
   const T=raceOrder(R,Z);
   const race=`<div class="ra-h"><span>${T.length} teams, ${R.spots} spots</span><span>Playoffs</span><span>Title</span></div>`+T.map((t,i)=>{const z=Z.by[t.id];return `<button class="ra-t${t.id===me.id?" me":""}${i===R.spots-1?" cut":""}" data-tp="${t.id}"><span class="ra-n"><b>${esc(t.name)}</b><small>${esc(t.record.replace(/-0$/,""))}</small></span><span class="ra-b"><i style="width:${(z.in*100).toFixed(1)}%"></i></span><b>${rcPc(z.in)}</b><em>${rcPc(z.title)}</em></button>`}).join("");
@@ -3869,7 +3901,7 @@ function vRace(){if(!D)return;$("#ppTitle").textContent="Playoff race";
   const post=R.post.length?`<div class="ra-h ra-ph"><span>Playoff games</span>${R.post.map(W=>`<span>W${W.w}</span>`).join("")}<span>All</span></div>`+pg.map(x=>`<button class="ra-p" data-pl="${esc(x.n)}">${av0(x.n,x.p.team)}<b>${esc(shortName(x.n))}</b>${x.g.map(g=>`<span class="${g>=4?"up":g<=2?"dn":""}">${g}</span>`).join("")}<em>${x.s}</em></button>`).join(""):"";
   const cats=`<div class="ra-h"><span>Chance to win each category, %</span></div><div class="tfc ra-l">${CATS.map((c,i)=>`<button data-racat="${i}" aria-label="${c}: ${rcPc(Q.cat[i])} a week. See trades that help"><i>${c}</i><b style="${heat(Q.cat[i]-.5,.3)}">${Math.round(Q.cat[i]*100)}</b></button>`).join("")}</div>`;
   if(!Q.mv)raceMoves();
-  const mv=!Q.mv?'<div class="skel"></div>':Q.mv.length?Q.mv.map((o,k)=>{const x=o.x;return `<button class="tfw" data-ramv="${k}" aria-label="Check trade: give ${esc(x.give.join(", "))}, get ${esc(x.get.join(", "))}"><span class="tfa${x.rp.length<2?" one":""}">${x.rp.map(p=>av0(p.n,p.x.p.team)).join("")}</span><span class="tfb"><b>${x.rp.map(p=>esc(prepNm(p.n))).join(" + ")}</b><small>for ${x.gp.map(p=>esc(prepNm(p.n))).join(" + ")} · ${esc(x.t.name)}</small><span class="tfx">${rcMv("Playoffs",m.in,o.o.in)}${rcMv("Title",m.title,o.o.title)}</span></span>${ph("next",14,"b")}</button>`}).join(""):'<p class="hint">No fair trade clearly raises your odds right now.</p>';
+  const mv=!Q.mv?ldw():Q.mv.length?Q.mv.map((o,k)=>{const x=o.x;return `<button class="tfw" data-ramv="${k}" aria-label="Check trade: give ${esc(x.give.join(", "))}, get ${esc(x.get.join(", "))}"><span class="tfa${x.rp.length<2?" one":""}">${x.rp.map(p=>av0(p.n,p.x.p.team)).join("")}</span><span class="tfb"><b>${x.rp.map(p=>esc(prepNm(p.n))).join(" + ")}</b><small>for ${x.gp.map(p=>esc(prepNm(p.n))).join(" + ")} · ${esc(x.t.name)}</small><span class="tfx">${rcMv("Playoffs",m.in,o.o.in)}${rcMv("Title",m.title,o.o.title)}</span></span>${ph("next",14,"b")}</button>`}).join(""):'<p class="hint">No fair trade clearly raises your odds right now.</p>';
   const H={race,weeks:weeks+post,moves:cats+`<div class="ra-h ra-ph"><span>Trades that raise your odds</span></div>`+mv};
   const was=$("#ppBody .ra .rq-v");
   if(was){for(const k in H){const s=was.querySelector(`[data-k="${k}"]`);if(s&&s.innerHTML!==H[k])s.innerHTML=H[k]}return}
@@ -3881,14 +3913,15 @@ function raceClick(e){const go=()=>{S.trN=0;S.trFor=null;S.race=false;S.depth=0;
   return false}
 const load=f=>fetch(`data/${f}.json`,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
 let loadedAt=0;
-function boot(first){return Promise.all(["rankings","roster","players","teams","league","schedule","score","injuries","history","threes","injreport","usage","recap","weeks"].map(load)).then(([rk,ro,pl,tm,lg,sc,scr,ij,hx,th,ir,us,rcp,pw])=>{
-  if(!rk||!ro){if(first)$("#list").innerHTML='<div class="sect">Couldn\'t load the data files.</div>';return}
+function boot(){return Promise.all(["rankings","roster","players","teams","league","schedule","score","injuries","history","threes","injreport","usage","recap","weeks"].map(load)).then(([rk,ro,pl,tm,lg,sc,scr,ij,hx,th,ir,us,rcp,pw])=>{
+  const first=!D,bt=$("#boot");
+  if(!rk||!ro){if(first)bt.innerHTML=ldErr("Couldn't load your team.","data-boot");return}
   const y=window.scrollY;loadedAt=Date.now();SCHED=null;SIDX=null;
   for(const r in rk.ranks)for(const p of rk.ranks[r]||[])if(p.cats)p.cats=SRC_ORD.map(i=>p.cats[i]);
   if(th&&th.p&&pl)for(const r in rk.ranks)for(const p of rk.ranks[r]||[]){const n=norm(p.name),e=pl[n]||pl["~"+n.split(" ").pop()+"|"+espn(p.team||"")],t=e&&th.p[e.id]&&th.p[e.id][r];if(t&&t[2]){p.tpp=t[1]?t[0]/t[1]:null;p.tpa=t[1]/t[2]}}
   // usage % per range (reference only, like 3P%: not a league category, not in any math)
   if(us&&us.p&&pl)for(const r in rk.ranks)for(const p of rk.ranks[r]||[]){const n=norm(p.name),e=pl[n]||pl["~"+n.split(" ").pop()+"|"+espn(p.team||"")],u=e&&us.p[e.id];if(u&&u[r]!=null)p.usg=u[r]}
-  D={ranks:rk.ranks,updated:rk.updated,rosterFile:ro,players:pl||{},teams:tm||{},league:lg,schedule:sc||{},score:scr,injuries:ij,history:hx,injreport:ir,usage:us,recap:rcp,past:pw};INJ=null;
+  D={ranks:rk.ranks,updated:rk.updated,rosterFile:ro,players:pl||{},teams:tm||{},league:lg,schedule:sc||{},score:scr,injuries:ij,history:hx,injreport:ir,usage:us,recap:rcp,past:pw};INJ=null;if(bt)bt.remove();
   if(first)route();else{render();window.scrollTo(0,y)}
   const lv=liveTick();recapPop();return lv;
 })}
@@ -3899,7 +3932,7 @@ const PTR={at:64,rest:52,band:CSS.supports("-webkit-touch-callout","none")};
 async function pullData(){const was=loadedAt,id=S.player&&S.glArgs&&S.glArgs.id;
   for(const k in GL)if(k!==String(id))delete GL[k];
   const log=id&&GL[id];if(log){delete GL[id];if(!await gameLog(id))GL[id]=log}
-  const [,,neu]=await Promise.all([boot(false),alertsLoad(true),newBuild().catch(()=>false)]);
+  const [,,neu]=await Promise.all([boot(),alertsLoad(true),newBuild().catch(()=>false)]);
   if(neu){sessionStorage.setItem("hoops-rl",Date.now());location.reload();await new Promise(()=>{})}
   return loadedAt!==was}
 function pullInit(el,parts){
@@ -3970,7 +4003,9 @@ function clGet(){if(!clOn())return null;const k=[D.updated,D.league.updated,D.sc
   if(!CLC||CLC.k!==k)CLC={k,C:clCalc()};const C=CLC.C;if(C){const off=new Set(C.moves.map(m=>m.id).filter(x=>CLOFF.has(x)));C.off=off;C.sel=off.size?C.apply(off):C.cur;C.done=!C.sel.l.length&&!C.theirs.length&&!C.liveA.length&&!C.liveB.length}return C}
 const clIn=(C,h)=>[C.base.cs[h].p,C.cur.cs[h].p].some(p=>p!=null&&p>.05&&p<.95);
 const clBy=m=>m.by?" by "+tipTxt(m.by):"";
-function clCard(){const C=clGet();if(!C)return "";const M=C.moves.filter(m=>!C.off.has(m.id)).sort((a,b)=>String(a.by).localeCompare(String(b.by))),k=MU.filter((_,h)=>clIn(C,h)).length;
+/* the picks need to know which games have started, so they wait for the first look at the live games */
+const clWait=()=>LV.busy&&!LV.games&&clOn();
+function clCard(){const w=clWait(),C=w?null:clGet();if(w)return `<a class="cl-card" href="#closer"><span class="cl-ic">${ph("timer",18,"f")}</span><span class="cl-t"><b>Sunday closer</b><small>${ldr("sm")}</small></span>${ph("next",15,"b")}</a>`;if(!C)return "";const M=C.moves.filter(m=>!C.off.has(m.id)).sort((a,b)=>String(a.by).localeCompare(String(b.by))),k=MU.filter((_,h)=>clIn(C,h)).length;
   return `<a class="cl-card" href="#closer"><span class="cl-ic">${ph("timer",18,"f")}</span><span class="cl-t"><b>Sunday closer</b><small>${C.done?"All games are in":`${k} in play · ${M.length?`${M.length} move${M.length>1?"s":""}${clBy(M[0])}`:"nothing to change"}`}</small></span>${ph("next",15,"b")}</a>`}
 function clMove(m,on){const nm=x=>esc(prepNm(x.name)),a=m.x||m.o,top=m.gain.map((d,h)=>[Math.round(d*100),h]).filter(([d])=>Math.abs(d)>=3).sort((p,q)=>Math.abs(q[0])-Math.abs(p[0])).slice(0,3);
   const sub=[m.x&&m.o&&m.o!==m.drop?`for ${nm(m.o)}`:"",m.drop?`drop ${nm(m.drop)}`:"",m.x&&!m.o&&!m.drop?"open spot":""].filter(Boolean).join(", ");
@@ -3983,7 +4018,8 @@ function clRow(C,h){const [lab,k]=MU[h],m=C.M[h],p=C.sel.cs[h].p,p0=C.base.cs[h]
 function morph(a,b){if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);return}if(a.nodeType!==1){if(a.data!==b.data)a.data=b.data;return}
   for(const t of [...a.attributes])if(!b.hasAttribute(t.name))a.removeAttribute(t.name);for(const t of b.attributes)if(a.getAttribute(t.name)!==t.value)a.setAttribute(t.name,t.value);
   const x=[...a.childNodes],y=[...b.childNodes];y.forEach((n,i)=>x[i]?morph(x[i],n):a.appendChild(n));x.slice(y.length).forEach(n=>n.remove())}
-function vClose(){$("#ppTitle").textContent="Sunday closer";const C=clGet(),was=$("#ppBody > .cl");
+function vClose(){$("#ppTitle").textContent="Sunday closer";if(clWait()){$("#ppBody").innerHTML=`<div class="rq"><h2 class="alh" id="ppName">Sunday closer</h2>${ldw()}</div>`;return}
+  const C=clGet(),was=$("#ppBody > .cl");
   if(!C){$("#ppBody").innerHTML='<div class="rq"><h2 class="alh" id="ppName">Sunday closer</h2><p class="empty">Opens on the last day of the week.</p></div>';return}
   const s=C.sel,n=C.moves.length-C.off.size,all=MU.map((_,h)=>h).filter(h=>!S.punt.has(h)),inn=all.filter(h=>clIn(C,h)).sort((a,b)=>Math.abs(C.cur.cs[a].p-.5)-Math.abs(C.cur.cs[b].p-.5)),dec=w=>all.filter(h=>!inn.includes(h)&&(C.cur.cs[h].p>=.5)===w).map(h=>MU[h][0]).join(", "),won=dec(true),lost=dec(false),ct=C.live;
   const st=(b,l,c="")=>`<span><b${c}>${b}</b><small>${l}</small></span>`,plays=(l,live,t)=>{const N=l.length+live.length;return `<span><small>${t} ${N||"no one"} left</small>${live.map(o=>clP(o.x,esc(o.st))).join("")}${l.slice().sort((a,b)=>String(a.gs[C.i][3]).localeCompare(String(b.gs[C.i][3]))).map(x=>clP(x,x.gs[C.i][3]?tipTxt(x.gs[C.i][3]):"")).join("")}</span>`};
@@ -4003,9 +4039,12 @@ function clClick(e){if(e.target.closest("[data-pl]"))return false;
   return false}
 pagerInit();
 VIEWS.forEach(([k])=>pullInit(pageEl(k),()=>[pageEl(k)]));pullInit($("#pp"),()=>[...$("#pp").children]);
-boot(true);
+drawNav();boot();
+const bootAgain=()=>{$("#boot").innerHTML=ldr("lg");boot()};
+$("#boot").addEventListener("click",e=>{if(e.target.closest("[data-boot]"))bootAgain()});
 /* a home-screen app can sit suspended for days: refresh the data when it comes back */
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-loadedAt>15*60e3)boot(false)});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible")return;
+  if(D){if(Date.now()-loadedAt>15*60e3)hdWait(boot())}else if($("[data-boot]"))bootAgain()});
 /* ...and its code: a suspended app keeps running the page it was opened with, so compare it with the published one and
    reload when they differ. Only right after opening or coming back, never once the screen has been touched */
 const OWN=[...document.querySelectorAll("style,script:not([src])")].map(e=>e.textContent).filter(t=>t.length>2000);
