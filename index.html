@@ -1412,7 +1412,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .ank b{display:block;margin-top:1px;font-size:16.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .anx{text-align:right;white-space:nowrap}.anx b{display:block;font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}.anx i{margin-left:3px;font-style:normal;font-size:11.5px;font-weight:600;letter-spacing:0;color:var(--mute)}
 .anh small svg{color:var(--acc)}.anl small svg{color:var(--cold)}.ans small svg{color:var(--good)}.anj small svg{color:var(--hot)}.anl .anx b{color:var(--bad)}.ans .anx b{color:var(--good)}
-.anc s,.rq s{display:inline-block;text-align:right;text-decoration:none}
+.anc s,.rq s{display:inline-block;text-align:right;text-decoration:none}.anc s::before,.rq s::before{content:attr(data-n);display:block;height:0;overflow:hidden;visibility:hidden}
 .anj{grid-template-columns:minmax(0,1fr) auto}.ano{display:flex}.anc .ano .av{width:34px;height:34px}.ano .av+.av{margin-left:-7px}.ano .ph{box-shadow:0 0 0 2px var(--c)}
 .anf{display:block;width:100%;height:52px;font-size:15px!important;font-weight:700!important;text-align:center!important}
 .anh,.anr,.anf,.anq{transition:opacity .15s}.anc button:active{opacity:.6}.anc button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:10px}
@@ -3601,9 +3601,9 @@ function annStat(x,low){const l=Object.fromEntries(RCL.map((k,i)=>[k,x.l[i]])),c
   const o=[2,3,4,5,6,7].sort((a,b)=>c[b]-c[a]),k=l.pts>=25?3:o[0];
   return [v[k],ANU[k],o.filter(i=>i!==k&&v[i]>0).slice(0,2).sort((a,b)=>a-b).map(u).join(" · ")]}
 const annNum=(n,u)=>`<b>${/^\d+$/.test(n)?`<s data-n="${n}">${n}</s>`:n}<i>${u}</i></b>`;
-// numbers count up in script: Safari doesn't redraw an animated CSS counter. The final width is held from the start, so nothing beside them moves
+// numbers count up in script: Safari doesn't redraw an animated CSS counter. A hidden copy of the final number (s::before) holds its width, so nothing beside them moves
 function countUp(root,first=360,gap=90){if(calm())return;
-  const L=[...root.querySelectorAll("s[data-n]")].map((s,i)=>{s.style.minWidth=s.offsetWidth+"px";s.textContent="0";return {s,n:+s.dataset.n,at:first+(i?100+i*gap:0),ms:i?650:850}}),t0=performance.now();
+  const L=[...root.querySelectorAll("s[data-n]")].map((s,i)=>{s.textContent="0";return {s,n:+s.dataset.n,at:first+(i?100+i*gap:0),ms:i?650:850}}),t0=performance.now();
   const tick=()=>{const t=performance.now()-t0;let more=false;for(const o of L){const x=Math.max(0,Math.min(1,(t-o.at)/o.ms)),v=String(Math.round(o.n*(1-Math.pow(1-x,3))));if(o.s.textContent!==v)o.s.textContent=v;if(x<1)more=true}
     if(more&&root.isConnected)requestAnimationFrame(tick)};
   if(L.length)requestAnimationFrame(tick)}
