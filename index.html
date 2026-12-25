@@ -3653,8 +3653,8 @@ function rcThree(x,low){const v=rcVals(x),h=rcHeat(x,low),o=[0,1,2,4,5,6,7].filt
 // the fantasy team he's on; yours stands out
 function rcOwn(n){const o=ownerOf(n);return !D.league&&!o?"":`<small class="rq-o${rcMine(n)?" me":""}">${esc(o?o.name:"Free agent")}</small>`}
 const rcSub=x=>rcNth(x)+esc([tm3(x.t),rcOpp(x.o)].join(" · "));
-// how often he has been on this list this season: a crown for the top 5, a thumbs down for letdowns; a first top 5 is "New"
-const rcNth=(x,low)=>!x.k||(low&&x.k<2)?"":`<span class="rq-n${low?" dud":x.k>1?"":" new"}" role="img" aria-label="${x.k>1?x.k+(low?" letdowns":" top 5s"):"First top 5"} this season">${x.k>1?ph(low?"dud":"crown",15,"f")+x.k+"×":ph("spark",14,"f")+"New"}</span>`;
+// his streak on this list, which starts over when he lands on the other one: a crown for the top 5, a thumbs down from the second letdown on; a first top 5 is "New"
+const rcNth=(x,low)=>!x.k||(low&&x.k<2)?"":`<span class="rq-n${low?" dud":x.kd?"":" new"}" role="img" aria-label="${x.kd?(low?`${x.k} letdowns since his last top 5`:`${x.k} top 5${x.k>1?"s":""} since his last letdown`):"First top 5 this season"}">${x.kd?ph(low?"dud":"crown",15,"f")+x.k+"×":ph("spark",14,"f")+"New"}</span>`;
 const rcLast=(x,low)=>{const w=low?"letdown":"top 5";return !x.k?"":x.kd?` · last ${w} ${IRMD(x.kd)}`:` · first ${w} this season`};
 function rcNext(x){const nx=nextOpp(x.t);return esc(tm3(x.t))+(nx?" · next "+nx:"")}
 const rcName=(n,m)=>esc(n.length>m?shortName(n):n);

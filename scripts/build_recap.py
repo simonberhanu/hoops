@@ -9,7 +9,8 @@ A game is scored on the rankings' own scale: every category value in rankings.js
 stat behind it, so those lines (and each category's weight in the overall value) are fitted from the season list
 and applied to one box score. A day is written once all its games are final.
 
-In top and low, k is how many times he has been on that list this season and kd the day of the one before.
+In top and low, k is his streak: how many times he has been on that list since he was last on the other one.
+kd is the day he was last on the same list this season, whatever came between.
 data/nights.json keeps both lists' names for every day of the season, so they reach back past the 7 days shown."""
 from concurrent.futures import ThreadPoolExecutor
 import datetime as dt, json, os, re, sys, time, unicodedata, urllib.request
@@ -260,9 +261,10 @@ if __name__ == "__main__":
         nights |= {d: n for d, n in zip(gaps, pool.map(names, gaps)) if n is not None}
     json.dump(dict(sorted(nights.items())), open(f"{OUT}/nights.json", "w"), separators=(",", ":"), ensure_ascii=False)
     for d in days:
-        for k in ("top", "low"):
+        for k, other in (("top", "low"), ("low", "top")):
             for x in d[k]:
-                before = [e for e, n in nights.items() if e < d["d"] and norm(x["n"]) in map(norm, n[k])]
-                x["k"], x["kd"] = len(before) + 1, max(before, default=None)
+                on = lambda key: [e for e, n in nights.items() if e < d["d"] and norm(x["n"]) in map(norm, n[key])]
+                before, reset = on(k), max(on(other), default="")
+                x["k"], x["kd"] = 1 + sum(e > reset for e in before), max(before, default=None)
     json.dump({"updated": int(time.time() * 1000), "days": days}, open(f"{OUT}/recap.json", "w"), separators=(",", ":"))
     print("recaps:", ", ".join(d["d"] for d in days) or "none")
