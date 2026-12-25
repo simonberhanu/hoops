@@ -47,6 +47,13 @@ for tid in ids:
     teams[tid] = {"id": tid, "name": name, "roster": roster}
 
 CAT_COLS = ["fgma", "fgp", "ftma", "ftp", "tpm", "pts", "reb", "ast", "stl", "blk", "to"]
+TOTALS = r" (\d+/\d+|-/-)\*? ([.\d-]+)\*? (\d+/\d+|-/-)\*? ([.\d-]+)\*?" + r" ([\d,]+|-)\*?" * 7  # 1,021 points; * marks a tie
+
+def cat_totals(name, t):
+    m = re.search(re.escape(name) + TOTALS, t)
+    return dict(zip(CAT_COLS, (x.replace(",", "") for x in m.groups()))) if m else None
+
+GAMES = r"(\d+) Remaining (\d+)/(\d+) Games Played (\d+)/(\d+) Remaining (\d+)"
 matchups, days = [], []
 for w, a, b in links:
     t = text(get(f"{BASE}/matchup?week={w}&mid1={a}&mid2={b}"))
@@ -58,12 +65,8 @@ for w, a, b in links:
         if m:
             T["record"], T["place"] = m.group(1), int(m.group(2))
     score = re.search(r"Compare Managers (\d+) vs (\d+)", t)
-    gp = re.search(r"(\d+) Remaining (\d+)/(\d+) Games Played (\d+)/(\d+) Remaining (\d+)", t)
-    totals = {}
-    for T in (A, B):
-        m = re.search(re.escape(T["name"]) + r" (\d+/\d+|-/-) ([.\d-]+) (\d+/\d+|-/-) ([.\d-]+)" + r" (\d+|-)" * 7, t)
-        if m:
-            totals[T["id"]] = dict(zip(CAT_COLS, m.groups()))
+    gp = re.search(GAMES, t)
+    totals = {T["id"]: x for T in (A, B) for x in [cat_totals(T["name"], t)] if x}
     matchups.append({"a": A["id"], "b": B["id"],
                      "score": [int(score.group(1)), int(score.group(2))] if score else None,
                      "games": {A["id"]: {"played": int(gp.group(2)), "max": int(gp.group(3)), "left": int(gp.group(1))},
@@ -173,6 +176,34 @@ try:
                 break
 except Exception as e:
     print("no transactions", e)
+
+# what every team did in the finished weeks (games and category totals), for the playoff race. Each week is read once,
+# and last week again in the first days of a new one, when stat corrections come in
+past_file = os.path.join(os.path.dirname(OUT) or ".", "weeks.json")
+try:
+    past = json.load(open(past_file))["w"]
+except Exception:
+    past = {}
+try:
+    import datetime as dt
+    for w in range(1, week):
+        if len(past.get(str(w), {})) == len(teams) and not (w == week - 1 and dt.date.today().weekday() < 3):
+            continue
+        rows = {}
+        for a, b in sorted(set(re.findall(rf"matchup\?week={w}&(?:amp;)?mid1=(\d+)&(?:amp;)?mid2=(\d+)", get(f"{BASE}?matchup_week={w}")))):
+            t = text(get(f"{BASE}/matchup?week={w}&mid1={a}&mid2={b}"))
+            gp = re.search(GAMES, t)
+            for tid, g in ((int(a), 2), (int(b), 4)):
+                x = cat_totals(teams[tid]["name"], t)
+                if x and gp and "-" not in x["pts"]:
+                    rows[str(tid)] = [int(gp.group(g)), *map(int, x["fgma"].split("/")), *map(int, x["ftma"].split("/")), *(int(x[k]) for k in CAT_COLS[4:])]
+        if len(rows) == len(teams):
+            past[str(w)] = rows
+        else:
+            print("week", w, "incomplete:", len(rows), "teams")
+    json.dump({"w": past}, open(past_file, "w"), separators=(",", ":"))
+except Exception as e:
+    print("no past weeks", e)
 
 json.dump({"updated": int(time.time() * 1000), "week": week, "days": [f"{d} {md}" for d, md in days],
            "teams": list(teams.values()), "matchups": matchups, "sched": sched, "adds": adds, **cal}, open(OUT, "w"), indent=1)
