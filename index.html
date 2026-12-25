@@ -1363,14 +1363,13 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .rq{--hl:color-mix(in srgb,var(--ink) 9%,transparent)}.rq button{border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.rq .alh{margin:2px 0 8px}
 .rq u{text-decoration:none;font-weight:600;color:var(--acc)}.rq small{color:var(--mute)}
 .rq-d{display:flex;margin:0 -8px 4px}.rq-d button{flex:1 1 0;max-width:72px;height:56px;padding:0;text-align:center;opacity:.6}.rq-d small{display:block;font-size:12px;font-weight:500}.rq-d b{display:grid;place-items:center;width:32px;height:32px;margin:1px auto 0;border-radius:10px;font-size:16.5px;font-weight:700;letter-spacing:-.02em}.rq-d [aria-pressed=true]{opacity:1}.rq-d [aria-pressed=true] b{background:var(--ink);color:var(--bg)}
-.rq-s{padding-top:44px}.rq-s.rk-inj{padding-top:6px}
+.rq-s{flex:0 0 100%;width:100%;padding:44px 16px 0;scroll-snap-align:start;scroll-snap-stop:always}.rq-s.rk-inj{padding-top:6px}
 .rq .rk-top svg{color:var(--acc)}.rq .rk-low svg{color:var(--cold)}.rq .rk-stream svg{color:var(--good)}.rq .rk-inj svg{color:var(--hot)}.rq .rq-p svg{color:inherit}
 .rq-h{position:relative;margin:0 0 4px;border-radius:22px;background:var(--sf)}.rq-h.pG{background:var(--pG)}.rq-h.pF{background:var(--pF)}.rq-h.pC{background:var(--pC)}
-.rq-h>button{position:relative;display:block;width:100%;height:142px;padding:16px 170px 0 18px;clip-path:inset(-40px 0 0 0)}
+.rq-h>button{position:relative;display:block;width:100%;height:142px;padding:16px 170px 0 18px}
 .rq-h img{position:absolute;right:-26px;bottom:0;height:166px;max-width:none;transform-origin:50% 100%}.rq-h:not(:has(img))>button{padding-right:18px}
 .rq-h strong{display:block;font-size:18.5px;font-weight:700;letter-spacing:-.03em;line-height:1.12}.rq-h b{font-variant-numeric:tabular-nums}.rq-h button>b{display:block;margin-top:5px;font-size:48px;font-weight:700;letter-spacing:-.055em;line-height:1}.rq-h button>b i{margin-left:5px;font-style:normal;font-size:14px;letter-spacing:0;color:var(--mute)}.rq-h.lo button>b{color:var(--bad)}
 .rq-h em{display:block;margin-top:3px;font-style:normal;font-size:13.5px;font-weight:500;color:var(--mute);white-space:nowrap}
-.rq s{--n:var(--to);text-decoration:none}.rq s::after{counter-reset:n var(--n);content:counter(n)}
 .rq-g{display:grid;grid-template-columns:22px repeat(9,minmax(0,1fr));text-align:center}.rq-g i{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--mute)}.rq-g b{display:block;margin-top:2px;font-size:14px;font-weight:600;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}.rq-g small{display:block;margin-top:1px;font-size:11.5px;letter-spacing:-.02em}
 .rq-h .rq-g{padding:10px 6px 11px 10px;border-top:1px solid var(--hl)}
 .rq-r{border-bottom:1px solid var(--hl)}.rq-s>.rq-r:last-child{border-bottom:0}
@@ -1380,17 +1379,22 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .rq-i{flex:none;text-align:right}.rq-i b{display:block;font-size:17px;font-weight:700;line-height:1.2;color:var(--hot)}.rq-i small{font-size:12.5px}
 .rq-f{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.32,.72,0,1)}.rq-f>div{min-height:0;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .2s,visibility 0s .3s}.on>.rq-f{grid-template-rows:1fr}.on>.rq-f>div{visibility:visible;opacity:1;transition:opacity .25s .06s,visibility 0s}
 .rq-f .rq-g{padding-top:2px}.rq-f .rq-g b{font-size:14.5px}.rq-p{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0!important;font-size:12.5px!important;color:var(--mute)!important}.rq-p span{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:700;color:var(--ink)}
-.rq-k{display:flex;margin:8px -4px 0;border-bottom:1px solid var(--hl)}.rq-k button{position:relative;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:5px;height:44px;padding:0 4px;font-size:14px;font-weight:600;color:var(--mute)}.rq-k button:disabled{opacity:.35}.rq-k svg{width:15px;height:15px}.rq-k [aria-pressed=false] svg{color:inherit!important}.rq-k [aria-pressed=true]{color:var(--ink)}.rq-k [aria-pressed=true]::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;border-radius:2px;background:var(--ink)}
+.rq-k{position:relative;display:flex;margin:8px -4px 0;border-bottom:1px solid var(--hl)}.rq-k button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:5px;height:44px;padding:0 4px;font-size:14px;font-weight:600;color:var(--mute)}.rq-k button:disabled{opacity:.35}.rq-k svg{width:15px;height:15px}.rq-k [aria-pressed=false] svg{color:inherit!important}.rq-k [aria-pressed=true]{color:var(--ink)}
+.rq-u{position:absolute;left:0;bottom:-1px;width:100px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:0 0}
+.rq-v{display:flex;align-items:flex-start;margin:0 -16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.rq-v::-webkit-scrollbar{display:none}
 .rq button:active{opacity:.6}.rq button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:8px}
-@media (min-width:900px){.rq-t span{width:62px}.rq-d{justify-content:flex-start}}
+@media (min-width:900px){.rq-v{margin:0 -28px}.rq-s{padding-left:28px;padding-right:28px}.rq-t span{width:62px}.rq-d{justify-content:flex-start}}
 @media (max-width:350px){.rq-t span{width:36px}.rq-b{gap:9px}.rq-b .av{width:40px;height:40px}.rq-g b{font-size:11.5px!important;letter-spacing:-.05em}.rq-h>button{padding-right:140px}.rq-h img{right:-44px}.rq-k span{font-size:13px}}
 @media (prefers-reduced-motion:no-preference){
-  .rq.go .rq-h img{animation:anris .6s cubic-bezier(.2,1.25,.4,1) both .1s}.rq.go .rq-h s{animation:ann .8s cubic-bezier(.2,.7,.3,1) both .15s}
-  .rq.go .rq-r{animation:anu .4s cubic-bezier(.2,.8,.2,1) both .12s}.rq.go .rq-r:nth-of-type(3){animation-delay:.17s}.rq.go .rq-r:nth-of-type(4){animation-delay:.22s}.rq.go .rq-r:nth-of-type(5){animation-delay:.27s}
+  /* each tab plays its entrance the first time it comes into view */
+  .rq.go .rq-s:not(.in) :is(.rq-h img,.rq-r){opacity:0}
+  .rq.go .in .rq-h img{animation:anris .6s cubic-bezier(.2,1.25,.4,1) both .05s}
+  .rq.go .in .rq-r{animation:anu .4s cubic-bezier(.2,.8,.2,1) both .08s}.rq.go .in .rq-r:nth-of-type(3){animation-delay:.13s}.rq.go .in .rq-r:nth-of-type(4){animation-delay:.18s}.rq.go .in .rq-r:nth-of-type(5){animation-delay:.23s}
 }
 @media (prefers-reduced-motion:reduce){.rq-f,.rq-f>div{transition:none!important}}
 /* recap announcement */
-@property --n{syntax:"<integer>";inherits:true;initial-value:0}
+/* the frame around a cutout photo that stands taller than its card. Not clip-path: Safari then cuts a moving photo at the card's edge */
+.an-cut{position:absolute;inset:-60px 0 0;overflow:hidden;pointer-events:none}
 .ann{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom));background:rgba(6,5,12,0);transition:background-color .3s;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
 .ann.up{background:rgba(6,5,12,.5)}.ann.out{background:rgba(6,5,12,0)}.ann:focus{outline:none}
 .anc{--c:var(--bg);position:relative;width:min(100%,372px);padding:0 20px 4px;border-radius:26px;background:var(--c);color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.3);opacity:0;transform:translateY(44px) scale(.9);transition:transform .52s cubic-bezier(.2,1.3,.4,1),opacity .2s}
@@ -1398,7 +1402,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .ann.up .anc{opacity:1;transform:none}.ann.out .anc{opacity:0;transform:translateY(16px) scale(.96);transition:transform .2s ease-in,opacity .18s}
 .anc button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:left}.anq{position:absolute;z-index:2;top:4px;right:4px;width:44px;height:44px;display:grid;place-items:center;color:var(--mute)!important}
 .anc small{font-size:12.5px;color:var(--mute);white-space:nowrap}.anh small,.ank small{display:flex;align-items:center;gap:5px}.ant{padding:18px 0 14px;font-size:20px;font-weight:700;letter-spacing:-.025em}
-.anh{position:relative;display:flex;align-items:center;width:calc(100% + 40px);height:158px;margin:0 -20px;padding:0 16px 0 190px;border-radius:26px 26px 0 0;clip-path:inset(-60px 0 0 0)}
+.anh{position:relative;display:flex;align-items:center;width:calc(100% + 40px);height:158px;margin:0 -20px;padding:0 16px 0 190px;border-radius:26px 26px 0 0}
 .anh.pG{background:var(--pG)!important}.anh.pF{background:var(--pF)!important}.anh.pC{background:var(--pC)!important}
 .anh img{position:absolute;left:79px;bottom:0;height:188px;max-width:none;margin-left:-129px;transform-origin:50% 100%}.anh:not(:has(img)){padding-left:20px}
 .anh span{min-width:0;flex:1}.anh strong{display:block;margin-top:3px;font-size:18.5px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
@@ -1408,7 +1412,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .ank b{display:block;margin-top:1px;font-size:16.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .anx{text-align:right;white-space:nowrap}.anx b{display:block;font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}.anx i{margin-left:3px;font-style:normal;font-size:11.5px;font-weight:600;letter-spacing:0;color:var(--mute)}
 .anh small svg{color:var(--acc)}.anl small svg{color:var(--cold)}.ans small svg{color:var(--good)}.anj small svg{color:var(--hot)}.anl .anx b{color:var(--bad)}.ans .anx b{color:var(--good)}
-.anc s{--n:var(--to);text-decoration:none}.anc s::after{counter-reset:n var(--n);content:counter(n)}
+.anc s,.rq s{display:inline-block;text-align:right;text-decoration:none}
 .anj{grid-template-columns:minmax(0,1fr) auto}.ano{display:flex}.anc .ano .av{width:34px;height:34px}.ano .av+.av{margin-left:-7px}.ano .ph{box-shadow:0 0 0 2px var(--c)}
 .anf{display:block;width:100%;height:52px;font-size:15px!important;font-weight:700!important;text-align:center!important}
 .anh,.anr,.anf,.anq{transition:opacity .15s}.anc button:active{opacity:.6}.anc button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:10px}
@@ -1418,10 +1422,9 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
   /* he rises out of the card, his number counts up and lands with a bump, then the rows follow */
   .ann.up .anh img{animation:anris .62s cubic-bezier(.2,1.25,.4,1) both .16s,anbr 4.5s ease-in-out infinite 1.4s}
   .ann.up .anh :is(small,strong,em){animation:anu .4s cubic-bezier(.2,.8,.2,1) both .26s}.ann.up .anh strong{animation-delay:.31s}.ann.up .anh em{animation-delay:.42s}
-  .ann.up .anh b{transform-origin:0 70%;animation:anu .3s both .34s,anbp .38s ease-out 1.2s}.ann.up .anh s{animation:ann .86s cubic-bezier(.2,.7,.3,1) both .36s}
+  .ann.up .anh b{transform-origin:0 70%;animation:anu .3s both .34s,anbp .38s ease-out 1.2s}
   .ann.up .anr{animation:anu .46s cubic-bezier(.2,.9,.25,1) both calc(.44s + var(--i,0)*.09s)}
   .ann.up .anr>.av,.ann.up .ano .av{animation:anpop .5s var(--sp) both calc(.5s + var(--i,0)*.09s)}
-  .ann.up .anx s{animation:ann .7s cubic-bezier(.2,.7,.3,1) both calc(.52s + var(--i,0)*.09s)}
   .ann.up .ano .av:nth-child(2){animation-delay:.74s}.ann.up .ano .av:nth-child(3){animation-delay:.8s}.ann.up .ano .av:nth-child(4){animation-delay:.86s}
   .ann.up small svg{animation:anpop .5s var(--sp) both calc(.6s + var(--i,0)*.09s)}
   .ann.up .anh small svg{animation:anpop .5s var(--sp) both .5s,antw 4.5s ease-in-out infinite 1.6s}
@@ -1429,7 +1432,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
   .ann.up .anf{animation:anu .4s both .72s}
 }
 @media (prefers-reduced-motion:reduce){.ann,.anc{transition:none!important}}
-@keyframes ann{from{--n:0}}@keyframes anu{from{opacity:0;transform:translateY(12px)}}@keyframes anpop{from{opacity:0;transform:scale(.4)}}@keyframes anbp{40%{transform:scale(1.1)}}
+@keyframes anu{from{opacity:0;transform:translateY(12px)}}@keyframes anpop{from{opacity:0;transform:scale(.4)}}@keyframes anbp{40%{transform:scale(1.1)}}
 @keyframes anris{from{opacity:0;transform:translateY(55%)}}@keyframes anbr{50%{transform:scale(1.018)}}@keyframes antw{0%,72%,100%{transform:none}86%{transform:scale(1.25) rotate(72deg)}}@keyframes anfk{0%,100%{transform:none}35%{transform:scale(1.05,1.14) rotate(-4deg)}70%{transform:scale(.97,1.04) rotate(4deg)}}
 </style>
 </head>
@@ -3453,7 +3456,7 @@ function xclick(e){
   const ts=e.target.closest("[data-tst]");if(ts){openMenu({type:"tstat",id:+ts.dataset.tst});return true}
   const tv=e.target.closest("[data-tsv]");if(tv){setTradeStatus(+tv.dataset.tid,tv.dataset.tsv);return true}
   const tr=e.target.closest("[data-tre]");if(tr){recheckTrade(+tr.dataset.tre);if(tr.dataset.go!=null){closeMenu();location.hash="trade"}return true}
-  const rt=e.target.closest("[data-rct]");if(rt){S.rcT=rt.dataset.rct;vRecap();return true}
+  const rt=e.target.closest("[data-rct]");if(rt){const v=$(".rq-v"),i=[...v.children].findIndex(p=>p.dataset.k===rt.dataset.rct);v.scrollTo({left:i*v.clientWidth,behavior:calm()?"auto":"smooth"});return true}
   const rx=e.target.closest("[data-rcx]");if(rx){const r=rx.closest(".rq-r"),on=!r.classList.contains("on");for(const o of document.querySelectorAll(".rq-r.on"))if(o!==r){o.classList.remove("on");o.querySelector(".rq-b").setAttribute("aria-expanded",false)}r.classList.toggle("on",on);rx.setAttribute("aria-expanded",on);return true}
   const rd=e.target.closest("[data-rcd]");if(rd){S.rc=S.rcDay=rd.dataset.rcd;vRecap();$("#pp").scrollTop=0;return true}
   if(e.target.closest("[data-alold]")){S.alOld=!S.alOld;vAlerts();return true}
@@ -3597,12 +3600,18 @@ function annStat(x,low){const l=Object.fromEntries(RCL.map((k,i)=>[k,x.l[i]])),c
   if(low){const p=look(ctx("season").idx,x.n);if(p&&p.pts&&l.pts<=.75*p.pts)return [v[3],"PTS","usually "+Math.round(p.pts)];return l.fga>=8?[v[0],"FG",u(3)]:[v[3],"PTS",u(0)]}
   const o=[2,3,4,5,6,7].sort((a,b)=>c[b]-c[a]),k=l.pts>=25?3:o[0];
   return [v[k],ANU[k],o.filter(i=>i!==k&&v[i]>0).slice(0,2).sort((a,b)=>a-b).map(u).join(" · ")]}
-const annNum=(n,u)=>`<b>${/^\d+$/.test(n)?`<s style="--to:${n}" aria-label="${n}"></s>`:n}<i>${u}</i></b>`;
+const annNum=(n,u)=>`<b>${/^\d+$/.test(n)?`<s data-n="${n}">${n}</s>`:n}<i>${u}</i></b>`;
+// numbers count up in script: Safari doesn't redraw an animated CSS counter. The final width is held from the start, so nothing beside them moves
+function countUp(root,first=360,gap=90){if(calm())return;
+  const L=[...root.querySelectorAll("s[data-n]")].map((s,i)=>{s.style.minWidth=s.offsetWidth+"px";s.textContent="0";return {s,n:+s.dataset.n,at:first+(i?100+i*gap:0),ms:i?650:850}}),t0=performance.now();
+  const tick=()=>{const t=performance.now()-t0;let more=false;for(const o of L){const x=Math.max(0,Math.min(1,(t-o.at)/o.ms)),v=String(Math.round(o.n*(1-Math.pow(1-x,3))));if(o.s.textContent!==v)o.s.textContent=v;if(x<1)more=true}
+    if(more&&root.isConnected)requestAnimationFrame(tick)};
+  if(L.length)requestAnimationFrame(tick)}
 function annRow(x,ic,label,low){const [n,u,sub]=annStat(x,low);
   return `<button class="anr ${low?"anl":"ans"}" data-anp="${esc(x.n)}">${av0(x.n,x.t)}<span class="ank"><small>${ph(ic,14,"f")}${label}</small><b>${esc(x.n.length>21?shortName(x.n):x.n)}</b></span><span class="anx">${annNum(n,u)}<small>${sub}</small></span></button>`}
 // the top player leads the card, his cutout photo standing a little taller than it
 function annTop(x,label){const [n,u,sub]=annStat(x),src=photo(x.n,x.t);
-  return `<button class="anh${pz(x.n)}" data-anp="${esc(x.n)}">${src?`<img src="${esc(src)}" alt="" onerror="this.remove()">`:""}<span><small>${ph("star",14,"f")}${label}</small><strong>${esc(x.n)}</strong>${annNum(n,u)}<em>${sub}</em></span></button>`}
+  return `<button class="anh${pz(x.n)}" data-anp="${esc(x.n)}">${src?`<i class="an-cut"><img src="${esc(src)}" alt="" onerror="this.remove()"></i>`:""}<span><small>${ph("star",14,"f")}${label}</small><strong>${esc(x.n)}</strong>${annNum(n,u)}<em>${sub}</em></span></button>`}
 function annHTML(R){const t=R.top[0],l=R.low[0],s=R.stream[0],yrs=x=>rcMine(x.n)?" · yours":"",n=rcAgo(R.d),D0=new Date(R.d+"T12:00:00"),J=R.inj,
     day=n<1?"Tonight":n<2?"Last night":D0.toLocaleDateString([],{weekday:"long"});
   return `<div class="anc${t?"":" no"}"><button class="anq" aria-label="Close">${ph("x",16,"b")}</button>${t?annTop(t,rcMine(t.n)?"Best · yours":day+"'s best"):`<div class="ant">${day}</div>`}
@@ -3628,7 +3637,7 @@ function annOpen(R){const el=document.createElement("div");el.id="ann";el.classN
   const im=[...el.querySelectorAll("img")];im.forEach(i=>i.loading="eager");
   Promise.race([Promise.all(im.map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,1200))]).then(()=>{
     if(!$("#sheet").hidden||S.menu||!$("#srch").hidden||$("#ann")){document.removeEventListener("keydown",key,true);return}
-    document.body.appendChild(el);document.body.classList.add("lock");void el.offsetWidth;el.classList.add("up");el.focus({preventScroll:true})})}
+    document.body.appendChild(el);document.body.classList.add("lock");void el.offsetWidth;el.classList.add("up");countUp(el);el.focus({preventScroll:true})})}
 const rcMine=n=>{const o=ownerOf(n),me=myTeam();return !!o&&(o.id===-1||(!!me&&o.id===me.id))};
 const rcOpp=o=>o[0]==="@"?"@"+tm3(o.slice(1)):"vs "+tm3(o.slice(3));
 const rcVals=x=>{const l=Object.fromEntries(RCL.map((k,i)=>[k,x.l[i]]));return [l.fga?l.fgm+"/"+l.fga:"–",l.fta?l.ftm+"/"+l.fta:"–",l.tpm,l.pts,l.reb,l.ast,l.stl,l.blk,l.to]};
@@ -3646,23 +3655,34 @@ const rcSub=x=>rcYou(x)+esc([tm3(x.t),rcOpp(x.o)].join(" · "));
 function rcFree(x){const o=ownerOf(x.n),nx=nextOpp(x.t);return `${o&&!rcMine(x.n)?"Taken":`<u>${o?"Yours":"Free agent"}</u>`} · ${nx?"next "+nx:esc(tm3(x.t))}`}
 const rcName=(n,m)=>esc(n.length>m?shortName(n):n);
 function rcHero(x,sub,low){const st=annStat(x,low),src=photo(x.n,x.t);
-  return `<div class="rq-h${pz(x.n)}${low?" lo":""}"><button data-pl="${esc(x.n)}">${src?`<img src="${esc(src)}" alt="" onerror="this.remove()">`:""}<strong>${esc(x.n)}</strong>${annNum(st[0],st[1])}<em>${sub}</em></button>${rcFull(x,low)}</div>`}
+  return `<div class="rq-h${pz(x.n)}${low?" lo":""}"><button data-pl="${esc(x.n)}">${src?`<i class="an-cut"><img src="${esc(src)}" alt="" onerror="this.remove()"></i>`:""}<strong>${esc(x.n)}</strong>${annNum(st[0],st[1])}<em>${sub}</em></button>${rcFull(x,low)}</div>`}
 function rcRow(x,sub,low){return `<div class="rq-r"><button class="rq-b" data-rcx aria-expanded="false">${av0(x.n,x.t)}<span class="rq-w"><b>${rcName(x.n,18)}</b><small>${sub}</small></span>${rcThree(x,low)}</button><div class="rq-f"><div>${rcFull(x,low)}<button class="rq-p" data-pl="${esc(x.n)}">${x.l[0]} min · ${esc(tm3(x.t))} ${rcOpp(x.o)}<span>Player ${ph("next",11,"b")}</span></button></div></div></div>`}
 function rcInj(x){const part=x.ill?"Illness":x.ty||"Injury",how=x.how==="left"?`left after ${x.min} min`:x.how==="hurt"?"hurt in the game":"sat out";
   const back=x.code!=="OFS"&&x.ret&&x.ret>=etDay()?IRMD(x.ret):"";
   return `<div class="rq-r"><button class="rq-b" data-pl="${esc(x.n)}">${av0(x.n,x.t)}<span class="rq-w"><b>${rcName(x.n,22)}</b><small>${rcYou(x)}${esc(`${part} · ${how}`)}</small></span><span class="rq-i"><b>${esc(x.code)}</b>${back?`<small>est. ${back}</small>`:""}</span></button></div>`}
 const RCT=[["top","star","Top"],["low","tdn","Letdowns"],["stream","fire","Streams"],["inj","aid","Injuries"]];
+// the tabs are pages in a native sideways scroller; the underline follows the finger
+function rcSwipe(go){const v=$(".rq-v"),bar=$(".rq-k"),u=bar.querySelector(".rq-u"),P=[...v.children],B=P.map(p=>bar.querySelector(`[data-rct="${p.dataset.k}"]`));let cur=-1,raf=0,W=0,X=[];
+  const show=p=>{if(!p||p.classList.contains("in"))return;p.classList.add("in");if(go)countUp(p,120)};
+  const paint=()=>{raf=0;if(!W)return;const x=Math.max(0,Math.min(P.length-1,v.scrollLeft/W)),i=Math.floor(x),f=x-i,a=X[i],b=X[i+1]||a;
+    u.style.transform=`translateX(${a[0]+(b[0]-a[0])*f}px) scaleX(${(a[1]+(b[1]-a[1])*f)/100})`;
+    if(f<.88)show(P[i]);if(f>.12)show(P[i+1]);
+    const n=Math.round(x);if(n!==cur){cur=n;S.rcT=P[n].dataset.k;B.forEach((t,j)=>t.setAttribute("aria-pressed",j===n))}};
+  v.addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(paint)},{passive:true});
+  // runs once the page is laid out, and again when it is resized, turned or the font arrives
+  const ro=new ResizeObserver(()=>{const w=v.clientWidth;if(!w)return;X=B.map(t=>[t.offsetLeft+8,t.offsetWidth-16]);
+    if(w!==W){W=w;v.scrollLeft=(cur<0?Math.max(0,P.findIndex(p=>p.dataset.k===S.rcT)):cur)*W}paint()});ro.observe(v);B.forEach(t=>ro.observe(t))}
 function vRecap(){if(!D)return;const L=rcDays(),i=Math.max(0,L.findIndex(d=>d.d===S.rc)),R=L[i];$("#ppTitle").textContent="Daily recap";
   if(!R){$("#ppBody").innerHTML='<p class="empty">The first recap lands after the next game day.</p>';return}
   if(!i)annSeen(R.d);
-  const D0=d=>new Date(d+"T12:00:00"),go=S.rcAt!==R.d+S.rcT;S.rcAt=R.d+S.rcT;
+  const D0=d=>new Date(d+"T12:00:00"),go=S.rcAt!==R.d;S.rcAt=R.d;
   const strip=`<div class="rq-d" role="group" aria-label="Game day">${L.slice().reverse().map(d=>`<button data-rcd="${d.d}" aria-pressed="${d===R}"><small>${D0(d.d).toLocaleDateString([],{weekday:"short"})}</small><b>${D0(d.d).getDate()}</b></button>`).join("")}</div>`;
   const lo=x=>{const u=annStat(x,1);return rcYou(x)+(u[2].startsWith("usually")?u[2]+" "+u[1]:esc(tm3(x.t)+" · "+rcOpp(x.o)))};
   const list=(a,sub,low)=>a.length?rcHero(a[0],sub(a[0]),low)+a.slice(1).map(x=>rcRow(x,sub(x),low)).join(""):"";
-  const H={top:list(R.top,rcSub),low:list(R.low,lo,1),stream:list(R.stream,rcFree),inj:R.inj.map(rcInj).join("")},tab=H[S.rcT]?S.rcT:"top";
+  const H={top:list(R.top,rcSub),low:list(R.low,lo,1),stream:list(R.stream,rcFree),inj:R.inj.map(rcInj).join("")};
   for(const x of [R.low[0],R.stream[0]])if(x&&photo(x.n,x.t))new Image().src=photo(x.n,x.t); // the other tabs' big photos, ready before the tap
   $("#ppBody").innerHTML=`<div class="rq${go?" go":""}"><h2 class="alh">${D0(R.d).toLocaleDateString([],{weekday:"long"})}<small>${R.g.length} game${R.g.length>1?"s":""}</small></h2>${strip}
-<div class="rq-k" role="group" aria-label="Section">${RCT.map(([k,ic,l])=>`<button class="rk-${k}" data-rct="${k}" aria-pressed="${k===tab}"${H[k]?"":" disabled"}>${ph(ic,17,"f")}<span>${l}</span></button>`).join("")}</div><section class="rq-s rk-${tab}">${H[tab]}</section></div>`}
+<div class="rq-k" role="group" aria-label="Section">${RCT.map(([k,ic,l])=>`<button class="rk-${k}" data-rct="${k}" aria-pressed="false"${H[k]?"":" disabled"}>${ph(ic,17,"f")}<span>${l}</span></button>`).join("")}<i class="rq-u"></i></div><div class="rq-v">${RCT.filter(([k])=>H[k]).map(([k])=>`<section class="rq-s rk-${k}" data-k="${k}">${H[k]}</section>`).join("")}</div></div>`;rcSwipe(go)}
 const load=f=>fetch(`data/${f}.json`,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
 let loadedAt=0;
 function boot(first){return Promise.all(["rankings","roster","players","teams","league","schedule","score","injuries","history","threes","injreport","usage","recap"].map(load)).then(([rk,ro,pl,tm,lg,sc,scr,ij,hx,th,ir,us,rcp])=>{
