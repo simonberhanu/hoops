@@ -393,9 +393,9 @@ body.lock{overflow:hidden}
 .gsd{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--acc)}#glSub .gsd{margin-right:5px;vertical-align:middle}
 .gsd.bn{background:none;box-shadow:inset 0 0 0 1px var(--mute)}.gs5{display:flex;gap:4px;margin-top:5px}.glog .gs5 .gsd{position:static;margin:0;width:6px;height:6px}
 .glog td{position:relative}.glog td .gsd{position:absolute;left:50%;bottom:8px;margin-left:-2.5px}
-.glog .hi{font-weight:700}
-.glog .hi span{background:rgb(var(--pos));color:var(--bg);border-radius:5px;padding:1px 5px}
-.glog .bad span{color:var(--bad);font-weight:700}
+.glog .hi,.glog .bad{font-weight:700}
+.glog .hi span,.glog .bad span{background:rgb(var(--pos));color:var(--bg);border-radius:5px;padding:1px 5px}
+.glog .bad span{background:rgb(var(--neg))}
 .glog tr.avg td{font-weight:700;background:var(--sf)}
 .glog tr.avg td:first-child{background:var(--sf)}
 .glog tr.dnp td{color:var(--mute)}
@@ -3127,9 +3127,16 @@ function drawLog(log,sz){
   // started: 1, off the bench: 0, not known yet: null
   const started=x=>{if(x.gs!=null)return x.gs;const s=UG&&UG.s&&x.id&&UG.s[x.id];return s&&s.length&&A.id&&+x.s.minutes>0?(s.includes(+A.id)?1:0):null};
   const val=(x,c)=>{if(c[2]===4){const u=UG&&UG.g&&x.id&&UG.g[x.id];return u&&A.id&&u[A.id]!=null?u[A.id]:null}const v=x.s[c[1]];if(c[2]===1)return split(v)[0];if(c[2]===2)return v?v.replace("-","/"):"–";if(c[2]===3){const[m,a]=split(v);return pc(m,a)}return v==null||v===""?null:+v};
-  const cell=(x,c)=>{const v=val(x,c);if(c[2]===2||c[2]===3)return `<td>${esc(v)}</td>`;if(c[2]===4)return `<td class="us">${v==null?"–":Math.round(v)}</td>`;const a=sz&&AVG[c[0]]?+sz[AVG[c[0]]]:null;
-    let cls="";if(a!=null&&v!=null){if(c[0]==="TO"){if(v>=Math.max(3,a*1.6))cls="bad"}else if(c[0]!=="MIN"&&v>=Math.max(a*1.5,a+2)&&v>=2)cls="hi"}
-    return `<td class="${cls}"><span>${v??"–"}</span>${c[0]==="MIN"&&started(x)?'<i class="gsd" role="img" aria-label="Started"></i>':""}</td>`};
+  // against his season average: 1 = much better than usual, -1 = much worse. Shooting counts makes above or below what those attempts usually give, so 0 for 1 isn't a bad night
+  const mark=(x,c,v)=>{if(!sz||v==null)return 0;const k=c[0];
+    if(k==="FG%"||k==="FT%"){const[m,n]=split(x.s[c[1]]),a=sz[k==="FG%"?"fgp":"ftp"],d=a==null?0:m-a*n,t=k==="FG%"?2:1.5;return d>=t?1:d<=-t||n>=5&&m/n<=a/2?-1:0}
+    const a=AVG[k]?+sz[AVG[k]]:NaN;if(isNaN(a)||k==="MIN")return 0;
+    if(k==="TO")return v>=Math.max(3,a*1.6)?-1:0;
+    return v>=Math.max(a*1.5,a+2)?1:v<=a/2&&a-v>=1.5?-1:0};
+  // a game still going on can't be a bad one yet, only turnovers can
+  const cell=(x,c,live)=>{const v=val(x,c);if(c[2]===2)return `<td>${esc(v)}</td>`;if(c[2]===4)return `<td class="us">${v==null?"–":Math.round(v)}</td>`;
+    const m=mark(x,c,v),q=m>0?"hi":m<0&&!(live&&c[0]!=="TO")?"bad":"";
+    return `<td class="${q}"><span${q?` title="${q==="hi"?"Better":"Worse"} than usual"`:""}>${esc(v??"–")}</span>${c[0]==="MIN"&&started(x)?'<i class="gsd" role="img" aria-label="Started"></i>':""}</td>`};
   const played=log.filter(x=>+x.s.minutes>0),l5=played.slice(0,5);
   const avg=c=>{if(c[2]===2||c[2]===3){const t=l5.reduce((a,x)=>{const[m,n]=split(x.s[c[1]]);return [a[0]+m,a[1]+n]},[0,0]);return c[2]===3?pc(t[0],t[1]):l5.length?`${(t[0]/l5.length).toFixed(1)}/${(t[1]/l5.length).toFixed(1)}`:"–"}const v=l5.map(x=>val(x,c)).filter(v=>v!=null);return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):"–"};
   // the team's schedule fills in upcoming games, the game on now and games he sat out
@@ -3157,7 +3164,7 @@ function drawLog(log,sz){
   for(const r of now){if(r.kind==="dnp"){html.push(`<tr class="dnp">${first(r,`DNP · ${esc(r.why||"")}`)}${C.map(()=>"<td>–</td>").join("")}</tr>`);continue}
     const sub=`<i class="ld"></i>${esc(r.st.t)}${r.st.cls==="live"?", ":" "}${esc(r.st.s.replace(/ (vs|@) .*$/,""))}`;
     const b=r.b,x=b?{gs:b.gs,s:{minutes:String(b.min).replace(/:\d\d$/,""),"fieldGoalsMade-fieldGoalsAttempted":`${b.fgm}-${b.fga}`,"freeThrowsMade-freeThrowsAttempted":`${b.ftm}-${b.fta}`,"threePointFieldGoalsMade-threePointFieldGoalsAttempted":`${b.tpm}-${b.tpa||0}`,points:b.pts,totalRebounds:b.reb,assists:b.ast,steals:b.stl,blocks:b.blk,turnovers:b.to}}:null;
-    html.push(`<tr class="${r.st.cls==="live"?"lvrow":""}">${first(r,sub,r.st.cls==="live"?"live":"")}${x?C.map(c=>cell(x,c)).join(""):blank}</tr>`)}
+    html.push(`<tr class="${r.st.cls==="live"?"lvrow":""}">${first(r,sub,r.st.cls==="live"?"live":"")}${x?C.map(c=>cell(x,c,r.st.cls==="live")).join(""):blank}</tr>`)}
   for(const r of pastShown){if(r.kind==="dnp"){const res=r.res?r.res.replace(" ",", "):"";html.push(`<tr class="dnp">${first(r,`<span class="${res[0]||""}">${esc(res)}</span> · DNP`)}${C.map(()=>"<td>–</td>").join("")}</tr>`);continue}
     const x=r.x,dnp=!(+x.s.minutes>0);html.push(`<tr class="${dnp?"dnp":""}">${first(r,`<span class="${esc(x.res)}">${esc(x.res)}</span>, ${esc(x.score)}`)}${C.map(c=>cell(x,c)).join("")}</tr>`)}
   const miss=past.filter(r=>r.kind==="dnp").length;
