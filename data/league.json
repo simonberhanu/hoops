@@ -1,5 +1,5 @@
 {
- "updated": 1798147752391,
+ "updated": 1798159412404,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -73,7 +73,8 @@
     {
      "slot": "BN",
      "name": "Donte DiVincenzo",
-     "el": "G,F"
+     "el": "G,F",
+     "st": "O"
     },
     {
      "slot": "IL",
@@ -557,7 +558,8 @@
     {
      "slot": "BN",
      "name": "Bones Hyland",
-     "el": "G"
+     "el": "G",
+     "st": "O"
     },
     {
      "slot": "IL",
@@ -698,7 +700,8 @@
     {
      "slot": "Util",
      "name": "Stephen Curry",
-     "el": "G"
+     "el": "G",
+     "st": "Q"
     },
     {
      "slot": "BN",
@@ -708,7 +711,8 @@
     {
      "slot": "BN",
      "name": "DeMar DeRozan",
-     "el": "F"
+     "el": "F",
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -783,7 +787,8 @@
     {
      "slot": "BN",
      "name": "Jonathan Kuminga",
-     "el": "F"
+     "el": "F",
+     "st": "Q"
     },
     {
      "slot": "BN",
@@ -936,7 +941,7 @@
      "slot": "BN",
      "name": "Terrence Shannon Jr.",
      "el": "G,F",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -965,8 +970,8 @@
    "games": {
     "1": {
      "played": 17,
-     "max": 33,
-     "left": 16
+     "max": 31,
+     "left": 14
     },
     "10": {
      "played": 17,
@@ -1162,8 +1167,8 @@
     },
     "7": {
      "played": 19,
-     "max": 38,
-     "left": 19
+     "max": 37,
+     "left": 18
     }
    },
    "totals": {
