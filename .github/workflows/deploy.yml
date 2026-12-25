@@ -56,6 +56,14 @@ jobs:
         run: |
           if [ -z "$LEAGUE_URL" ]; then echo "LEAGUE_URL secret not set, skipping"; exit 0; fi
           python scripts/fetch_league.py data/league.json
+      - name: Refresh the league's player numbers once a day
+        if: github.event_name != 'push' && github.event.schedule != '35 * * * *'
+        continue-on-error: true
+        env:
+          LEAGUE_URL: ${{ secrets.LEAGUE_URL }}
+        run: |
+          if [ -z "$LEAGUE_URL" ]; then echo "LEAGUE_URL secret not set, skipping"; exit 0; fi
+          python scripts/fetch_ids.py data/ids.json
       - name: Build the daily recap once a game day is over
         if: github.event_name != 'push'
         continue-on-error: true
