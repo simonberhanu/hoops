@@ -1,5 +1,5 @@
 {
- "updated": 1798181654963,
+ "updated": 1798191717012,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -17,13 +17,14 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Brayden Burries",
+     "name": "VJ Edgecombe",
      "el": "G"
     },
     {
      "slot": "G",
-     "name": "VJ Edgecombe",
-     "el": "G"
+     "name": "Donte DiVincenzo",
+     "el": "G,F",
+     "st": "O"
     },
     {
      "slot": "F",
@@ -37,8 +38,8 @@
     },
     {
      "slot": "C",
-     "name": "Alperen \u015eeng\u00fcn",
-     "el": "F,C"
+     "name": "Aday Mara",
+     "el": "C"
     },
     {
      "slot": "Util",
@@ -57,8 +58,13 @@
     },
     {
      "slot": "BN",
-     "name": "Aday Mara",
-     "el": "C"
+     "name": "Brayden Burries",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Alperen \u015eeng\u00fcn",
+     "el": "F,C"
     },
     {
      "slot": "BN",
@@ -69,12 +75,6 @@
      "slot": "BN",
      "name": "Nikola Vu\u010devi\u0107",
      "el": "C"
-    },
-    {
-     "slot": "BN",
-     "name": "Donte DiVincenzo",
-     "el": "G,F",
-     "st": "O"
     },
     {
      "slot": "IL",
@@ -178,13 +178,12 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Luka Don\u010di\u0107",
-     "el": "G",
-     "st": "O"
+     "name": "Jalen Brunson",
+     "el": "G"
     },
     {
      "slot": "G",
-     "name": "Jalen Brunson",
+     "name": "Ayo Dosunmu",
      "el": "G"
     },
     {
@@ -220,13 +219,14 @@
     },
     {
      "slot": "BN",
-     "name": "RJ Barrett",
-     "el": "G,F"
+     "name": "Luka Don\u010di\u0107",
+     "el": "G",
+     "st": "O"
     },
     {
      "slot": "BN",
-     "name": "Ayo Dosunmu",
-     "el": "G"
+     "name": "RJ Barrett",
+     "el": "G,F"
     },
     {
      "slot": "BN",
@@ -424,23 +424,23 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Daniss Jenkins",
-     "el": "G"
+     "name": "Zach LaVine",
+     "el": "G,F"
     },
     {
      "slot": "G",
-     "name": "Shai Gilgeous-Alexander",
+     "name": "Jared McCain",
      "el": "G"
+    },
+    {
+     "slot": "F",
+     "name": "Rui Hachimura",
+     "el": "F"
     },
     {
      "slot": "F",
      "name": "John Collins",
      "el": "F,C"
-    },
-    {
-     "slot": "F",
-     "name": "Michael Porter Jr.",
-     "el": "G,F"
     },
     {
      "slot": "C",
@@ -449,8 +449,8 @@
     },
     {
      "slot": "Util",
-     "name": "Zach LaVine",
-     "el": "G,F"
+     "name": "Shai Gilgeous-Alexander",
+     "el": "G"
     },
     {
      "slot": "Util",
@@ -459,17 +459,12 @@
     },
     {
      "slot": "Util",
-     "name": "Kingston Flemings",
-     "el": "G"
+     "name": "Michael Porter Jr.",
+     "el": "G,F"
     },
     {
      "slot": "BN",
-     "name": "Rui Hachimura",
-     "el": "F"
-    },
-    {
-     "slot": "BN",
-     "name": "Jared McCain",
+     "name": "Daniss Jenkins",
      "el": "G"
     },
     {
@@ -483,6 +478,11 @@
      "name": "Kyrie Irving",
      "el": "G",
      "st": "O"
+    },
+    {
+     "slot": "BN",
+     "name": "Kingston Flemings",
+     "el": "G"
     },
     {
      "slot": "IL",
@@ -511,8 +511,9 @@
     },
     {
      "slot": "G",
-     "name": "Desmond Bane",
-     "el": "G,F"
+     "name": "Bones Hyland",
+     "el": "G",
+     "st": "O"
     },
     {
      "slot": "F",
@@ -547,6 +548,11 @@
     },
     {
      "slot": "BN",
+     "name": "Desmond Bane",
+     "el": "G,F"
+    },
+    {
+     "slot": "BN",
      "name": "Miles Bridges",
      "el": "F"
     },
@@ -559,12 +565,6 @@
      "slot": "BN",
      "name": "Jeremiah Fears",
      "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Bones Hyland",
-     "el": "G",
-     "st": "O"
     },
     {
      "slot": "IL",
@@ -598,13 +598,13 @@
     },
     {
      "slot": "F",
-     "name": "Cooper Flagg",
+     "name": "Jaylen Brown",
      "el": "G,F"
     },
     {
      "slot": "F",
-     "name": "Jaylen Brown",
-     "el": "G,F"
+     "name": "Julian Champagnie",
+     "el": "F"
     },
     {
      "slot": "C",
@@ -628,8 +628,8 @@
     },
     {
      "slot": "BN",
-     "name": "Julian Champagnie",
-     "el": "F"
+     "name": "Cooper Flagg",
+     "el": "G,F"
     },
     {
      "slot": "BN",
@@ -761,23 +761,19 @@
     },
     {
      "slot": "F",
-     "name": "Ace Bailey",
+     "name": "Yaxel Lendeborg",
      "el": "F"
     },
     {
      "slot": "F",
-     "name": "Yaxel Lendeborg",
-     "el": "F"
+     "name": "Jonathan Kuminga",
+     "el": "F",
+     "st": "Q"
     },
     {
      "slot": "C",
      "name": "Bam Adebayo",
      "el": "F,C"
-    },
-    {
-     "slot": "Util",
-     "name": "Saddiq Bey",
-     "el": "F"
     },
     {
      "slot": "Util",
@@ -790,10 +786,19 @@
      "el": "G,F"
     },
     {
+     "slot": "Util",
+     "name": "Neemias Queta",
+     "el": "C"
+    },
+    {
      "slot": "BN",
-     "name": "Jonathan Kuminga",
-     "el": "F",
-     "st": "Q"
+     "name": "Saddiq Bey",
+     "el": "F"
+    },
+    {
+     "slot": "BN",
+     "name": "Ace Bailey",
+     "el": "F"
     },
     {
      "slot": "BN",
@@ -801,20 +806,15 @@
      "el": "C"
     },
     {
-     "slot": "BN",
-     "name": "Neemias Queta",
-     "el": "C"
+     "slot": "IL",
+     "name": "Franz Wagner",
+     "el": "F",
+     "st": "O"
     },
     {
      "slot": "IL",
      "name": "Aaron Wiggins",
      "el": "G,F",
-     "st": "O"
-    },
-    {
-     "slot": "IL",
-     "name": "Franz Wagner",
-     "el": "F",
      "st": "O"
     }
    ],
@@ -980,8 +980,8 @@
     },
     "10": {
      "played": 17,
-     "max": 30,
-     "left": 13
+     "max": 34,
+     "left": 17
     }
    },
    "totals": {
@@ -1306,6 +1306,188 @@
     7,
     11
    ]
+  ],
+  "12": [
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    7,
+    12
+   ],
+   [
+    8,
+    11
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "13": [
+   [
+    1,
+    11
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    8,
+    12
+   ]
+  ],
+  "14": [
+   [
+    1,
+    12
+   ],
+   [
+    2,
+    11
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    5,
+    10
+   ],
+   [
+    7,
+    9
+   ]
+  ],
+  "15": [
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    12
+   ],
+   [
+    4,
+    10
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "16": [
+   [
+    1,
+    9
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    11
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    6,
+    12
+   ],
+   [
+    7,
+    10
+   ]
+  ],
+  "17": [
+   [
+    1,
+    5
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    2,
+    9
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    4,
+    12
+   ],
+   [
+    7,
+    8
+   ]
+  ],
+  "18": [
+   [
+    1,
+    7
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    8,
+    10
+   ]
   ]
  },
  "adds": {
@@ -1415,6 +1597,7 @@
   20,
   21
  ],
+ "pon": 8,
  "il": 2,
  "weeks": {
   "9": [
