@@ -2183,17 +2183,19 @@ function renderMenu(){const m=S.menu;if(!m)return;let h="";if(XMENU[m.type]){$("
     h=`<div class="mh"><b>Sort</b><small>Tap the selected option again to reverse</small></div>${main.map(it).join("")}${cats.length?`<div class="ms">Category</div><div class="mg">${cats.map(k=>{const on=s.k===k;return `<button data-sk="${m.list}" data-sv="${k}" aria-pressed="${on}">${defs[k][0]}${on?(s.d>0?" ↑":" ↓"):""}</button>`}).join("")}</div>`:""}`}
   if(m.type==="filter"){const H=S.hc,mode=S.pmode;
     if(mode==="top"){const T=S.tp,n=rdSize(),g=(lab,k,opts)=>`<div class="ms">${lab}</div><div class="mg">${opts.map(([v,l])=>`<button data-tpf="${k}" data-tpv="${v}" aria-pressed="${String(T[k])===String(v)}">${l}</button>`).join("")}</div>`;
-      $("#menuBody").innerHTML=`<div class="mh"><b>Filter</b><button class="lnk" data-tpreset>Reset</button></div>`+g("Position","pos",["All","PG","SG","SF","PF","C"].map(x=>[x,x]))+g("Players","avail",[["all","All"],["avail","Available"],["mine","My team"],["others","Other teams"]])+g("Health","ok",[[0,"All"],[1,"Hide injured"]])+g("Round","rd",[[0,"All"],...Array.from({length:Math.ceil(TOPN/n)},(_,i)=>[i+1,i+1])])+`<button class="btn done" data-mclose>Done</button>`;return}
+      $("#menuBody").innerHTML=`<div class="mh"><b>Filter</b><button class="lnk" data-tpreset>Reset</button></div>`+g("Position","pos",["All","PG","SG","SF","PF","C"].map(x=>[x,x]))+g("Players","avail",[["all","All"],["avail","Available"],["mine","My team"],["others","Other teams"]])+g("Health","ok",HEALTH)+g("Round","rd",[[0,"All"],...Array.from({length:Math.ceil(TOPN/n)},(_,i)=>[i+1,i+1])])+`<button class="btn done" data-mclose>Done</button>`;return}
     if(mode==="movers"){const M=S.mv,g=(lab,k,opts)=>`<div class="ms">${lab}</div><div class="mg">${opts.map(([v,l])=>`<button data-mvf="${k}" data-mvv="${v}" aria-pressed="${String(M[k])===String(v)}">${l}</button>`).join("")}</div>`;
-      $("#menuBody").innerHTML=`<div class="mh"><b>Filter</b><button class="lnk" data-mvreset>Reset</button></div>`+g("Position","pos",["All","PG","SG","SF","PF","C"].map(x=>[x,x]))+g("Moved over","days",[[7,"Last week"],[14,"Last 2 weeks"],[30,"Last month"]])+g("Players","avail",[["all","All"],["avail","Available"],["mine","My team"],["others","Other teams"]])+g("Rank now","top",[[50,"Top 50"],[100,"Top 100"],[200,"Top 200"],[0,"Any"]])+`<button class="btn done" data-mclose>Done</button>`;return}
+      $("#menuBody").innerHTML=`<div class="mh"><b>Filter</b><button class="lnk" data-mvreset>Reset</button></div>`+g("Position","pos",["All","PG","SG","SF","PF","C"].map(x=>[x,x]))+g("Moved over","days",[[7,"Last week"],[14,"Last 2 weeks"],[30,"Last month"]])+g("Players","avail",[["all","All"],["avail","Available"],["mine","My team"],["others","Other teams"]])+g("Health","ok",HEALTH)+g("Rank now","top",[[50,"Top 50"],[100,"Top 100"],[200,"Top 200"],[0,"Any"]])+`<button class="btn done" data-mclose>Done</button>`;return}
     const grp=(lab,k,opts,cur)=>`<div class="ms">${lab}</div><div class="mg">${opts.map(([v,l])=>`<button data-hf="${k}" data-hv="${v}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join("")}</div>`;
     h=`<div class="mh"><b>Filter</b><button class="lnk" data-hreset>Reset</button></div>`
       +grp("Position","pos",["All","PG","SG","SF","PF","C"].map(x=>[x,x]),H.pos)
+      +grp("Health","ok",HEALTH,H.ok||0)
       +(mode==="avail"?grp("Favor my weakest categories","need",[["0","Off"],["1","On"]],S.faNeed?1:0)
         :grp("Window","win",[["m1","Last month"],["w2","Last 2 weeks"],["w1","Last week"]],H.win)+grp("Players","avail",[["all","All"],["avail","Available"],["mine","My team"],["others","Other teams"]],H.avail)+grp("Category","cat",[[-1,"Any"],...CATS.map((c,i)=>[i,c])],H.cat)+grp("Sample","min",[[3,"3+ games"],[5,"5+ games"],[1,"Any"]],H.min))
       +`<button class="btn done" data-mclose>Done</button>`}
   $("#menuBody").innerHTML=h}
-function filterCount(){const H=S.hc;if(S.pmode==="top"){const T=S.tp;return (T.pos!=="All")+(T.avail!=="all")+(T.rd>0)+(T.ok?1:0)}if(S.pmode==="movers"){const M=S.mv;return (M.pos!=="All")+(M.days!==7)+(M.avail!=="all")+(M.top!==200)}return S.pmode==="avail"?(H.pos!=="All")+(S.faNeed?1:0):(H.pos!=="All")+(H.win!=="w2")+(H.avail!=="all")+(H.cat>=0)+(H.min!==3)}
+const HEALTH=[[0,"All"],[1,"Hide injured"],[2,"Only injured"]];
+function filterCount(){const H=S.hc;if(S.pmode==="top"){const T=S.tp;return (T.pos!=="All")+(T.avail!=="all")+(T.rd>0)+(T.ok?1:0)}if(S.pmode==="movers"){const M=S.mv;return (M.pos!=="All")+(M.days!==7)+(M.avail!=="all")+(M.top!==200)+(M.ok?1:0)}return S.pmode==="avail"?(H.pos!=="All")+(H.ok?1:0)+(S.faNeed?1:0):(H.pos!=="All")+(H.ok?1:0)+(H.win!=="w2")+(H.avail!=="all")+(H.cat>=0)+(H.min!==3)}
 const filterPill=()=>{const n=filterCount();return `<button class="pill${n?" on":""}" data-fm aria-label="Filter">${ph("filter",15)}<span>Filter</span>${n?`<i>${n}</i>`:""}</button>`};
 function minDelta(name){const a=look(ctx("season").idx,name),b=look(ctx("w2").idx,name);if(!a||!b||b.g<3||a.min==null||b.min==null)return null;return b.min-a.min}
 function minChip(name){const d=minDelta(name);return d!=null&&Math.abs(d)>=3?`<span class="mdelta ${d>0?"up":"dn"}" title="Minutes per game, last 2 weeks vs season">${ph("clock",11,"f")}${d>0?"+":""}${d.toFixed(1)}</span>`:""}
@@ -2284,7 +2286,7 @@ function vTop(){
   const ok=p=>{const k=norm(p.name),own=owner.has(k),me=mine.has(k);
     if(T.avail==="avail"&&(own||me)||T.avail==="mine"&&!me||T.avail==="others"&&(!own||me))return false;
     if(T.pos!=="All"&&!(p.pos||"").includes(T.pos))return false;
-    if(T.ok&&(injInfo(p.name,p.team,p.inj)||{}).kind==="out")return false;
+    if(!healthOk(T.ok,p.name,p.team,p.inj))return false;
     return hit(p)};
   const items=c.list.filter(p=>p.rank<=TOPN&&(!T.rd||rd(p)===T.rd)&&ok(p)),s=S.sort.top;
   $("#plq").value!==S.tq&&($("#plq").value=S.tq);$("#plqx").hidden=!S.tq;
@@ -2320,6 +2322,7 @@ function vPlayers(){
     const weak=CATS.map((_,i)=>i).filter(i=>!S.punt.has(i)).sort((a,b)=>tc[a]-tc[b]).slice(0,3);
     let pool=c.list.filter(p=>!taken.has(norm(p.name)));
     if(H.pos!=="All")pool=pool.filter(p=>(p.pos||"").includes(H.pos));
+    if(H.ok)pool=pool.filter(p=>healthOk(H.ok,p.name,p.team,p.inj));
     if(S.sort.fa.k==="fit"&&!S.faNeed)S.sort.fa={k:"rank",d:1};
     const fit=p=>p.cats.reduce((a,v,i)=>a+(S.punt.has(i)?0:(v||0)*(weak.includes(i)?3:1)),0);
     let top;
@@ -2336,6 +2339,7 @@ function vPlayers(){
     if(H.avail==="mine"&&!mine.has(n))continue;
     if(H.avail==="others"&&(!own||mine.has(n)))continue;
     if(H.pos!=="All"&&!(p.pos||"").includes(H.pos))continue;
+    if(!healthOk(H.ok,p.name,p.team,p.inj))continue;
     const d=s.rank-p.rank,sw=CATS.map((_,i)=>S.punt.has(i)?0:(p.cats[i]||0)-(s.cats[i]||0));
     let ok;
     if(H.cat>=0)ok=mode==="hot"?sw[H.cat]>=HOT&&p.rank<=300:sw[H.cat]<=-HOT&&s.rank<=300;
@@ -2682,6 +2686,12 @@ function injTag(s,name,team){
   if(!I){if(!s||/^(Off|IN$|GLG)/.test(s))return "";const out=/^INJ/.test(s);return `<span class="inj">${out?"INJ":esc(s.split(" ")[0])}</span>`}
   if(I.kind==="q")return `<span class="inj">${esc(I.lab)}</span>`;
   return `<span class="inj">${I.lab==="Season"?"OFS":I.lab==="1g"?"O":/^\d+g$/.test(I.lab)&&+I.lab.slice(0,-1)<3?"O":"INJ"}${I.back?`<em> · ${esc(backTxt(I.back))}</em>`:""}</span>`}
+
+/* health filter on the Players lists: 1 hides injured players, 2 shows only them. Injured = the tag beside the name
+   says he's out (O, INJ, OFS); questionable and doubtful players may still play, so they are not counted as injured */
+function isOut(name,team,code){const R=D.injreport?irInfo(name,team):null;if(R)return /^(O|INJ|OFS)$/.test(R.yc);
+  const I=injInfo(name,team,code);return I?I.kind==="out":/^INJ/.test(code||"")}
+function healthOk(m,name,team,code){return !m||isOut(name,team,code)===(m===2)}
 
 /* ---------- injury report v2 (Dec 21): reason, back-to-backs, game strip ---------- */
 const IRWD=d=>new Date(d+"T12:00:00").toLocaleDateString([], {weekday:"short"});
@@ -3131,7 +3141,7 @@ document.addEventListener("click",e=>{
   const sm=e.target.closest("[data-sm]");if(sm){openMenu({type:"sort",list:sm.dataset.sm});return}
   if(e.target.closest("[data-fm]")){openMenu({type:"filter"});return}
   if(e.target.closest("[data-mclose]")){closeMenu();return}
-  if(e.target.closest("[data-hreset]")){Object.assign(S.hc,{pos:"All",win:"w2",avail:"all",cat:-1,min:3});S.faNeed=false;save();render();return}
+  if(e.target.closest("[data-hreset]")){Object.assign(S.hc,{pos:"All",win:"w2",avail:"all",cat:-1,min:3,ok:0});S.faNeed=false;save();render();return}
   const pm=e.target.closest("[data-pm]");if(pm){S.pmode=pm.dataset.pm;if(S.pmode==="hot"||S.pmode==="cold")S.sort.hc={k:"trend",d:S.pmode==="cold"?1:-1};save();S.anim=true;render();return}
   if(e.target.closest("#themeBtn")){const t=theme();setTheme(t==="system"?"light":t==="light"?"dark":"system");return}
   if(e.target.closest("[data-close]")){closePlayer();return}
@@ -3153,7 +3163,7 @@ document.addEventListener("click",e=>{
   const tp=e.target.closest("[data-tp]");if(tp){openTeam(+tp.dataset.tp);return}
   const tw=e.target.closest("[data-trade-team]");if(tw){S.trTeam=+tw.dataset.tradeTeam;S.trFor=null;S.get.clear();S.player=null;S.teamPg=null;S.depth=0;history.replaceState(null,"","#trade");closeSheet();showView("trade");return}
   const tt=e.target.closest("[data-trt]");if(tt){S.trTeam=+tt.dataset.trt;S.get.clear();render();return}
-  const f=e.target.closest("[data-hf]");if(f){const k=f.dataset.hf,v=f.dataset.hv;if(k==="need"){S.faNeed=v==="1";S.sort.fa=S.faNeed?{k:"fit",d:-1}:{k:"rank",d:1}}else S.hc[k]=k==="cat"||k==="min"?+v:v;save();S.anim=true;render();return}
+  const f=e.target.closest("[data-hf]");if(f){const k=f.dataset.hf,v=f.dataset.hv;if(k==="need"){S.faNeed=v==="1";S.sort.fa=S.faNeed?{k:"fit",d:-1}:{k:"rank",d:1}}else S.hc[k]=k==="cat"||k==="min"||k==="ok"?+v:v;save();S.anim=true;render();return}
 });
 document.addEventListener("keydown",e=>{if((e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))||(e.key==="k"&&(e.metaKey||e.ctrlKey))){e.preventDefault();openSearch();return}
   if(e.key==="Escape"&&!$("#srch").hidden&&!(S.player||S.teamPg!=null)){closeSearch();return}if(e.key==="Escape"&&S.menu){closeMenu();return}if(e.key==="Escape"&&(S.player||S.teamPg!=null||S.al!=null||S.rc!=null)){closePlayer();return}
@@ -3282,6 +3292,7 @@ function moverItems(){const h=HX();if(!h||!h.players)return[];const M=S.mv,dir=S
     if(dir==="up"?delta<=0:delta>=0)continue;if(M.top&&now>M.top)continue;
     const n=norm(name),p=look(cs.idx,name);if(M.pos!=="All"&&!(p&&(p.pos||"").includes(M.pos)))continue;
     const isMine=mine.has(n),own=taken.has(n);if(M.avail==="avail"&&own)continue;if(M.avail==="mine"&&!isMine)continue;if(M.avail==="others"&&(!own||isMine))continue;
+    if(!healthOk(M.ok,name,p?p.team:"",p?p.inj:""))continue;
     out.push({name,now,then,delta,p,isMine,own,a})}
   const ss=S.sort.mv,v=x=>ss.k==="move"?Math.abs(x.delta):ss.k==="now"?x.now:ss.k==="then"?x.then:ss.k==="games"?(x.p?gamesLeft(x.p.team):0):pval("name",x.name);
   out.sort((a,b)=>{const x=v(a),y=v(b);return (typeof x==="string"?x.localeCompare(y):x-y)*ss.d||Math.abs(b.delta)-Math.abs(a.delta)});return out}
@@ -3445,10 +3456,10 @@ function xclick(e){
   const tw=e.target.closest("[data-trw]");if(tw){S.range=tw.dataset.trw;save();render();if(tw.isConnected)rerenderTrend(tw);return true}
   const trl=e.target.closest("[data-trl=w]");if(trl){S.trW2=!trendW2();rerenderTrend(trl);return true}
   const mv=e.target.closest("[data-mv]");if(mv){S.mvDir=mv.dataset.mv;S.anim=true;render();return true}
-  const mf=e.target.closest("[data-mvf]");if(mf){const k=mf.dataset.mvf,v=mf.dataset.mvv;S.mv[k]=k==="days"||k==="top"?+v:v;save();S.anim=true;render();renderMenu();return true}
+  const mf=e.target.closest("[data-mvf]");if(mf){const k=mf.dataset.mvf,v=mf.dataset.mvv;S.mv[k]=k==="days"||k==="top"||k==="ok"?+v:v;save();S.anim=true;render();renderMenu();return true}
   const tf=e.target.closest("[data-tpf]");if(tf){const k=tf.dataset.tpf,v=tf.dataset.tpv;S.tp[k]=k==="rd"||k==="ok"?+v:v;save();S.anim=true;render();return true}
   if(e.target.closest("[data-tpreset]")){Object.assign(S.tp,{pos:"All",avail:"all",rd:0,ok:0});save();render();return true}
-  if(e.target.closest("[data-mvreset]")){Object.assign(S.mv,{days:7,avail:"all",pos:"All",top:200});save();render();renderMenu();return true}
+  if(e.target.closest("[data-mvreset]")){Object.assign(S.mv,{days:7,avail:"all",pos:"All",top:200,ok:0});save();render();renderMenu();return true}
   if(ideaClick(e))return true;
   if(prepClick(e))return true;
   if(qaClick(e))return true;
