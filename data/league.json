@@ -1,5 +1,5 @@
 {
- "updated": 1798213019234,
+ "updated": 1798223866024,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -388,19 +388,19 @@
      "slot": "BN",
      "name": "Anthony Davis",
      "el": "F,C",
-     "st": "O"
+     "st": "Q"
     },
     {
      "slot": "BN",
      "name": "Zion Williamson",
      "el": "F,C",
-     "st": "O"
+     "st": "P"
     },
     {
      "slot": "BN",
      "name": "Ja Morant",
      "el": "G",
-     "st": "O"
+     "st": "Q"
     },
     {
      "slot": "IL",
@@ -471,7 +471,7 @@
      "slot": "BN",
      "name": "Naji Marshall",
      "el": "G,F",
-     "st": "O"
+     "st": "Q"
     },
     {
      "slot": "BN",
@@ -510,12 +510,6 @@
      "el": "G"
     },
     {
-     "slot": "G",
-     "name": "Bones Hyland",
-     "el": "G",
-     "st": "O"
-    },
-    {
      "slot": "F",
      "name": "Austin Reaves",
      "el": "G,F"
@@ -532,12 +526,6 @@
     },
     {
      "slot": "Util",
-     "name": "Darius Garland",
-     "el": "G",
-     "st": "Q"
-    },
-    {
-     "slot": "Util",
      "name": "Alex Sarr",
      "el": "C"
     },
@@ -545,6 +533,17 @@
      "slot": "Util",
      "name": "Domantas Sabonis",
      "el": "F,C"
+    },
+    {
+     "slot": "Util",
+     "name": "Cameron Johnson",
+     "el": "F"
+    },
+    {
+     "slot": "BN",
+     "name": "Darius Garland",
+     "el": "G",
+     "st": "Q"
     },
     {
      "slot": "BN",
@@ -640,7 +639,7 @@
      "slot": "BN",
      "name": "Moussa Diabat\u00e9",
      "el": "F,C",
-     "st": "O"
+     "st": "Q"
     },
     {
      "slot": "BN",
@@ -694,11 +693,6 @@
     },
     {
      "slot": "Util",
-     "name": "James Harden",
-     "el": "G"
-    },
-    {
-     "slot": "Util",
      "name": "Stephen Curry",
      "el": "G",
      "st": "Q"
@@ -707,6 +701,16 @@
      "slot": "Util",
      "name": "Isaiah Hartenstein",
      "el": "C"
+    },
+    {
+     "slot": "Util",
+     "name": "Quentin Grimes",
+     "el": "G,F"
+    },
+    {
+     "slot": "BN",
+     "name": "James Harden",
+     "el": "G"
     },
     {
      "slot": "BN",
@@ -750,8 +754,8 @@
     },
     {
      "slot": "G",
-     "name": "Trae Young",
-     "el": "G"
+     "name": "Matisse Thybulle",
+     "el": "G,F"
     },
     {
      "slot": "F",
@@ -783,6 +787,11 @@
      "slot": "Util",
      "name": "Neemias Queta",
      "el": "C"
+    },
+    {
+     "slot": "BN",
+     "name": "Trae Young",
+     "el": "G"
     },
     {
      "slot": "BN",
@@ -962,290 +971,44 @@
   {
    "a": 1,
    "b": 10,
-   "score": [
-    4,
-    5
-   ],
-   "games": {
-    "1": {
-     "played": 17,
-     "max": 31,
-     "left": 14
-    },
-    "10": {
-     "played": 17,
-     "max": 34,
-     "left": 17
-    }
-   },
-   "totals": {
-    "1": {
-     "fgma": "71/153",
-     "fgp": ".464",
-     "ftma": "34/49",
-     "ftp": ".694",
-     "tpm": "12",
-     "pts": "188",
-     "reb": "107",
-     "ast": "48",
-     "stl": "18",
-     "blk": "14",
-     "to": "41"
-    },
-    "10": {
-     "fgma": "89/206",
-     "fgp": ".432",
-     "ftma": "53/66",
-     "ftp": ".803",
-     "tpm": "27",
-     "pts": "258",
-     "reb": "82",
-     "ast": "69",
-     "stl": "17",
-     "blk": "6",
-     "to": "27"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   },
   {
    "a": 2,
    "b": 8,
-   "score": [
-    5,
-    4
-   ],
-   "games": {
-    "2": {
-     "played": 17,
-     "max": 35,
-     "left": 18
-    },
-    "8": {
-     "played": 18,
-     "max": 35,
-     "left": 17
-    }
-   },
-   "totals": {
-    "2": {
-     "fgma": "92/191",
-     "fgp": ".482",
-     "ftma": "49/61",
-     "ftp": ".803",
-     "tpm": "21",
-     "pts": "254",
-     "reb": "134",
-     "ast": "71",
-     "stl": "22",
-     "blk": "15",
-     "to": "29"
-    },
-    "8": {
-     "fgma": "116/265",
-     "fgp": ".438",
-     "ftma": "70/96",
-     "ftp": ".729",
-     "tpm": "45",
-     "pts": "347",
-     "reb": "103",
-     "ast": "102",
-     "stl": "29",
-     "blk": "12",
-     "to": "51"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   },
   {
    "a": 3,
    "b": 12,
-   "score": [
-    3,
-    6
-   ],
-   "games": {
-    "3": {
-     "played": 18,
-     "max": 32,
-     "left": 14
-    },
-    "12": {
-     "played": 18,
-     "max": 31,
-     "left": 13
-    }
-   },
-   "totals": {
-    "3": {
-     "fgma": "105/263",
-     "fgp": ".399",
-     "ftma": "52/61",
-     "ftp": ".852",
-     "tpm": "31",
-     "pts": "293",
-     "reb": "52",
-     "ast": "68",
-     "stl": "14",
-     "blk": "4",
-     "to": "50"
-    },
-    "12": {
-     "fgma": "104/199",
-     "fgp": ".523",
-     "ftma": "47/76",
-     "ftp": ".618",
-     "tpm": "21",
-     "pts": "276",
-     "reb": "132",
-     "ast": "85",
-     "stl": "18",
-     "blk": "10",
-     "to": "33"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   },
   {
    "a": 4,
    "b": 5,
-   "score": [
-    3,
-    6
-   ],
-   "games": {
-    "4": {
-     "played": 17,
-     "max": 35,
-     "left": 18
-    },
-    "5": {
-     "played": 20,
-     "max": 35,
-     "left": 15
-    }
-   },
-   "totals": {
-    "4": {
-     "fgma": "89/206",
-     "fgp": ".432",
-     "ftma": "52/69",
-     "ftp": ".754",
-     "tpm": "25",
-     "pts": "255",
-     "reb": "94",
-     "ast": "53",
-     "stl": "15",
-     "blk": "9",
-     "to": "33"
-    },
-    "5": {
-     "fgma": "105/209",
-     "fgp": ".502",
-     "ftma": "53/68",
-     "ftp": ".779",
-     "tpm": "24",
-     "pts": "287",
-     "reb": "122",
-     "ast": "66",
-     "stl": "14",
-     "blk": "20",
-     "to": "38"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   },
   {
    "a": 6,
    "b": 7,
-   "score": [
-    4,
-    4
-   ],
-   "games": {
-    "6": {
-     "played": 21,
-     "max": 38,
-     "left": 17
-    },
-    "7": {
-     "played": 19,
-     "max": 37,
-     "left": 18
-    }
-   },
-   "totals": {
-    "6": {
-     "fgma": "113/244",
-     "fgp": ".463",
-     "ftma": "55/62",
-     "ftp": ".887",
-     "tpm": "43",
-     "pts": "324",
-     "reb": "81",
-     "ast": "59",
-     "stl": "9",
-     "blk": "13",
-     "to": "41"
-    },
-    "7": {
-     "fgma": "108/216",
-     "fgp": ".500",
-     "ftma": "54/68",
-     "ftp": ".794",
-     "tpm": "43",
-     "pts": "313",
-     "reb": "83",
-     "ast": "52",
-     "stl": "21",
-     "blk": "12",
-     "to": "33"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   },
   {
    "a": 9,
    "b": 11,
-   "score": [
-    7,
-    2
-   ],
-   "games": {
-    "9": {
-     "played": 19,
-     "max": 32,
-     "left": 13
-    },
-    "11": {
-     "played": 14,
-     "max": 22,
-     "left": 8
-    }
-   },
-   "totals": {
-    "9": {
-     "fgma": "105/244",
-     "fgp": ".430",
-     "ftma": "62/77",
-     "ftp": ".805",
-     "tpm": "45",
-     "pts": "317",
-     "reb": "91",
-     "ast": "96",
-     "stl": "19",
-     "blk": "8",
-     "to": "35"
-    },
-    "11": {
-     "fgma": "56/133",
-     "fgp": ".421",
-     "ftma": "47/55",
-     "ftp": ".855",
-     "tpm": "14",
-     "pts": "173",
-     "reb": "50",
-     "ast": "47",
-     "stl": "10",
-     "blk": "5",
-     "to": "19"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   }
  ],
  "sched": {
@@ -1485,6 +1248,36 @@
   ]
  },
  "adds": {
+  "10": [
+   [
+    "2026-12-25",
+    "Matisse Thybulle"
+   ],
+   [
+    "2026-12-22",
+    "Jamal Shead"
+   ]
+  ],
+  "7": [
+   [
+    "2026-12-25",
+    "Cameron Johnson"
+   ],
+   [
+    "2026-12-23",
+    "Bones Hyland"
+   ]
+  ],
+  "9": [
+   [
+    "2026-12-25",
+    "Quentin Grimes"
+   ],
+   [
+    "2026-12-22",
+    "Ja'Kobe Walter"
+   ]
+  ],
   "5": [
    [
     "2026-12-24",
@@ -1523,12 +1316,6 @@
     "Nikola Vu\u010devi\u0107"
    ]
   ],
-  "7": [
-   [
-    "2026-12-23",
-    "Bones Hyland"
-   ]
-  ],
   "3": [
    [
     "2026-12-23",
@@ -1543,10 +1330,6 @@
    [
     "2026-12-22",
     "Naji Marshall"
-   ],
-   [
-    "2026-12-21",
-    "Tre Jones"
    ]
   ],
   "2": [
@@ -1563,22 +1346,6 @@
    [
     "2026-12-22",
     "Kevin Huerter"
-   ]
-  ],
-  "10": [
-   [
-    "2026-12-22",
-    "Jamal Shead"
-   ],
-   [
-    "2026-12-21",
-    "Cameron Johnson"
-   ]
-  ],
-  "9": [
-   [
-    "2026-12-22",
-    "Ja'Kobe Walter"
    ]
   ]
  },
