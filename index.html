@@ -1392,6 +1392,19 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
   .rq.go .in .rq-r{animation:anu .4s cubic-bezier(.2,.8,.2,1) both .08s}.rq.go .in .rq-r:nth-of-type(3){animation-delay:.13s}.rq.go .in .rq-r:nth-of-type(4){animation-delay:.18s}.rq.go .in .rq-r:nth-of-type(5){animation-delay:.23s}
 }
 @media (prefers-reduced-motion:reduce){.rq-f,.rq-f>div{transition:none!important}}
+/* playoff race */
+.view .mcard.ra-c{display:flex;align-items:center;gap:8px;margin-bottom:12px}.ra-c span,.ra-o span{flex:1;min-width:0}.ra-c b,.ra-o b{display:block;font-size:20px;font-weight:700;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}.ra-c small,.ra-o small{display:block;margin-top:1px;font-size:12.5px;color:var(--mute)}.ra-c svg{flex:none;color:var(--mute)}
+.ra .rq-s{padding-top:4px}.ra-o{display:flex;gap:12px;margin:10px 0 2px}.ra-o b{font-size:28px}.ra-o span:last-child{flex:1.25}
+.ra-h{display:flex;align-items:flex-end;min-height:38px;padding-bottom:7px;border-bottom:1px solid var(--hl);font-size:12.5px;font-weight:500;color:var(--mute)}.ra-h span:first-child{flex:1}.ra-h span:not(:first-child){width:62px;text-align:right}.ra-h span:last-child:not(:first-child){width:52px}[data-k=weeks] .ra-h span:last-child{width:66px}
+.ra-ph{margin-top:24px}.ra-ph span:first-child{font-size:15px;font-weight:700;color:var(--ink)}[data-k=weeks] .ra-ph span:not(:first-child){width:38px;text-align:center}[data-k=moves] .ra-h:first-child span{font-size:15px;font-weight:700;color:var(--ink)}
+.rq .ra-t,.rq .ra-w,.rq .ra-p{display:flex;padding:0;align-items:center;width:100%;min-height:50px;border-bottom:1px solid var(--hl);font-variant-numeric:tabular-nums}.ra-n{flex:1;min-width:0}.ra-n b,.ra-n small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ra-n b{font-size:15px;font-weight:600}.ra-n small{font-size:12.5px;font-weight:500}
+.ra-t>b,.ra-t>em{flex:none;width:52px;text-align:right;font-size:15px;font-style:normal;font-weight:700}.ra-t>em{font-weight:500;color:var(--mute)}.ra-b{flex:none;width:64px;height:4px;margin-left:10px;border-radius:2px;background:var(--hl);overflow:hidden}.ra-b i{display:block;height:100%;border-radius:2px;background:var(--mute)}.ra-t.me .ra-b i{background:var(--acc)}
+.rq .ra-t.me{margin:0 -16px;padding:0 16px;width:calc(100% + 32px);background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 15%,transparent),transparent 70%)}.rq .ra-t.cut{border-bottom:2px dashed var(--mute)}
+.ra-w>small{flex:none;width:38px;font-size:13px;font-weight:600}.ra-g{flex:none;width:62px;text-align:right;font-size:14px;font-weight:500;color:var(--mute)}.ra-g s{margin:0 4px;text-decoration:none;opacity:.6}.ra-w strong{flex:none;width:66px;text-align:right;font-size:16px;font-weight:700}.ra .up{color:var(--good)}.ra .dn{color:var(--bad)}
+.ra-p{gap:0}.ra-p .av{flex:none;width:34px;height:34px;margin-right:10px}.ra-p>b{flex:1;min-width:0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ra-p>span,.ra-p>em{flex:none;width:38px;text-align:center;font-size:15px;font-weight:600;font-style:normal}.ra-p>em{width:48px;text-align:right;font-weight:700}
+.rq .ra-l{margin:8px 0 0}.rq .ra-l button{text-align:center}
+.rq.ra .tfw{padding:11px 0;border-bottom:1px solid var(--hl)}.ra .tfw>svg{color:var(--mute)}.ra-x{flex-basis:100%;min-height:19px;gap:3px 18px;font-size:14.5px}
+@media (min-width:900px){.rq .ra-t.me{margin:0 -28px;padding:0 28px;width:calc(100% + 56px)}.ra-b{width:150px}}
 /* recap announcement */
 /* the frame around a cutout photo that stands taller than its card. Not clip-path: Safari then cuts a moving photo at the card's edge */
 .an-cut{position:absolute;inset:-60px 0 0;overflow:hidden;pointer-events:none}
@@ -1484,7 +1497,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 
     <section class="view" id="v-league" hidden>
       <h2>League</h2><p class="sub" id="lgSub"></p>
-      <div class="teams" id="lgList"></div>
+      <div id="raceCard"></div><div class="teams" id="lgList"></div>
     </section>
 
     <section class="view" id="v-schedule" hidden>
@@ -1720,9 +1733,10 @@ function pagerInit(){const pg=pagesEl();
   matchMedia("(max-width:899px)").addEventListener("change",()=>{if(!D)return;const v=S.view;shown=null;VIEWS.forEach(([k])=>pageEl(k).style.transform="");showView(v)});
   if(document.fonts)document.fonts.ready.then(headerMetrics);headerMetrics()}
 function route(){const h=decodeURIComponent(location.hash.slice(1));
-  if(h==="live"){S.live=true;S.rc=null;S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();liveTick();return}
-  S.live=false;S.al=null;S.rc=null;
+  if(h==="live"){S.live=true;S.rc=null;S.race=false;S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();liveTick();return}
+  S.live=false;S.al=null;S.rc=null;S.race=false;
   if(h==="news"){history.replaceState(null,"","#roster");S.player=null;S.teamPg=null;closeSheet();showView("roster");const R=rcDays()[0];if(R&&!$("#ann"))annOpen(R);return}
+  if(h==="race"){S.race=true;S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();return}
   if(h==="recap"){S.rc=S.rcDay||"last";S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();return}
   if(h==="alerts"||/^a\/\d+$/.test(h)){S.al=h==="alerts"?"list":+h.slice(2);S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();alertsLoad(true);return}
   if(h.startsWith("p/")||h.startsWith("t/")){if(h[0]==="p"){S.player=h.slice(2);S.teamPg=null}else{S.teamPg=+h.slice(2);S.player=null}if(!shown)showView(S.view);openSheet();return}
@@ -1861,7 +1875,7 @@ function vTrade(){
   $("#trIdeas").innerHTML=ideasHTML();
   if(!S.give.size&&!S.get.size){$("#trRes").innerHTML=`<div class="trempty">${ph("trade",22)}<div><b>Build a trade</b><p>Pick players on both sides below.</p></div></div>`;return}
   if(trWho()&&S.idOpen&&!(S.give.size&&S.get.size)){$("#trRes").innerHTML=`<div class="tdx-hd"><div><b>Build your own</b></div></div>`;return}
-  $("#trRes").innerHTML=tradeHTML(c);
+  $("#trRes").innerHTML=tradeHTML(c);raceTrade();
 }
 
 /* ---------- trade ideas: sell high / buy low (Dec 21) ---------- */
@@ -2091,7 +2105,7 @@ function tradeHTML(c){
     return `<tr class="${S.punt.has(i)?"off":""}"><td class="${win<0?"w":""}">${f(a)}</td><th>${lab}</th><td class="${win>0?"w":""}">${f(b)}</td><td class="yr">${ord(rb)}${ra!==rb?` <b class="${ra<rb?"up":"dn"}">→ ${ord(ra)}</b>`:""}</td></tr>`}).join("");
   const ico={inj:"info",warn:"info",up:"check",dn:"x",info:"team"};
   return `<div class="tverd ${vcls}"><div><small>Verdict</small><b>${verdict}</b></div>${!S.give.size||!S.get.size?"":`<div class="tvn"><small>Rest of season</small><div class="tvb"><span class="${d>0?"up":d<0?"dn":""}">${fmt(d)}</span></div></div>`}
-${!S.give.size||!S.get.size?"":(()=>{const mx=Math.max(Math.abs(rosR),Math.abs(rosG),1),w=v=>Math.max(2,Math.round(Math.max(0,v)/mx*100));return `<div class="tvv"><div><small>Get</small><span class="tvg"><i style="width:${w(rosR)}%"></i></span><b>${rosR.toFixed(1)}</b></div><div><small>Give</small><span class="tvr"><i style="width:${w(rosG)}%"></i></span><b>${rosG.toFixed(1)}</b></div></div>`})()}</div>
+${!S.give.size||!S.get.size?"":(()=>{const mx=Math.max(Math.abs(rosR),Math.abs(rosG),1),w=v=>Math.max(2,Math.round(Math.max(0,v)/mx*100));return `<div class="tvv"><div><small>Get</small><span class="tvg"><i style="width:${w(rosR)}%"></i></span><b>${rosR.toFixed(1)}</b></div><div><small>Give</small><span class="tvr"><i style="width:${w(rosG)}%"></i></span><b>${rosG.toFixed(1)}</b></div></div>`})()}${G.length&&R.length&&raceOn()?`<div class="tfx ra-x" id="raceTr"></div>`:""}</div>
 ${tradeSaveRow()}<div class="tcols">${col(G,"give","You give",me&&me.name)}${col(R,"get","You get",ot&&ot.name)}</div>
 ${G.length&&R.length?balanceHTML(G,R,c)+marketHTML(G,R):""}
 ${G.length&&R.length?`<div class="tcmp"><table><thead><tr><th>Give</th><th></th><th>Get</th><th class="yr">Your rank</th></tr></thead><tbody>${rows}</tbody></table><p class="hint">Per-game averages. Your rank counts every roster for the rest of the season, adjusted for injuries.</p></div>`:""}
@@ -2122,7 +2136,7 @@ function render(){
   $("#puntBtn").setAttribute("aria-pressed",S.punt.size>0||$("#punt").classList.contains("open"));
   ({roster:vRoster,players:vPlayers,league:vLeague,schedule:vSchedule,matchup:vMatchup,trade:vTrade})[S.view]();
   VIEWS.forEach(([k])=>{if(k!==S.view)dirty.add(k)});dirty.delete(S.view);flushDirty();
-  if((S.player||S.teamPg!=null||S.al!=null||S.rc!=null)&&!$("#sheet").hidden)vSheet();
+  if((S.player||S.teamPg!=null||S.al!=null||S.rc!=null||S.race)&&!$("#sheet").hidden)vSheet();
   drawHead(S.view);
   if(S.menu)renderMenu();
   syncSegs();
@@ -2151,6 +2165,7 @@ function vLeague(){
   const tv=t=>ls.k==="place"?(t.place||99):ls.k==="avg"?L.avg.get(t.id):ls.k==="power"?L.power.get(t.id):ls.k==="name"?t.name.toLowerCase():L.ranks.get(t.id)[+ls.k.slice(1)];
   const ts=[...D.league.teams].sort((a,b)=>{const x=tv(a),y=tv(b);if(x==null)return 1;if(y==null)return -1;return (typeof x==="string"?x.localeCompare(y):x-y)*ls.d||(a.place||99)-(b.place||99)});
   sortBar("league",["place","power","avg",...CATS.map((_,i)=>"c"+i),"name"],TSORT,`${L.n} teams`);
+  $("#raceCard").innerHTML=raceCard();
   $("#lgList").innerHTML=rowHead("Teams",L.n,"league")+ts.map(t=>{const isMe=me&&me.id===t.id;
     return `<button class="t2 lg${isMe?" me":""}" data-tp="${t.id}" aria-label="Open ${esc(t.name)}"><span class="t2k">${t.place||"–"}</span><div class="t2n"><b>${esc(t.name)}</b><span class="t2m">${esc(t.record||"–")}<span class="wide"> · ${ord(L.prank.get(t.id))} in power · top-10 avg #${L.avg.get(t.id)??"–"}</span></span></div><div class="t2c c9">${rankCells(L.ranks.get(t.id),L.n,true)}</div></button>`}).join("");
 }
@@ -2595,7 +2610,7 @@ function openSheet(){
   if(sh.dataset.closing){stopSheetAnims();delete sh.dataset.closing}
   sh.hidden=false;document.body.classList.add("lock");
   if(isMobile()){const ppx=$("#ppx");if(!was)delete sh.dataset.touched;if(!was||sh.dataset.swiped){const park=()=>{if(!sh.dataset.touched&&ppx.scrollLeft<ppx.clientWidth-1)ppx.scrollLeft=ppx.clientWidth};ppx.scrollLeft=ppx.clientWidth;requestAnimationFrame(park);setTimeout(park,450);if(sh.dataset.swiped&&!calm())setUnder(-ppx.clientWidth*PAR,1)}delete sh.dataset.swiped}
-  const key=S.live?"live":S.rc!=null?"recap":S.al!=null?"a"+S.al:S.player?"p"+S.player:"t"+S.teamPg;const fresh=!was||key!==sheetKey;
+  const key=S.live?"live":S.race?"race":S.rc!=null?"recap":S.al!=null?"a"+S.al:S.player?"p"+S.player:"t"+S.teamPg;const fresh=!was||key!==sheetKey;
   if(fresh){pp.scrollTop=0;pp.classList.remove("scrolled")}
   sheetKey=key;vSheet();
   const dir=S.navDir||1;S.navDir=1;
@@ -2981,7 +2996,7 @@ function openPlayer(name){S.glAll=false;S.depth++;location.hash="p/"+encodeURICo
 function openTeam(id){S.depth++;location.hash="t/"+id}
 function closePlayer(){S.navDir=-1;if(S.depth>0){S.depth--;history.back()}else location.hash=S.view}
 let sheetKey=null;
-function vSheet(){$("#ppAct").innerHTML="";if(S.live)vLive();else if(S.rc!=null)vRecap();else if(S.al!=null)vAlerts();else if(S.player)vPlayer();else if(S.teamPg!=null)vTeam()}
+function vSheet(){$("#ppAct").innerHTML="";if(S.live)vLive();else if(S.race)vRace();else if(S.rc!=null)vRecap();else if(S.al!=null)vAlerts();else if(S.player)vPlayer();else if(S.teamPg!=null)vTeam()}
 const split=v=>{const m=/^(\d+)-(\d+)$/.exec(v||"");return m?[+m[1],+m[2]]:[0,0]};
 function vPlayer(){
   if(!D||!S.player)return;const name=S.player;S.ppTeam=null;
@@ -3166,7 +3181,7 @@ document.addEventListener("click",e=>{
   const f=e.target.closest("[data-hf]");if(f){const k=f.dataset.hf,v=f.dataset.hv;if(k==="need"){S.faNeed=v==="1";S.sort.fa=S.faNeed?{k:"fit",d:-1}:{k:"rank",d:1}}else S.hc[k]=k==="cat"||k==="min"||k==="ok"?+v:v;save();S.anim=true;render();return}
 });
 document.addEventListener("keydown",e=>{if((e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))||(e.key==="k"&&(e.metaKey||e.ctrlKey))){e.preventDefault();openSearch();return}
-  if(e.key==="Escape"&&!$("#srch").hidden&&!(S.player||S.teamPg!=null)){closeSearch();return}if(e.key==="Escape"&&S.menu){closeMenu();return}if(e.key==="Escape"&&(S.player||S.teamPg!=null||S.al!=null||S.rc!=null)){closePlayer();return}
+  if(e.key==="Escape"&&!$("#srch").hidden&&!(S.player||S.teamPg!=null)){closeSearch();return}if(e.key==="Escape"&&S.menu){closeMenu();return}if(e.key==="Escape"&&(S.player||S.teamPg!=null||S.al!=null||S.rc!=null||S.race)){closePlayer();return}
   if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".row[data-pl],.t2[data-pl]")){e.preventDefault();openPlayer(e.target.dataset.pl)}});
 $("#pp").addEventListener("scroll",()=>$("#pp").classList.toggle("scrolled",$("#pp").scrollTop>90),{passive:true});
 
@@ -3460,6 +3475,7 @@ function xclick(e){
   const tf=e.target.closest("[data-tpf]");if(tf){const k=tf.dataset.tpf,v=tf.dataset.tpv;S.tp[k]=k==="rd"||k==="ok"?+v:v;save();S.anim=true;render();return true}
   if(e.target.closest("[data-tpreset]")){Object.assign(S.tp,{pos:"All",avail:"all",rd:0,ok:0});save();render();return true}
   if(e.target.closest("[data-mvreset]")){Object.assign(S.mv,{days:7,avail:"all",pos:"All",top:200,ok:0});save();render();renderMenu();return true}
+  if(raceClick(e))return true;
   if(ideaClick(e))return true;
   if(prepClick(e))return true;
   if(qaClick(e))return true;
@@ -3698,16 +3714,149 @@ function vRecap(){if(!D)return;const L=rcDays(),i=Math.max(0,L.findIndex(d=>d.d=
   for(const x of [R.low[0],R.stream[0]])if(x&&photo(x.n,x.t))new Image().src=photo(x.n,x.t); // the other tabs' big photos, ready before the tap
   $("#ppBody").innerHTML=`<div class="rq${go?" go":""}"><h2 class="alh">${D0(R.d).toLocaleDateString([],{weekday:"long"})}<small>${R.g.length} game${R.g.length>1?"s":""}</small></h2>${strip}
 <div class="rq-k" role="group" aria-label="Section">${RCT.map(([k,ic,l])=>`<button class="rk-${k}" data-rct="${k}" aria-pressed="false"${H[k]?"":" disabled"}>${ph(ic,17,"f")}<span>${l}</span></button>`).join("")}<i class="rq-u"></i></div><div class="rq-v">${RCT.filter(([k])=>H[k]).map(([k])=>`<section class="rq-s rk-${k}" data-k="${k}">${H[k]}</section>`).join("")}</div></div>`;rcSwipe(go)}
+/* ---------- playoff race (Dec 25): play out the rest of the season many times with today's rosters ----------
+   Every remaining week is projected for every team (perfect lineups, 70/30 form, return dates), nudged toward what the team
+   has really produced and how many games its manager really gets in, then simulated. All settings below were fitted by
+   replaying weeks 2-8 from each Monday's rosters, box scores up to that day and the category totals that followed. */
+const RCN=["tpm","pts","reb","ast","stl","blk","to"],RSIM=8000,RSTREAM=3,
+  RKEEP=[.67,.84,.81,.85,.94,.91,.44,.74,.69], // how much of a player's edge over the average rostered player lasts
+  RATT=[.77,.09],RNOW=.93,                     // share of games he'll play: barely depends on how many he has missed so far; this week's news is known
+  RHIST=4,RVOL=5,                              // weeks of results it takes to count as much as the roster projection (stats, games)
+  RVAR=[1.04,1.5,1.5,4.8,2.5,3.8,1.3,1.4,1.95],// week-to-week luck, per projected unit
+  RERR=[.017,.042,.2,1.3,.51,.6,.18,.18,.24],  // how far off a team's projection stays for the rest of the season, per game
+  RGP=.054,RGW=.078,                           // games played: season-long and weekly spread
+  RLW=[.2,.2,.6,.9,.5,.4,.15,.2,.25],RLS=[0,0,.5,.9,.2,.8,.1,.1,.5]; // categories rise and fall together (points, threes, assists...)
+let RACE=null;
+const raceOn=()=>{const L=D&&D.league;return !!(L&&myTeam()&&L.po&&L.po.length&&L.weeks&&L.week<Math.min(...L.po)&&(L.week===Math.min(...L.po)-1||(L.sched||{})[Math.min(...L.po)-1])&&L.teams.every(t=>t.record))};
+const raceKey=()=>[D.league.updated,D.updated,(D.score||{}).updated,(D.injreport||{}).updated,etDay()].join("|");
+const raceDays=([a,b])=>{const o=[],d=new Date(a+"T12:00:00"),e=new Date(b+"T12:00:00");while(d<=e){o.push(new Date(d));d.setDate(d.getDate()+1)}return o};
+function raceNew(){const L=D.league,po=L.po.slice().sort((a,b)=>a-b),wks=[];
+  for(let w=L.week;w<=po[po.length-1];w++)if(L.weeks[w])wks.push({w,po:po.includes(w),days:raceDays(L.weeks[w])});
+  const nn=L.teams.length,rnd=(s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296})(1),Z=new Float32Array(65536);
+  for(let i=0;i<65536;i+=2){const r=Math.sqrt(-2*Math.log(1-rnd())),a=2*Math.PI*rnd();Z[i]=r*Math.cos(a);Z[i+1]=r*Math.sin(a)}
+  // a typical pickup: the average of the best free agents, for lineup spots a team would stream into
+  const tk=rostered(),fa=ctx("season").list.filter(p=>!tk.has(norm(p.name))&&!/^INJ/.test(p.inj||"")).slice(0,25).map(p=>blendP(p.name)).filter(Boolean),avg=k=>fa.reduce((a,p)=>a+(p[k]||0),0)/(fa.length||1);
+  const fx={};[...RCN,"fga","fta"].forEach(k=>fx[k]=avg(k));const mk=(pc,a)=>fa.reduce((q,p)=>q+(p[pc]||0)*(p[a]||0),0)/((fa.length||1)*(fx[a]||1));fx.fgp=mk("fgp","fga");fx.ftp=mk("ftp","fta");
+  const R={L,wks,reg:wks.filter(x=>!x.po),post:wks.filter(x=>x.po),n:nn,Z,pl:new Map(),slots:lineupSlots(),act:myTeam().roster.filter(r=>!/^IL/.test(r.slot)).length,spots:L.pon||8,off:new Map(),vol:new Map()};
+  // the average rostered player, which everyone's numbers lean toward a little
+  const ro=L.teams.flatMap(t=>t.roster).map(r=>blendP(r.name)).filter(Boolean),mean=g=>ro.reduce((a,p)=>a+g(p),0)/(ro.length||1);
+  R.avg={};RCN.forEach(k=>R.avg[k]=mean(p=>p[k]||0));R.avg.fg=mean(p=>(p.fgp||0)*(p.fga||0))/(mean(p=>p.fga||0)||1);R.avg.ft=mean(p=>(p.ftp||0)*(p.fta||0))/(mean(p=>p.fta||0)||1);
+  // each team's finished weeks: [games, FGM, FGA, FTM, FTA, 3PM, PTS, REB, AST, STL, BLK, TO]
+  const pw=Object.entries((D.past||{}).w||{}).filter(([w])=>+w<L.week).map(([,x])=>x).filter(x=>L.teams.every(t=>x[t.id]&&x[t.id][0]));R.past=new Map();
+  if(pw.length)L.teams.forEach(t=>{const T=pw.reduce((a,x)=>a.map((v,i)=>v+x[t.id][i]),Array(12).fill(0)),ag=pw.reduce((a,x)=>a+x[t.id][0]/(L.teams.reduce((q,o)=>q+x[o.id][0],0)/L.teams.length),0)/pw.length;
+    R.past.set(t.id,T.map(v=>v/T[0]));R.vol.set(t.id,1+pw.length/(pw.length+RVOL)*(ag-1))});R.f=pw.length/(pw.length+RHIST);R.fx=raceLean(R,fx);
+  return R}
+/* a player's numbers for the weeks ahead */
+function raceLean(R,p){const q={...p};RCN.forEach((k,i)=>q[k]=R.avg[k]+((p[k]||0)-R.avg[k])*RKEEP[i+2]);q.fgp=R.avg.fg+((p.fgp||0)-R.avg.fg)*RKEEP[0];q.ftp=R.avg.ft+((p.ftp||0)-R.avg.ft)*RKEEP[1];return q}
+/* one player's games each week, as chances to play: out until the return date, a month out when none is given */
+function racePl(R,name,el){const k=name+"|"+(el||"");if(R.pl.has(k))return R.pl.get(k);const p0=blendP(name),p=p0&&raceLean(R,p0);let o=null;
+  if(p){const e=irEntry(name,p.team),inj=/^INJ/.test(p.inj||""),out=e&&/^out/i.test(e.st||""),mo=ymd(new Date(Date.now()+30*864e5)),ofs=e&&e.fs==="OFS";
+    const till=ofs?"9999":e&&e.ret&&out?e.ret:!e||!e.ret?(inj?mo:""):"";
+    const sz=look(ctx("season").idx,name),tg=((D.schedule||{})[espn(p.team)]||[]).filter(g=>g[5]).length,att=RATT[0]+RATT[1]*Math.min(1,(sz.g||0)/(tg||1));
+    o={name,p,att,el:elOf(el,p.pos),av:R.wks.map((W,wi)=>{const raw=games(p.team,W.days);if(!wi)return availW(name,p,raw,raw.map(g=>g&&!tipped(g)?g:null)).w;return raw.map(g=>g&&!(till&&g[0]<till)?1:0)})}}
+  R.pl.set(k,o);return o}
+/* a team's projected week: the nine categories, their luck, and the part of them still to be played */
+function raceRaw(R,ros,wi){const W=R.wks[wi],L=R.slots,ns=Object.values(L).reduce((a,b)=>a+b,0),t=etDay(),T=Array(12).fill(0);let open=0; // same order as the finished weeks
+  const add=(p,g)=>{const x=[1,(p.fgp||0)*(p.fga||0),p.fga||0,(p.ftp||0)*(p.fta||0),p.fta||0,...RCN.map(k=>p[k]||0)];for(let i=0;i<12;i++)T[i]+=x[i]*g};
+  // the best healthy players who fit on the active roster that week
+  let l=ros.map(r=>racePl(R,r.name,r.el)).filter(Boolean);const ok=l.filter(x=>x.av[wi].some(v=>v>=.5));if(ok.length>R.act){ok.sort((a,b)=>b.p.value-a.p.value);l=ok.slice(0,R.act)}
+  W.days.forEach((d,i)=>{if(ymd(d)<t)return;const on=startDay(l.filter(x=>x.av[wi][i]>=.5),L);open+=ns-on.length;on.forEach(x=>add(x.p,x.av[wi][i]*(wi?x.att:RNOW)))});
+  if(wi)add(R.fx,Math.min(open,RSTREAM));return T}
+function raceWk(R,ros,wi,tid){let T=raceRaw(R,ros,wi);
+  // lean on the team's own results: fixed per team, so a trade still counts in full
+  if(wi&&R.past.has(tid)){const o=(R.off.get(tid)||[])[wi],v=R.vol.get(tid);T=T.map((x,i)=>Math.max(0,x+(o?o[i]:0))*v)}
+  const b=wi?null:liveBase(tid),A=T[2],F=T[4],gp=T[0],rem=T.slice(5),o=T.slice();if(b){["fgm","fga","ftm","fta",...RCN].forEach((k,i)=>o[i+1]+=b[k]||0)}
+  const fg=o[2]?o[1]/o[2]:0,ft=o[4]?o[3]/o[4]:0;
+  return {gp,part:[o[2]?A/o[2]:0,o[4]?F/o[4]:0],rem:[0,0,...rem],m:[fg,ft,...o.slice(5)],v:[o[2]?fg*(1-fg)*A/(o[2]*o[2])*RVAR[0]:0,o[4]?ft*(1-ft)*F/(o[4]*o[4])*RVAR[1]:0,...rem.map((x,i)=>x*RVAR[i+2])]}}
+const raceProj=(R,ros,tid)=>R.wks.map((_,wi)=>raceWk(R,ros,wi,tid));
+/* every team as it stands today */
+function raceBase(R){R.L.teams.forEach(t=>{const h=R.past.get(t.id);if(h)R.off.set(t.id,R.wks.map((_,wi)=>{if(!wi)return null;const T=raceRaw(R,t.roster,wi);return T.map((x,i)=>i?R.f*(h[i]*T[0]-x):0)}))});
+  return new Map(R.L.teams.map(t=>[t.id,raceProj(R,t.roster,t.id)]))}
+const raceErr=(x,c)=>RERR[c]*(c<2?x.part[c]:x.gp);
+/* chance to win each category in one week, all kinds of luck included */
+function raceCats(a,b){const g2=RGP*RGP+RGW*RGW,V=(x,i)=>x.v[i]+raceErr(x,i)**2+x.rem[i]**2*g2;return a.m.map((x,i)=>Phi((x-b.m[i])/(Math.sqrt(V(a,i)+V(b,i))||1e-9)*(i===8?-1:1)))}
+const raceOppOf=(R,w,id)=>{const L=R.L;const m=w===L.week?L.matchups.map(x=>[x.a,x.b]):(L.sched[w]||[]);const p=m.find(x=>x.includes(id));return p?(p[0]===id?p[1]:p[0]):null};
+const raceExp=(R,P,id)=>R.reg.reduce((s,W,i)=>{const o=raceOppOf(R,W.w,id);return s+(o==null?0:raceCats(P.get(id)[i],P.get(o)[i]).reduce((a,b)=>a+b,0))},0);
+/* the season, many times over. The random draws are the same on every run, so two rosters can be compared fairly.
+   It pauses every few hundred seasons, so the screen stays smooth while it runs */
+function* raceSim(R,P,sims=RSIM){const {L,n,Z,reg,post}=R,ids=L.teams.map(t=>t.id),ix=new Map(ids.map((d,i)=>[d,i])),w0=L.teams.map(t=>{const q=t.record.split("-").map(Number);return q[0]+(q[2]||0)/2});
+  const nw=reg.length+post.length,M=ids.map(id=>{const pj=P.get(id),m=new Float64Array(nw*9),s=new Float64Array(nw*9),e=new Float64Array(nw*9),g=new Float64Array(nw*9);pj.forEach((x,w)=>{for(let c=0;c<9;c++){const k=w*9+c;m[k]=x.m[c];s[k]=Math.sqrt(x.v[c]);e[k]=raceErr(x,c);g[k]=x.rem[c]}});return {m,s,e,g}});
+  const pr=reg.map(W=>(W.w===L.week?L.matchups.map(x=>[x.a,x.b]):L.sched[W.w]||[]).map(x=>[ix.get(x[0]),ix.get(x[1])]));
+  const inn=new Float64Array(n),win=new Float64Array(n),fin=new Float64Array(n),avgW=new Float64Array(n),off=new Float64Array(n*9),vol=new Float64Array(n),uw=RLW.map(x=>Math.sqrt(1-x*x)),us=RLS.map(x=>Math.sqrt(1-x*x)),wins=new Float64Array(n),val=new Float64Array(n*9);const cut=[];
+  for(let s=0;s<sims;s++){if(s&&s%400===0)yield;let z=Math.imul(s+1,0x9E3779B1);const nx=()=>{z=Math.imul(z,1664525)+1013904223|0;return Z[z>>>16]};
+    for(let t=0;t<n;t++){vol[t]=nx()*RGP;const f=nx();for(let c=0;c<9;c++)off[t*9+c]=RLS[c]*f+us[c]*nx();wins[t]=w0[t]}
+    const draw=w=>{for(let t=0;t<n;t++){const q=M[t],f=nx(),g=vol[t]+nx()*RGW;for(let c=0;c<9;c++){const k=w*9+c;val[t*9+c]=q.m[k]+q.s[k]*(RLW[c]*f+uw[c]*nx())+q.e[k]*off[t*9+c]+q.g[k]*g}}};
+    const cw=(a,b)=>{let x=0;for(let c=0;c<9;c++){const d=val[a*9+c]-val[b*9+c];if(c===8?d<0:d>0)x++}return x};
+    for(let w=0;w<reg.length;w++){draw(w);for(const [a,b] of pr[w]){const x=cw(a,b);wins[a]+=x;wins[b]+=9-x}}
+    const ord=[...wins.keys()].sort((a,b)=>wins[b]-wins[a]||w0[b]-w0[a]);ord.forEach((t,i)=>{fin[t]+=i+1;avgW[t]+=wins[t];if(i<R.spots)inn[t]++});cut.push(wins[ord[R.spots-1]]);
+    // bracket: 1-8, 4-5, 2-7, 3-6, no reseeding
+    let br=R.spots===8?[0,7,3,4,1,6,2,5].map(i=>ord[i]):R.spots===4?[0,3,1,2].map(i=>ord[i]):null;
+    if(br)for(let r=0;r<post.length&&br.length>1;r++){draw(reg.length+r);const o=[];for(let i=0;i<br.length;i+=2)o.push(cw(br[i],br[i+1])>=5?br[i]:br[i+1]);br=o}
+    if(br&&br.length===1)win[br[0]]++}
+  const by={};ids.forEach((id,i)=>by[id]={in:inn[i]/sims,title:win[i]/sims,place:fin[i]/sims,wins:avgW[i]/sims});
+  return {by,cut:cut.reduce((a,b)=>a+b,0)/sims}}
+function raceRun(g,done,live){const t=performance.now();let x;do{x=g.next()}while(!x.done&&performance.now()-t<10);if(x.done)done(x.value);else setTimeout(()=>{if(live())raceRun(g,done,live)},4)}
+/* a roster after a trade, and every team's projection with it */
+function raceSwap(R,P,t,give,get){const me=myTeam(),mv=(a,out,inn,b)=>a.filter(r=>!out.includes(r.name)).concat(b.filter(r=>inn.includes(r.name))),Q=new Map(P);
+  Q.set(me.id,raceProj(R,mv(me.roster,give,get,t.roster),me.id));Q.set(t.id,raceProj(R,mv(t.roster,get,give,me.roster),t.id));return Q}
+/* average chance to win each category over the regular-season weeks left */
+function raceCatAvg(R,P){const id=myTeam().id,win=Array(9).fill(0);let n=0;R.reg.forEach((W,i)=>{const o=raceOppOf(R,W.w,id);if(o==null)return;n++;raceCats(P.get(id)[i],P.get(o)[i]).forEach((v,c)=>win[c]+=v)});return win.map(v=>v/(n||1))}
+const raceOrder=(R,Z)=>R.L.teams.slice().sort((a,b)=>Z.by[b.id].in-Z.by[a.id].in||Z.by[b.id].wins-Z.by[a.id].wins);
+/* the odds are worked out after the page is drawn, once per data refresh; the trades take longer, so they follow one by one */
+function raceGet(){if(!raceOn())return null;const key=raceKey();if(RACE&&RACE.key===key)return RACE.S?RACE:null;
+  const Q=RACE={key};setTimeout(()=>{if(RACE!==Q)return;const R=Q.R=raceNew(),P=Q.P=raceBase(R);Q.tr=new Map();raceRun(raceSim(R,P),S0=>{Q.cat=raceCatAvg(R,P);Q.S=S0;raceDraw()},()=>RACE===Q)},60);return null}
+function raceDraw(){const c=$("#raceCard");if(c)c.innerHTML=raceCard();if(S.race&&!$("#sheet").hidden)vRace();raceTrade()}
+const raceMe=o=>o.by[myTeam().id],rcPc=v=>v>0&&v<.01?"<1%":v<1&&v>.99?">99%":Math.round(v*100)+"%";
+function raceDeal(t,give,get,done){const Q=RACE,k=t.id+"|"+give.slice().sort()+"|"+get.slice().sort();if(Q.tr.has(k))return done(Q.tr.get(k));
+  raceRun(raceSim(Q.R,raceSwap(Q.R,Q.P,t,give,get)),o=>{Q.tr.set(k,raceMe(o));done(raceMe(o))},()=>RACE===Q)}
+/* fair trades from the finder, best for the season first: a quick pass over all of them, then the full simulation for the leaders */
+function raceMoves(){const Q=RACE;if(Q.mv||Q.busy)return;Q.busy=true;const me=myTeam();
+  // one step at a time, so the page never stalls
+  const all=new Map(),b=raceExp(Q.R,Q.P,me.id),q=[];const step=()=>{if(RACE!==Q)return;const f=q.shift();if(f){f();setTimeout(step,8)}else rank()};
+  for(let i=0;i<9;i++)q.push(()=>{for(const x of findTrades([i]))all.set(x.t.id+"|"+x.give+"|"+x.get,x);if(i===8)for(const x of all.values())q.push(()=>{x.re=raceExp(Q.R,raceSwap(Q.R,Q.P,x.t,x.give,x.get),me.id)-b})});
+  const rank=()=>{const L=[...all.values()].map(x=>({x,e:x.re})).filter(o=>o.e>.15).sort((p,q)=>q.e-p.e).slice(0,14),m0=raceMe(Q.S);let i=0;
+    const next=()=>{if(RACE!==Q)return;if(i<L.length){const o=L[i++];raceDeal(o.x.t,o.x.give,o.x.get,v=>{o.o=v;setTimeout(next,16)});return}
+      const got=new Set();Q.mv=L.filter(o=>o.o.in-m0.in>=.01&&o.o.title-m0.title>=0).sort((p,q)=>(q.o.in+2*q.o.title)-(p.o.in+2*p.o.title)).filter(o=>{const k=o.x.get.filter(n=>got.has(n)).length;o.x.get.forEach(n=>got.add(n));return !k}).slice(0,5);raceDraw()};next()};setTimeout(step,300)}
+const rcMv=(l,a,b)=>{const d=Math.round(b*100)-Math.round(a*100);return `<span class="${d>0?"up":d<0?"dn":""}"><i>${l}</i>${d?rcPc(a)+"<s>→</s>":""}${rcPc(b)}</span>`};
+function raceCard(){if(!raceOn())return "";const Q=raceGet(),o=Q&&raceMe(Q.S);
+  return `<a class="mcard ra-c" href="#race"><span><b>${o?rcPc(o.in):"–"}</b><small>Make playoffs</small></span><span><b>${o?rcPc(o.title):"–"}</b><small>Win the title</small></span><span><b>${o?Math.round(o.wins):"–"}</b><small>${o?`Wins, need ~${Math.ceil(Q.S.cut)}`:"Wins"}</small></span>${ph("next",16,"b")}</a>`}
+/* trade check: what the open trade does to the season */
+function raceTrade(){const el=$("#raceTr");if(!el)return;const Q=raceGet(),t=D.league.teams.find(x=>x.id===S.trTeam);if(!Q||!t)return;const g=[...S.give],r=[...S.get],k=g+">"+r;
+  setTimeout(()=>{if(RACE!==Q||!el.isConnected||[...S.give]+">"+[...S.get]!==k)return;const a=raceMe(Q.S);raceDeal(t,g,r,b=>{if(el.isConnected)el.innerHTML=rcMv("Playoffs",a.in,b.in)+rcMv("Title",a.title,b.title)})},30)}
+const RAT=[["race","league","Race"],["weeks","schedule","Weeks"],["moves","trade","Moves"]];
+function vRace(){if(!D)return;$("#ppTitle").textContent="Playoff race";
+  if(!raceOn()){$("#ppBody").innerHTML=`<h2 class="alh" id="ppName">Playoff race</h2><p class="empty">${D.league&&D.league.po&&D.league.week>=Math.min(...D.league.po)?"The playoffs have started.":"Odds show up with the next data refresh."}</p>`;return}
+  const Q=raceGet();if(!Q){$("#ppBody").innerHTML='<h2 class="alh" id="ppName">Playoff race</h2><div class="skel"></div>';return}
+  const {R,P,S:Z}=Q,me=myTeam(),m=raceMe(Z),nm=id=>(R.L.teams.find(t=>t.id===id)||{}).name||"";
+  const T=raceOrder(R,Z);
+  const race=`<div class="ra-h"><span>${T.length} teams, ${R.spots} spots</span><span>Playoffs</span><span>Title</span></div>`+T.map((t,i)=>{const z=Z.by[t.id];return `<button class="ra-t${t.id===me.id?" me":""}${i===R.spots-1?" cut":""}" data-tp="${t.id}"><span class="ra-n"><b>${esc(t.name)}</b><small>${esc(t.record.replace(/-0$/,""))}</small></span><span class="ra-b"><i style="width:${(z.in*100).toFixed(1)}%"></i></span><b>${rcPc(z.in)}</b><em>${rcPc(z.title)}</em></button>`}).join("");
+  const fd=d=>d.toLocaleDateString([],{month:"short",day:"numeric"});
+  const weeks=`<div class="ra-h"><span>Opponent</span><span>Games</span><span>Wins of 9</span></div>`+R.reg.map((W,i)=>{const o=raceOppOf(R,W.w,me.id);if(o==null)return "";const a=P.get(me.id)[i],b=P.get(o)[i],x=raceCats(a,b).reduce((s,v)=>s+v,0),live=!i;
+    return `<button class="ra-w" data-tp="${o}"><small>W${W.w}</small><span class="ra-n"><b>${esc(nm(o))}</b><small>${live?"This week":fd(W.days[0])}${W.days.length>7?" · 2 weeks":""}</small></span><span class="ra-g">${Math.round(a.gp)}<s>v</s>${Math.round(b.gp)}</span><strong class="${x>=4.55?"up":x<4.45?"dn":""}">${x.toFixed(1)}</strong></button>`}).join("");
+  const pg=me.roster.map(r=>{const p=look(ctx("season").idx,r.name);return p&&{n:r.name,p,g:R.post.map(W=>games(p.team,W.days).filter(Boolean).length)}}).filter(Boolean).map(x=>({...x,s:x.g.reduce((a,b)=>a+b,0)})).sort((a,b)=>b.s-a.s||a.p.rank-b.p.rank);
+  const post=R.post.length?`<div class="ra-h ra-ph"><span>Playoff games</span>${R.post.map(W=>`<span>W${W.w}</span>`).join("")}<span>All</span></div>`+pg.map(x=>`<button class="ra-p" data-pl="${esc(x.n)}">${av0(x.n,x.p.team)}<b>${esc(shortName(x.n))}</b>${x.g.map(g=>`<span class="${g>=4?"up":g<=2?"dn":""}">${g}</span>`).join("")}<em>${x.s}</em></button>`).join(""):"";
+  const cats=`<div class="ra-h"><span>Chance to win each category, %</span></div><div class="tfc ra-l">${CATS.map((c,i)=>`<button data-racat="${i}" aria-label="${c}: ${rcPc(Q.cat[i])} a week. See trades that help"><i>${c}</i><b style="${heat(Q.cat[i]-.5,.3)}">${Math.round(Q.cat[i]*100)}</b></button>`).join("")}</div>`;
+  if(!Q.mv)raceMoves();
+  const mv=!Q.mv?'<div class="skel"></div>':Q.mv.length?Q.mv.map((o,k)=>{const x=o.x;return `<button class="tfw" data-ramv="${k}" aria-label="Check trade: give ${esc(x.give.join(", "))}, get ${esc(x.get.join(", "))}"><span class="tfa${x.rp.length<2?" one":""}">${x.rp.map(p=>av0(p.n,p.x.p.team)).join("")}</span><span class="tfb"><b>${x.rp.map(p=>esc(prepNm(p.n))).join(" + ")}</b><small>for ${x.gp.map(p=>esc(prepNm(p.n))).join(" + ")} · ${esc(x.t.name)}</small><span class="tfx">${rcMv("Playoffs",m.in,o.o.in)}${rcMv("Title",m.title,o.o.title)}</span></span>${ph("next",14,"b")}</button>`}).join(""):'<p class="hint">No fair trade clearly raises your odds right now.</p>';
+  const H={race,weeks:weeks+post,moves:cats+`<div class="ra-h ra-ph"><span>Trades that raise your odds</span></div>`+mv};
+  const was=$("#ppBody .ra .rq-v");
+  if(was){for(const k in H){const s=was.querySelector(`[data-k="${k}"]`);if(s&&s.innerHTML!==H[k])s.innerHTML=H[k]}return}
+  $("#ppBody").innerHTML=`<div class="rq ra"><h2 class="alh" id="ppName">Playoff race</h2><div class="ra-o"><span><b>${rcPc(m.in)}</b><small>Make playoffs</small></span><span><b>${rcPc(m.title)}</b><small>Win the title</small></span><span><b>${Math.round(m.wins)}</b><small>Category wins, ~${Math.ceil(Z.cut)} gets in</small></span></div>
+<div class="rq-k" role="group" aria-label="Section">${RAT.map(([k,ic,l])=>`<button data-rct="${k}" aria-pressed="false">${ph(ic,17,"f")}<span>${l}</span></button>`).join("")}<i class="rq-u"></i></div><div class="rq-v">${RAT.map(([k])=>`<section class="rq-s" data-k="${k}">${H[k]}</section>`).join("")}</div></div>`;rcSwipe(false)}
+function raceClick(e){const go=()=>{S.trN=0;S.trFor=null;S.race=false;S.depth=0;history.replaceState(null,"","#trade");closeSheet();showView("trade");render()};
+  const c=e.target.closest("[data-racat]");if(c){S.fcats=[+c.dataset.racat];S.idTab="find";S.idOpen=true;S.give.clear();S.get.clear();go();return true}
+  const m=e.target.closest("[data-ramv]");if(m){const x=RACE&&RACE.mv&&RACE.mv[+m.dataset.ramv];if(x){S.trTeam=x.x.t.id;S.give=new Set(x.x.give);S.get=new Set(x.x.get);S.trList=false;S.idOpen=false;go()}return true}
+  return false}
 const load=f=>fetch(`data/${f}.json`,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
 let loadedAt=0;
-function boot(first){return Promise.all(["rankings","roster","players","teams","league","schedule","score","injuries","history","threes","injreport","usage","recap"].map(load)).then(([rk,ro,pl,tm,lg,sc,scr,ij,hx,th,ir,us,rcp])=>{
+function boot(first){return Promise.all(["rankings","roster","players","teams","league","schedule","score","injuries","history","threes","injreport","usage","recap","weeks"].map(load)).then(([rk,ro,pl,tm,lg,sc,scr,ij,hx,th,ir,us,rcp,pw])=>{
   if(!rk||!ro){if(first)$("#list").innerHTML='<div class="sect">Couldn\'t load the data files.</div>';return}
   const y=window.scrollY;loadedAt=Date.now();SCHED=null;SIDX=null;
   for(const r in rk.ranks)for(const p of rk.ranks[r]||[])if(p.cats)p.cats=SRC_ORD.map(i=>p.cats[i]);
   if(th&&th.p&&pl)for(const r in rk.ranks)for(const p of rk.ranks[r]||[]){const n=norm(p.name),e=pl[n]||pl["~"+n.split(" ").pop()+"|"+espn(p.team||"")],t=e&&th.p[e.id]&&th.p[e.id][r];if(t&&t[2]){p.tpp=t[1]?t[0]/t[1]:null;p.tpa=t[1]/t[2]}}
   // usage % per range (reference only, like 3P%: not a league category, not in any math)
   if(us&&us.p&&pl)for(const r in rk.ranks)for(const p of rk.ranks[r]||[]){const n=norm(p.name),e=pl[n]||pl["~"+n.split(" ").pop()+"|"+espn(p.team||"")],u=e&&us.p[e.id];if(u&&u[r]!=null)p.usg=u[r]}
-  D={ranks:rk.ranks,updated:rk.updated,rosterFile:ro,players:pl||{},teams:tm||{},league:lg,schedule:sc||{},score:scr,injuries:ij,history:hx,injreport:ir,usage:us,recap:rcp};INJ=null;
+  D={ranks:rk.ranks,updated:rk.updated,rosterFile:ro,players:pl||{},teams:tm||{},league:lg,schedule:sc||{},score:scr,injuries:ij,history:hx,injreport:ir,usage:us,recap:rcp,past:pw};INJ=null;
   if(first)route();else{render();window.scrollTo(0,y)}
   liveTick();recapPop();
 })}
