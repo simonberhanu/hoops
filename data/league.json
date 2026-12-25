@@ -1,5 +1,5 @@
 {
- "updated": 1798159412404,
+ "updated": 1798170267528,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -180,7 +180,7 @@
      "slot": "G",
      "name": "Luka Don\u010di\u0107",
      "el": "G",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "G",
@@ -341,23 +341,23 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Josh Giddey",
-     "el": "G"
-    },
-    {
-     "slot": "G",
      "name": "Devin Vassell",
      "el": "G,F"
     },
     {
-     "slot": "F",
-     "name": "AJ Dybantsa",
-     "el": "F"
+     "slot": "G",
+     "name": "Kris Dunn",
+     "el": "G"
     },
     {
      "slot": "F",
      "name": "Giannis Antetokounmpo",
      "el": "F,C"
+    },
+    {
+     "slot": "F",
+     "name": "Alex Caruso",
+     "el": "G,F"
     },
     {
      "slot": "C",
@@ -366,12 +366,22 @@
     },
     {
      "slot": "Util",
-     "name": "Zaccharie Risacher",
+     "name": "AJ Dybantsa",
      "el": "F"
     },
     {
      "slot": "Util",
+     "name": "Josh Giddey",
+     "el": "G"
+    },
+    {
+     "slot": "Util",
      "name": "Toumani Camara",
+     "el": "F"
+    },
+    {
+     "slot": "BN",
+     "name": "Zaccharie Risacher",
      "el": "F"
     },
     {
@@ -388,18 +398,13 @@
     },
     {
      "slot": "BN",
-     "name": "Kris Dunn",
-     "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Anthony Edwards",
+     "name": "Ja Morant",
      "el": "G",
      "st": "O"
     },
     {
      "slot": "IL",
-     "name": "Ja Morant",
+     "name": "Anthony Edwards",
      "el": "G",
      "st": "O"
     },
@@ -1119,8 +1124,8 @@
     },
     "5": {
      "played": 20,
-     "max": 32,
-     "left": 12
+     "max": 35,
+     "left": 15
     }
    },
    "totals": {
@@ -1304,6 +1309,24 @@
   ]
  },
  "adds": {
+  "5": [
+   [
+    "2026-12-24",
+    "Alex Caruso"
+   ],
+   [
+    "2026-12-23",
+    "Kris Dunn"
+   ],
+   [
+    "2026-12-22",
+    "Zaccharie Risacher"
+   ],
+   [
+    "2026-12-21",
+    "Matisse Thybulle"
+   ]
+  ],
   "8": [
    [
     "2026-12-24",
@@ -1334,20 +1357,6 @@
     "Bones Hyland"
    ]
   ],
-  "5": [
-   [
-    "2026-12-23",
-    "Kris Dunn"
-   ],
-   [
-    "2026-12-22",
-    "Zaccharie Risacher"
-   ],
-   [
-    "2026-12-21",
-    "Matisse Thybulle"
-   ]
-  ],
   "3": [
    [
     "2026-12-23",
@@ -1376,10 +1385,6 @@
    [
     "2026-12-22",
     "Isaiah Joe"
-   ],
-   [
-    "2026-12-21",
-    "Jakob Poeltl"
    ]
   ],
   "4": [
