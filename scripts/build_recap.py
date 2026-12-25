@@ -1,6 +1,6 @@
 """Build data/recap.json: a recap of each finished game day (last 7 kept), shown as the Daily recap page.
 
-  top     best 9-category lines of the night; k = his how many-th top 5 this season, kd = the one before it
+  top     best 9-category lines of the night
   low     biggest letdowns: players ranked in the top LOW_RANK for the season, furthest below their usual game
   stream  best lines by players nobody in the league had that day (or who were picked up that same day)
   inj     injuries from the night: hurt in the game, or newly out for it
@@ -9,7 +9,8 @@ A game is scored on the rankings' own scale: every category value in rankings.js
 stat behind it, so those lines (and each category's weight in the overall value) are fitted from the season list
 and applied to one box score. A day is written once all its games are final.
 
-data/top5.json keeps every day's top 5 names this season, so k and kd reach back past the 7 days shown."""
+In top and low, k is how many times he has been on that list this season and kd the day of the one before.
+data/nights.json keeps both lists' names for every day of the season, so they reach back past the 7 days shown."""
 from concurrent.futures import ThreadPoolExecutor
 import datetime as dt, json, os, re, sys, time, unicodedata, urllib.request
 from zoneinfo import ZoneInfo
@@ -102,6 +103,11 @@ season = rankings["ranks"]["season"]
 sched, report, league = load("schedule", {}), (load("injreport") or {}).get("p", {}), load("league") or {}
 cats_of, value_of = model(season)
 by_name = {norm(p["name"]): p for p in season}
+played_on = {}  # {ESPN id: the days he played}, from the usage job's box scores
+for d, lines in (load("boxu") or {}).values():
+    for i in lines:
+        played_on.setdefault(i, set()).add(d)
+last_box = max((d for ds in played_on.values() for d in ds), default="")
 by_last = {}
 for p in season:
     w = norm(p["name"]).split()
@@ -181,13 +187,34 @@ def night(day):
     return games, played
 
 
-def top_names(day):
-    """The day's top 5 names, [] when nothing was played, None when it isn't over or couldn't be read."""
+def letdowns(played, hurt):
+    low = []
+    for b in played.values():
+        p = b["p"]
+        # a letdown needs real minutes; someone who left hurt is listed under injuries instead
+        # and a good line is never one, however high his average is
+        if p and p["rank"] <= LOW_RANK and b["min"] >= LOW_MIN and p["name"] not in hurt and b["v"] < LOW_MAX:
+            low.append((value_of(p["cats"]) - b["v"], b))
+    low.sort(key=lambda x: -x[0])
+    return [b for gap, b in low[:LOW_N] if gap > LOW_GAP]
+
+
+def names(day):
+    """{top, low}: the names on an older day's two lists. None when it isn't over or couldn't be read."""
     try:
         n = night(day)
     except Exception as e:  # tried again next run
         return print("skip", day, e)
-    return n and [(b["p"] or b)["name"] for b in sorted(n[1].values(), key=lambda b: -b["v"])[:TOP_N]]
+    if not n:
+        return None
+    # old injury reports are gone: a short night followed by missing his team's next game counts as hurt
+    hurt = set()
+    for i, b in n[1].items():
+        after = min((g[0] for g in sched.get(b["team"], []) if g[0] > day), default="9")
+        if b["p"] and b["min"] < .75 * (b["p"].get("min") or 0) and after <= last_box and after not in played_on.get(i, ()):
+            hurt.add(b["p"]["name"])
+    return {"top": [(b["p"] or b)["name"] for b in sorted(n[1].values(), key=lambda b: -b["v"])[:TOP_N]],
+            "low": [b["p"]["name"] for b in letdowns(n[1], hurt)]}
 
 
 def recap(day):
@@ -199,17 +226,9 @@ def recap(day):
     inj = injuries(day, mins)
     hurt = {x["n"] for x in inj if x["how"] == "left"}
     best = sorted(played.values(), key=lambda b: -b["v"])
-    low = []
-    for b in played.values():
-        p = b["p"]
-        # a letdown needs real minutes; someone who left hurt is listed under injuries instead
-        # and a good line is never one, however high his average is
-        if p and p["rank"] <= LOW_RANK and b["min"] >= LOW_MIN and p["name"] not in hurt and b["v"] < LOW_MAX:
-            low.append((value_of(p["cats"]) - b["v"], b))
-    low.sort(key=lambda x: -x[0])
     free = available(day)
     return {"d": day, "g": games, "top": [entry(b, b["p"]) for b in best[:TOP_N]],
-            "low": [entry(b, b["p"]) for gap, b in low[:LOW_N] if gap > LOW_GAP],
+            "low": [entry(b, b["p"]) for b in letdowns(played, hurt)],
             "stream": [entry(b, b["p"]) for b in best if free((b["p"] or b)["name"])][:STREAM_N], "inj": inj, "m": mins}
 
 
@@ -233,16 +252,17 @@ if __name__ == "__main__":
                 r.pop("m", None)
             days.append(r)
     days = days[:KEEP]
-    # every top 5 this season: the days above as shown, older ones filled in once
-    top5 = load("top5", {})
-    top5 = {d: top5[d] for d in dates_all if d in top5} | {d["d"]: [x["n"] for x in d["top"]] for d in days}
-    gaps = [d for d in dates_all if days and d < days[-1]["d"] and d not in top5]
+    # both lists for the whole season: the days above as shown, older ones filled in once
+    nights = load("nights", {})
+    nights = {d: nights[d] for d in dates_all if d in nights} | {d["d"]: {k: [x["n"] for x in d[k]] for k in ("top", "low")} for d in days}
+    gaps = [d for d in dates_all if days and d < days[-1]["d"] and d not in nights]
     with ThreadPoolExecutor(6) as pool:
-        top5 |= {d: t for d, t in zip(gaps, pool.map(top_names, gaps)) if t is not None}
-    json.dump(dict(sorted(top5.items())), open(f"{OUT}/top5.json", "w"), separators=(",", ":"), ensure_ascii=False)
+        nights |= {d: n for d, n in zip(gaps, pool.map(names, gaps)) if n is not None}
+    json.dump(dict(sorted(nights.items())), open(f"{OUT}/nights.json", "w"), separators=(",", ":"), ensure_ascii=False)
     for d in days:
-        for x in d["top"]:
-            before = [e for e, names in top5.items() if e < d["d"] and norm(x["n"]) in map(norm, names)]
-            x["k"], x["kd"] = len(before) + 1, max(before, default=None)
+        for k in ("top", "low"):
+            for x in d[k]:
+                before = [e for e, n in nights.items() if e < d["d"] and norm(x["n"]) in map(norm, n[k])]
+                x["k"], x["kd"] = len(before) + 1, max(before, default=None)
     json.dump({"updated": int(time.time() * 1000), "days": days}, open(f"{OUT}/recap.json", "w"), separators=(",", ":"))
     print("recaps:", ", ".join(d["d"] for d in days) or "none")
