@@ -1476,6 +1476,15 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .cl-k{display:flex;align-items:center;gap:6px}.cl-k u{width:2px;height:11px;border-radius:1px;background:var(--ink)}
 .mcard:has(+.cl-card){margin-bottom:8px}
 .cl-l{padding:10px 0 0}.cl-l>span>small{font-size:13px}.cl-l .cl-p b{font-size:13.5px;color:var(--mute);font-weight:600}
+/* ---------- buttons that open the league app (Dec 25) ---------- */
+.goln,.gobt,.gosend{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:opacity .15s,transform .15s}
+.goln svg,.gobt svg,.gosend svg{flex:none}.goln:active,.gobt:active,.gosend:active{opacity:.7}.gobt:active,.gosend:active{transform:scale(.97)}
+.goln{margin-left:12px;min-height:36px;color:var(--acc);font-size:14px;font-weight:600;gap:4px}
+.gobt{align-self:center;height:40px;padding:0 15px;border-radius:12px;background:var(--acc);color:var(--bg);font-size:15px}
+.hero:has(>.gobt) .own{display:block;margin:1px 0 0}.hero:has(>.gobt) .own::before{content:none}
+.gosend{display:flex;min-height:48px;margin:12px 0 0;border-radius:12px;background:var(--acc);color:var(--bg);font-size:16px}
+@media (max-width:899px){.goln{position:absolute;right:0;top:0;padding:0 14px;min-height:40px}}
+@media (prefers-reduced-motion:reduce){.goln,.gobt,.gosend{transition:none}}
 </style>
 </head>
 <body>
@@ -1868,7 +1877,7 @@ function row(name,slot,opt={}){
   return rowLine({name,team,p,cls:opt.cls,mv:mvSmall(d,RG==="season"?"over the last 2 weeks":"vs season"),sub:[esc(b.pos||""),esc(tm3(team)),inj||(opt.extra?few:info),opt.extra].filter(Boolean).join(" · ")})}
 function longOut(r){if(/^IL/.test(r.slot||""))return true;const sz=look(ctx("season").idx,r.name),I=injInfo(r.name,(sz||{}).team||"",(sz||{}).inj);return !!I&&I.kind==="out"&&I.miss>=3}
 function homeRows(roster){const sorted=sortItems(roster,"roster",r=>r.name,r=>r.slot),on=sorted.filter(r=>!longOut(r)),out=sorted.filter(longOut),r1=r=>row(r.name,r.slot);
-  return rowHead("Roster",on.length,"roster")+on.map(r1).join("")+(out.length?rowHead("Out",out.length,null,"dim")+`<div class="outg">${out.map(r1).join("")}</div>`:"")}
+  return rowHead("Roster",on.length+outBtn(outLink("lineup"),"goln","Set lineup","Set your lineup in the league app"),"roster")+on.map(r1).join("")+(out.length?rowHead("Out",out.length,null,"dim")+`<div class="outg">${out.map(r1).join("")}</div>`:"")}
 function rosterRows(roster,list){sortBar(list,PKEYS,PSORT);return rowHead("Roster",`<button class="rsort" data-sm="${list}" aria-label="Sort">${ph("sort",13)}${PSORT[S.sort[list].k][0]}</button>`,list)+sortItems(roster,list,r=>r.name,r=>r.slot).map(r=>row(r.name,r.slot)).join("")}
 function teamCats(roster){const c=ctx(S.range);return sumCats(roster.filter(r=>!/^IL/.test(r.slot)).map(r=>look(c.idx,r.name)))}
 
@@ -2099,6 +2108,9 @@ const SHORTR={season:"Season",m1:"1M",w2:"2W",w1:"1W"};
 /* above a loaded trade: back to the list for the player it is about, else the one I give or get, else the whole finder */
 function moreFor(){const w=trWho(),n=w&&(S.give.has(w.n)||S.get.has(w.n))?w.n:S.give.size===1?[...S.give][0]:S.get.size===1?[...S.get][0]:"";
   return `<button class="lnk tback" data-trlist="${esc(n)}">${ph("back",14,"b")}More trades${n?" for "+esc(prepNm(n)):""}</button>`}
+/* the league app opens an offer from one player: the best one you'd get */
+function offerBtn(G,R){if(!G.length||!R.length)return"";const x=R.filter(x=>outLink("player",x.name)).sort((a,b)=>(a.p?a.p.rank:999)-(b.p?b.p.rank:999))[0];
+  return x?outBtn(outLink("player",x.name),"gosend","Start offer","Start the offer for "+x.name+" in the league app"):""}
 function tradeHTML(c){
   const me=myTeam(),ot=D.league.teams.find(t=>t.id===S.trTeam);
   const G=[...S.give].map(n=>rosOf(n,c)),R=[...S.get].map(n=>rosOf(n,c));
@@ -2136,7 +2148,7 @@ function tradeHTML(c){
   const ico={inj:"info",warn:"info",up:"check",dn:"x",info:"team"};
   return `<div class="tverd ${vcls}"><div><small>Verdict</small><b>${verdict}</b></div>${!S.give.size||!S.get.size?"":`<div class="tvn"><small>Rest of season</small><div class="tvb"><span class="${d>0?"up":d<0?"dn":""}">${fmt(d)}</span></div></div>`}
 ${!S.give.size||!S.get.size?"":(()=>{const mx=Math.max(Math.abs(rosR),Math.abs(rosG),1),w=v=>Math.max(2,Math.round(Math.max(0,v)/mx*100));return `<div class="tvv"><div><small>Get</small><span class="tvg"><i style="width:${w(rosR)}%"></i></span><b>${rosR.toFixed(1)}</b></div><div><small>Give</small><span class="tvr"><i style="width:${w(rosG)}%"></i></span><b>${rosG.toFixed(1)}</b></div></div>`})()}${G.length&&R.length&&raceOn()?`<div class="tfx ra-x" id="raceTr"></div>`:""}</div>
-${tradeSaveRow()}<div class="tcols">${col(G,"give","You give",me&&me.name)}${col(R,"get","You get",ot&&ot.name)}</div>
+${offerBtn(G,R)}${tradeSaveRow()}<div class="tcols">${col(G,"give","You give",me&&me.name)}${col(R,"get","You get",ot&&ot.name)}</div>
 ${G.length&&R.length?balanceHTML(G,R,c)+marketHTML(G,R):""}
 ${G.length&&R.length?`<div class="tcmp"><table><thead><tr><th>Give</th><th></th><th>Get</th><th class="yr">Your rank</th></tr></thead><tbody>${rows}</tbody></table><p class="hint">Per-game averages. Your rank counts every roster for the rest of the season, adjusted for injuries.</p></div>`:""}
 ${why.length?`<ul class="twhy">${why.map(w=>`<li class="w-${w.t}">${ph(ico[w.t],15,"f")}<div><b>${w.h}</b><small>${w.s}</small></div></li>`).join("")}</ul>`:""}`;
@@ -3055,7 +3067,7 @@ function vPlayer(){
   $("#ppAct").innerHTML=(own&&me?`<button class="ib" data-trade="${esc(real)}" aria-label="${mine?"Trades sending":"Trades for"} ${esc(real)}${mine?" away":""}">${ph("trade",21)}</button>`:"")+starBtn(real);
   $("#ppBody").innerHTML=`
 <div class="hero wst"><div class="av"><div class="ph${pz(real)}">${src?`<img src="${esc(src)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(ini(real))}'))">`:esc(ini(real))}</div></div>
-<div><h2 id="ppName">${esc(real)}${hcIcon(hc)}</h2><div class="meta">${esc(tm3(team))} · ${esc(pos)} ${injTag(base.inj,real,team)}</div>${ownChip}</div></div>
+<div><h2 id="ppName">${esc(real)}${hcIcon(hc)}</h2><div class="meta">${esc(tm3(team))} · ${esc(pos)} ${injTag(base.inj,real,team)}</div>${ownChip}</div>${mine?"":outBtn(outLink("player",real),"gobt",own?"Trade":"Add",(own?"Trade for ":"Add ")+real+" in the league app")}</div>
 ${injCard(real,team)}<div class="rks">${rkc("season",sz,"Season")}${rkc("m1",mo,"1M")}${rkc("w2",two,"2W")}${rkc("w1",one,"1W")}</div>
 ${muCard(real,team)}${trendCard(real)}${noteCard(real)}
 <h3><span>Hot categories</span><small>last 2 weeks vs season</small></h3>${hcs}
@@ -3223,18 +3235,25 @@ barColor();drawThemes();
 
 /* ---------- your data: sign-in, watchlist, notes, trade log, alerts (synced through the hoops API) ---------- */
 const API="https://br-morning-river-bl7bp2n1-api.compute.c-17.us-east-1.aws.neon.tech";
-const ME={token:null,user:null,watch:new Map(),notes:new Map(),trades:[],signupOpen:null,err:"",busy:false,push:null};
-try{const c=JSON.parse(localStorage.getItem("hoops-me")||"null");if(c&&c.token){ME.token=c.token;ME.user=c.user;(c.watch||[]).forEach(w=>ME.watch.set(w.player,w));(c.notes||[]).forEach(n=>ME.notes.set(n.player,n));ME.trades=c.trades||[]}}catch(e){}
-const meSave=()=>{try{localStorage.setItem("hoops-me",JSON.stringify(ME.token?{token:ME.token,user:ME.user,watch:[...ME.watch.values()],notes:[...ME.notes.values()],trades:ME.trades}:null))}catch(e){}};
+const ME={token:null,user:null,watch:new Map(),notes:new Map(),trades:[],signupOpen:null,err:"",busy:false,push:null,links:null};
+try{const c=JSON.parse(localStorage.getItem("hoops-me")||"null");if(c&&c.token){ME.token=c.token;ME.user=c.user;(c.watch||[]).forEach(w=>ME.watch.set(w.player,w));(c.notes||[]).forEach(n=>ME.notes.set(n.player,n));ME.trades=c.trades||[];ME.links=c.links||null}}catch(e){}
+const meSave=()=>{try{localStorage.setItem("hoops-me",JSON.stringify(ME.token?{token:ME.token,user:ME.user,watch:[...ME.watch.values()],notes:[...ME.notes.values()],trades:ME.trades,links:ME.links}:null))}catch(e){}};
 const signedIn=()=>!!ME.token;
+/* buttons that open your league's own app. The addresses come with your account, so they aren't in this file: no sign-in, no buttons.
+   One address covers any player who isn't yours: the app offers to add a free agent, or to trade for someone else's player */
+function idMap(o){const m=new Map();for(const n in o||{}){const k=norm(n);m.set(k,m.has(k)&&m.get(k)!==o[n]?0:o[n])}return m}
+const leagueId=n=>{const k=norm(n),v=D.ids.get(k);return v!==undefined?v:D.ids.get(k[0]+k.slice(k.indexOf(" ")))||0};
+function outLink(kind,name){const u=signedIn()&&ME.links&&ME.links[kind];if(!u||!/^https:/.test(u))return"";
+  if(kind!=="player")return u;const id=leagueId(name);return id?u.replace("{id}",id):""}
+const outBtn=(u,cls,lab,aria)=>u?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(aria)}">${lab}<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l8-8M5.5 4H12v6.5"/></svg></a>`:"";
 async function api(path,opt={}){
   const r=await fetch(API+path,{method:opt.method||"GET",headers:{"content-type":"application/json",...(ME.token?{authorization:"Bearer "+ME.token}:{})},body:opt.body?JSON.stringify(opt.body):undefined});
   const j=await r.json().catch(()=>({}));
   if(r.status===401&&ME.token&&!/^\/auth\/sign-(in|up)$/.test(path)){meReset();render();drawAcct()}
   if(!r.ok)throw new Error(j.error||"Something went wrong");
   return j}
-function meReset(){ME.token=null;ME.user=null;ME.watch.clear();ME.notes.clear();ME.trades=[];ME.alerts=null;meSave();drawBell()}
-async function meLoad(){if(!ME.token)return;try{const j=await api("/me");ME.user=j.user;ME.watch=new Map(j.watch.map(w=>[w.player,w]));ME.notes=new Map(j.notes.map(n=>[n.player,n]));ME.trades=j.trades;meSave();render();drawAcct();alertsLoad()}catch(e){}}
+function meReset(){ME.token=null;ME.user=null;ME.watch.clear();ME.notes.clear();ME.trades=[];ME.links=null;ME.alerts=null;meSave();drawBell()}
+async function meLoad(){if(!ME.token)return;try{const j=await api("/me");ME.user=j.user;ME.watch=new Map(j.watch.map(w=>[w.player,w]));ME.notes=new Map(j.notes.map(n=>[n.player,n]));ME.trades=j.trades;ME.links=j.links||null;meSave();render();drawAcct();alertsLoad()}catch(e){}}
 const isWatched=n=>ME.watch.has(n);
 async function toggleWatch(n){if(!signedIn()){openMenu({type:"acct",then:"watch"});return}
   const on=isWatched(n);if(on)ME.watch.delete(n);else ME.watch.set(n,{player:n,added_at:new Date().toISOString()});meSave();render();
@@ -3881,14 +3900,14 @@ function raceClick(e){const go=()=>{S.trN=0;S.trFor=null;S.race=false;S.depth=0;
   return false}
 const load=f=>fetch(`data/${f}.json`,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
 let loadedAt=0;
-function boot(first){return Promise.all(["rankings","roster","players","teams","league","schedule","score","injuries","history","threes","injreport","usage","recap","weeks"].map(load)).then(([rk,ro,pl,tm,lg,sc,scr,ij,hx,th,ir,us,rcp,pw])=>{
+function boot(first){return Promise.all(["rankings","roster","players","teams","league","schedule","score","injuries","history","threes","injreport","usage","recap","weeks","ids"].map(load)).then(([rk,ro,pl,tm,lg,sc,scr,ij,hx,th,ir,us,rcp,pw,ids])=>{
   if(!rk||!ro){if(first)$("#list").innerHTML='<div class="sect">Couldn\'t load the data files.</div>';return}
   const y=window.scrollY;loadedAt=Date.now();SCHED=null;SIDX=null;
   for(const r in rk.ranks)for(const p of rk.ranks[r]||[])if(p.cats)p.cats=SRC_ORD.map(i=>p.cats[i]);
   if(th&&th.p&&pl)for(const r in rk.ranks)for(const p of rk.ranks[r]||[]){const n=norm(p.name),e=pl[n]||pl["~"+n.split(" ").pop()+"|"+espn(p.team||"")],t=e&&th.p[e.id]&&th.p[e.id][r];if(t&&t[2]){p.tpp=t[1]?t[0]/t[1]:null;p.tpa=t[1]/t[2]}}
   // usage % per range (reference only, like 3P%: not a league category, not in any math)
   if(us&&us.p&&pl)for(const r in rk.ranks)for(const p of rk.ranks[r]||[]){const n=norm(p.name),e=pl[n]||pl["~"+n.split(" ").pop()+"|"+espn(p.team||"")],u=e&&us.p[e.id];if(u&&u[r]!=null)p.usg=u[r]}
-  D={ranks:rk.ranks,updated:rk.updated,rosterFile:ro,players:pl||{},teams:tm||{},league:lg,schedule:sc||{},score:scr,injuries:ij,history:hx,injreport:ir,usage:us,recap:rcp,past:pw};INJ=null;
+  D={ranks:rk.ranks,updated:rk.updated,rosterFile:ro,players:pl||{},teams:tm||{},league:lg,schedule:sc||{},score:scr,injuries:ij,history:hx,injreport:ir,usage:us,recap:rcp,past:pw,ids:idMap(ids&&ids.ids)};INJ=null;
   if(first)route();else{render();window.scrollTo(0,y)}
   const lv=liveTick();recapPop();return lv;
 })}

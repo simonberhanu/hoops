@@ -113,12 +113,16 @@ async function route(req) {
   }
 
   if (path === "/me" && m === "GET") {
-    const [watch, notes, trades] = await Promise.all([
+    const [watch, notes, trades, links] = await Promise.all([
       q("select player, added_at from watchlist where user_id=$1 order by added_at desc", [uid]),
       q("select player, body, updated_at from player_note where user_id=$1", [uid]),
       q("select id, partner_team_id, give, get, direction, status, verdict, note, created_at, updated_at from trade_log where user_id=$1 order by created_at desc limit 100", [uid]),
+      q("select value from app_config where key='links'"),
     ]);
-    return json(req, { user: { email: user.email, name: user.name }, watch, notes, trades });
+    // addresses of the league's own app, kept out of the public code: {"lineup": "https://…", "player": "https://…{id}"}
+    let L = null;
+    try { L = links[0] ? JSON.parse(links[0].value) : null; } catch { /* no buttons */ }
+    return json(req, { user: { email: user.email, name: user.name }, watch, notes, trades, links: L });
   }
 
   if (path === "/alerts" && m === "GET") {
