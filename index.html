@@ -1447,6 +1447,17 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 @media (prefers-reduced-motion:reduce){.ann,.anc{transition:none!important}}
 @keyframes anu{from{opacity:0;transform:translateY(12px)}}@keyframes anpop{from{opacity:0;transform:scale(.4)}}@keyframes anbp{40%{transform:scale(1.1)}}
 @keyframes anris{from{opacity:0;transform:translateY(55%)}}@keyframes anbr{50%{transform:scale(1.018)}}@keyframes antw{0%,72%,100%{transform:none}86%{transform:scale(1.25) rotate(72deg)}}@keyframes anfk{0%,100%{transform:none}35%{transform:scale(1.05,1.14) rotate(-4deg)}70%{transform:scale(.97,1.04) rotate(4deg)}}
+/* ---------- pull down to refresh (Dec 25): a ball in the gap above the page, only on phones ---------- */
+.ptr{display:none}
+@media (max-width:899px){
+  .ptr{display:block;position:relative;height:0;z-index:4;pointer-events:none;color:var(--mute);transition:color .15s}
+  .ptr span{position:absolute;left:50%;top:-39px;width:26px;height:26px;margin-left:-13px;line-height:0;transition:transform .2s,opacity .2s}
+  .pp>.ptr span{top:calc(env(safe-area-inset-top) - 39px)}
+  .ptr svg{width:26px;height:26px;opacity:0}
+  .ptr.on{color:var(--acc)}.ptr.on span{transform:scale(1.14)}
+  .ptr.off span{transform:scale(.3);opacity:0}
+  @supports not (-webkit-touch-callout:none){.pages>.view,.ppx>.pp{overscroll-behavior-y:none}}
+}
 </style>
 </head>
 <body>
@@ -3858,19 +3869,50 @@ function boot(first){return Promise.all(["rankings","roster","players","teams","
   if(us&&us.p&&pl)for(const r in rk.ranks)for(const p of rk.ranks[r]||[]){const n=norm(p.name),e=pl[n]||pl["~"+n.split(" ").pop()+"|"+espn(p.team||"")],u=e&&us.p[e.id];if(u&&u[r]!=null)p.usg=u[r]}
   D={ranks:rk.ranks,updated:rk.updated,rosterFile:ro,players:pl||{},teams:tm||{},league:lg,schedule:sc||{},score:scr,injuries:ij,history:hx,injreport:ir,usage:us,recap:rcp,past:pw};INJ=null;
   if(first)route();else{render();window.scrollTo(0,y)}
-  liveTick();recapPop();
+  const lv=liveTick();recapPop();return lv;
 })}
+/* pull down to refresh. On an iPhone the page's own rubber band does the pulling: it is only read here (scrollTop goes below zero),
+   and once the finger lifts the page rests a little lower until the data is in. A page too short to bounce, or a browser without a
+   rubber band, is moved by hand. Listeners stay passive so they never hold up a scroll. */
+const PTR={at:64,rest:52,band:CSS.supports("-webkit-touch-callout","none")};
+async function pullData(){const was=loadedAt,id=S.player&&S.glArgs&&S.glArgs.id;
+  for(const k in GL)if(k!==String(id))delete GL[k];
+  const log=id&&GL[id];if(log){delete GL[id];if(!await gameLog(id))GL[id]=log}
+  const [,,neu]=await Promise.all([boot(false),alertsLoad(true),newBuild().catch(()=>false)]);
+  if(neu){sessionStorage.setItem("hoops-rl",Date.now());location.reload();await new Promise(()=>{})}
+  return loadedAt!==was}
+function pullInit(el,parts){
+  const box=document.createElement("div");box.className="ptr";box.setAttribute("aria-hidden","true");box.innerHTML=`<span>${BALL}</span>`;el.prepend(box);
+  const ball=box.querySelector("svg");let t=null,pull=0,busy=false;
+  const shift=(y,ease)=>parts().forEach(n=>{n.style.transition=ease&&!calm()?`transform ${ease}`:"";n.style.transform=y?`translateY(${y}px)`:""});
+  const paint=y=>{pull=y;const q=Math.max(0,Math.min(1,(y-14)/(PTR.at-14)));ball.style.opacity=q;ball.style.transform=`rotate(${y*2.5}deg) scale(${.6+.4*q})`;box.classList.toggle("on",y>=PTR.at)};
+  const run=async()=>{busy=true;const a=pull*2.5,wait=ms=>new Promise(r=>setTimeout(r,ms));box.classList.add("on");ball.style.opacity=1;ball.style.transform=`rotate(${a}deg)`;
+    const spin=calm()?null:ball.animate([{transform:`rotate(${a}deg)`},{transform:`rotate(${a+360}deg)`}],{duration:800,iterations:Infinity});
+    /* this curve mirrors the rubber band's own return, so the two together glide to the resting spot */
+    shift(PTR.rest,".55s cubic-bezier(.1,0,.35,1)");
+    const [ok]=await Promise.all([Promise.race([pullData().catch(()=>false),wait(12000)]),wait(800)]);
+    box.classList.add("off");shift(0,".4s "+IOS);if(!ok)toast("Couldn't refresh");
+    await wait(420);if(spin)spin.cancel();shift(0);paint(0);box.classList.remove("off");busy=false};
+  const end=()=>{if(!t)return;const own=t.on;t=null;el.style.overflowY="";if(busy)return;if(pull>=PTR.at)run();else if(own){shift(0,".4s "+IOS);paint(0)}};
+  el.addEventListener("touchstart",e=>{t=!busy&&isMobile()&&e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,on:null,hand:!PTR.band||el.scrollHeight<=el.clientHeight}:null},{passive:true});
+  el.addEventListener("scroll",()=>{if(busy||!PTR.band||t&&t.hand)return;const y=Math.max(0,-el.scrollTop);if(y?t||pull:pull)paint(y)},{passive:true});
+  el.addEventListener("touchmove",e=>{if(!t||!t.hand||SCRUB.on)return;const x=e.touches[0].clientX-t.x,y=e.touches[0].clientY-t.y,H=el.clientHeight;
+    if(t.on==null&&Math.hypot(x,y)>8){t.on=y>Math.abs(x)&&el.scrollTop<=0;if(t.on)el.style.overflowY="hidden"}
+    if(t.on){const d=Math.max(0,y-8),p=(1-1/(d*.55/H+1))*H;shift(p);paint(p)}},{passive:true});
+  el.addEventListener("touchend",end,{passive:true});el.addEventListener("touchcancel",end,{passive:true})}
 pagerInit();
+VIEWS.forEach(([k])=>pullInit(pageEl(k),()=>[pageEl(k)]));pullInit($("#pp"),()=>[...$("#pp").children]);
 boot(true);
 /* a home-screen app can sit suspended for days: refresh the data when it comes back */
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-loadedAt>15*60e3)boot(false)});
 /* ...and its code: a suspended app keeps running the page it was opened with, so compare it with the published one and
    reload when they differ. Only right after opening or coming back, never once the screen has been touched */
-{const own=[...document.querySelectorAll("style,script:not([src])")].map(e=>e.textContent).filter(t=>t.length>2000);let last=0,touched=false;
+const OWN=[...document.querySelectorAll("style,script:not([src])")].map(e=>e.textContent).filter(t=>t.length>2000);
+async function newBuild(){const r=await fetch(location.pathname+location.search,{cache:"no-cache"});if(!r.ok)return false;const t=await r.text();return t.includes("</html>")&&!OWN.every(x=>t.includes(x))}
+{let last=0,touched=false;
   addEventListener("pointerdown",()=>{touched=true},{passive:true,capture:true});
   const fresh=async()=>{if(Date.now()-last<5*60e3||!navigator.onLine)return;last=Date.now();touched=false;
-    try{const r=await fetch(location.pathname+location.search,{cache:"no-cache"});if(!r.ok)return;const t=await r.text();
-      if(!t.includes("</html>")||own.every(x=>t.includes(x)))return;
+    try{if(!await newBuild())return;
       if(touched||document.hidden||/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||"")){last=0;return}
       if(Date.now()-(+sessionStorage.getItem("hoops-rl")||0)<10*60e3)return;sessionStorage.setItem("hoops-rl",Date.now());location.reload()}catch(e){last=0}};
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")fresh()});
