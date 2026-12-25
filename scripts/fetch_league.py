@@ -79,14 +79,23 @@ for T in teams.values():
     if "record" not in T and T["id"] in prev and "record" in prev[T["id"]]:
         T["record"], T["place"] = prev[T["id"]]["record"], prev[T["id"]].get("place")
 
-# pairings for the next two weeks, for matchup prep
+# pairings for the rest of the regular season, for matchup prep and the playoff race. They're set for the
+# season, so weeks read before are kept
+try:
+    seen = {int(w): p for w, p in (json.load(open(OUT)).get("sched") or {}).items()}
+except Exception:
+    seen = {}
 sched = {}
-for w in (week + 1, week + 2):
+for w in range(week + 1, 27):
+    if w in seen and w > week + 2:
+        sched[str(w)] = seen[w]
+        continue
     try:
         pairs = sorted(set(re.findall(rf"matchup\?week={w}&(?:amp;)?mid1=(\d+)&(?:amp;)?mid2=(\d+)",
                                       get(f"{BASE}?matchup_week={w}"))))
-        if pairs:
-            sched[str(w)] = [[int(a), int(b)] for a, b in pairs]
+        if not pairs:
+            break
+        sched[str(w)] = [[int(a), int(b)] for a, b in pairs]
     except Exception as e:
         print("no pairings for week", w, e)
 
@@ -95,8 +104,8 @@ for w in (week + 1, week + 2):
 cal = {}
 try:
     st = text(get(f"{BASE}/settings"))
-    m = re.search(r"Playoffs:\s*\d+ teams - Weeks? ([\d, and]+?) \(ends \w+, (\w{3}) (\d+)\)", st)
-    po = [int(x) for x in re.findall(r"\d+", m.group(1))] if m else []
+    m = re.search(r"Playoffs:\s*(\d+) teams - Weeks? ([\d, and]+?) \(ends \w+, (\w{3}) (\d+)\)", st)
+    po = [int(x) for x in re.findall(r"\d+", m.group(2))] if m else []
     slots = re.search(r"Roster\s+Positions:\s*([A-Za-z, ]+?)\s+Players", st)
     il = slots.group(1).replace(" ", "").split(",").count("IL") if slots else 0
     import datetime as dt
@@ -122,9 +131,9 @@ try:
         weeks[str(w)] = [str(start), str(end)]
         start, w = end + dt.timedelta(days=1), w + 1
     mx = re.search(r"Max Acquisitions per Week:\s*(\d+)", st)
-    cal = {"po": po, "il": il, "weeks": weeks, **({"maxadds": int(mx.group(1))} if mx else {})}
+    cal = {"po": po, **({"pon": int(m.group(1))} if m else {}), "il": il, "weeks": weeks, **({"maxadds": int(mx.group(1))} if mx else {})}
     if m and po and weeks.get(str(max(po))):
-        last = dt.datetime.strptime(f"{m.group(2)} {m.group(3)} {weeks[str(max(po))][1][:4]}", "%b %d %Y").date()
+        last = dt.datetime.strptime(f"{m.group(3)} {m.group(4)} {weeks[str(max(po))][1][:4]}", "%b %d %Y").date()
         if str(last) != weeks[str(max(po))][1]:
             print("calendar check failed:", weeks[str(max(po))], "vs", last)
             cal["weeks"] = {}
