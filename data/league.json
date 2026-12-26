@@ -1,5 +1,5 @@
 {
- "updated": 1798256288130,
+ "updated": 1798267259734,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -107,13 +107,13 @@
     },
     {
      "slot": "F",
-     "name": "Collin Murray-Boyles",
+     "name": "Karl-Anthony Towns",
      "el": "F,C"
     },
     {
      "slot": "F",
-     "name": "Karl-Anthony Towns",
-     "el": "F,C"
+     "name": "AJ Dybantsa",
+     "el": "F"
     },
     {
      "slot": "C",
@@ -366,11 +366,6 @@
     },
     {
      "slot": "Util",
-     "name": "AJ Dybantsa",
-     "el": "F"
-    },
-    {
-     "slot": "Util",
      "name": "Josh Giddey",
      "el": "G"
     },
@@ -378,6 +373,11 @@
      "slot": "Util",
      "name": "Toumani Camara",
      "el": "F"
+    },
+    {
+     "slot": "Util",
+     "name": "Ja Morant",
+     "el": "G"
     },
     {
      "slot": "BN",
@@ -397,8 +397,8 @@
     },
     {
      "slot": "BN",
-     "name": "Ja Morant",
-     "el": "G"
+     "name": "Collin Murray-Boyles",
+     "el": "F,C"
     },
     {
      "slot": "IL",
@@ -969,44 +969,290 @@
   {
    "a": 1,
    "b": 10,
-   "score": null,
-   "games": null,
-   "totals": {}
+   "score": [
+    4,
+    5
+   ],
+   "games": {
+    "1": {
+     "played": 23,
+     "max": 34,
+     "left": 11
+    },
+    "10": {
+     "played": 23,
+     "max": 33,
+     "left": 10
+    }
+   },
+   "totals": {
+    "1": {
+     "fgma": "103/210",
+     "fgp": ".490",
+     "ftma": "45/67",
+     "ftp": ".672",
+     "tpm": "21",
+     "pts": "272",
+     "reb": "151",
+     "ast": "59",
+     "stl": "24",
+     "blk": "21",
+     "to": "50"
+    },
+    "10": {
+     "fgma": "113/254",
+     "fgp": ".445",
+     "ftma": "61/78",
+     "ftp": ".782",
+     "tpm": "32",
+     "pts": "319",
+     "reb": "113",
+     "ast": "85",
+     "stl": "22",
+     "blk": "11",
+     "to": "39"
+    }
+   }
   },
   {
    "a": 2,
    "b": 8,
-   "score": null,
-   "games": null,
-   "totals": {}
+   "score": [
+    4,
+    4
+   ],
+   "games": {
+    "2": {
+     "played": 20,
+     "max": 35,
+     "left": 15
+    },
+    "8": {
+     "played": 23,
+     "max": 35,
+     "left": 12
+    }
+   },
+   "totals": {
+    "2": {
+     "fgma": "108/216",
+     "fgp": ".500",
+     "ftma": "49/61",
+     "ftp": ".803",
+     "tpm": "25",
+     "pts": "290",
+     "reb": "149",
+     "ast": "79",
+     "stl": "24",
+     "blk": "15",
+     "to": "34"
+    },
+    "8": {
+     "fgma": "133/311",
+     "fgp": ".428",
+     "ftma": "78/108",
+     "ftp": ".722",
+     "tpm": "52",
+     "pts": "396",
+     "reb": "123",
+     "ast": "118",
+     "stl": "34",
+     "blk": "15",
+     "to": "62"
+    }
+   }
   },
   {
    "a": 3,
    "b": 12,
-   "score": null,
-   "games": null,
-   "totals": {}
+   "score": [
+    3,
+    6
+   ],
+   "games": {
+    "3": {
+     "played": 20,
+     "max": 32,
+     "left": 12
+    },
+    "12": {
+     "played": 22,
+     "max": 31,
+     "left": 9
+    }
+   },
+   "totals": {
+    "3": {
+     "fgma": "122/299",
+     "fgp": ".408",
+     "ftma": "64/76",
+     "ftp": ".842",
+     "tpm": "35",
+     "pts": "343",
+     "reb": "66",
+     "ast": "77",
+     "stl": "14",
+     "blk": "6",
+     "to": "57"
+    },
+    "12": {
+     "fgma": "126/257",
+     "fgp": ".490",
+     "ftma": "55/88",
+     "ftp": ".625",
+     "tpm": "26",
+     "pts": "333",
+     "reb": "159",
+     "ast": "106",
+     "stl": "21",
+     "blk": "10",
+     "to": "46"
+    }
+   }
   },
   {
    "a": 4,
    "b": 5,
-   "score": null,
-   "games": null,
-   "totals": {}
+   "score": [
+    2,
+    7
+   ],
+   "games": {
+    "4": {
+     "played": 20,
+     "max": 36,
+     "left": 16
+    },
+    "5": {
+     "played": 24,
+     "max": 36,
+     "left": 12
+    }
+   },
+   "totals": {
+    "4": {
+     "fgma": "104/247",
+     "fgp": ".421",
+     "ftma": "60/80",
+     "ftp": ".750",
+     "tpm": "28",
+     "pts": "296",
+     "reb": "108",
+     "ast": "59",
+     "stl": "20",
+     "blk": "13",
+     "to": "38"
+    },
+    "5": {
+     "fgma": "119/250",
+     "fgp": ".476",
+     "ftma": "63/79",
+     "ftp": ".797",
+     "tpm": "29",
+     "pts": "330",
+     "reb": "139",
+     "ast": "76",
+     "stl": "19",
+     "blk": "21",
+     "to": "43"
+    }
+   }
   },
   {
    "a": 6,
    "b": 7,
-   "score": null,
-   "games": null,
-   "totals": {}
+   "score": [
+    5,
+    4
+   ],
+   "games": {
+    "6": {
+     "played": 25,
+     "max": 38,
+     "left": 13
+    },
+    "7": {
+     "played": 23,
+     "max": 32,
+     "left": 9
+    }
+   },
+   "totals": {
+    "6": {
+     "fgma": "148/311",
+     "fgp": ".476",
+     "ftma": "69/77",
+     "ftp": ".896",
+     "tpm": "55",
+     "pts": "420",
+     "reb": "93",
+     "ast": "74",
+     "stl": "15",
+     "blk": "17",
+     "to": "48"
+    },
+    "7": {
+     "fgma": "136/280",
+     "fgp": ".486",
+     "ftma": "88/108",
+     "ftp": ".815",
+     "tpm": "50",
+     "pts": "410",
+     "reb": "113",
+     "ast": "63",
+     "stl": "27",
+     "blk": "15",
+     "to": "44"
+    }
+   }
   },
   {
    "a": 9,
    "b": 11,
-   "score": null,
-   "games": null,
-   "totals": {}
+   "score": [
+    6,
+    3
+   ],
+   "games": {
+    "9": {
+     "played": 24,
+     "max": 33,
+     "left": 9
+    },
+    "11": {
+     "played": 17,
+     "max": 23,
+     "left": 6
+    }
+   },
+   "totals": {
+    "9": {
+     "fgma": "128/300",
+     "fgp": ".427",
+     "ftma": "78/99",
+     "ftp": ".788",
+     "tpm": "54",
+     "pts": "388",
+     "reb": "125",
+     "ast": "124",
+     "stl": "26",
+     "blk": "13",
+     "to": "53"
+    },
+    "11": {
+     "fgma": "76/169",
+     "fgp": ".450",
+     "ftma": "54/64",
+     "ftp": ".844",
+     "tpm": "21",
+     "pts": "227",
+     "reb": "66",
+     "ast": "62",
+     "stl": "15",
+     "blk": "7",
+     "to": "25"
+    }
+   }
   }
  ],
  "sched": {
