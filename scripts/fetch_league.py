@@ -177,20 +177,27 @@ try:
 except Exception as e:
     print("no transactions", e)
 
-# what every team did in the finished weeks (games and category totals), for the playoff race. Each week is read once,
-# and last week again in the first days of a new one, when stat corrections come in
+# what every team did in the finished weeks (games and category totals, and who played whom), for the playoff race and
+# the weekly totals. Each week is read once, and last week again in the first days of a new one, when stat corrections come in
 past_file = os.path.join(os.path.dirname(OUT) or ".", "weeks.json")
 try:
-    past = json.load(open(past_file))["w"]
+    saved = json.load(open(past_file))
+    past, met = saved["w"], saved.get("m") or {}
 except Exception:
-    past = {}
+    past, met = {}, {}
 try:
     import datetime as dt
     for w in range(1, week):
-        if len(past.get(str(w), {})) == len(teams) and not (w == week - 1 and dt.date.today().weekday() < 3):
+        done = len(past.get(str(w), {})) == len(teams) and not (w == week - 1 and dt.date.today().weekday() < 3)
+        if done and met.get(str(w)):
+            continue
+        pairs = sorted(set(re.findall(rf"matchup\?week={w}&(?:amp;)?mid1=(\d+)&(?:amp;)?mid2=(\d+)", get(f"{BASE}?matchup_week={w}"))))
+        if len(pairs) * 2 == len(teams):
+            met[str(w)] = [[int(a), int(b)] for a, b in pairs]
+        if done:
             continue
         rows = {}
-        for a, b in sorted(set(re.findall(rf"matchup\?week={w}&(?:amp;)?mid1=(\d+)&(?:amp;)?mid2=(\d+)", get(f"{BASE}?matchup_week={w}")))):
+        for a, b in pairs:
             t = text(get(f"{BASE}/matchup?week={w}&mid1={a}&mid2={b}"))
             gp = re.search(GAMES, t)
             for tid, g in ((int(a), 2), (int(b), 4)):
@@ -201,7 +208,7 @@ try:
             past[str(w)] = rows
         else:
             print("week", w, "incomplete:", len(rows), "teams")
-    json.dump({"w": past}, open(past_file, "w"), separators=(",", ":"))
+    json.dump({"w": past, "m": met}, open(past_file, "w"), separators=(",", ":"))
 except Exception as e:
     print("no past weeks", e)
 

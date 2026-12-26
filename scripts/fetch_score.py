@@ -1,7 +1,9 @@
 """Write data/score.json: this week's day-by-day lineups and stat lines for my
-team and this week's opponent, read from the league's public team pages
-(URL in $LEAGUE_URL). The app adds live box scores for today on top."""
+team and this week's opponent, plus every team's totals per finished day and
+today's starters, read from the league's public team pages (URL in $LEAGUE_URL).
+The app adds live box scores for today on top."""
 import datetime, html, json, os, re, sys, time, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
 
 BASE = os.environ.get("LEAGUE_URL", "").rstrip("/")
@@ -52,6 +54,42 @@ def day_page(tid, day):
         rows.append({"slot": tds[0], "name": name, "nba": nba, "pos": pos, "status": status, "line": line})
     return rows
 
+STATS = ["fgm", "fga", "ftm", "fta"] + KEYS
+
+def starters(rows):
+    return [r for r in rows if not re.match(r"BN|IL|NA", r["slot"])]
+
+def day_totals(rows):
+    """games played and stats of the starters, in the order of weeks.json"""
+    lines = [r["line"] for r in starters(rows) if r["line"]]
+    return [len(lines)] + [sum(l[k] for l in lines) for k in STATS]
+
+def week_so_far(league, today, pages):
+    """Every team's week: {id: {"d": {finished day: totals}, "t": today's starters}}. A finished day is read again
+    the day after and then kept, so an hourly run only reads yesterday and today."""
+    w = (league.get("weeks") or {}).get(str(league.get("week")))
+    first = datetime.date.fromisoformat(w[0]) if w else today - datetime.timedelta(days=today.weekday())
+    last = datetime.date.fromisoformat(w[1]) if w else first + datetime.timedelta(days=6)
+    days = [first + datetime.timedelta(days=k) for k in range((min(today, last) - first).days + 1)]
+    try:
+        old = json.load(open(OUT))
+        old = {t: x["d"] for t, x in old["all"].items()} if old.get("week") == league.get("week") else {}
+    except Exception:
+        old = {}
+    settled = today - datetime.timedelta(days=1)
+    jobs = [(t["id"], d) for t in league["teams"] for d in days
+            if (t["id"], d.isoformat()) not in pages and not (d < settled and d.isoformat() in old.get(str(t["id"]), {}))]
+    with ThreadPoolExecutor(4) as ex:
+        for (tid, d), rows in zip(jobs, ex.map(lambda j: day_page(j[0], j[1].isoformat()), jobs)):
+            pages[tid, d.isoformat()] = rows
+    out = {}
+    for t in league["teams"]:
+        tid, now = t["id"], today.isoformat()
+        out[tid] = {"d": {d.isoformat(): day_totals(pages[tid, d.isoformat()]) if (tid, d.isoformat()) in pages else old[str(tid)][d.isoformat()]
+                          for d in days if d < today},
+                    "t": [[r["name"], r["nba"], r["line"]] for r in starters(pages.get((tid, now), []))]}
+    return out
+
 def main():
     league = json.load(open(f"{DATA}/league.json"))
     mine = (json.load(open(f"{DATA}/roster.json")).get("team") or "").lower()
@@ -72,8 +110,14 @@ def main():
         teams[tid] = {"id": tid, "name": names[tid],
                       "days": {d: day_page(tid, d) for d in days if d <= today.isoformat()}}
 
+    try:
+        everyone = week_so_far(league, today, {(tid, d): rows for tid, t in teams.items() for d, rows in t["days"].items()})
+    except Exception as e:  # the app falls back to the hourly totals in league.json
+        print("no league-wide totals", e)
+        everyone = None
     json.dump({"updated": int(time.time() * 1000), "week": league.get("week"), "today": today.isoformat(),
-               "days": days, "me": me["id"], "opp": opp_id, "teams": teams}, open(OUT, "w"), separators=(",", ":"))
+               "days": days, "me": me["id"], "opp": opp_id, "teams": teams, **({"all": everyone} if everyone else {})},
+              open(OUT, "w"), separators=(",", ":"))
     print("score:", names[me["id"]], "vs", names[opp_id], "-", sum(len(t["days"]) for t in teams.values()), "team-days")
 
 if __name__ == "__main__":
