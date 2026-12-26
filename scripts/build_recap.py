@@ -13,8 +13,10 @@ In top and low, k is his streak: how many times he has been on that list since h
 kd is the day he was last on the same list this season, whatever came between.
 data/nights.json keeps both lists' names for every day of the season, so they reach back past the 7 days shown."""
 from concurrent.futures import ThreadPoolExecutor
-import datetime as dt, json, os, re, sys, time, unicodedata, urllib.request
+import datetime as dt, json, sys, time, urllib.request
 from zoneinfo import ZoneInfo
+
+from names import norm
 
 API = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "data"
@@ -34,17 +36,6 @@ def load(name, default=None):
             return json.load(fh)
     except (OSError, ValueError):
         return default
-
-
-ALIAS = {"cameron johnson": "cam johnson", "alex sarr": "alexandre sarr", "nic claxton": "nicolas claxton",
-         "herbert jones": "herb jones", "luguentz dort": "lu dort", "ronald holland": "ron holland"}
-
-
-def norm(s):
-    s = unicodedata.normalize("NFD", s or "")
-    s = re.sub(r"[^a-z ]", "", "".join(c for c in s if not unicodedata.combining(c)).lower())
-    s = " ".join(w for w in s.split() if w not in ("jr", "sr", "ii", "iii", "iv"))
-    return ALIAS.get(s, s)
 
 
 def fit(rows, ys):
