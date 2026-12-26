@@ -1,5 +1,5 @@
 {
- "updated": 1798309823654,
+ "updated": 1798320430373,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -276,8 +276,7 @@
     {
      "slot": "F",
      "name": "Lauri Markkanen",
-     "el": "F",
-     "st": "Q"
+     "el": "F"
     },
     {
      "slot": "C",
@@ -524,7 +523,7 @@
     },
     {
      "slot": "C",
-     "name": "Victor Wembanyama",
+     "name": "Jaxson Hayes",
      "el": "C"
     },
     {
@@ -545,6 +544,11 @@
     },
     {
      "slot": "BN",
+     "name": "Victor Wembanyama",
+     "el": "C"
+    },
+    {
+     "slot": "BN",
      "name": "Brandin Podziemski",
      "el": "G"
     },
@@ -557,11 +561,6 @@
      "slot": "BN",
      "name": "Domantas Sabonis",
      "el": "F,C"
-    },
-    {
-     "slot": "BN",
-     "name": "Duncan Robinson",
-     "el": "G,F"
     },
     {
      "slot": "IL",
@@ -585,13 +584,13 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Derrick White",
-     "el": "G"
+     "name": "Cooper Flagg",
+     "el": "G,F"
     },
     {
      "slot": "G",
-     "name": "Cooper Flagg",
-     "el": "G,F"
+     "name": "Cam Spencer",
+     "el": "G"
     },
     {
      "slot": "F",
@@ -611,7 +610,7 @@
     },
     {
      "slot": "Util",
-     "name": "Cam Spencer",
+     "name": "Derrick White",
      "el": "G"
     },
     {
@@ -763,7 +762,7 @@
      "slot": "C",
      "name": "Jusuf Nurki\u0107",
      "el": "C",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "Util",
@@ -1240,17 +1239,11 @@
   ]
  },
  "adds": {
-  "8": [
+  "7": [
    [
     "2026-12-26",
-    "Ryan Kalkbrenner"
+    "Jaxson Hayes"
    ],
-   [
-    "2026-12-24",
-    "Zach Edey"
-   ]
-  ],
-  "7": [
    [
     "2026-12-26",
     "Duncan Robinson"
@@ -1262,6 +1255,16 @@
    [
     "2026-12-23",
     "Bones Hyland"
+   ]
+  ],
+  "8": [
+   [
+    "2026-12-26",
+    "Ryan Kalkbrenner"
+   ],
+   [
+    "2026-12-24",
+    "Zach Edey"
    ]
   ],
   "6": [
@@ -1276,10 +1279,6 @@
    [
     "2026-12-26",
     "Keaton Wagler"
-   ],
-   [
-    "2026-12-22",
-    "Naji Marshall"
    ]
   ],
   "1": [
