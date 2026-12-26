@@ -1,5 +1,5 @@
 {
- "updated": 1798234187627,
+ "updated": 1798245803840,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -23,8 +23,7 @@
     {
      "slot": "G",
      "name": "Donte DiVincenzo",
-     "el": "G,F",
-     "st": "O"
+     "el": "G,F"
     },
     {
      "slot": "F",
@@ -189,7 +188,8 @@
     {
      "slot": "F",
      "name": "Kyshawn George",
-     "el": "G,F"
+     "el": "G,F",
+     "st": "Q"
     },
     {
      "slot": "F",
@@ -205,7 +205,7 @@
      "slot": "Util",
      "name": "Coby White",
      "el": "G",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "Util",
@@ -230,14 +230,13 @@
     },
     {
      "slot": "BN",
-     "name": "Keegan Murray",
-     "el": "F",
-     "st": "O"
+     "name": "Aaron Gordon",
+     "el": "F,C"
     },
     {
      "slot": "BN",
-     "name": "Aaron Gordon",
-     "el": "F,C"
+     "name": "Brook Lopez",
+     "el": "C"
     },
     {
      "slot": "IL",
@@ -317,7 +316,8 @@
     {
      "slot": "BN",
      "name": "Lauri Markkanen",
-     "el": "F"
+     "el": "F",
+     "st": "Q"
     },
     {
      "slot": "IL",
@@ -393,14 +393,12 @@
     {
      "slot": "BN",
      "name": "Zion Williamson",
-     "el": "F,C",
-     "st": "P"
+     "el": "F,C"
     },
     {
      "slot": "BN",
      "name": "Ja Morant",
-     "el": "G",
-     "st": "Q"
+     "el": "G"
     },
     {
      "slot": "IL",
@@ -640,7 +638,7 @@
      "slot": "BN",
      "name": "Moussa Diabat\u00e9",
      "el": "F,C",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -807,7 +805,8 @@
     {
      "slot": "BN",
      "name": "Jusuf Nurki\u0107",
-     "el": "C"
+     "el": "C",
+     "st": "Q"
     },
     {
      "slot": "IL",
@@ -1248,6 +1247,20 @@
   ]
  },
  "adds": {
+  "3": [
+   [
+    "2026-12-25",
+    "Brook Lopez"
+   ],
+   [
+    "2026-12-23",
+    "Aaron Gordon"
+   ],
+   [
+    "2026-12-22",
+    "Bennett Stirtz"
+   ]
+  ],
   "4": [
    [
     "2026-12-25",
@@ -1300,10 +1313,6 @@
    [
     "2026-12-22",
     "Zaccharie Risacher"
-   ],
-   [
-    "2026-12-21",
-    "Matisse Thybulle"
    ]
   ],
   "8": [
@@ -1320,16 +1329,6 @@
    [
     "2026-12-22",
     "Nikola Vu\u010devi\u0107"
-   ]
-  ],
-  "3": [
-   [
-    "2026-12-23",
-    "Aaron Gordon"
-   ],
-   [
-    "2026-12-22",
-    "Bennett Stirtz"
    ]
   ],
   "6": [
