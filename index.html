@@ -3073,7 +3073,7 @@ function vPlayer(){
   const real=base?base.name:name;
   const team=(base||{}).team||"",pos=(base||{}).pos||"",hc=hotcold(real),src=photo(real,team);
   $("#ppTitle").textContent=real;
-  if(!base){const o=ownerOf(name),t=myTeam();$("#ppAct").innerHTML=outIcon(name,!!(o&&t&&o.id===t.id));$("#ppBody").innerHTML=`<div class="hero"><div><h2 id="ppName">${esc(name)}</h2><p class="sub">No ranking data for this player yet.</p></div></div>`;return}
+  if(!base){$("#ppAct").innerHTML=outIcon(name);$("#ppBody").innerHTML=`<div class="hero"><div><h2 id="ppName">${esc(name)}</h2><p class="sub">No ranking data for this player yet.</p></div></div>`;return}
   const own=ownerOf(real),me=myTeam();const mine=own&&(own.id===-1||(me&&own.id===me.id));
   const ownChip=mine?`<span class="own me">On your team</span>`:own?`<span class="own">${esc(own.name)}</span>`:`<span class="own fa">Free agent</span>`;
   const rkc=(r,p,lab)=>`<button class="rkc" data-r="${r}" aria-pressed="${S.range===r}"><small>${lab}</small><div class="badge${p&&p.rank<=25?" top":""}${p?"":" none"}">${p?`<s>#</s><b>${p.rank}</b>`:"<b>–</b>"}</div><small>${p?`${p.g} GP · ${p.min!=null?Math.round(p.min)+"m":"–"}`:"No games"}</small></button>`;
@@ -3090,7 +3090,7 @@ function vPlayer(){
     return `<div class="wkr"><span class="wl">${lab}<br><span style="font-weight:500">${n} G${off===0?" left":""}</span></span>${g.map((x,i)=>x?`<span class="g${ymd(days[i])<today?" past":""}${sm&&sm.get(prev(days[i]))?" b2b":""}">${x[2]?"":"@"}${esc(x[1])}</span>`:'<span class="no"></span>').join("")}</div>`};
   const dayHead=`<div class="wkr"><span></span>${weekDays(0).map(d=>`<span class="dy${ymd(d)===today?" today":""}">${d.toLocaleDateString([], {weekday:"short"}).slice(0,2)}</span>`).join("")}</div>`;
   const id=espnId(real,team);
-  $("#ppAct").innerHTML=(own&&me?`<button class="ib" data-trade="${esc(real)}" aria-label="${mine?"Trades sending":"Trades for"} ${esc(real)}${mine?" away":""}">${ph("trade",21)}</button>`:"")+outIcon(real,mine)+starBtn(real);
+  $("#ppAct").innerHTML=(own&&me?`<button class="ib" data-trade="${esc(real)}" aria-label="${mine?"Trades sending":"Trades for"} ${esc(real)}${mine?" away":""}">${ph("trade",21)}</button>`:"")+outIcon(real)+starBtn(real);
   $("#ppBody").innerHTML=`
 <div class="hero wst"><div class="av"><div class="ph${pz(real)}">${src?`<img src="${esc(src)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(ini(real))}'))">`:esc(ini(real))}</div></div>
 <div><h2 id="ppName">${esc(real)}${hcIcon(hc)}</h2><div class="meta">${esc(tm3(team))} · ${esc(pos)} ${injTag(base.inj,real,team)}</div>${ownChip}</div>${mine?"":outBtn(outLink("player",real),"gobt",own?"Trade":"Add",(own?"Trade for ":"Add ")+real+" in the league app")}</div>
@@ -3279,9 +3279,9 @@ const leagueId=n=>{const k=norm(n),v=D.ids.get(k);return v!==undefined?v:D.ids.g
 function outLink(kind,name){const u=signedIn()&&ME.links&&ME.links[kind];if(!u||!/^https:/.test(u))return"";
   if(kind==="lineup")return u;const id=leagueId(name);return id?u.replace("{id}",id):""}
 const outBtn=(u,cls,lab,aria)=>u?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(aria)}">${lab}<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l8-8M5.5 4H12v6.5"/></svg></a>`:"";
-/* the icon at the top of every player page. The app's own mark comes with the addresses too; without it, a plain arrow out of a box */
-function outIcon(name,mine){const L=ME.links||{},u=outLink(mine&&L.mine?"mine":"player",name);if(!u)return"";
-  const m=/^[MLHVCSQTAZ\d\s.,-]+$/i.test(L.mark||"")?L.mark:"";
+/* the icon at the top of every player page opens his profile, whoever has him. The app's own mark comes with the addresses too; without it, a plain arrow out of a box */
+function outIcon(name){const u=outLink("profile",name);if(!u)return"";
+  const k=ME.links.mark||"",m=/^[MLHVCSQTAZ\d\s.,-]+$/i.test(k)?k:"";
   return `<a class="ib" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Open ${esc(name)} in the league app">${m?`<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${m}"/></svg>`:icon('<path d="M10 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4M14 4h6v6M20 4l-9 9"/>',21)}</a>`}
 async function api(path,opt={}){
   const r=await fetch(API+path,{method:opt.method||"GET",headers:{"content-type":"application/json",...(ME.token?{authorization:"Bearer "+ME.token}:{})},body:opt.body?JSON.stringify(opt.body):undefined});
