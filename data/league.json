@@ -1,5 +1,5 @@
 {
- "updated": 1798245803840,
+ "updated": 1798256288130,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -542,7 +542,7 @@
      "slot": "BN",
      "name": "Darius Garland",
      "el": "G",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -693,8 +693,7 @@
     {
      "slot": "Util",
      "name": "Stephen Curry",
-     "el": "G",
-     "st": "Q"
+     "el": "G"
     },
     {
      "slot": "Util",
