@@ -35,7 +35,7 @@ jobs:
         continue-on-error: true
         env:
           RANKINGS_URL: ${{ secrets.RANKINGS_URL }}
-        run: python scripts/fetch_builds.py data/builds.json
+        run: python scripts/fetch_builds.py data
       - name: Fetch player photos, team logos and schedules
         if: github.event_name != 'push' && github.event.schedule != '35 * * * *'
         run: python scripts/fetch_players.py data
