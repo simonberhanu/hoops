@@ -1626,6 +1626,7 @@ const AVG_KEY=["fgp","ftp","tpm","pts","reb","ast","stl","blk","to"];
 const RANGES={season:"Season",m1:"Last month",w2:"Last 2 weeks",w1:"Last week"};
 const SLOTS={PG:0,SG:1,G:2,SF:3,PF:4,F:5,C:6,Util:7,BN:8,IL:9,"IL+":10};
 const TEAM_MAP={GSW:"GS",NOR:"NO",NOP:"NO",NYK:"NY",PHO:"PHX",SAS:"SA",UTA:"UTAH",WAS:"WSH"};
+// league name -> rankings name (scripts/names.py keeps the same list)
 const ALIAS={"cameron johnson":"cam johnson","alex sarr":"alexandre sarr","nic claxton":"nicolas claxton","herbert jones":"herb jones","luguentz dort":"lu dort","ronald holland":"ron holland","jimmy butler":"jimmy butler"};
 const VIEWS=[["roster","Team","team"],["players","Players","players"],["schedule","Week","schedule"],["league","League","league"],["matchup","Matchup","matchup",1],["trade","Trade","trade",1]];
 const BALL='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2v20M5.2 4.7c2.6 2.2 4 4.6 4 7.3s-1.4 5.1-4 7.3M18.8 4.7c-2.6 2.2-4 4.6-4 7.3s1.4 5.1 4 7.3"/></svg>';
@@ -3708,7 +3709,7 @@ function alSpec(a){const t=a.title||"",b=a.body||"",name=a.player||"",tm=(look(c
     const s=q?`Starting for ${q.last}`:mate?`${mate} out${r&&r.ofs?" for season":""}`:/last 3 games/.test(b)?"Last 3 games":/last week/.test(b)?"Last week":"Last 2 weeks";
     return {i:usg?"ball":"timer",v:muSg(d,0)+(usg?"%":""),u:usg?"usage":"min",c:d>=0?"good":"bad",s,pr:3}}
   if(a.kind==="rank"){const m=/#(\d+)\s*$/.exec(t),d=/Down (\d+)/.exec(b);return {i:"tdn",v:d?d[1]:"",c:"bad",s:m?`Now #${m[1]}`:"Season rank",pr:4}}
-  if(a.kind==="hot_fa"){const m=/#(\d+).*?#(\d+)/.exec(b);return {i:"fire",v:m?"#"+m[1]:"",c:"good",s:"Free agent · last 2 weeks",pr:4}}
+  if(a.kind==="hot_fa"){const m=/#(\d+).*?#(\d+)/.exec(b);return {i:"fire",v:m?"#"+m[1]:"",c:"good",s:alTaken(a)?"Last 2 weeks":"Free agent · last 2 weeks",pr:4}}
   return {i:"info",v:"",c:"",s:t,pr:5}}
 const alVal=V=>V.v?`<span class="alv ${V.c}">${ph(V.i,17,"f")}${esc(V.v)}${V.u?`<small>${V.u}</small>`:""}</span>`:"";
 // my player, on my watchlist, or neither (dropped since, or a free agent pickup idea)
@@ -3726,13 +3727,16 @@ const alRecent=a=>{const d=new Date();return new Date(a.created_at)>=new Date(d.
 const alRow=(x,end)=>`<button class="alr${x.nu?" alnew":""}${end?" alend":""}" data-al="${x.a.id}"${x.nu?' aria-description="New"':""}>${alAv(x.a.player,null,44)}<span class="alw"><b>${esc(x.a.player||x.a.title)}</b><small>${esc(x.V.s)}</small></span>${alVal(x.V)}</button>`;
 // older "back in N games" alerts came from expected return dates, so they no longer count as alerts
 const alGuess=a=>a.kind==="ret"&&/ due back /.test(a.body||"");
+// a free agent alert is only worth showing while nobody has him
+function alTaken(a){return a.kind==="hot_fa"&&!!D&&!!a.player&&!!ownerOf(a.player)}
+function alShown(){return (ME.alerts||[]).filter(a=>!alTaken(a))}
 let alLoadAt=0;
 async function alertsLoad(force){if(!signedIn())return;if(!force&&Date.now()-alLoadAt<60e3)return;alLoadAt=Date.now();ME.alBusy++;ME.alErr=false;
   try{const j=await api("/alerts");ME.alerts=(j.alerts||[]).filter(a=>!alGuess(a));drawBell()}catch(e){ME.alErr=true}
   ME.alBusy--;if(S.al!=null&&!$("#sheet").hidden)vAlerts()}
 const alWait=()=>ME.alErr&&!ME.alBusy?ldErr("Couldn't load your alerts.","data-alretry"):ldw();
 // players with something new, not single alerts
-function unreadN(){return new Set((ME.alerts||[]).filter(a=>!a.read).map(a=>a.player||a.id)).size}
+function unreadN(){return new Set(alShown().filter(a=>!a.read).map(a=>a.player||a.id)).size}
 function drawBell(){const n=signedIn()?unreadN():0;["#bellBtn","#bellSide"].forEach(q=>{const b=$(q);if(!b)return;b.innerHTML=ph("bell",20)+(n?`<span class="bdot">${n>9?"9+":n}</span>`:"");b.setAttribute("aria-label",n?`Alerts, ${n} unread`:"Alerts")})}
 function alertsRead(ids){const L=ME.alerts||[];const t=ids?L.filter(a=>ids.includes(+a.id)&&!a.read):L.filter(a=>!a.read);if(!t.length)return;t.forEach(a=>a.read=true);drawBell();if(S.al==="list")vAlerts();
   api("/alerts/read",{method:"POST",body:ids?{ids:t.map(a=>+a.id)}:{all:true}}).catch(()=>{})}
@@ -3741,7 +3745,7 @@ function alAgo(iso){const s=(Date.now()-new Date(iso))/1e3;return s<3600?Math.ma
 function alAv(name,kind,sz=42){const p=look(ctx("season").idx,name||"")||{},src=name?photo(name,p.team):null,k=AK[kind];
   return `<div class="av alav" style="width:${sz}px;height:${sz}px"><div class="ph${pz(name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name||"?"))}'))">`:esc(ini(name||"?"))}</div>${k?`<i class="alk ${k[2]}">${ph(k[0],11,"f")}</i>`:""}</div>`}
 function vAlerts(){if(!D)return;
-  if(S.al==="list"){$("#ppTitle").textContent="Alerts";const L=ME.alerts;
+  if(S.al==="list"){$("#ppTitle").textContent="Alerts";const L=ME.alerts&&alShown();
     if(!signedIn()){$("#ppBody").innerHTML=`<h2 class="alh">Alerts</h2><button class="xrow" data-signin="alerts"><span>Sign in to see your alerts</span><b>Sign in</b></button>`;return}
     if(!L){$("#ppBody").innerHTML=`<h2 class="alh">Alerts</h2>${alWait()}`;return}
     const G=alGroups(L),n=unreadN(),sec=(ic,l)=>`<div class="alsec">${ph(ic,16,"f")}${l}</div>`,rows=X=>X.map((x,i)=>alRow(x,i===X.length-1)).join("");
@@ -3767,7 +3771,7 @@ ${G.old.length?`<button class="alold" data-alold aria-expanded="${!!S.alOld}">${
     body+=trendCard(name);
     const sw=catSwing(name);
     if(a.kind==="rank"&&sw&&sw.cold.length)body+=`<h3><span>Categories falling</span><small>2W vs season</small></h3><div class="hcs">${sw.cold.map(i=>`<span class="hc cold">▼ ${CATS[i]} <span>${fmt(sw.d[i])}</span></span>`).join("")}</div>`;
-    if(a.kind==="hot_fa"){const drop=rosterOf(me).filter(r=>!/^IL/.test(r.slot||"")).map(r=>({r,p:look(ctx("season").idx,r.name)})).filter(x=>x.p).sort((x,y)=>y.p.rank-x.p.rank)[0];
+    if(a.kind==="hot_fa"&&!own){const drop=rosterOf(me).filter(r=>!/^IL/.test(r.slot||"")).map(r=>({r,p:look(ctx("season").idx,r.name)})).filter(x=>x.p).sort((x,y)=>y.p.rank-x.p.rank)[0];
       if(drop)body+=`<h3><span>Your weakest drop</span><small>season rank</small></h3><div class="list">${rowHead("","")}${row(drop.p.name,"",{range:"season"})}</div>`}
   }else if(a.kind==="minutes"){
     // the alert's window (a setting): last 3 games, last week or last 2 weeks
@@ -3788,8 +3792,8 @@ ${G.old.length?`<button class="alold" data-alold aria-expanded="${!!S.alOld}">${
   }
   const k=AK[a.kind]||AK.rank;
   // the player's other recent alerts, one per type
-  const seen=new Set([a.kind]),also=alMerge(same.filter(x=>alRecent(x)&&!seen.has(x.kind)&&seen.add(x.kind))).flatMap(x=>x.all).filter(x=>!x.V.old);
-  $("#ppBody").innerHTML=`<div class="alkind"><i class="alk ${k[2]}">${ph(k[0],11,"f")}</i>${k[1]} · ${alAgo(a.created_at)}</div>${who}<p class="aldb">${esc(V.s)}</p>${body}
+  const seen=new Set([a.kind]),also=alMerge(same.filter(x=>alRecent(x)&&!alTaken(x)&&!seen.has(x.kind)&&seen.add(x.kind))).flatMap(x=>x.all).filter(x=>!x.V.old);
+  $("#ppBody").innerHTML=`<div class="alkind"><i class="alk ${k[2]}">${ph(k[0],11,"f")}</i>${alTaken(a)?"Heating up":k[1]} · ${alAgo(a.created_at)}</div>${who}<p class="aldb">${esc(V.s)}</p>${body}
 ${also.length?`<h3><span>Also</span></h3>${also.map((x,i)=>`<button class="alr alal${i===also.length-1?" alend":""}" data-al="${x.a.id}"><span class="alw"><small>${esc(x.V.s)}</small></span>${alVal(x.V)}</button>`).join("")}`:""}`;
   drawTrends($("#ppBody"));
   if(a.kind==="minutes"){const id=espnId(name,team);if(!id){$("#minChart").innerHTML='<p class="hint">No game log for this player.</p>'}else gameLog(id).then(log=>pushSettled().then(()=>log)).then(log=>{if(+S.al!==+a.id||!$("#minChart"))return;if(!log||!log.length){$("#minChart").innerHTML='<p class="hint">Couldn\'t load recent games.</p>';return}drawMinutes(log,sz)})}
@@ -4117,7 +4121,7 @@ function boot(){return Promise.all([...["rankings","roster","players","teams","l
   // usage % per range (reference only, like 3P%: not a league category, not in any math)
   if(us&&us.p&&pl)for(const r in rk.ranks)for(const p of rk.ranks[r]||[]){const n=norm(p.name),e=pl[n]||pl["~"+n.split(" ").pop()+"|"+espn(p.team||"")],u=e&&us.p[e.id];if(u&&u[r]!=null)p.usg=u[r]}
   D={ranks:rk.ranks,updated:rk.updated,rosterFile:ro,players:pl||{},teams:tm||{},league:lg,schedule:sc||{},score:scr,injuries:ij,history:hx,injreport:ir,usage:us,recap:rcp,past:pw,ids:idMap(ids&&ids.ids)};INJ=null;if(bt)bt.remove();
-  if(first)route();else{render();window.scrollTo(0,y)}
+  if(first)route();else{render();window.scrollTo(0,y)}drawBell();
   const lv=liveTick();recapPop();return lv;
 })}
 /* pull down to refresh. On an iPhone the page's own rubber band does the pulling: it is only read here (scrollTop goes below zero),

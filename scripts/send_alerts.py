@@ -4,7 +4,7 @@ the database ($DATABASE_URL). The push keys are created on the first run and kep
 database, so there's nothing to configure.
 
   python scripts/send_alerts.py"""
-import base64, datetime as dt, json, os, re, sys, unicodedata
+import base64, datetime as dt, json, os
 from urllib.parse import quote
 
 from zoneinfo import ZoneInfo
@@ -13,6 +13,8 @@ import psycopg
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from pywebpush import WebPushException, webpush
+
+from names import norm
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -26,12 +28,6 @@ def load(name):
             return json.load(fh)
     except (OSError, ValueError):
         return None
-
-
-def norm(s):
-    s = unicodedata.normalize("NFD", s or "").encode("ascii", "ignore").decode().lower()
-    s = re.sub(r"[^a-z ]", "", s)
-    return " ".join(w for w in s.split() if w not in ("jr", "sr", "ii", "iii", "iv"))
 
 
 def keys(cur):
@@ -264,11 +260,13 @@ def find(cur):
         yield ("hot_fa", p, f"{p} is heating up", f"Free agent: #{r} over the last 2 weeks (#{sr} for the season).", f"hot_fa:{p}:{wk}",
                (f"🔥 {short_name(p)} · #{r}", f"Free agent · #{r} last 2 wks · #{sr} season"))
 
-    # rank drops: my players down 25+ in season rank over 7 days
+    # rank drops: my players down 25+ in season rank over 7 days (the history is saved under the rankings' names)
+    listed = {R["season"][norm(p)]["name"]: p for p in mine if norm(p) in R["season"]}
     cur.execute("""select a.player, a.rank, b.rank from rank_daily a join rank_daily b
         on b.player=a.player and b.win='season' and b.day=a.day-7
-        where a.win='season' and a.day=(select max(day) from rank_daily where win='season') and a.player = any(%s)""", (mine,))
+        where a.win='season' and a.day=(select max(day) from rank_daily where win='season') and a.player = any(%s)""", (list(listed),))
     for p, now, then in cur.fetchall():
+        p = listed[p]
         if now - then >= TH["rk"]:
             yield ("rank", p, f"{p} fell to #{now}", f"Down {now - then} spots in a week (#{then} → #{now}).", f"rank:{p}:{wk}",
                    (f"📉 {short_name(p)} ▼ {now - then}", f"#{then} → #{now} season rank · 7 days"))
