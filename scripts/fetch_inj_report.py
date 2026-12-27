@@ -4,7 +4,8 @@ For every listed player: status, body part, side, listed return date and a reaso
 (injury, injury management, rest, illness, personal), and the listed game status ("des").
 Both are classified from the report's wording; none of that wording is stored. Recent team games and back-to-back
 history come from data/schedule.json and the box score cache data/box3.json
-(a player listed in a box score played that game).
+(a player listed in a box score played that game). "rest" = who tends to sit the second night of
+back-to-backs, on the report or not, from the minutes in data/usage_games.json.
 
 data/injlog.json remembers since when each injury has been listed, so an old one with a new date or status
 isn't taken for a new one: {ESPN id: [[body part, side, first day, last day, day of the game he got hurt in], ...]}, first day "" = before the log."""
@@ -70,6 +71,29 @@ def history(team, pid):
             b2b.append([b[0], int(pid in played[a[4]]), int(pid in played[b[4]])])
     return gp, b2b[-6:]
 
+def rests():
+    """Players who sat the second night of a back-to-back twice or more after playing the first: {ESPN id: [times sat, chances,
+    day of his team's last game if he missed it]}. Counts this season with every team he's played for."""
+    path = f"{OUT}/usage_games.json"
+    mins = json.load(open(path)).get("g", {}) if os.path.exists(path) else {}
+    out = {}
+    for games in sched.values():
+        g = [x for x in games if x[5] and x[4] in mins]
+        on = lambda pid, j: 0 <= j < len(g) and bool(mins[g[j][4]].get(pid))
+        for j in range(len(g) - 1):
+            if (datetime.date.fromisoformat(g[j + 1][0]) - datetime.date.fromisoformat(g[j][0])).days != 1:
+                continue
+            for pid, m in mins[g[j][4]].items():
+                # box scores list both teams, so his own is the one he also played for just before or after
+                if m and m >= 15 and any(on(pid, k) for k in (j - 1, j - 2, j + 2, j + 3)):
+                    n = out.setdefault(pid, [0, 0, None])
+                    n[0] += not on(pid, j + 1)
+                    n[1] += 1
+        for pid in {p for x in g[-6:-1] for p in mins[x[4]]}:
+            if pid in out and not on(pid, len(g) - 1) and sum(on(pid, len(g) - k) for k in (2, 3, 4, 5)) >= 2:
+                out[pid][2] = g[-1][0]
+    return {k: v if v[2] else v[:2] for k, v in out.items() if v[0] > 1}
+
 def remember(log, players, day):
     """Add one day's report. The same body part (and side) within two weeks is the same injury."""
     old = lambda d, n: (datetime.date.fromisoformat(day) - datetime.date.fromisoformat(d)).days > n
@@ -102,7 +126,7 @@ for t in rep.get("injuries", []):
             "why": reason(i), "hd": hurt_day(i), "gp": gp, "b2b": b2b}
 if not out:
     sys.exit("No injuries parsed")
-json.dump({"updated": int(time.time() * 1000), "p": out}, open(f"{OUT}/injreport.json", "w"), separators=(",", ":"))
+json.dump({"updated": int(time.time() * 1000), "p": out, "rest": rests()}, open(f"{OUT}/injreport.json", "w"), separators=(",", ":"))
 # a night's games run past midnight: until 6 AM it's still the day before
 now = datetime.datetime.now(ZoneInfo("America/New_York")) - datetime.timedelta(hours=6)
 log_file = f"{OUT}/injlog.json"

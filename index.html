@@ -1509,7 +1509,7 @@ body:not(.lgwk) #rangeCtl #lgWks,body.lgwk #rangeCtl #range,body.lgwk #rangeCtl 
 .cl-cr strong{flex:none;width:46px;text-align:right;font-size:16px;font-weight:700}
 .cl-c p{margin:0 0 8px;font-size:13.5px;color:var(--mute)}.cl-c .cl-w{padding-bottom:12px}.cl-w{display:grid;grid-template-columns:1fr 1fr;gap:20px}.cl-w>span{display:grid;gap:6px;align-content:start}.cl [hidden]{display:none}.cl-p{cursor:pointer;display:flex;align-items:center;gap:8px;font-size:14px}.cl-p .av{flex:none;width:28px;height:28px;margin:0}.cl-p .av .ph{width:100%;height:100%;font-size:10px}.cl-p small{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:500;color:var(--ink)}.cl-p b{font-weight:700;font-variant-numeric:tabular-nums}
 .cl-x{display:flex;align-items:center;gap:10px;min-height:42px;border-bottom:1px solid var(--hl);font-size:14.5px}.cl-x b{font-weight:600}.cl-x:last-child{border:0}
-.cl-k{display:flex;align-items:center;gap:6px}.cl-k u{width:2px;height:11px;border-radius:1px;background:var(--ink)}
+.cl-q{font-style:normal;font-weight:700;color:var(--bad)}.cl-set{display:flex;align-items:center;gap:4px;color:var(--good)}.cl-k{display:flex;align-items:center;gap:6px}.cl-k u{width:2px;height:11px;border-radius:1px;background:var(--ink)}
 .mcard:has(+.cl-card){margin-bottom:8px}
 .cl-l{padding:10px 0 0}.cl-l>span>small{font-size:13px}.cl-l .cl-p b{font-size:13.5px;color:var(--mute);font-weight:600}
 /* ---------- loading (Dec 25): the ball from pull to refresh, spinning wherever something takes time. It fades in after a
@@ -2785,6 +2785,11 @@ const tipped=g=>g[3]?Date.parse(g[3])<=Date.now():g[0]<etDay();
 // chance a player plays each game, from the injury report: out until the return date (long-term injured: all week),
 // Questionable ~60% and Doubtful ~25% for the next game, and managed players on the 2nd night of a back-to-back at the rate they've played those
 const PQ={Q:.6,D:.25};
+const dayBefore=d=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()-1);return x};
+/* not on the report, but he keeps sitting second nights after playing the first (twice or more). Players without such
+   a record sit about one in nine, and his own record counts more the longer it is. A lower chance = no change */
+const REST={p:.12,n:2,min:.5};
+function restOdds(name,team){const R=(D.injreport||{}).rest,id=R&&espnId(name,team),r=id&&R[id];if(!r)return null;const q=(r[0]+REST.p*REST.n)/(r[1]+REST.n);return q>=REST.min?{q,sat:r[0],n:r[1],miss:r[2]}:null}
 function availW(name,p,raw,gs){const e=irEntry(name,p.team),w=gs.map(g=>g?1:0),first=gs.findIndex(Boolean),longInj=/^INJ/.test(p.inj||"");let code=null;
   if(e&&e.fs==="OFS")return {w:w.map(()=>0),code:"OFS"};
   if(!e||!e.ret){if(longInj)return {w:w.map(()=>0),code:"INJ"}}
@@ -2797,7 +2802,8 @@ function availW(name,p,raw,gs){const e=irEntry(name,p.team),w=gs.map(g=>g?1:0),f
     else if(/question/i.test(st)||e.fs==="GTD"){code="Q";if(first>=0)w[first]=PQ.Q}
     const b=e.b2b||[];if(b.length>=2&&(e.why==="mgmt"||e.why==="rest")){const r=b.filter(x=>x[2]).length/b.length;
       gs.forEach((g,i)=>{if(!g||!w[i])return;const prev=new Date(g[0]+"T12:00:00");prev.setDate(prev.getDate()-1);
-        if(i>0?raw[i-1]:games(p.team,[prev])[0]){if(r<w[i]){w[i]=r;code=code||"B2B"}}})}}
+        if(i>0?raw[i-1]:games(p.team,[prev])[0]){if(r<w[i]){w[i]=r;code=code||"B2B"}}});return {w,code}}}
+  const r=restOdds(name,p.team);if(r)gs.forEach((g,i)=>{if(!g||!w[i]||r.miss===ymd(dayBefore(g[0])))return;if((i>0?raw[i-1]:games(p.team,[dayBefore(g[0])])[0])&&1-r.q<w[i]){w[i]=1-r.q;code=code||"B2B"}});
   return {w,code}}
 function prepEntry(name,p,el,days){const raw=games(p.team,days),gs=raw.map(g=>g&&!tipped(g)?g:null),A=availW(name,p,raw,gs);
   return {name,p,el:elOf(el,p.pos),gs,av:A.w,code:A.code,lost:gs.reduce((a,g,i)=>a+(g?1-A.w[i]:0),0),from:0,to:6}}
@@ -4538,12 +4544,14 @@ function pullInit(el,parts){
     if(t.on==null&&Math.hypot(x,y)>8){t.on=y>Math.abs(x)&&el.scrollTop<=0;if(t.on)el.style.overflowY="hidden"}
     if(t.on){const d=Math.max(0,y-8),p=(1-1/(d*.55/H+1))*H;shift(p);paint(p)}},{passive:true});
   el.addEventListener("touchend",end,{passive:true});el.addEventListener("touchcancel",end,{passive:true})}
-/* ---------- Sunday closer: the last day of the week, played for category wins, because the standings count every category ----------
+/* ---------- Today's lineup and Sunday closer: played for category wins, because the standings count every category ----------
+   Shows on any day with more players than spots, and always on the last day of the week, when it can also use the adds left.
    Starts from the lineup that's actually set, then tries one swap at a time (start a bench player, add a free agent, sit
    someone) and keeps the one that adds the most expected category wins, until nothing helps. Spots lock at tip-off, and
    players in the middle of a game count for the part of it still to play. */
-const CL_GAIN=.05,CL_ADD=.1,CL_MAX=6,CL_FA=16;
-const clOn=()=>{const L=D&&D.league,sc=D&&D.score;if(!L||!sc||sc.week!==L.week)return false;const w=(L.weeks||{})[L.week];return etDay()===(w?w[1]:ymd(weekDays(0)[6]))};
+const CL_GAIN=.05,CL_ADD=.1,CL_NEAR=.02,CL_MAX=6,CL_FA=16;
+const clWk=()=>{const L=D&&D.league,sc=D&&D.score;return !!L&&!!sc&&sc.week===L.week};
+const clOn=()=>{if(!clWk())return false;const w=(D.league.weeks||{})[D.league.week];return etDay()===(w?w[1]:ymd(weekDays(0)[6]))};
 /* one team today: open spots, untipped players, and what's left for the ones already playing */
 function clSide(t,SB,day,L0){const days=weekDays(0),L={...L0},pool=prepPool(t,days),by=new Map(pool.map(x=>[norm(x.name),x])),lk=new Set(),live=[],set=new Set();
   for(const p of SB.players){if(!p.active)continue;const G=games(p.ab,[day])[0],x=by.get(norm(p.name)),tip=p.g?p.g.state!=="pre":!!G&&tipped(G);
@@ -4553,20 +4561,23 @@ function clSide(t,SB,day,L0){const days=weekDays(0),L={...L0},pool=prepPool(t,da
     const mins=/^(\d+):(\d+)/.exec((p.g||{}).clock||""),q=(p.g||{}).period||1,rem=mins?+mins[1]+mins[2]/60:0;
     const f=p.g?p.g.state==="in"?(rem+12*Math.max(0,4-q))/48:0:G[3]?Math.max(0,1-(Date.now()-Date.parse(G[3]))/9e6):0;
     const av=p.line?1:availW(x.name,x.p,[G],[G]).w[0];if(f>0&&av>=.5)live.push({x,g:Math.min(1,f)*av,st:p.g?gStatus(p.g,p.ab).t.replace(/^(Q\d|OT) .*/,"$1"):"Live"})}
-  return {L,live,set,locked:lk.size,pool:pool.filter(x=>!lk.has(norm(x.name)))}}
-function clCalc(){const days=weekDays(0),i=6,day=days[i],me=myTeam(),opp=weekOpp(D.league.week),T=sbTeams();if(!me||!opp||!T||!T[0]||!T[1])return null;
+  return {L,live,set,locked:lk.size,all:pool,pool:pool.filter(x=>!lk.has(norm(x.name)))}}
+function clCalc(){const days=weekDays(0),i=days.findIndex(d=>ymd(d)===etDay()),day=days[i],end=clOn(),me=myTeam(),opp=weekOpp(D.league.week),T=sbTeams();if(i<0||!me||!opp||!T||!T[0]||!T[1])return null;
   // the live totals only cover the last seven days, so a two-week matchup uses the hourly ones
-  const w=(D.league.weeks||{})[D.league.week],long=w&&w[0]<ymd(days[0]),tot=sbTotals(),base0=t=>long&&liveBase(t.id)||baseOf(tot[t.id]),bA=base0(me),bB=base0(opp),on=x=>x.gs[i]&&x.av[i]>=.5;
+  const w=(D.league.weeks||{})[D.league.week],long=w&&w[0]<ymd(days[0]),tot=sbTotals(),base0=t=>long&&liveBase(t.id)||baseOf(tot[t.id]),bA=base0(me),bB=base0(opp),on=x=>x.gs[i]&&x.av[i]>=.5,can=x=>x.gs[i]&&x.av[i]>0;
   const L0={...lineupSlots()};for(const id of [me.id,opp.id])for(const d of Object.values(D.score.teams[id].days)){const c={};d.forEach(r=>{if(!/^(BN|IL)/.test(r.slot))c[r.slot]=(c[r.slot]||0)+1});for(const k in c)L0[k]=Math.max(L0[k]||0,c[k])}
   const A0=clSide(me,T[0],day,L0),B0=clSide(opp,T[1],day,L0),L=A0.L,n=Object.values(L).reduce((a,b)=>a+b,0),mine=A0.pool.filter(x=>!x.il);
-  const proj=(l,live,b)=>{const P=weekNew();live.forEach(o=>P.st.set(o.x,o.g));l.forEach(x=>P.st.set(x,x.av[i]));return weekSum(P,b)};
-  const theirs=startDay(B0.pool.filter(on),B0.L),B=proj(theirs,B0.live,bB);
+  // before the last day, both teams also play the rest of the week with their best lineups
+  const rest=S=>{const m=new Map();if(!end)for(let j=i+1;j<7;j++)startDay(S.all.filter(x=>x.av[j]>=.5),L0).forEach(x=>m.set(x,(m.get(x)||0)+x.av[j]));return m},rA=rest(A0),rB=rest(B0);
+  const proj=(l,live,b,r)=>{const P=weekNew(),put=(x,g)=>P.st.set(x,(P.st.get(x)||0)+g);r.forEach((g,x)=>put(x,g));live.forEach(o=>put(o.x,o.g));l.forEach(x=>put(x,x.av[i]));return weekSum(P,b)};
+  const theirs=startDay(B0.pool.filter(on),B0.L),B=proj(theirs,B0.live,bB,rB);
   const fits=l=>l.length<=n&&startDay(l,L).length===l.length;
-  const run=l=>{const A=proj(l,A0.live,bA),cs=prepOdds(A,B);return {l,A,cs,w:cs.reduce((a,c)=>a+(c.p||0),0)}};
-  let start=mine.filter(x=>A0.set.has(x)&&on(x));if(!fits(start))start=startDay(start,L);
+  const run=l=>{const A=proj(l,A0.live,bA,rA),cs=prepOdds(A,B);return {l,A,cs,w:cs.reduce((a,c)=>a+(c.p||0),0)}};
+  // a starter who may not play counts for that chance, so the pick to replace him says who he is
+  let start=mine.filter(x=>A0.set.has(x)&&can(x));if(!fits(start))start=startDay(start,L);
   const base=run(start),adds=(D.league.adds||{})[me.id]||[],left=Math.max(0,(D.league.maxadds||PREP_ADDS)-adds.length);
   const c=ctx0("season"),taken=rostered(),keep=keepSet(),fresh=new Set(adds.map(a=>norm(a[1])));
-  const fas=!left||!n?[]:c.list.filter(p=>!taken.has(norm(p.name))&&!/^INJ/.test(p.inj||"")&&p.rank<=300&&p.g>=5&&games(p.team,[day])[0]).map(p=>({...prepEntry(p.name,blendP(p.name)||p,null,days),fa:1})).filter(x=>!x.code&&on(x)).map(x=>({x,w:run([...start,x]).w})).sort((a,b)=>b.w-a.w).slice(0,CL_FA).map(o=>o.x);
+  const fas=!end||!left||!n?[]:c.list.filter(p=>!taken.has(norm(p.name))&&!/^INJ/.test(p.inj||"")&&p.rank<=300&&p.g>=5&&games(p.team,[day])[0]).map(p=>({...prepEntry(p.name,blendP(p.name)||p,null,days),fa:1})).filter(x=>!x.code&&on(x)).map(x=>({x,w:run([...start,x]).w})).sort((a,b)=>b.w-a.w).slice(0,CL_FA).map(o=>o.x);
   // who makes room for a pickup: the lowest-ranked player who isn't starting. Nobody whose game has started, he may be locked
   const drops=dropCands(me.roster,14).filter(d=>!keep.has(d.r.name)&&(d.p.rank>120||fresh.has(norm(d.r.name)))).sort((a,b)=>b.p.rank-a.p.rank).map(d=>mine.find(x=>x.name===d.r.name)).filter(x=>{if(!x||x.code)return false;const g=games(x.p.team,[day])[0];return !g||!tipped(g)});
   let cur=base,used=0;const moves=[];
@@ -4574,23 +4585,37 @@ function clCalc(){const days=weekDays(0),i=6,day=days[i],me=myTeam(),opp=weekOpp
     const tr=(o,x)=>{const l=cur.l.filter(y=>y!==o);if(x)l.push(x);const drop=x&&x.fa?drops.find(d=>!l.includes(d)&&!moves.some(m=>m.drop===d||m.x===d||m.o===d&&d!==o)):null;if(x&&x.fa&&!drop)return;
       const r=run(l),v=r.w-cur.w-(x&&x.fa?CL_ADD-CL_GAIN:0);if(v>=CL_GAIN&&(!best||v>best.v)&&fits(l))best={r,v,mv:{k:x?x.fa?"add":"start":"sit",x,o,drop}}};
     const inn=mine.filter(x=>on(x)&&!cur.l.includes(x)&&!moves.some(m=>m.o===x||m.drop===x)).concat(used<left?fas.filter(x=>!cur.l.includes(x)):[]);
-    for(const o of [null,...cur.l]){if(o&&moves.some(m=>m.x===o))continue;if(o)tr(o,null);for(const x of inn)tr(o,x)}
+    for(const o of [null,...cur.l]){if(o&&moves.some(m=>m.x===o))continue;if(o&&end)tr(o,null);for(const x of inn)tr(o,x)}
     if(!best)break;if(best.mv.k==="add")used++;moves.push(best.mv);cur=best.r}
   moves.forEach(m=>{m.id=[m.k,m.x&&m.x.name,m.o&&m.o.name].join("|");m.by=[m.x,m.o].filter(Boolean).map(x=>x.gs[i][3]).filter(Boolean).sort()[0]});
   const apply=off=>{const l=moves.reduce((l,m)=>off.has(m.id)?l:l.filter(y=>y!==m.o).concat(m.x||[]),start);return run(fits(l)?l:startDay(l,L))};
   moves.forEach(m=>{const wo=apply(new Set([m.id]));m.gain=cur.cs.map((q,h)=>(q.p||0)-(wo.cs[h].p||0))});
   const live=[0,0,0],M=MU.map(([lab,k],h)=>{const v=t=>k==="fgp"?t.fga?t.fgm/t.fga:0:k==="ftp"?t.fta?t.ftm/t.fta:0:t[k],a=v(bA),b=v(bB),s=a===b?0:((a>b)!==(k==="to")?1:-1);live[s===1?0:s===-1?1:2]++;return {a,b,s}});
-  return {i,B,base,cur,moves,apply,live,M,left,theirs,liveA:A0.live,liveB:B0.live,late:A0.locked+B0.locked>0}}
+  // who sits: everyone with a game still to come who isn't in the lineup, with the closest player he could replace
+  const sits=l=>{const w=run(l);return mine.filter(x=>can(x)&&!l.includes(x)).map(x=>{let b=null;for(const o of l){const q=l.filter(y=>y!==o).concat(x);if(!fits(q))continue;const r=run(q);if(!b||r.w>b.w)b={w:r.w,o,d:r.cs.map((c,h)=>(c.p||0)-(w.cs[h].p||0))}}return {x,o:b&&b.o,d:b&&b.d,v:b?b.w-w.w:-9}}).sort((a,b)=>b.v-a.v)};
+  return {i,B,base,cur,moves,apply,sits,end,n,games:mine.filter(can).length,busy:n>0&&mine.filter(can).length>n,live,M,left,theirs,liveA:A0.live,liveB:B0.live,late:A0.locked+B0.locked>0}}
 let CLC=null;const CLOFF=new Set();
 /* worked out again when the stats, the data or the minute change */
-function clGet(){if(!clOn())return null;const k=[D.updated,D.league.updated,D.score.updated,(D.injreport||{}).updated,LV.last,Math.floor(Date.now()/6e4),[...keepSet()]].join("|");
-  if(!CLC||CLC.k!==k)CLC={k,C:clCalc()};const C=CLC.C;if(C){const off=new Set(C.moves.map(m=>m.id).filter(x=>CLOFF.has(x)));C.off=off;C.sel=off.size?C.apply(off):C.cur;C.done=!C.sel.l.length&&!C.theirs.length&&!C.liveA.length&&!C.liveB.length}return C}
+function clGet(){if(!clWk())return null;const k=[D.updated,D.league.updated,D.score.updated,(D.injreport||{}).updated,LV.last,Math.floor(Date.now()/6e4),[...keepSet()]].join("|");
+  if(!CLC||CLC.k!==k)CLC={k,C:clCalc()};const C=CLC.C;if(C){const off=new Set(C.moves.map(m=>m.id).filter(x=>CLOFF.has(x)));C.off=off;C.sel=off.size?C.apply(off):C.cur;C.out=C.sits(C.sel.l);C.done=!C.sel.l.length&&!C.theirs.length&&!C.liveA.length&&!C.liveB.length}return C}
 const clIn=(C,h)=>[C.base.cs[h].p,C.cur.cs[h].p].some(p=>p!=null&&p>.05&&p<.95);
 const clBy=m=>m.by?" by "+tipTxt(m.by):"";
 /* the picks need to know which games have started, so they wait for the first look at the live games */
-const clWait=()=>LV.busy&&!LV.games&&clOn();
-function clCard(){const w=clWait(),C=w?null:clGet();if(w)return `<a class="cl-card" href="#closer"><span class="cl-ic">${ph("timer",18,"f")}</span><span class="cl-t"><b>Sunday closer</b><small>${ldr("sm")}</small></span>${ph("next",15,"b")}</a>`;if(!C)return "";const M=C.moves.filter(m=>!C.off.has(m.id)).sort((a,b)=>String(a.by).localeCompare(String(b.by))),k=MU.filter((_,h)=>clIn(C,h)).length;
-  return `<a class="cl-card" href="#closer"><span class="cl-ic">${ph("timer",18,"f")}</span><span class="cl-t"><b>Sunday closer</b><small>${C.done?"All games are in":`${k} in play · ${M.length?`${M.length} move${M.length>1?"s":""}${clBy(M[0])}`:"nothing to change"}`}</small></span>${ph("next",15,"b")}</a>`}
+const clWait=()=>LV.busy&&!LV.games&&clWk()&&(clOn()||clFull());
+/* more players with a game today than spots to put them in */
+const clFull=()=>{const i=weekDays(0).findIndex(d=>ymd(d)===etDay()),me=myTeam(),n=Object.values(lineupSlots()).reduce((a,b)=>a+b,0);return i>=0&&!!me&&prepPool(me,weekDays(0)).filter(x=>!x.il&&x.gs[i]&&x.av[i]>0).length>n};
+const clName=()=>clOn()?"Sunday closer":"Today's lineup",clShow=C=>!!C&&(C.end||C.busy||C.moves.length>0);
+function clCard(){const w=clWait(),C=w?null:clGet(),box=t=>`<a class="cl-card" href="#closer"><span class="cl-ic">${ph(clOn()?"timer":"team",18,"f")}</span><span class="cl-t"><b>${clName()}</b><small>${t}</small></span>${ph("next",15,"b")}</a>`;
+  if(w)return box(ldr("sm"));if(!clShow(C))return "";
+  const M=C.moves.filter(m=>!C.off.has(m.id)).sort((a,b)=>String(a.by).localeCompare(String(b.by))),k=MU.filter((_,h)=>clIn(C,h)).length,N=C.out.length,nm=m=>`${{start:"Start",add:"Add",sit:"Sit"}[m.k]} ${pn((m.x||m.o).name)}`;
+  if(C.done)return box("All games are in");
+  if(M.length)return box((M.length>1?`${M.length} moves`:nm(M[0]))+clBy(M[0])+(C.end&&!C.busy?` · ${k} in play`:""));
+  return box(C.busy?`Sit ${N>2?N:C.out.map(o=>pn(o.x.name)).join(", ")} · nothing to change`:`${k} in play · nothing to change`)}
+/* tip time, with his status in front when he might not play */
+const clTip=(C,x)=>(x.av[C.i]<1&&x.code?`<em class="cl-q">${esc(x.code)}</em> `:"")+(x.gs[C.i][3]?tipTxt(x.gs[C.i][3]):"");
+/* a player who sits. When it's close, what starting him instead would do to each category */
+function clSit(C,{x,o,d,v}){const rest=x.code==="B2B"&&x.av[C.i]<.5,near=!rest&&o&&v>-CL_NEAR&&v<CL_GAIN,top=near?d.map((q,h)=>[Math.round(q*100),h]).filter(([q])=>Math.abs(q)>=2).sort((p,q)=>Math.abs(q[0])-Math.abs(p[0])).slice(0,4):[];
+  return `<button class="cl-m on" data-pl="${esc(x.name)}"><span class="cl-av">${av0(x.name,x.p.team)}</span><span class="cl-t"><b>${pn(x.name)}</b><small>${[clTip(C,x),rest?"often rests on back-to-backs":near?`close call with ${pn(o.name)}`:""].filter(Boolean).join(" · ")}</small>${top.length?`<span class="cl-g">${top.map(([q,h])=>`<span>${MU[h][0]} <em class="${q<0?"dn":"up"}">${q>0?"+":"−"}${Math.abs(q)}%</em></span>`).join("")}</span>`:""}</span></button>`}
 function clMove(m,on){const nm=x=>pn(x.name),a=m.x||m.o,top=m.gain.map((d,h)=>[Math.round(d*100),h]).filter(([d])=>Math.abs(d)>=3).sort((p,q)=>Math.abs(q[0])-Math.abs(p[0])).slice(0,3);
   const sub=[m.x&&m.o&&m.o!==m.drop?`for ${nm(m.o)}`:"",m.drop?`drop ${nm(m.drop)}`:"",m.x&&!m.o&&!m.drop?"open spot":""].filter(Boolean).join(", ");
   return `<button class="cl-m${on?" on":""}" data-clm="${esc(m.id)}" role="switch" aria-checked="${on}"><span class="cl-av">${av0(a.name,a.p.team)}</span><span class="cl-t"><b>${{start:"Start",add:"Add",sit:"Sit"}[m.k]} ${nm(a)}</b><small>${[sub,clBy(m).trim()].filter(Boolean).join(" · ")}</small><span class="cl-g">${top.map(([d,h])=>`<span>${MU[h][0]} <em class="${d<0?"dn":"up"}">${d>0?"+":"−"}${Math.abs(d)}%</em></span>`).join("")}</span></span><span class="cl-ck">${ph("check",14,"b")}</span></button>`}
@@ -4602,20 +4627,22 @@ function clRow(C,h){const [lab,k]=MU[h],m=C.M[h],p=C.sel.cs[h].p,p0=C.base.cs[h]
 function morph(a,b){if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);return}if(a.nodeType!==1){if(a.data!==b.data)a.data=b.data;return}
   for(const t of [...a.attributes])if(!b.hasAttribute(t.name))a.removeAttribute(t.name);for(const t of b.attributes)if(a.getAttribute(t.name)!==t.value)a.setAttribute(t.name,t.value);
   const x=[...a.childNodes],y=[...b.childNodes];y.forEach((n,i)=>x[i]?morph(x[i],n):a.appendChild(n));x.slice(y.length).forEach(n=>n.remove())}
-function vClose(){$("#ppTitle").textContent="Sunday closer";if(clWait()){$("#ppBody").innerHTML=`<div class="rq"><h2 class="alh" id="ppName">Sunday closer</h2>${ldw()}</div>`;return}
+function vClose(){const T=clName();$("#ppTitle").textContent=T;if(clWait()){$("#ppBody").innerHTML=`<div class="rq"><h2 class="alh" id="ppName">${T}</h2>${ldw()}</div>`;return}
   const C=clGet(),was=$("#ppBody > .cl");
-  if(!C){$("#ppBody").innerHTML='<div class="rq"><h2 class="alh" id="ppName">Sunday closer</h2><p class="empty">Opens on the last day of the week.</p></div>';return}
+  if(!clShow(C)){$("#ppBody").innerHTML=`<div class="rq"><h2 class="alh" id="ppName">${T}</h2><p class="empty">${C&&C.late?"Nothing left to set today.":"Everyone with a game today has a spot."}</p></div>`;return}
   const s=C.sel,n=C.moves.length-C.off.size,all=MU.map((_,h)=>h),inn=all.filter(h=>clIn(C,h)).sort((a,b)=>Math.abs(C.cur.cs[a].p-.5)-Math.abs(C.cur.cs[b].p-.5)),dec=w=>all.filter(h=>!inn.includes(h)&&(C.cur.cs[h].p>=.5)===w).map(h=>MU[h][0]).join(", "),won=dec(true),lost=dec(false),ct=C.live;
   const st=(b,l,c="")=>`<span><b${c}>${b}</b><small>${l}</small></span>`,plays=(l,live,t)=>{const N=l.length+live.length;return `<span><small>${t} ${N||"no one"} left</small>${live.map(o=>clP(o.x,esc(o.st))).join("")}${l.slice().sort((a,b)=>String(a.gs[C.i][3]).localeCompare(String(b.gs[C.i][3]))).map(x=>clP(x,x.gs[C.i][3]?tipTxt(x.gs[C.i][3]):"")).join("")}</span>`};
   // a few players left: they matter most, so they go first. A full slate goes to the bottom
-  const lf=C.late&&!C.done?plays(s.l,C.liveA,"You have")+plays(C.theirs,C.liveB,"They have"):"",few=Math.max(s.l.length+C.liveA.length,C.theirs.length+C.liveB.length)<=3;
+  const lf=C.end&&C.late&&!C.done?plays(s.l,C.liveA,"You have")+plays(C.theirs,C.liveB,"They have"):"",few=Math.max(s.l.length+C.liveA.length,C.theirs.length+C.liveB.length)<=3;
   const tick=inn.some(h=>Math.abs(s.cs[h].p-C.base.cs[h].p)>=.02);
-  const html=`<div class="rq cl"><h2 class="alh" id="ppName">Sunday closer</h2><div class="cl-o">${st(ct[0]+"-"+ct[1]+(ct[2]?"-"+ct[2]:""),C.done?"Final score":"Score now")}${C.done?"":st(C.base.w.toFixed(1),"Likely wins")}${C.moves.length?st(s.w.toFixed(1),n?`With ${n} move${n>1?"s":""}`:"No moves",s.w>C.base.w+.05?' class="up"':""):""}</div>
-<div class="cl-h"><b>${C.done?"All games are in":C.moves.length>1?"Best moves":C.moves.length?"Best move":"Nothing to change"}</b><span>${C.moves.length&&C.left?`${C.left} add${C.left>1?"s":""} left`:""}</span></div><div>${C.moves.map(m=>clMove(m,!C.off.has(m.id))).join("")}</div>
-<div class="cl-w cl-l"${lf&&few?"":" hidden"}>${few?lf:""}</div>
+  const lead=C.end?'':st(C.games,C.late?"Games left":"Games today")+st(C.n,C.late?"Spots left":"Spots");
+  const line=C.out.length?`<div class="cl-h"><b>Sit</b>${C.moves.length?"":`<span class="cl-set">${ph("check",13,"b")}Already set</span>`}</div><div>${C.out.map(o=>clSit(C,o)).join("")}</div>${lf?"":`<div class="cl-h"><b>Start</b></div><div class="cl-w cl-l">${[0,1].map(q=>`<span>${s.l.slice().sort((a,b)=>String(a.gs[C.i][3]).localeCompare(String(b.gs[C.i][3]))).filter((_,j,l)=>(j<Math.ceil(l.length/2))===!q).map(x=>clP(x,clTip(C,x))).join("")}</span>`).join("")}</div>`}`:"";
+  const html=`<div class="rq cl"><h2 class="alh" id="ppName">${T}</h2><div class="cl-o">${!C.end?lead:st(ct[0]+"-"+ct[1]+(ct[2]?"-"+ct[2]:""),C.done?"Final score":"Score now")}${C.done||!C.end?"":st(C.base.w.toFixed(1),"Likely wins")}${C.end&&C.moves.length?st(s.w.toFixed(1),n?`With ${n} move${n>1?"s":""}`:"No moves",s.w>C.base.w+.05?' class="up"':""):""}</div>
+<div class="cl-h"${line&&!C.moves.length?" hidden":""}><b>${C.done?"All games are in":C.moves.length>1?"Best moves":C.moves.length?"Best move":"Nothing to change"}</b><span>${C.end&&C.moves.length&&C.left?`${C.left} add${C.left>1?"s":""} left`:""}</span></div><div>${C.moves.map(m=>clMove(m,!C.off.has(m.id))).join("")}</div>
+<div>${line}</div>${!C.end?"</div>":`<div class="cl-w cl-l"${lf&&few?"":" hidden"}>${few?lf:""}</div>
 <div class="cl-h"${inn.length?"":" hidden"}><b>Still in play</b><span class="cl-k"${tick?"":" hidden"}><u></u>before moves</span></div><div>${inn.map(h=>clRow(C,h)).join("")}</div>
 <div class="cl-h"><b>Decided</b></div><div class="cl-x"${won?"":" hidden"}><span class="up">${ph("check",14,"b")}</span><b>${won}</b></div><div class="cl-x"${lost?"":" hidden"}><span class="dn">${ph("x",14,"b")}</span><b>${lost}</b></div>
-<div class="cl-h"${lf&&!few?"":" hidden"}><b>Left to play</b></div><div class="cl-w cl-l"${lf&&!few?"":" hidden"}>${few?"":lf}</div></div>`;
+<div class="cl-h"${lf&&!few?"":" hidden"}><b>Left to play</b></div><div class="cl-w cl-l"${lf&&!few?"":" hidden"}>${few?"":lf}</div></div>`}`;
   if(!was){$("#ppBody").innerHTML=html;return}const t=document.createElement("template");t.innerHTML=html;morph(was,t.content.firstChild)}
 function clClick(e){if(e.target.closest("[data-pl]"))return false;
   const m=e.target.closest("[data-clm]");if(m){const k=m.dataset.clm;CLOFF.has(k)?CLOFF.delete(k):CLOFF.add(k);vClose();const c=$("#muCard");if(c)c.innerHTML=muCardHTML();return true}
