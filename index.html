@@ -1517,7 +1517,7 @@ body:not(.lgwk) #rangeCtl #lgWks,body.lgwk #rangeCtl #range,body.lgwk #rangeCtl 
 .rq .bd-r{display:flex;align-items:center;width:100%;min-height:52px;padding:0;border-bottom:1px solid var(--hl);font-variant-numeric:tabular-nums}.bd-r .ra-n b em{margin-left:8px;font-size:12px;font-weight:600;font-style:normal;color:var(--acc)}
 .rq .bd-r.on{margin:0 -16px;padding:0 16px;width:calc(100% + 32px);background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 15%,transparent),transparent 70%)}.bd-r.on .ra-b i{background:var(--acc)}
 .bd-r .av{flex:none;width:36px;height:36px;margin-right:12px}.bd-r>em{flex:none;width:48px;text-align:right;font-size:15px;font-weight:500;font-style:normal;color:var(--mute)}.bd-r>strong{flex:none;width:56px;text-align:right;font-size:16px;font-weight:700}
-.ra-h.bd-h span:not(:first-child){width:48px;font-size:12.5px;font-weight:500;color:var(--mute)}.ra-h.bd-h span:last-child{width:56px}.ra-h.bd-1{margin-top:0}.bd .ra-h span.bd-w:last-child{flex:none;width:auto;white-space:nowrap}.bd .tmore{padding:0;text-align:left}
+.ra-h.bd-h span:not(:first-child){width:46px;font-size:12.5px;font-weight:500;color:var(--mute)}.ra-h.bd-h span:last-child{width:56px}.bd .tfc.bd-c{margin:4px 0 6px}.bd-c span{text-align:center;padding:4px 0}.bd-c small{display:block;margin-top:1px;font-size:12px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}.bd-c small.up{color:rgb(var(--pos))}.bd-c small.dn{color:rgb(var(--neg))}.bd-c .off{opacity:.45}.hint.bd-l{margin-top:12px}.bd-t .ra-h.bd-1{min-height:30px;margin-top:8px;padding-bottom:0;border:0}.ra-h.bd-1{margin-top:0}.bd .ra-h span.bd-w:last-child{flex:none;width:auto;white-space:nowrap}.bd .tmore{padding:0;text-align:left}
 .bd-n{display:block;margin:8px 0 0;font-size:13px;color:var(--mute);text-decoration:none}.bd-n b{font-weight:600;color:var(--acc)}
 @media (min-width:900px){.rq .bd-r.on{margin:0 -28px;padding:0 28px;width:calc(100% + 56px)}.bd .ra-o{max-width:560px}}
 </style>
@@ -1922,6 +1922,8 @@ function row(name,slot,opt={}){
   const inj=injTag((sz||p||{}).inj,name,(sz||p||{}).team),info=few||(opt.gw?gamesLeft(team)+"G left":nextOpp(team));
   return rowLine({name,team,p,cls:opt.cls,mv:mvSmall(d,RG==="season"?"over the last 2 weeks":"vs season"),sub:[esc(b.pos||""),esc(tm3(team)),inj||(opt.extra?few:info),opt.extra].filter(Boolean).join(" · ")})}
 function longOut(r){if(/^IL/.test(r.slot||""))return true;const sz=look(ctx("season").idx,r.name),I=injInfo(r.name,(sz||{}).team||"",(sz||{}).inj);return !!I&&I.kind==="out"&&I.miss>=3}
+/* players who can't be part of a suggested trade: anyone out on another team; of mine only those back too late to matter */
+function noDeal(r,mine){if(!mine)return longOut(r);const p=look(ctx0("season").idx,r.name),L=p&&lateOut(r.name,p.team,p.inj);return !p||!!L&&L.w<.6}
 function homeRows(roster){const sorted=sortItems(roster,"roster",r=>r.name,r=>r.slot),on=sorted.filter(r=>!longOut(r)),out=sorted.filter(longOut),r1=r=>row(r.name,r.slot);
   return rowHead("Roster",on.length+outBtn(outLink("lineup"),"goln","Set lineup","Set your lineup in the league app"),"roster")+on.map(r1).join("")+(out.length?rowHead("Out",out.length,null,"dim")+`<div class="outg">${out.map(r1).join("")}</div>`:"")}
 function rosterRows(roster,list){sortBar(list,PKEYS,PSORT);return rowHead("Roster",`<button class="rsort" data-sm="${list}" aria-label="Sort">${ph("sort",13)}${PSORT[S.sort[list].k][0]}</button>`,list)+sortItems(roster,list,r=>r.name,r=>r.slot).map(r=>row(r.name,r.slot)).join("")}
@@ -2000,7 +2002,7 @@ function balanceTrades(G,R,c){
   // fair is what the other team sees: normal values. With a build on, it also can't cost me build value
   const c0=ctx0(S.range),nv=x=>c===c0?x.ros:rosOf(x.name,c0).ros,sum=(l,f)=>l.reduce((a,x)=>a+f(x),0),rg=sum(G,nv),rr=sum(R,nv),bg=sum(G,x=>x.ros),br=sum(R,x=>x.ros),d0=rr-rg,fair=sc=>Math.max(4,.12*sc),sc0=Math.max(Math.abs(rg),Math.abs(rr),1);
   if(d0>=-.08*sc0&&d0<=fair(sc0))return [];
-  const keep=keepSet(),pool=(t,used,mine)=>t.roster.filter(r=>!used.has(r.name)&&!longOut(r)&&!(mine&&keep.has(r.name))).map(r=>rosOf(r.name,c)).filter(x=>x.p&&x.p.g>=(S.range==="season"?5:1)&&x.p.rank<=175);
+  const keep=keepSet(),pool=(t,used,mine)=>t.roster.filter(r=>!used.has(r.name)&&!noDeal(r,mine)&&!(mine&&keep.has(r.name))).map(r=>rosOf(r.name,c)).filter(x=>x.p&&x.p.g>=(S.range==="season"?5:1)&&x.p.rank<=175);
   const mine=pool(me,S.give,true),his=pool(ot,S.get),use=CATS.map((_,i)=>i).filter(i=>!S.punt.has(i)),b=rosRanks(c),a0=rosRanks(c,S.give,S.get),net0=use.reduce((q,i)=>q+b[i]-a0[i],0),kind=new Map(),K=n=>{if(!kind.has(n))kind.set(n,marketOf(n).kind);return kind.get(n)},res=[];
   for(const g of mine)for(const r of his){const a=rg+nv(g),z=rr+nv(r),d=z-a,sc=Math.max(Math.abs(a),Math.abs(z),1),dm=br+r.ros-bg-g.ros;
     if(d<-.08*sc||d>fair(sc)||Math.abs(d)>=Math.abs(d0)||c!==c0&&dm<-.08*sc)continue;
@@ -2064,7 +2066,7 @@ function findTrades(need,who,punt=S.punt){
   const key=[who?who.n:"",[...keepSet()],S.range,[...punt],need,D.league.updated,D.updated,etDay()].join("|");if(FIND.key===key)return FIND.out;
   // my side is judged by the build that is on, the other side by normal values and all nine categories
   const c=ctx(S.range,punt),c0=ctx0(S.range),ts=D.league.teams,n=ts.length,nine=CATS.map((_,i)=>i),use=nine.filter(i=>!punt.has(i)),keep=who?keepSet():new Set();
-  const all=new Map(ts.map(t=>[t.id,t.roster.map(r=>{const x=rosOf(r.name,c),z=c===c0?x:rosOf(r.name,c0);return {n:r.name,x,z,cats:CATS.map((_,i)=>x.p?(x.p.cats[i]||0)*x.w:0),ok:!!x.p&&(who&&norm(r.name)===norm(who.n)||x.p.g>=(S.range==="season"?5:1)&&Math.min(x.p.rank,z.p.rank)<=150&&!longOut(r)&&!(t.id===me.id&&keep.has(r.name)))}})]));
+  const all=new Map(ts.map(t=>[t.id,t.roster.map(r=>{const x=rosOf(r.name,c),z=c===c0?x:rosOf(r.name,c0);return {n:r.name,x,z,cats:CATS.map((_,i)=>x.p?(x.p.cats[i]||0)*x.w:0),ok:!!x.p&&(who&&norm(r.name)===norm(who.n)||x.p.g>=(S.range==="season"?5:1)&&Math.min(x.p.rank,z.p.rank)<=150&&!noDeal(r,t.id===me.id)&&!(t.id===me.id&&keep.has(r.name)))}})]));
   const sums=new Map(ts.map(t=>[t.id,CATS.map((_,i)=>all.get(t.id).reduce((a,o)=>a+o.cats[i],0))]));
   const sides=list=>{const l=list.filter(o=>o.ok),out=l.map(o=>({ps:[o],ros:o.x.ros,ros0:o.z.ros,cats:o.cats}));
     for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++)out.push({ps:[l[i],l[j]],ros:l[i].x.ros+l[j].x.ros,ros0:l[i].z.ros+l[j].z.ros,cats:CATS.map((_,k)=>l[i].cats[k]+l[j].cats[k])});return out};
@@ -2139,10 +2141,10 @@ function ideaClick(e){
   return false}
 /* rest-of-season view of a player: per-game value and the games he's expected to play */
 function rosOf(name,c){const p=look(c.idx,name);if(!p)return {name,p:null,w:1,left:0,plays:0,vpg:0,ros:0};
-  const I=injInfo(name,p.team,p.inj),left=teamLeft(p.team).length,w=I?I.avail:1;
+  const I=injInfo(name,p.team,p.inj),L=lateOut(name,p.team,p.inj),left=teamLeft(p.team).length,w=L?L.w:1;
   const vpg=p.value||0;
   const wk=weekDays(0).map(ymd),wkg=teamLeft(p.team).filter(g=>wk.includes(g[0])).length;
-  return {name,p,I,w,left,plays:Math.round(left*w),vpg,ros:vpg*left*w,wk:I&&I.kind==="out"?Math.max(0,wkg-I.wkMiss):wkg}}
+  return {name,p,I,L,w,left,plays:Math.round(left*w),vpg,ros:vpg*left*w,wk:I&&I.kind==="out"?Math.max(0,wkg-I.wkMiss):wkg}}
 function rosRanks(c,give,get){const me=myTeam(),ts=D.league.teams,memo=new Map();
   const W=n=>{if(!memo.has(n))memo.set(n,rosOf(n,c));return memo.get(n)};
   const sums=new Map(ts.map(t=>{let ns=t.roster.map(r=>r.name);
@@ -2171,7 +2173,7 @@ function tradeHTML(c){
   const why=[];
   const better=CATS.map((lab,i)=>({lab,i,b:before[i],a:after[i]})).filter(x=>!S.punt.has(x.i));
   const up=better.filter(x=>x.a<x.b).sort((x,y)=>(y.b-y.a)-(x.b-x.a)),dn=better.filter(x=>x.a>x.b).sort((x,y)=>(y.a-y.b)-(x.a-x.b));
-  for(const x of [...G,...R])if(x.I&&x.I.kind==="out")why.push({t:"inj",h:`${esc(x.name)} is out${x.I.lab==="Season"?" for the season":x.I.lab==="Indef."?" indefinitely":` ~${Math.ceil(x.I.miss)} games`}${x.I.back?`, back ~${esc(backTxt(x.I.back))}`:""}`,s:`He'd play about ${x.plays} of his team's ${x.left} games left.`});
+  for(const x of [...G,...R])if(x.I&&x.I.kind==="out")why.push({t:"inj",h:`${esc(x.name)} is out${x.I.lab==="Season"?" for the season":x.I.lab==="Indef."?" indefinitely":` ~${Math.ceil(x.I.miss)} game${Math.ceil(x.I.miss)===1?"":"s"}`}${x.I.back?`, back ~${esc(backTxt(x.I.back))}`:""}`,s:x.L&&x.L.back?`Return dates tend to slip, so this counts him back ${esc(backTxt(x.L.back))}: about ${x.plays} of his team's ${x.left} games left.`:`He'd play about ${x.plays} of his team's ${x.left} games left.`});
   for(const x of [...G,...R])if(x.p&&x.p.g<10)why.push({t:"warn",h:`${esc(x.name)} has played only ${x.p.g} game${x.p.g>1?"s":""}`,s:`His #${x.p.rank} rank is a small sample, so treat it with care.`});
   if(up.length)why.push({t:"up",h:`Improves ${up.slice(0,3).map(x=>x.lab).join(", ")}`,s:up.slice(0,3).map(x=>`${x.lab} ${ord(x.b)} → ${ord(x.a)}`).join(" · ")});
   if(dn.length)why.push({t:"dn",h:`Costs you ${dn.slice(0,3).map(x=>x.lab).join(", ")}`,s:dn.slice(0,3).map(x=>`${x.lab} ${ord(x.b)} → ${ord(x.a)}`).join(" · ")});
@@ -2829,6 +2831,22 @@ function closeMenu(){const mn=$("#menu"),ms=mn.querySelector(".msheet");S.menu=n
   ms.addEventListener("touchend",end);ms.addEventListener("touchcancel",end)})();
 
 /* ---------- injuries ---------- */
+/* late returns (Dec 27): listed return dates slip. Of 49 players listed as out, 9 played the first game they were due back for,
+   and about 8 in 10 were back within a week of it. So the season odds, builds and trades all count a player back a week after
+   the listed date, or a quarter of the wait later when that is longer. Injury cards and lineups keep the listed date. */
+const LATE=[7,.25],LATEQ=3,LATENO=[14,45]; // days late when out, day-to-day, and days out when no date is given (short, long injury)
+function lateBack(name,team,code){const e=irEntry(name,team),i=injIdx().get(norm(name)),t=etDay(),day=(d,n)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+Math.round(n));return ymd(x)},wait=d=>Math.max(0,(new Date(d+"T12:00:00")-new Date(t+"T12:00:00"))/864e5);
+  code=(i&&i.code)||code||"";const st=(i&&i.status)||"",left=teamLeft(team);if(e&&e.fs==="OFS"||/season/i.test(st))return {d:"9999",listed:null};
+  if(e&&e.des==="P")return null;const out=e?/^out/i.test(e.st||""):/^(INJ|OUT|X)/.test(code)||!code&&/^out/i.test(st),n=+(/(\d+)\s*g/.exec(code)||[])[1]||0;
+  if(!out)return e||/^[DQ]/.test(code)||/day/i.test(st)?{d:day(e&&e.ret>t?e.ret:t,LATEQ),listed:e&&e.ret||null,q:true}:null;
+  // a week or more after the listed date, or after the games the rankings expect him to miss when that is later still
+  const late=r=>r==="9999"?r:day(r>t?r:t,Math.max(LATE[0],LATE[1]*wait(r))),ret=e&&e.ret,est=n?left[n]?left[n][0]:"9999":"";
+  let d=ret?[late(ret),est].sort().pop():est?late(est):day(t,LATENO[/^(INJ|X)/.test(code)?1:0]);
+  if(/^X/.test(code)&&d<day(t,LATENO[1]))d=day(t,LATENO[1]); // listed as out indefinitely
+  return {d,listed:ret||null,long:left.filter(g=>g[0]<(ret||est||d)).length>=5}}
+/* the same for his team's games left: how many he plays, and the first one. After a long absence he sits the second night of back-to-backs */
+function lateOut(name,team,code){const L=lateBack(name,team,code);if(!L)return null;const left=teamLeft(team),n=left.length,k=left.filter(g=>g[0]<L.d).length;
+  L.sit=new Set(L.long?left.slice(k).filter((g,i)=>{const p=left[k+i-1];return p&&irNext1(p[0],g[0])}).map(g=>g[0]):[]);L.miss=k;L.back=left[k]||null;L.w=n?(n-k-L.sit.size)/n:0;return L}
 let INJ=null;
 function injIdx(){if(!INJ){INJ=new Map();for(const x of ((D.injuries||{}).list||[]))INJ.set(norm(x.name),x)}return INJ}
 function teamLeft(team){const now=Date.now();return ((D.schedule||{})[espn(team)]||[]).filter(g=>g[3]?new Date(g[3]).getTime()>now:g[0]>etDay())}
@@ -3944,7 +3962,7 @@ function vRecap(){if(!D)return;const L=rcDays(),i=Math.max(0,L.findIndex(d=>d.d=
    has really produced and how many games its manager really gets in, then simulated. All settings below were fitted by
    replaying weeks 2-8 from each Monday's rosters, box scores up to that day and the category totals that followed. */
 const RCN=["tpm","pts","reb","ast","stl","blk","to"],RSIM=8000,RSTREAM=3,
-  RKEEP=[.67,.84,.81,.85,.94,.91,.44,.74,.69], // how much of a player's edge over the average rostered player lasts
+  RKEEP=[.73,.8,.87,.86,.93,.92,.65,.82,.8], // how much of a player's edge over the average rostered player lasts (this season and last)
   RATT=[.77,.09],RNOW=.93,                     // share of games he'll play: barely depends on how many he has missed so far; this week's news is known
   RHIST=4,RVOL=5,                              // weeks of results it takes to count as much as the roster projection (stats, games)
   RVAR=[1.04,1.5,1.5,4.8,2.5,3.8,1.3,1.4,1.95],// week-to-week luck, per projected unit
@@ -3973,12 +3991,11 @@ function raceNew(){const L=D.league,po=L.po.slice().sort((a,b)=>a-b),wks=[];
   return R}
 /* a player's numbers for the weeks ahead */
 function raceLean(R,p){const q={...p};RCN.forEach((k,i)=>q[k]=R.avg[k]+((p[k]||0)-R.avg[k])*RKEEP[i+2]);q.fgp=R.avg.fg+((p.fgp||0)-R.avg.fg)*RKEEP[0];q.ftp=R.avg.ft+((p.ftp||0)-R.avg.ft)*RKEEP[1];return q}
-/* one player's games each week, as chances to play: out until the return date, a month out when none is given */
+/* one player's games each week, as chances to play: out until a late return (lateBack) */
 function racePl(R,name,el){const k=name+"|"+(el||"");if(R.pl.has(k))return R.pl.get(k);const p0=blendP(name),p=p0&&raceLean(R,p0);let o=null;
-  if(p){const e=irEntry(name,p.team),inj=/^INJ/.test(p.inj||""),out=e&&/^out/i.test(e.st||""),mo=ymd(new Date(Date.now()+30*864e5)),ofs=e&&e.fs==="OFS";
-    const till=ofs?"9999":e&&e.ret&&out?e.ret:!e||!e.ret?(inj?mo:""):"";
+  if(p){const L=lateOut(name,p.team,p.inj),gone=g=>!!L&&(g[0]<L.d||L.sit.has(g[0]));
     const sz=look(ctx("season").idx,name),tg=((D.schedule||{})[espn(p.team)]||[]).filter(g=>g[5]).length,att=RATT[0]+RATT[1]*Math.min(1,(sz.g||0)/(tg||1));
-    o={name,p,att,el:elOf(el,p.pos),av:R.wks.map((W,wi)=>{const raw=games(p.team,W.days);if(!wi)return availW(name,p,raw,raw.map(g=>g&&!tipped(g)?g:null)).w;return raw.map(g=>g&&!(till&&g[0]<till)?1:0)})}}
+    o={name,p,att,el:elOf(el,p.pos),av:R.wks.map((W,wi)=>{const raw=games(p.team,W.days);if(!wi)return availW(name,p,raw,raw.map(g=>g&&!tipped(g)?g:null)).w.map((v,i)=>raw[i]&&gone(raw[i])?0:v);return raw.map(g=>g&&!gone(g)?1:0)})}}
   R.pl.set(k,o);return o}
 /* a team's projected week: the nine categories, their luck, and the part of them still to be played */
 function raceRaw(R,ros,wi){const W=R.wks[wi],L=R.slots,ns=Object.values(L).reduce((a,b)=>a+b,0),t=etDay(),T=Array(12).fill(0);let open=0; // same order as the finished weeks
@@ -4063,8 +4080,8 @@ function vRace(){if(!D)return;$("#ppTitle").textContent="Playoff race";
   const cats=`<div class="ra-h"><span>Chance to win each category, %</span></div><div class="tfc ra-l">${CATS.map((c,i)=>`<button data-racat="${i}" aria-label="${c}: ${rcPc(Q.cat[i])} a week. See trades that help"><i>${c}</i><b style="${heat(Q.cat[i]-.5,.3)}">${Math.round(Q.cat[i]*100)}</b></button>`).join("")}</div>`;
   if(!Q.mv)raceMoves();
   const mv=!Q.mv?ldw():Q.mv.length?Q.mv.map((o,k)=>{const x=o.x;return `<button class="tfw" data-ramv="${k}" aria-label="Check trade: give ${esc(x.give.join(", "))}, get ${esc(x.get.join(", "))}"><span class="tfa${x.rp.length<2?" one":""}">${x.rp.map(p=>av0(p.n,p.x.p.team)).join("")}</span><span class="tfb"><b>${x.rp.map(p=>esc(prepNm(p.n))).join(" + ")}</b><small>for ${x.gp.map(p=>esc(prepNm(p.n))).join(" + ")} · ${esc(x.t.name)}</small><span class="tfx">${rcMv("Playoffs",m.in,o.o.in)}${rcMv("Title",m.title,o.o.title)}</span></span>${ph("next",14,"b")}</button>`}).join(""):'<p class="hint">No fair trade clearly raises your odds right now.</p>';
-  const H={race,weeks:weeks+post,moves:cats+`<div class="ra-h ra-ph"><span>Trades that raise your odds</span></div>`+mv};
-  const was=$("#ppBody .ra .rq-v");
+  const H={race:race+lateNote(),weeks:weeks+post,moves:cats+`<div class="ra-h ra-ph"><span>Trades that raise your odds</span></div>`+mv};
+  const was=$("#ppBody .ra:not(.bd) .rq-v");
   if(was){for(const k in H){const s=was.querySelector(`[data-k="${k}"]`);if(s&&s.innerHTML!==H[k])s.innerHTML=H[k]}return}
   $("#ppBody").innerHTML=`<div class="rq ra"><h2 class="alh" id="ppName">Playoff race</h2><div class="ra-o"><span><b>${rcPc(m.in)}</b><small>Make playoffs</small></span><span><b>${rcPc(m.title)}</b><small>Win the title</small></span><span><b>${Math.round(m.wins)}</b><small>Category wins, ~${Math.ceil(Z.cut)} gets in</small></span></div>
 <div class="rq-k" role="group" aria-label="Section">${RAT.map(([k,ic,l])=>`<button data-rct="${k}" aria-pressed="false">${ph(ic,17,"f")}<span>${l}</span></button>`).join("")}<i class="rq-u"></i></div><div class="rq-v">${RAT.map(([k])=>`<section class="rq-s" data-k="${k}">${H[k]}</section>`).join("")}</div></div>`;rcSwipe(false)}
@@ -4085,32 +4102,72 @@ function bdBtn(){const b=$("#puntBtn"),k=bdKey(S.punt);b.classList.toggle("on",!
 function bdNote(name){const k=bdKey(S.punt),p=k&&look(ctx0("season").idx,name);return k?`<a class="bd-n" href="#builds">Ranks for the <b>${bdName(k)}</b> build${p?` · normally #${p.rank}`:""}</a>`:""}
 /* a player's rank and value in a build, whatever way the name is written in the league */
 const bdVal=(name,k)=>{const p=look(ctx0("season").idx,name);return p?bdOf(k,"season",p.name):null};
-/* chance to win each category in an average week; null once the playoffs are near and the race page is gone */
-const bdCat=()=>{const Q=raceGet();return Q?Q.cat:null};
-/* every build, best fit first: where my ten best players rank in the league by build value, then what it costs */
-function bdList(){const me=myTeam(),ts=D.league.teams,cat=bdCat(),rk=cat?null:rosRanks(ctx0("season")),weak=i=>cat?cat[i]<.5:rk[i]>ts.length/2;
+/* What a build is really worth (Dec 27). Checked on last season's box scores: 12-team leagues, three even trades picked with the
+   numbers so far, scored on the rest of the season.
+   - Trades picked by build rank alone gained nothing (-0.02 category wins a week). Picked by the whole stat line, 0.18.
+   - Stats come in packages, the same ones in both seasons: FG%, rebounds and blocks (bigs); threes, FT%, points and assists (guards).
+     Assists (-.78) and points (-.69) cost turnovers, which the ranks leave out. Playing real players out carries all of that along.
+   - No punt did as well as the best punts. Giving up threes next to steals, points or rebounds lost wins.
+   - About 70% of the gain that was expected came true, so that is what's shown.
+   So every build is played out: the best three even trades for the categories it keeps, counted over all nine. */
+const BDN=3,BDEVEN=.06,BDTRUE=.7,BDG=2.9; // trades, how even they are by normal value, the part that lasts, games a week for a stat line
+/* ready, or null while it is worked out in small steps once the page has slid in */
+function bdModel(){const Q=raceGet();if(!Q)return null;const sig=[...keepSet()].join("|");if(Q.bd&&Q.bd.sig===sig)return Q.bd.done?Q.bd:null;
+  const M=Q.bd={sig,Q,plan:new Map(),pc:new Map(),fit:new Map(),me:[],his:[]},live=()=>RACE===Q&&Q.bd===M;
+  setTimeout(()=>{if(live())raceRun(bdMake(M),()=>{M.done=true;if(S.bd&&!$("#sheet").hidden)vBuild()},live)},$("#ppBody .bd")?0:380);return null}
+function* bdMake(M){const {R}=M.Q,me=myTeam(),ts=D.league.teams,c=ctx0("season"),keep=keepSet(),w0=R.reg.length>1?1:0,fut=R.reg.slice(w0);
+  const line=(p,g)=>[1,(p.fgp||0)*(p.fga||0),p.fga||0,(p.ftp||0)*(p.fta||0),p.fta||0,...RCN.map(k=>p[k]||0)].map(v=>v*g);
+  // each team's average week from here: totals, then the nine categories with their spread
+  const tot=t=>{const T=Array(12).fill(0);fut.forEach((W,i)=>{const o=(R.off.get(t.id)||[])[i+w0],v=R.vol.get(t.id)||1;raceRaw(R,t.roster,i+w0).forEach((x,k)=>T[k]+=Math.max(0,x+(o?o[k]:0))*v/fut.length)});return T};
+  const nine=T=>{const fg=T[2]?T[1]/T[2]:0,ft=T[4]?T[3]/T[4]:0,m=[fg,ft,...T.slice(5)];return {m,v:m.map((x,i)=>i===0?fg*(1-fg)/(T[2]||1)*RVAR[0]+RERR[0]**2:i===1?ft*(1-ft)/(T[4]||1)*RVAR[1]+RERR[1]**2:x*RVAR[i]+(RERR[i]*T[0])**2+x*x*(RGP*RGP+RGW*RGW))}};
+  const N=new Map();for(const t of ts){N.set(t.id,t.id===me.id?null:nine(tot(t)));yield}
+  const opp=fut.map(W=>raceOppOf(R,W.w,me.id)).filter(o=>o!=null).map(o=>N.get(o));
+  M.B=tot(me);M.odds=T=>{const a=nine(T),w=Array(9).fill(0);for(const b of opp)for(let i=0;i<9;i++)w[i]+=Phi((a.m[i]-b.m[i])/(Math.sqrt(a.v[i]+b.v[i])||1e-9)*(i===8?-1:1))/opp.length;return w};M.now=M.odds(M.B);
+  // everyone who could move, with what he'd bring in an average week
+  const who=(t,r)=>{const x=rosOf(r.name,c),q=racePl(R,r.name,r.el),a=bdVal(r.name,"");if(!x.p||!q||!a)return null;let g=0;fut.forEach((W,i)=>q.av[i+w0].forEach(v=>g+=v));
+    return {t,n:r.name,i:BLD.season.ix.get(x.p.name),v:a[1]*x.w,line:line(q.p,g/(fut.length||1)*q.att*.95)}};
+  for(const t of ts){for(const r of t.roster){const my=t.id===me.id;if(noDeal(r,my)||my&&keep.has(r.name))continue;const x=who(t,r);if(x)(my?M.me:M.his).push(x)}yield}
+  // how much a stat line adds for me: the nine odds with him in place of an average rostered player
+  const pool=ts.flatMap(t=>t.roster).map(r=>({n:r.name,q:racePl(R,r.name,r.el),a:bdVal(r.name,"")})).filter(x=>x.q&&x.a),avg=Array(12).fill(0);pool.forEach(x=>line(x.q.p,BDG).forEach((v,i)=>avg[i]+=v/pool.length));
+  const lack=M.B.map((v,i)=>v-avg[i]);M.adds=n=>{if(!M.pc.has(n)){const q=racePl(R,n);M.pc.set(n,q?M.odds(line(q.p,BDG).map((v,i)=>v+lack[i])):null)}return M.pc.get(n)};M.pool=pool;for(let i=0;i<pool.length;i++){M.adds(pool[i].n);if(i%20===19)yield}yield* bdPlay(M)}
+const bdSum=(w,no)=>{let a=0;for(let i=0;i<9;i++)if(!no.has(i))a+=w[i];return a};
+const bdEven=(g,h)=>Math.abs(h.v-g.v)<=BDEVEN;
+/* play every build out, one trade at a time */
+function* bdPlay(M){for(const k of Object.keys(BLD.season.rank)){const no=new Set(bdIdx(k));let T=M.B,mine=M.me.slice();const used=new Set();
+    for(let n=0;n<BDN;n++){const s0=bdSum(M.odds(T),no);let top=null;
+      for(const g of mine)if(!used.has(g))for(const h of M.his)if(!used.has(h)&&bdEven(g,h)){const X=T.map((v,i)=>Math.max(0,v-g.line[i]+h.line[i])),s=bdSum(M.odds(X),no)-s0;if(s>.02&&(!top||s>top.s))top={s,g,h,X}}
+      if(!top)break;used.add(top.g);used.add(top.h);T=top.X;mine=mine.filter(x=>x!==top.g).concat(top.h);yield}
+    const d=M.odds(T).map((v,i)=>(v-M.now[i])*BDTRUE);M.plan.set(k,{d,gain:d.reduce((a,b)=>a+b,0),lost:[...no].reduce((a,i)=>a+d[i],0),way:[...used].map(x=>x.n).sort().join()})}
+  // several builds can lead to the same trades: only the one that names what those trades really give up is worth listing
+  const by=new Map();for(const [k,x] of M.plan)if(k&&!(by.has(x.way)&&by.get(x.way).lost<=x.lost))by.set(x.way,x);for(const [k,x] of M.plan)x.main=!k||by.get(x.way)===x;return true}
+/* a player's fit in a build: category wins a week he adds beyond what players of his normal value add on average */
+function bdFit(M,k,name){let F=M.fit.get(k);if(!F){const no=new Set(bdIdx(k)),X=M.pool.map(x=>({v:x.a[1],y:bdSum(M.adds(x.n),no),pos:(look(ctx0("season").idx,x.n)||{}).pos||""})),n=X.length,mv=X.reduce((a,x)=>a+x.v,0)/n,my=X.reduce((a,x)=>a+x.y,0)/n;
+    const sl=X.reduce((a,x)=>a+(x.v-mv)*(x.y-my),0)/(X.reduce((a,x)=>a+(x.v-mv)**2,0)||1),avg=f=>{const l=X.filter(x=>f(x.pos));return l.reduce((a,x)=>a+x.y-my-sl*(x.v-mv),0)/(l.length||1)};
+    F={no,f:(v,y)=>y-my-sl*(v-mv),big:avg(p=>/C|PF/.test(p))-avg(p=>/PG|SG/.test(p))};M.fit.set(k,F)}
+  if(name==null)return F;const a=bdVal(name,""),w=a&&M.adds(name);return w?F.f(a[1],bdSum(w,F.no)):null}
+/* every build, best result first. Without the race (the playoffs are on) it goes by where my ten best players rank by build value */
+function bdList(M){const me=myTeam(),ts=D.league.teams,rk=M?null:rosRanks(ctx0("season"));
   const av=new Map(ts.map(t=>[t.id,t.roster.map(r=>{const p=look(ctx0("season").idx,r.name);return p&&BLD.season.ix.has(p.name)?[BLD.season.ix.get(p.name),rosOf(r.name,ctx0("season")).w]:null}).filter(Boolean)]));
   const str=(id,k)=>av.get(id).map(([i,w])=>(BLD.season.value[k][i]||0)*w).sort((a,b)=>b-a).slice(0,10).reduce((a,b)=>a+b,0);
-  return Object.keys(BLD.season.rank).map(k=>{const c=bdIdx(k),m=str(me.id,k);return {k,r:1+ts.filter(t=>t.id!==me.id&&str(t.id,k)>m).length,cost:cat?c.reduce((a,i)=>a+cat[i],0):null,main:c.every(weak)}})
-    .sort((a,b)=>b.main-a.main||a.r-b.r||a.cost-b.cost)}
-/* one-for-one trades that are even by normal rank, lift the build and lift the season odds.
-   Every category counts in the standings, so a player who only fits the build isn't enough. Worked out in small steps */
+  return Object.keys(BLD.season.rank).map(k=>{const m=str(me.id,k),x=M&&M.plan.get(k),big=M?bdFit(M,k).big:0;return {k,r:1+ts.filter(t=>t.id!==me.id&&str(t.id,k)>m).length,gain:x?x.gain:null,d:x&&x.d,main:x?x.main:bdIdx(k).every(i=>rk[i]>ts.length/2),suit:big>.04?"bigs":big<-.04?"guards":""}})
+    .sort((a,b)=>b.main-a.main||b.gain-a.gain||a.r-b.r)}
+/* even one-for-one trades, best first for the categories the build keeps, that also lift the build rank and the season odds */
 let BDM={key:""};
-function bdTrades(k){const Q=raceGet();if(!Q)return null;const key=[raceKey(),k,...keepSet()].join("|");if(BDM.key===key)return BDM.out;
-  const J=BDM={key,out:null},me=myTeam(),{R,P}=Q,m0=raceMe(Q.S),b0=raceExp(R,P,me.id),keep=keepSet(),c=ctx0("season"),q=[],all=[];
-  const ok=r=>{const x=rosOf(r.name,c),a=bdVal(r.name,""),b=bdVal(r.name,k);return a&&b&&x.w>=.9&&!longOut(r)?{n:r.name,a,b}:null};
-  const mine=me.roster.filter(r=>!keep.has(r.name)).map(ok).filter(Boolean);
-  for(const t of D.league.teams)if(t.id!==me.id)for(const h of t.roster.map(ok).filter(Boolean))for(const g of mine)
-    if(Math.abs(h.a[1]-g.a[1])<=.06&&h.b[1]-g.b[1]>=.12)q.push(()=>{const e=raceExp(R,raceSwap(R,P,t,[g.n],[h.n]),me.id)-b0;if(e>.2)all.push({t,g,h,e})});
+function bdTrades(M,k){const Q=M.Q,key=[raceKey(),k,M.sig].join("|");if(BDM.key===key)return BDM.out;
+  const J=BDM={key,out:null},m0=raceMe(Q.S),no=new Set(bdIdx(k)),s0=bdSum(M.now,no),all=[],bv=x=>[BLD.season.rank[k][x.i],BLD.season.value[k][x.i]];
+  for(const g of M.me)for(const h of M.his)if(bdEven(g,h)){const a=bv(g),b=bv(h);if(k&&b[1]<=a[1])continue;const e=bdSum(M.odds(M.B.map((v,i)=>Math.max(0,v-g.line[i]+h.line[i]))),no)-s0;if(e>.03)all.push({t:h.t,g:{n:g.n,b:a},h:{n:h.n,b},e})}
   const live=()=>BDM===J&&RACE===Q,on=()=>S.bd&&!$("#sheet").hidden,stop=()=>{if(BDM===J)BDM={key:""}};
-  const step=()=>{if(!live())return;if(!on())return stop();const t=performance.now();while(q.length&&performance.now()-t<8)q.shift()();if(q.length)setTimeout(step,8);else pick()};
-  const pick=()=>{all.sort((a,b)=>b.e-a.e);const out=[],n={};let i=0;
-    const next=()=>{if(!live())return;if(!on())return stop();const x=all[i++];if(!x||out.length>=5||i>16){J.out=out.sort((a,b)=>b.o.in-a.o.in);vBuild();return}
-      if((n[x.g.n]||0)>1||n[x.h.n])return next();
-      raceDeal(x.t,[x.g.n],[x.h.n],o=>{if(o.in-m0.in>=.01&&o.title-m0.title>=-.005){x.o=o;n[x.g.n]=(n[x.g.n]||0)+1;n[x.h.n]=1;out.push(x)}setTimeout(next,16)})};next()};
-  setTimeout(step,350);return null}
-const bdFas=k=>{const tk=rostered();return ctx0("season").list.filter(p=>!tk.has(norm(p.name))&&p.g>=10&&(irEntry(p.name,p.team)||{}).fs!=="OFS").map(p=>({p,a:bdOf("","season",p.name),b:bdOf(k,"season",p.name)}))
-  .filter(x=>x.a&&x.b&&x.a[0]-x.b[0]>=15&&!(I=>I&&I.kind==="out"&&I.miss>=15)(injInfo(x.p.name,x.p.team,x.p.inj))).sort((x,y)=>x.b[0]-y.b[0]).slice(0,5)};
+  all.sort((a,b)=>b.e-a.e);const out=[],n={};let i=0,runs=0;
+  const next=()=>{if(!live())return;if(!on())return stop();const x=all[i++];if(!x||out.length>=5||runs>=16){J.out=out.sort((a,b)=>b.o.in-a.o.in);vBuild();return}
+    if((n[x.g.n]||0)>1||n[x.h.n])return next();
+    runs++;raceDeal(x.t,[x.g.n],[x.h.n],o=>{if(o.in-m0.in>=.01&&o.title-m0.title>=-.005){x.o=o;n[x.g.n]=(n[x.g.n]||0)+1;n[x.h.n]=1;out.push(x)}setTimeout(next,16)})};
+  setTimeout(next,350);return null}
+/* free agents whose stat line helps most, and who rank better in the build than normally */
+const bdFas=(M,k)=>{const tk=rostered(),no=new Set(bdIdx(k));return ctx0("season").list.filter(p=>!tk.has(norm(p.name))&&p.g>=10&&(irEntry(p.name,p.team)||{}).fs!=="OFS").map(p=>({p,a:bdOf("","season",p.name),b:bdOf(k,"season",p.name)}))
+  .filter(x=>x.a&&x.b&&x.a[0]-x.b[0]>=(M?0:15)&&!(L=>L&&L.miss>=15)(lateOut(x.p.name,x.p.team,x.p.inj))).map(x=>{const w=M&&M.adds(x.p.name);return {...x,s:w?bdSum(w,no):-x.b[0],f:w?bdFit(M,k,x.p.name):null}}).filter(x=>!M||x.f>=.03).sort((x,y)=>y.s-x.s).slice(0,5)};
+/* my injured players count from a late return, and the page says so */
+function lateNote(){const l=myTeam().roster.map(r=>{const p=look(ctx0("season").idx,r.name),L=p&&lateOut(r.name,p.team,p.inj);return L&&(!L.q||/^IL/.test(r.slot))?`${esc(prepNm(r.name))} ${L.d==="9999"?"is counted out for the season":"counts from "+IRMD(L.d)}`:""}).filter(Boolean);
+  return l.length?`<p class="hint bd-l">Return dates tend to slip, so ${l.length>1?l.slice(0,-1).join(", ")+" and "+l[l.length-1]:l[0]}.</p>`:""}
 async function bdUse(k){
   if(k&&!BLD.w1){S.bdBusy=true;vBuild();const ok=await bdLoad(true);S.bdBusy=false;if(!ok){toast("Couldn't load the build ranks");vBuild();return}}
   S.punt=new Set(bdIdx(k));try{k?localStorage.setItem("hoops-build",k):localStorage.removeItem("hoops-build")}catch(e){}S.anim=true;render()}
@@ -4119,22 +4176,24 @@ function vBuild(){if(!D)return;$("#ppTitle").textContent="Team builds";const bod
   if(!D.league||!myTeam()){say('<p class="empty">Builds need your league, and it isn\'t available right now.</p>');return}
   if(!BLD.season){say(ldw());bdLoad(false).then(ok=>{if(!S.bd)return;if(ok)vBuild();else say(ldErr("Couldn't load the builds.","data-bdre"))});return}
   if(raceOn()&&!raceGet()){say(ldw());return}
-  const L=bdList(),n=D.league.teams.length,on=bdKey(S.punt),best=L[0],sel=L.find(x=>x.k===(S.bdK??(on||best.k)))||best,none=L.find(x=>!x.k),k=sel.k;S._bdk=k;
-  const num=(a,b)=>`<span><b>${a}</b><small>${b}</small></span>`,of=`of ${n}, `;
-  const head=`<h2 class="alh" id="ppName">${k?"Punt "+bdName(k):"No punt"}</h2><div class="ra-o">${k?num(ord(sel.r),of+"your roster in this build")+num(ord(none.r),of+"with no punt")+(sel.cost!=null?num(sel.cost.toFixed(1),"Wins a week you give up"):""):num(ord(sel.r),of+"your roster")+(best.k?num(ord(best.r),`${of}in ${bdName(best.k)}`):"")}</div>`
+  const M=raceOn()?bdModel():null;if(raceOn()&&!M){if(!body.querySelector(".bd"))say(ldw());return}
+  const L=bdList(M),n=D.league.teams.length,on=bdKey(S.punt),best=L[0],sel=L.find(x=>x.k===(S.bdK??(on||best.k)))||best,none=L.find(x=>!x.k),k=sel.k;S._bdk=k;
+  const num=(a,b)=>`<span><b>${a}</b><small>${b}</small></span>`,of=`of ${n}, `,sg=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(2),sc=v=>v>=.02?"up":v<=-.02?"dn":"",cat=M&&M.Q.cat;
+  const odds=M?`<div class="ra-h bd-1"><span>Chance to win each category, after ${BDN} fair trades</span></div><div class="tfc ra-l bd-c">${CATS.map((c,i)=>{const a=Math.min(.99,Math.max(.01,cat[i]+sel.d[i])),d=Math.round(a*100)-Math.round(cat[i]*100);return `<span class="${bdIdx(k).includes(i)?"off":""}"><i>${c}</i><b>${Math.round(a*100)}</b><small class="${d>0?"up":d<0?"dn":""}">${d>0?"+":d<0?"−":""}${Math.abs(d)}</small></span>`}).join("")}</div>`:"";
+  const head=`<h2 class="alh" id="ppName">${k?"Punt "+bdName(k):"No punt"}</h2><div class="ra-o">${M?num(sg(sel.gain),`Wins a week from ${BDN} fair trades`):""}${num(ord(sel.r),of+(k?"your roster in this build":"your roster"))}${M?num(sel.suit?sel.suit[0].toUpperCase()+sel.suit.slice(1):"Anyone",sel.suit?"fit it best":"can fit, bigs and guards"):k?num(ord(none.r),of+"with no punt"):""}</div>`+odds
     +(k?`<button class="bd-sw" role="switch" aria-checked="${on===k}" data-bduse><span>Use these ranks across hoops</span>${S.bdBusy?ldr("sm"):"<i></i>"}</button>`:"");
-  const brow=x=>`<button class="bd-r${x===sel?" on":""}" data-bdk="${x.k}" aria-pressed="${x===sel}"><span class="ra-n"><b>${bdName(x.k)}${x===best?"<em>Best fit</em>":on&&x.k===on?"<em>On</em>":""}</b><small>${x.k?x.cost!=null?`Costs ${x.cost.toFixed(1)} wins a week`:"":"All nine categories"}</small></span><span class="ra-b"><i style="width:${((n+1-x.r)/n*100).toFixed(0)}%"></i></span><strong>${ord(x.r)}</strong></button>`;
+  const top=Math.max(.01,...L.map(x=>x.gain||0));
+  const brow=x=>`<button class="bd-r${x===sel?" on":""}" data-bdk="${x.k}" aria-pressed="${x===sel}"><span class="ra-n"><b>${bdName(x.k)}${x===best?"<em>Best fit</em>":on&&x.k===on?"<em>On</em>":""}</b><small>${[x.suit?"Suits "+x.suit:"",`Roster ${ord(x.r)}`].filter(Boolean).join(" · ")}</small></span><span class="ra-b"><i style="width:${(M?Math.max(0,x.gain)/top*100:(n+1-x.r)/n*100).toFixed(0)}%"></i></span><strong class="${M&&x.gain<0?"dn":""}">${M?sg(x.gain):ord(x.r)}</strong></button>`;
   let rows=S.bdAll?L:L.filter(x=>x.main).slice(0,8);if(!S.bdAll)for(const x of [sel,none])if(!rows.includes(x))rows=rows.concat(x);
-  const builds=`<div class="ra-h"><span>Categories you give up</span><span class="bd-w">Roster rank</span></div>`+rows.map(brow).join("")+(rows.length<L.length?'<button class="tmore" data-bdall>More builds</button>':"");
-  const hd=(l,first)=>`<div class="ra-h ra-ph bd-h${first?" bd-1":""}"><span>${l}</span><span>Normal</span><span>Build</span></div>`;
-  const prow=(name,p,a,b,inj)=>`<button class="bd-r" data-pl="${esc(name)}">${av0(name,p.team)}<span class="ra-n"><b>${esc(name)}</b><small>${[esc(p.pos||""),esc(tm3(p.team)),inj].filter(Boolean).join(" · ")}</small></span><em>${a[0]}</em><strong class="${a[0]-b[0]>5?"up":a[0]-b[0]<-5?"dn":""}">${b[0]}</strong></button>`;
-  const pickOne='<p class="hint">Pick a build first to see who gains and who loses in it.</p>';let team=pickOne,moves=pickOne;
-  if(k){const T=myTeam().roster.map(r=>({n:r.name,p:look(ctx0("season").idx,r.name),a:bdVal(r.name,""),b:bdVal(r.name,k)})).filter(x=>x.a&&x.b).sort((x,y)=>x.b[0]-y.b[0]);
-    const up=T.filter(x=>x.b[0]<=x.a[0]),dn=T.filter(x=>x.b[0]>x.a[0]),rw=x=>prow(x.n,x.p,x.a,x.b,injTag(x.p.inj,x.n,x.p.team));
-    team=(up.length?hd("Better in this build",1)+up.map(rw).join(""):"")+(dn.length?hd("Worth more to other teams",!up.length)+dn.map(rw).join(""):"");
-    const X=raceOn()?bdTrades(k):[],F=bdFas(k),m0=raceOn()&&raceMe(raceGet().S);S._bdx=X||[];
-    moves=(raceOn()?'<div class="ra-h ra-ph bd-1"><span>Even trades that fit</span></div>'+(!X?ldw():X.length?X.map((x,i)=>`<button class="tfw" data-bdt="${i}" aria-label="Check trade: give ${esc(x.g.n)}, get ${esc(x.h.n)}"><span class="tfa one">${av0(x.h.n,(look(ctx0("season").idx,x.h.n)||{}).team)}</span><span class="tfb"><b>${esc(x.h.n)}</b><small>for ${esc(prepNm(x.g.n))} · ${esc(x.t.name)}</small><span class="tfx"><span class="up"><i>Build rank</i>${x.g.b[0]}<s>→</s>${x.h.b[0]}</span>${rcMv("Playoffs",m0.in,x.o.in)}</span></span>${ph("next",14,"b")}</button>`).join(""):'<p class="hint">No even trade helps both this build and your playoff odds right now.</p>'):"")
-      +hd("Free agents that fit",!raceOn())+(F.length?F.map(x=>prow(x.p.name,x.p,x.a,x.b,injTag(x.p.inj,x.p.name,x.p.team))).join(""):'<p class="hint">No free agent gains much in this build right now.</p>')}
+  const builds=`<div class="ra-h"><span>Categories you give up</span><span class="bd-w">${M?"Wins a week":"Roster rank"}</span></div>`+rows.map(brow).join("")+(rows.length<L.length?'<button class="tmore" data-bdall>More builds</button>':"");
+  const cols=[["Normal",1],["Build",!!k],["Fit",!!M]].filter(x=>x[1]).map(x=>`<span>${x[0]}</span>`).join(""),hd=(l,first)=>`<div class="ra-h ra-ph bd-h${first?" bd-1":""}"><span>${l}</span>${cols}</div>`;
+  const prow=(name,p,a,b,f,inj)=>`<button class="bd-r" data-pl="${esc(name)}">${av0(name,p.team)}<span class="ra-n"><b>${esc(name)}</b><small>${[esc(p.pos||""),esc(tm3(p.team)),inj].filter(Boolean).join(" · ")}</small></span><em>${a[0]}</em>${k?`<em class="${M?"":a[0]-b[0]>5?"up":a[0]-b[0]<-5?"dn":""}">${b[0]}</em>`:""}${M?`<strong class="${sc(f)}">${sg(f)}</strong>`:""}</button>`;
+  const T=myTeam().roster.map(r=>({n:r.name,p:look(ctx0("season").idx,r.name),a:bdVal(r.name,""),b:bdVal(r.name,k)})).filter(x=>x.a&&x.b).map(x=>({...x,f:M?bdFit(M,k,x.n):x.a[0]-x.b[0]})).sort((x,y)=>M?y.f-x.f:x.b[0]-y.b[0]);
+  const up=T.filter(x=>x.f>=0),dn=T.filter(x=>x.f<0),rw=x=>prow(x.n,x.p,x.a,x.b,x.f,injTag(x.p.inj,x.n,x.p.team));
+  const team=(up.length?hd(k?"Fit this build":"Fit your team",1)+up.map(rw).join(""):"")+(dn.length?hd("Worth more to other teams",!up.length)+dn.map(rw).join(""):"")+(M?`<p class="hint bd-l">Fit is the category wins a week a player adds beyond others of his normal rank.</p>`+lateNote():"");
+  const X=M?bdTrades(M,k):[],F=bdFas(M,k),m0=M&&raceMe(M.Q.S);S._bdx=X||[];
+  const moves=(M?'<div class="ra-h ra-ph bd-1"><span>Fair trades that fit</span></div>'+(!X?ldw():X.length?X.map((x,i)=>`<button class="tfw" data-bdt="${i}" aria-label="Check trade: give ${esc(x.g.n)}, get ${esc(x.h.n)}"><span class="tfa one">${av0(x.h.n,(look(ctx0("season").idx,x.h.n)||{}).team)}</span><span class="tfb"><b>${esc(x.h.n)}</b><small>for ${esc(prepNm(x.g.n))} · ${esc(x.t.name)}</small><span class="tfx">${k?`<span class="up"><i>Build rank</i>${x.g.b[0]}<s>→</s>${x.h.b[0]}</span>`:""}${rcMv("Playoffs",m0.in,x.o.in)}${k?"":rcMv("Title",m0.title,x.o.title)}</span></span>${ph("next",14,"b")}</button>`).join(""):'<p class="hint">No fair trade helps both this build and your playoff odds right now.</p>'):"")
+    +hd("Free agents that fit",!M)+(F.length?F.map(x=>prow(x.p.name,x.p,x.a,x.b,x.f,injTag(x.p.inj,x.p.name,x.p.team))).join(""):'<p class="hint">No free agent gains much in this build right now.</p>');
   const H={builds,team,moves},was=body.querySelector(".bd"),fill=(el,h)=>{if(el._h===h)return;el._h=h;const t=document.createElement("div");t.innerHTML=h;if(!el.childNodes.length){el.append(...t.childNodes);return}const b=el.cloneNode(false);b.append(...t.childNodes);morph(el,b)};
   if(!was)body.innerHTML=`<div class="rq ra bd"><div class="bd-t"></div><div class="rq-k" role="group" aria-label="Section">${BDT.map(([k,ic,l])=>`<button data-rct="${k}" aria-pressed="false">${ph(ic,17,"f")}<span>${l}</span></button>`).join("")}<i class="rq-u"></i></div><div class="rq-v">${BDT.map(([k])=>`<section class="rq-s" data-k="${k}"></section>`).join("")}</div></div>`;
   fill(body.querySelector(".bd-t"),head);for(const x in H)fill(body.querySelector(`.bd [data-k="${x}"]`),H[x]);
