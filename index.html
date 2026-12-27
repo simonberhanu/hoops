@@ -2055,7 +2055,7 @@ function tradeIdeas(){const me=myTeam();if(!D.league||!me)return null;
   const sell=me.roster.map(r=>info(r.name)).filter(x=>x&&marketOf(x.name).kind==="hot").sort((a,b)=>b.d-a.d);
   sell.forEach(x=>{const fg=x.w.fgp-x.s.fgp,mi=Math.abs(x.w.min-x.s.min)<1.5;
     x.why=fg>=.03?`Shooting ${f3(x.w.fgp)} vs ${f3(x.s.fgp)}${mi?", same minutes":x.w.min-x.s.min>=2?", minutes up to "+Math.round(x.w.min):""}`:x.w.tpm-x.s.tpm>=.8?`3PM ${x.w.tpm.toFixed(1)} vs ${x.s.tpm.toFixed(1)}`:x.w.min-x.s.min>=2?`Minutes up to ${Math.round(x.w.min)}, may not last`:`Same ${Math.round(x.w.min)} minutes, production spiked`});
-  const buy=D.league.teams.filter(t=>t.id!==me.id).flatMap(t=>t.roster.map(r=>info(r.name))).filter(x=>{if(!x||x.d>-.1||x.s.rank>120||x.w.rank<x.s.rank+25||x.s.min-x.w.min>=4)return false;const I=injInfo(x.name,x.s.team,x.s.inj);return !(I&&I.kind==="out")}).sort((a,b)=>a.d-b.d);
+  const skip=noTrade(),buy=D.league.teams.filter(t=>t.id!==me.id&&!skip.has(t.id)).flatMap(t=>t.roster.map(r=>info(r.name))).filter(x=>{if(!x||x.d>-.1||x.s.rank>120||x.w.rank<x.s.rank+25||x.s.min-x.w.min>=4)return false;const I=injInfo(x.name,x.s.team,x.s.inj);return !(I&&I.kind==="out")}).sort((a,b)=>a.d-b.d);
   buy.forEach(x=>{const fg=x.s.fgp-x.w.fgp;x.why=fg>=.04?`Shooting ${f3(x.w.fgp)} vs ${f3(x.s.fgp)}, ${x.w.min-x.s.min>=2?"minutes up to "+Math.round(x.w.min):"still "+Math.round(x.w.min)+" min"}`:`Same ${Math.round(x.w.min)} minutes, cold stretch`});
   const all=[],ideas=[],cnt=new Map(),C=k=>cnt.get(k)||0;
   for(const a of sell)for(const b of buy){if(b.tv<=a.tv||b.w.rank<a.w.rank+25||!buildFit(b.t.id,[a.name],[b.name]).ok)continue;const v=quickVerdict([a.name],[b.name]);if(v&&v.d>0&&v.cls==="up")all.push({a,b,v})}
@@ -2080,6 +2080,9 @@ const sameTrade=x=>x.give.length===S.give.size&&x.get.length===S.get.size&&x.giv
 const TIMEW=1.5;
 function timing(give,get,K){const g=give.map(K),r=get.map(K),hi=g.includes("hot"),lo=r.some(k=>k==="cold"||k==="shot");
   return g.reduce((a,k)=>a+({hot:1,cold:-1,shot:-.5}[k]||0),0)+r.reduce((a,k)=>a+({cold:1,shot:.5,hot:-1}[k]||0),0)+(hi&&lo?.75:0)}
+/* Teams I can't or won't trade with, by id. Each team's page has the switch. */
+function noTrade(){try{const v=JSON.parse(localStorage.getItem("hoops-notrade")||"null");return new Set(Array.isArray(v)?v:[11])}catch(e){return new Set([11])}}
+function toggleNoTrade(id){const s=noTrade();s.has(id)?s.delete(id):s.add(id);try{localStorage.setItem("hoops-notrade",JSON.stringify([...s]))}catch(e){}FIND.key=PLAN.key=BAL.key=BDM.key="";if(RACE){delete RACE.mv;delete RACE.busy;delete RACE.bd}}
 /* What each team is building, read off its season roster: the categories it stacks (core) and the ones it lets go (punt), against its own average.
    A team only wants a trade that suits that: core counts more, a given-up category counts for next to nothing. */
 const BIGC=[0,4,7],GRDC=[1,2,3,5];
@@ -2112,8 +2115,8 @@ function findTrades(need,who,punt=S.punt){
   const ST=["","","tpm","pts","reb","ast","stl","blk","to"],MIN=[0,0,.5,2,1,.8,.2,.2,.3];
   const has=o=>o.ps.some(p=>norm(p.n)===norm(who.n));
   const kinds=new Map(),K=k=>{if(!kinds.has(k))kinds.set(k,marketOf(k).kind);return kinds.get(k)};
-  const mine=sums.get(me.id),mySides=sides(all.get(me.id)).filter(o=>!who||!who.mine||has(o)),res=[];
-  for(const t of ts){if(t.id===me.id||(who&&!who.mine&&t.id!==who.t.id))continue;
+  const mine=sums.get(me.id),skip=noTrade(),mySides=sides(all.get(me.id)).filter(o=>!who||!who.mine||has(o)),res=[];
+  for(const t of ts){if(t.id===me.id||skip.has(t.id)||(who&&!who.mine&&t.id!==who.t.id))continue;
     const th=sums.get(t.id),b=rank(me.id,mine),tb=rank(t.id,th);
     if(!who&&!need.some(i=>tb[i]<=n/2))continue;
     const his=sides(all.get(t.id)).filter(o=>!who||who.mine||has(o));
@@ -2153,10 +2156,10 @@ function findPlans(need,names){
   const place=(vals,moved,i)=>1+ts.filter(t=>t.id!==me.id&&(moved.get(t.id)||sums.get(t.id))[i]>vals[i]).length;
   const my=sums.get(me.id),b=CATS.map((_,i)=>place(my,new Map(),i));
   const combos=(l,n,at=0)=>n?l.slice(at).flatMap((o,i)=>combos(l,n-1,at+i+1).map(q=>[o,...q])):[[]];
-  const his=new Map(),sidesOf=(t,n)=>{const q=t.id+"|"+n;if(!his.has(q))his.set(q,combos(all.get(t.id).filter(o=>o.ok&&o.x.p&&o.x.p.g>=(S.range==="season"?5:1)&&Math.min(o.x.p.rank,o.z.p.rank)<=150),n).map(dealSide));return his.get(q)};
+  const skip=noTrade(),his=new Map(),sidesOf=(t,n)=>{const q=t.id+"|"+n;if(!his.has(q))his.set(q,combos(all.get(t.id).filter(o=>o.ok&&o.x.p&&o.x.p.g>=(S.range==="season"?5:1)&&Math.min(o.x.p.rank,o.z.p.rank)<=150),n).map(dealSide));return his.get(q)};
   // the fair trades for one part of the group: the best few with each team
   const legs=mask=>{const g=dealSide(mine.filter((_,i)=>mask>>i&1)),give=g.ps.map(o=>o.n),out=[];
-    for(const t of ts){if(t.id===me.id)continue;const th=sums.get(t.id),l=[];
+    for(const t of ts){if(t.id===me.id||skip.has(t.id))continue;const th=sums.get(t.id),l=[];
       for(const r of sidesOf(t,g.ps.length)){if(!fairDeal(g,r))continue;
         const dc=CATS.map((_,i)=>r.cats[i]-g.cats[i]),tv=th.map((v,i)=>v-dc[i]),get=r.ps.map(o=>o.n),wants=buildFit(t.id,give,get);if(!wants.ok)continue;
         const tm=timing(give,get,K),d=r.ros-g.ros;
@@ -2202,6 +2205,7 @@ function finderHTML(who){const {rk,need}=finderCats(who),n=D.league.teams.length
     const sub=!who?`for ${rest} · ${esc(x.t.name)}`:get?(rest?`and get ${rest} too`:"straight up"):esc(x.t.name)+(rest?` · add ${rest}`:"");
     const ch=CATS.map((_,i)=>i).filter(i=>x.a[i]!==x.b[i]&&!need.includes(i)&&!S.punt.has(i)),mv=i=>x.b[i]-x.a[i],up=ch.filter(i=>mv(i)>0).sort((p,q)=>mv(q)-mv(p)).slice(0,need.length>1?0:need.length?1:2),dn=ch.filter(i=>mv(i)<0).sort((p,q)=>mv(p)-mv(q)).slice(0,1);
     return `<button class="tfw" data-find="${k}" aria-label="Check trade: give ${esc(x.give.join(", "))}, get ${esc(x.get.join(", "))}"><span class="tfa">${ps.map(o=>av0(o.n,o.x.p.team)).join("")}</span><span class="tfb"><b>${ps.map(o=>esc(prepNm(o.n))).join(" + ")}</b><small>${sub}</small><span class="tfx">${[...need,...up,...dn].map(i=>`<span class="${x.a[i]<x.b[i]?"up":x.a[i]>x.b[i]?"dn":""}"><i>${CATS[i]}</i>${x.a[i]===x.b[i]?fmt(x.pg[i]).replace("-","−"):`${x.b[i]}<s>→</s>${x.a[i]}`}</span>`).join("")}</span></span><span class="tfv"><em class="${v.cls}">${fmt(v.d).replace("-","−")}</em>${tag(x.sell,"Sell high")}${tag(x.buy,"Buy low")}</span></button>`};
+  if(who&&!who.mine&&noTrade().has(who.t.id))return `<p class="tdx-n tfn">${esc(who.t.name)} is left out of trades. You can change that on its team page.</p>`;
   return pick+(who&&need.length&&!list.length?`<p class="tdx-n tfn">No fair trade ${who.mine?"for":"that brings in"} ${esc(prepNm(who.n))} raises ${need.map(i=>CATS[i]).join(" and ")} right now.${need.length>1?" Try one category at a time.":""}</p>`:who&&!list.length?`<p class="tdx-n tfn">No fair trade ${who.mine?"sends "+esc(prepNm(who.n))+" away":"brings in "+esc(prepNm(who.n))} without hurting your team right now. Build your own below.</p>`:!who&&!need.length?`<p class="tdx-n tfn">Tap a category you want to improve.</p>`:list.length?list.map(row).join("")+moreBtn(list.length,every.length):`<p class="tdx-n tfn">No fair trade raises ${need.map(i=>CATS[i]).join(" and ")} right now.${need.length>1?" Try one category at a time.":""}</p>`)}
 function ideasHTML(){const T=tradeIdeas();if(!T)return "";
   const busy=S.give.size||S.get.size,open=S.idOpen!=null?S.idOpen:!busy,tab=S.idTab||"find",who=trWho();
@@ -2223,6 +2227,7 @@ function ideasHTML(){const T=tradeIdeas();if(!T)return "";
   S._ideas=T.ideas;
   return `<div class="tdx">${head}${seg}${body}<p class="tdx-n">Sell high: your players ranked far better over 2 weeks than their season, on a jump that may not last. Buy low: players on other teams ranked far worse lately, with their minutes intact. Verdicts use rest-of-season value.</p></div>`}
 function ideaClick(e){
+  const nt=e.target.closest("[data-notrade]");if(nt){toggleNoTrade(+nt.dataset.notrade);render();return true}
   const t=e.target.closest("[data-idtab]");if(t){S.idTab=t.dataset.idtab;S.trN=0;render();return true}
   if(e.target.closest("[data-trmore]")){S.trN=(S.trN||0)+TRPAGE;render();return true}
   if(e.target.closest("[data-trall]")){S.trFor=null;S.trMore=[];S.trN=0;S.idOpen=true;if(!(S.give.size&&S.get.size)){S.give.clear();S.get.clear()}render();return true}
@@ -2279,6 +2284,7 @@ function tradeHTML(c){
   for(const x of [...G,...R])if(x.p&&x.p.g<10)why.push({t:"warn",h:`${esc(x.name)} has played only ${x.p.g} game${x.p.g>1?"s":""}`,s:`His #${x.p.rank} rank is a small sample, so treat it with care.`});
   if(up.length)why.push({t:"up",h:`Improves ${up.slice(0,3).map(x=>x.lab).join(", ")}`,s:up.slice(0,3).map(x=>`${x.lab} ${ord(x.b)} → ${ord(x.a)}`).join(" · ")});
   if(dn.length)why.push({t:"dn",h:`Costs you ${dn.slice(0,3).map(x=>x.lab).join(", ")}`,s:dn.slice(0,3).map(x=>`${x.lab} ${ord(x.b)} → ${ord(x.a)}`).join(" · ")});
+  if(ot&&noTrade().has(ot.id))why.push({t:"dn",h:`${esc(ot.name)} is left out of trades`,s:"You can change that on its team page."});
   if(ot&&G.length&&R.length){const F=buildFit(ot.id,[...S.give],[...S.get]),B=F.B,nm=l=>l.map(i=>CATS[i]).join(", ");
     if(B.core.length&&!F.ok)why.push({t:"dn",h:`${esc(ot.name)} may say no`,s:`They build ${B.kind?B.kind+": ":"on "}${nm(B.core)}${B.punt.length?`, and let ${nm(B.punt)} go`:""}. This trade doesn't suit that.`});
     else if(B.core.length&&F.w>.15)why.push({t:"up",h:`Suits ${esc(ot.name)}`,s:`They build ${B.kind?B.kind+": ":"on "}${nm(B.core)}.`})}
@@ -2447,7 +2453,7 @@ function vTeam(){
 ${isMe?seasonCard():""}<h3><span>Category ranks</span><small>${RANGES[S.range]} · among ${L.n} teams</small></h3><div class="cats rk9">${rankCells(rk,L.n)}</div>
 <p class="sw">${strong.length?`Strong in <b>${strong.map(i=>CATS[i]).join(", ")}</b>. `:""}${weak.length?`Weak in <b>${weak.map(i=>CATS[i]).join(", ")}</b>.`:""}${!strong.length&&!weak.length?"Balanced: no top-3 or bottom-3 categories.":""}</p>
 <div class="list">${rosterRows(t.roster,"team")}</div>
-${isMe?"":`<div class="acts"><button class="btn" data-trade-team="${t.id}">Check a trade with ${esc(t.name)}</button></div>`}`;
+${isMe?"":`<div class="acts"><button class="btn" data-trade-team="${t.id}">Check a trade with ${esc(t.name)}</button></div><button class="tmore ntr" data-notrade="${t.id}">${noTrade().has(t.id)?"Left out of trades. Bring back":"Leave out of trade suggestions"}</button>`}`;
 }
 
 /* ---------- redesign: shared bits ---------- */
@@ -4279,7 +4285,7 @@ function* bdMake(M){const {R}=M.Q,me=myTeam(),ts=D.league.teams,c=ctx0("season")
   // everyone who could move, with what he'd bring in an average week
   const who=(t,r)=>{const x=rosOf(r.name,c),q=racePl(R,r.name,r.el),a=bdVal(r.name,"");if(!x.p||!q||!a)return null;let g=0;fut.forEach((W,i)=>q.av[i+w0].forEach(v=>g+=v));
     return {t,n:r.name,i:BLD.season.ix.get(x.p.name),v:a[1]*x.w,line:line(q.p,g/(fut.length||1)*q.att*.95)}};
-  for(const t of ts){for(const r of t.roster){const my=t.id===me.id;if(noDeal(r,my)||my&&keep.has(r.name))continue;const x=who(t,r);if(x)(my?M.me:M.his).push(x)}yield}
+  const skip=noTrade();for(const t of ts){if(skip.has(t.id))continue;for(const r of t.roster){const my=t.id===me.id;if(noDeal(r,my)||my&&keep.has(r.name))continue;const x=who(t,r);if(x)(my?M.me:M.his).push(x)}yield}
   // how much a stat line adds for me: the nine odds with him in place of an average rostered player
   const pool=ts.flatMap(t=>t.roster).map(r=>({n:r.name,q:racePl(R,r.name,r.el),a:bdVal(r.name,"")})).filter(x=>x.q&&x.a),avg=Array(12).fill(0);pool.forEach(x=>line(x.q.p,BDG).forEach((v,i)=>avg[i]+=v/pool.length));
   const lack=M.B.map((v,i)=>v-avg[i]);M.adds=n=>{if(!M.pc.has(n)){const q=racePl(R,n);M.pc.set(n,q?M.odds(line(q.p,BDG).map((v,i)=>v+lack[i])):null)}return M.pc.get(n)};M.pool=pool;for(let i=0;i<pool.length;i++){M.adds(pool[i].n);if(i%20===19)yield}yield* bdPlay(M)}
