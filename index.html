@@ -379,12 +379,15 @@ body.lock{overflow:hidden}
 .mins text{fill:var(--mute);font-size:10.5px;font-family:inherit}
 .glw{overflow-x:auto;margin:0 -16px;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch}
 @media (min-width:900px){.glw{margin:0;border:1px solid var(--line);border-radius:12px}}
-/* the column names stay under the page header while the games scroll. The table scrolls sideways in its own box, where a sticky
-   row can't follow the page, so glHead() lays a copy over the real header. Touches go through it to the table */
-.glh{position:sticky;top:calc(var(--pph) - 1px + env(safe-area-inset-top));z-index:2;display:flex;margin:0 -16px;border-block:1px solid var(--line);background:var(--bg);font-size:11px;font-weight:700;color:var(--mute);letter-spacing:.03em;white-space:nowrap;pointer-events:none}
-.glh span{flex:none;display:flex;align-items:center;justify-content:center}.glh>span{justify-content:flex-start;padding-left:16px}
-.glog thead th{border-bottom-color:transparent}.glh>div{flex:1;min-width:0;overflow:hidden}.glh>div>div{display:flex;height:100%;width:max-content}
-@media (min-width:900px){.glh{margin:0;padding:0 1px;border-top:0}.glh::before{content:"";position:absolute;inset:0;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0}}
+/* the column names and the last 5 average stay under the page header while the games scroll. The table scrolls sideways in its own
+   box, where a sticky row can't follow the page, so glHead() lays a copy over those two rows. Touches go through it to the table */
+.glh{position:sticky;top:calc(var(--pph) - 1px + env(safe-area-inset-top));z-index:2;display:flex;margin:0 -16px;border-top:1px solid var(--line);background:var(--bg);font-size:13px;white-space:nowrap;pointer-events:none}
+.glh>div{flex:none}.glh>.glm{flex:1;min-width:0;overflow:hidden}.glm>div{width:max-content}
+.glh .r{display:flex;border-bottom:1px solid var(--line);font-size:11px;font-weight:700;color:var(--mute);letter-spacing:.03em}
+.glh .r.avg{background:var(--sf);font-size:inherit;color:inherit;letter-spacing:inherit}
+.glc{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center}.glh>:first-child .glc{align-items:flex-start;padding-left:16px}.glh .gs5 .gsd{width:6px;height:6px}
+.glog thead th,.glog tr.avg td{border-bottom-color:transparent}
+@media (min-width:900px){.glh{margin:0;padding:0 1px;border-color:transparent}.glh::before{content:"";position:absolute;inset:-1px 0 0;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0}}
 .glog{border-collapse:collapse;width:100%;min-width:680px;font-size:13px}
 .glog th,.glog td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
 .glog th{font-size:11px;font-weight:700;color:var(--mute);letter-spacing:.03em}
@@ -3495,27 +3498,29 @@ function drawLog(log,sz){
   const more=past.length>10?`<button class="btn more" id="glMore">${S.glAll?"Show last 10":"Show all "+past.length+" games"}</button>`:"";
   // a live game redraws this every 30 seconds: only the rows change, so a swipe goes on and the columns in view stay
   const tb=$("#glog .glog tbody");
-  if(tb){tb.innerHTML=body;$("#glog .glm").innerHTML=more;return}
-  $("#glog").innerHTML=`<div><div class="glh" aria-hidden="true"></div><div class="glw"><table class="glog"><thead><tr><th>Game</th>${C.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div></div><div class="glm">${more}</div>`;
+  if(tb){tb.innerHTML=body;$("#glog .glb").innerHTML=more;$("#glog .glh").fill();return}
+  $("#glog").innerHTML=`<div><div class="glh" aria-hidden="true"></div><div class="glw"><table class="glog"><thead><tr><th>Game</th>${C.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div></div><div class="glb">${more}</div>`;
   glHead();
 }
-// the sticky copy of the column names: same widths as the table, and it moves sideways with it
+// the sticky copy of the column names and the average row: same sizes as in the table, and it moves sideways with it
 let GLRO=null;
-function glHead(){const w=$("#glog .glw"),h=$("#glog .glh"),th=[...w.querySelectorAll("th")];let max=0,an=null;
-  h.innerHTML=`<span>${th[0].textContent}</span><div><div>${th.slice(1).map(t=>`<span>${t.textContent}</span>`).join("")}</div></div>`;
-  const cells=h.querySelectorAll("span"),row=h.lastElementChild.firstElementChild;
+function glHead(){const w=$("#glog .glw"),h=$("#glog .glh");h.innerHTML='<div></div><div class="glm"><div></div></div>';
+  const left=h.firstElementChild,row=h.lastElementChild.firstElementChild;let max=0,an=null,src=[];
   // where the browser can tie the row to the table's own scrolling it never lags a swipe; otherwise, and in the bounce past either end, follow it here
   const move=()=>{const x=w.scrollLeft,o=an?x-Math.max(0,Math.min(max,x)):x;row.style.translate=o?-o+"px":""};
-  const fit=()=>{if(!w.clientWidth)return;th.forEach((t,i)=>cells[i].style.width=t.getBoundingClientRect().width+"px");
-    const H=w.querySelector("tbody").getBoundingClientRect().top-w.getBoundingClientRect().top+.5; // half of the line they share
-    h.style.height=H+"px";h.style.marginBottom=-H+"px";
+  const fit=()=>{if(!w.clientWidth)return;const top=w.getBoundingClientRect().top;let y=1; // the line on top
+    src.forEach((tr,i)=>{const b=tr.getBoundingClientRect().bottom-top+.5,L=left.children[i],R=row.children[i]; // half of the line two rows share
+      L.style.height=R.style.height=b-y+"px";y=b;[...tr.cells].forEach((c,k)=>(k?R.children[k-1]:L.firstElementChild).style.width=c.getBoundingClientRect().width+"px")});
+    h.style.height=y+"px";h.style.marginBottom=-y+"px";
     max=w.scrollWidth-w.clientWidth;const kf=[{transform:"translateX(0)"},{transform:`translateX(${-max}px)`}];
     if(max<=0){if(an)an.cancel();an=null}
     else if(an)an.effect.setKeyframes(kf); // a new one would start at the first column in Safari until the next swipe
     else if(window.ScrollTimeline)an=row.animate(kf,{timeline:new ScrollTimeline({source:w,axis:"inline"}),fill:"both"});
     move()};
-  w.addEventListener("scroll",move,{passive:true});
-  if(GLRO)GLRO.disconnect();if(window.ResizeObserver){GLRO=new ResizeObserver(fit);GLRO.observe(w);GLRO.observe(w.firstElementChild)}fit()}
+  h.fill=()=>{src=[...w.querySelectorAll("thead tr,tr.avg")];const put=f=>src.map(tr=>`<div class="r ${tr.className}">${f([...tr.cells]).map(c=>`<div class="glc">${c.innerHTML}</div>`).join("")}</div>`).join("");
+    left.innerHTML=put(c=>c.slice(0,1));row.innerHTML=put(c=>c.slice(1));fit()};
+  w.addEventListener("scroll",move,{passive:true});h.fill();
+  if(GLRO)GLRO.disconnect();if(window.ResizeObserver){GLRO=new ResizeObserver(fit);GLRO.observe(w);GLRO.observe(w.firstElementChild)}}
 
 /* ---------- player search ---------- */
 let SIDX=null;
