@@ -1,5 +1,5 @@
 {
- "updated": 1798385221522,
+ "updated": 1798396322869,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -133,6 +133,11 @@
     },
     {
      "slot": "Util",
+     "name": "Kel'el Ware",
+     "el": "C"
+    },
+    {
+     "slot": "BN",
      "name": "Isaiah Joe",
      "el": "G,F"
     },
@@ -147,21 +152,10 @@
      "el": "C"
     },
     {
-     "slot": "BN",
-     "name": "Payton Pritchard",
-     "el": "G"
-    },
-    {
      "slot": "IL",
      "name": "Jalen Johnson",
      "el": "F",
      "st": "O"
-    },
-    {
-     "slot": "IL",
-     "name": "Kel'el Ware",
-     "el": "C",
-     "st": "Q"
     }
    ],
    "record": "33-39-0",
@@ -180,7 +174,7 @@
      "slot": "G",
      "name": "Kyshawn George",
      "el": "G,F",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "F",
@@ -367,8 +361,7 @@
     {
      "slot": "Util",
      "name": "Anthony Davis",
-     "el": "F,C",
-     "st": "Q"
+     "el": "F,C"
     },
     {
      "slot": "Util",
@@ -428,19 +421,19 @@
     },
     {
      "slot": "F",
-     "name": "John Collins",
-     "el": "F,C",
-     "st": "Q"
-    },
-    {
-     "slot": "F",
      "name": "Zach LaVine",
      "el": "G,F"
     },
     {
-     "slot": "C",
+     "slot": "F",
      "name": "Pascal Siakam",
      "el": "F,C"
+    },
+    {
+     "slot": "C",
+     "name": "Joel Embiid",
+     "el": "C",
+     "st": "O"
     },
     {
      "slot": "Util",
@@ -454,6 +447,12 @@
     },
     {
      "slot": "Util",
+     "name": "John Collins",
+     "el": "F,C",
+     "st": "Q"
+    },
+    {
+     "slot": "BN",
      "name": "Keaton Wagler",
      "el": "G"
     },
@@ -472,12 +471,6 @@
      "slot": "BN",
      "name": "Michael Porter Jr.",
      "el": "G,F"
-    },
-    {
-     "slot": "BN",
-     "name": "Joel Embiid",
-     "el": "C",
-     "st": "O"
     },
     {
      "slot": "IL",
@@ -558,7 +551,7 @@
      "slot": "BN",
      "name": "Victor Wembanyama",
      "el": "C",
-     "st": "D"
+     "st": "O"
     },
     {
      "slot": "IL",
@@ -603,7 +596,8 @@
     {
      "slot": "C",
      "name": "Naz Reid",
-     "el": "F,C"
+     "el": "F,C",
+     "st": "O"
     },
     {
      "slot": "Util",
@@ -634,7 +628,7 @@
      "slot": "BN",
      "name": "Moussa Diabat\u00e9",
      "el": "F,C",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -791,7 +785,7 @@
      "slot": "BN",
      "name": "Jusuf Nurki\u0107",
      "el": "C",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -1021,8 +1015,8 @@
     },
     "8": {
      "played": 30,
-     "max": 38,
-     "left": 8
+     "max": 37,
+     "left": 7
     }
    },
    "totals": {
@@ -1064,8 +1058,8 @@
    "games": {
     "3": {
      "played": 28,
-     "max": 36,
-     "left": 8
+     "max": 35,
+     "left": 7
     },
     "12": {
      "played": 27,
@@ -1160,8 +1154,8 @@
    "games": {
     "6": {
      "played": 32,
-     "max": 40,
-     "left": 8
+     "max": 39,
+     "left": 7
     },
     "7": {
      "played": 31,
@@ -1510,6 +1504,10 @@
    [
     "2026-12-24",
     "Zach Edey"
+   ],
+   [
+    "2026-12-21",
+    "Julian Champagnie"
    ]
   ],
   "6": [
@@ -1524,6 +1522,14 @@
    [
     "2026-12-26",
     "Keaton Wagler"
+   ],
+   [
+    "2026-12-22",
+    "Naji Marshall"
+   ],
+   [
+    "2026-12-21",
+    "Tre Jones"
    ]
   ],
   "1": [
@@ -1534,6 +1540,14 @@
    [
     "2026-12-24",
     "Donte DiVincenzo"
+   ],
+   [
+    "2026-12-22",
+    "Nikola Vu\u010devi\u0107"
+   ],
+   [
+    "2026-12-21",
+    "Kawhi Leonard"
    ]
   ],
   "3": [
@@ -1544,24 +1558,48 @@
    [
     "2026-12-23",
     "Aaron Gordon"
+   ],
+   [
+    "2026-12-22",
+    "Bennett Stirtz"
+   ],
+   [
+    "2026-12-21",
+    "Keegan Murray"
    ]
   ],
   "4": [
    [
     "2026-12-25",
     "Derrick Jones Jr."
+   ],
+   [
+    "2026-12-22",
+    "Kevin Huerter"
    ]
   ],
   "10": [
    [
     "2026-12-25",
     "Matisse Thybulle"
+   ],
+   [
+    "2026-12-22",
+    "Jamal Shead"
+   ],
+   [
+    "2026-12-21",
+    "Cameron Johnson"
    ]
   ],
   "9": [
    [
     "2026-12-25",
     "Quentin Grimes"
+   ],
+   [
+    "2026-12-22",
+    "Ja'Kobe Walter"
    ]
   ],
   "5": [
@@ -1572,6 +1610,28 @@
    [
     "2026-12-23",
     "Kris Dunn"
+   ],
+   [
+    "2026-12-22",
+    "Zaccharie Risacher"
+   ],
+   [
+    "2026-12-21",
+    "Matisse Thybulle"
+   ]
+  ],
+  "2": [
+   [
+    "2026-12-22",
+    "Charles Bassey"
+   ],
+   [
+    "2026-12-22",
+    "Isaiah Joe"
+   ],
+   [
+    "2026-12-21",
+    "Jakob Poeltl"
    ]
   ]
  },
@@ -1602,6 +1662,10 @@
    [
     "2026-12-24",
     "Zach Edey"
+   ],
+   [
+    "2026-12-21",
+    "Julian Champagnie"
    ]
   ],
   "6": [
@@ -1616,6 +1680,14 @@
    [
     "2026-12-26",
     "Keaton Wagler"
+   ],
+   [
+    "2026-12-22",
+    "Naji Marshall"
+   ],
+   [
+    "2026-12-21",
+    "Tre Jones"
    ]
   ],
   "1": [
@@ -1626,6 +1698,14 @@
    [
     "2026-12-24",
     "Donte DiVincenzo"
+   ],
+   [
+    "2026-12-22",
+    "Nikola Vu\u010devi\u0107"
+   ],
+   [
+    "2026-12-21",
+    "Kawhi Leonard"
    ]
   ],
   "3": [
@@ -1636,24 +1716,48 @@
    [
     "2026-12-23",
     "Aaron Gordon"
+   ],
+   [
+    "2026-12-22",
+    "Bennett Stirtz"
+   ],
+   [
+    "2026-12-21",
+    "Keegan Murray"
    ]
   ],
   "4": [
    [
     "2026-12-25",
     "Derrick Jones Jr."
+   ],
+   [
+    "2026-12-22",
+    "Kevin Huerter"
    ]
   ],
   "10": [
    [
     "2026-12-25",
     "Matisse Thybulle"
+   ],
+   [
+    "2026-12-22",
+    "Jamal Shead"
+   ],
+   [
+    "2026-12-21",
+    "Cameron Johnson"
    ]
   ],
   "9": [
    [
     "2026-12-25",
     "Quentin Grimes"
+   ],
+   [
+    "2026-12-22",
+    "Ja'Kobe Walter"
    ]
   ],
   "5": [
@@ -1664,6 +1768,28 @@
    [
     "2026-12-23",
     "Kris Dunn"
+   ],
+   [
+    "2026-12-22",
+    "Zaccharie Risacher"
+   ],
+   [
+    "2026-12-21",
+    "Matisse Thybulle"
+   ]
+  ],
+  "2": [
+   [
+    "2026-12-22",
+    "Charles Bassey"
+   ],
+   [
+    "2026-12-22",
+    "Isaiah Joe"
+   ],
+   [
+    "2026-12-21",
+    "Jakob Poeltl"
    ]
   ]
  },
