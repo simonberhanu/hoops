@@ -2,8 +2,10 @@
 
   top     best 9-category lines of the night
   low     biggest letdowns: players ranked in the top LOW_RANK for the season, furthest below their usual game
-  stream  best lines by players nobody in the league had that day (or who were picked up that same day)
-  inj     injuries from the night: hurt in the game, or newly out for it
+  stream  best lines by players nobody in the league had that day, and by players a team had just picked up and
+          played: add is the day they were picked up (that day or one of the STREAM_DAYS - 1 before it), by the team
+  inj     injuries from the night: hurt in the game, or newly out for it. new = this injury wasn't on the report
+          before (data/injlog.json); a new date or status on an old one doesn't count
 
 A game is scored on the rankings' own scale: every category value in rankings.json is a straight line in the
 stat behind it, so those lines (and each category's weight in the overall value) are fitted from the season list
@@ -13,14 +15,15 @@ In top and low, k is his streak: how many times he has been on that list since h
 kd is the day he was last on the same list this season, whatever came between.
 data/nights.json keeps both lists' names for every day of the season, so they reach back past the 7 days shown."""
 from concurrent.futures import ThreadPoolExecutor
-import datetime as dt, json, sys, time, urllib.request
+import datetime as dt, json, os, sys, time, urllib.request
 from zoneinfo import ZoneInfo
 
+from fetch_score import day_page, starters
 from names import norm
 
 API = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "data"
-KEEP, TOP_N, LOW_N, STREAM_N, INJ_N = 7, 5, 5, 3, 8
+KEEP, TOP_N, LOW_N, STREAM_N, STREAM_DAYS, INJ_N = 7, 5, 5, 3, 3, 8
 LOW_RANK, LOW_MIN, LOW_MAX, LOW_GAP, INJ_RANK = 60, 12, .15, .5, 150
 STATS = ["pts", "tpm", "reb", "ast", "stl", "blk"]  # the first six category values in rankings.json, then FG%, FT%, TO
 
@@ -93,6 +96,7 @@ def box(summary):
 rankings = load("rankings")
 season = rankings["ranks"]["season"]
 sched, report, league = load("schedule", {}), (load("injreport") or {}).get("p", {}), load("league") or {}
+injlog = load("injlog", {})
 cats_of, value_of = model(season)
 by_name = {norm(p["name"]): p for p in season}
 played_on = {}  # {ESPN id: the days he played}, from the usage job's box scores
@@ -119,11 +123,37 @@ def entry(b, p):
             "l": [b[k] for k in keys], "c": [round(x, 2) for x in b["cats"]], "v": round(b["v"], 2)}
 
 
-def available(day):
-    """Who nobody had when the day began: not on a roster now, or picked up on or after that day."""
-    rostered = {norm(r["name"]) for t in league.get("teams", []) for r in t.get("roster", [])}
-    late = {norm(n) for adds in (league.get("adds") or {}).values() for d, n in adds if d >= day}
-    return lambda name: norm(name) in late or norm(name) not in rostered
+def lineups(day, moves):
+    """{player: whether he was in the lineup} for everyone who was on a team that day."""
+    teams = league.get("teams", [])
+    try:
+        if not os.environ.get("LEAGUE_URL"):
+            raise OSError("no league pages")
+        with ThreadPoolExecutor(4) as pool:
+            pages = list(pool.map(lambda t: day_page(t["id"], day), teams))
+        if not all(pages):
+            raise OSError("empty team page")
+    except Exception as e:  # close enough: today's rosters without the later pickups
+        print("lineups from rosters for", day, e)
+        later = {n for d, n, _ in moves if d > day}
+        pages = [[r for r in t["roster"] if norm(r["name"]) not in later] for t in teams]
+    return {norm(r["name"]): r in starters(rows) for rows in pages for r in rows}
+
+
+def streams(day, best):
+    """The best few free agents and the best few fresh pickups who played for their team, best game first."""
+    moves = sorted((d, norm(n), int(t)) for t, adds in (league.get("picked") or league.get("adds") or {}).items() for d, n in adds)
+    since = (dt.date.fromisoformat(day) - dt.timedelta(days=STREAM_DAYS - 1)).isoformat()
+    added, on = {n: (d, t) for d, n, t in moves if since <= d <= day}, lineups(day, moves)
+    free, fresh = [], []
+    for b in best:
+        n = norm((b["p"] or b)["name"])
+        if n not in on:
+            free.append(entry(b, b["p"]))
+        elif n in added:  # picked up that day without playing for his team yet: still there for everyone at game time
+            d, team = added[n]
+            (fresh if on[n] else free if d == day else []).append({**entry(b, b["p"]), "add": d, "by": team})
+    return sorted(free[:STREAM_N] + fresh[:STREAM_N], key=lambda x: -x["v"])
 
 
 def injuries(day, played):
@@ -137,19 +167,25 @@ def injuries(day, played):
         if not code or code == "P":
             continue
         gp = [g for g in e.get("gp", []) if g[0] <= day]
+        log = max((x for x in injlog.get(i, []) if x[0] == e.get("ty") and (not x[1] or not e.get("sd") or x[1] == e["sd"])),
+                  key=lambda x: x[3], default=None)  # since when this injury has been listed
         mins = played.get(i)
         if mins:  # he played: the report has to say he got hurt in this game
-            if e.get("hd") != day:
+            if day not in (e.get("hd"), log and log[4]):
                 continue
             how = "left" if mins < .75 * (p.get("min") or 0) else "hurt"
         else:  # out for this one after playing his team's game before it
             before = [g for g in gp if g[0] < day]
             if not any(g[0] == day for g in sched.get(e["t"], [])) or not before or not before[-1][1]:
                 continue
+            if log and log[2] > day:  # he got hurt after this game
+                continue
             how = "out"
         out.append({"n": p["name"], "t": e["t"], "r": p["rank"], "how": how, "min": mins, "code": code,
                     "ty": e.get("ty"), "dt": e.get("dt"), "ret": e.get("ret"), "ill": e["why"] == "ill"})
-    return sorted(out, key=lambda x: (x["how"] == "out", x["r"]))[:INJ_N]  # hurt in the game first
+        if log and log[2] and (log[2] > before[-1][0] if how == "out" else log[2] == day):
+            out[-1]["new"] = 1
+    return sorted(out, key=lambda x: ("new" not in x, x["how"] == "out", x["r"]))[:INJ_N]  # new ones first, then hurt in the game
 
 
 def night(day):
@@ -218,10 +254,9 @@ def recap(day):
     inj = injuries(day, mins)
     hurt = {x["n"] for x in inj if x["how"] == "left"}
     best = sorted(played.values(), key=lambda b: -b["v"])
-    free = available(day)
     return {"d": day, "g": games, "top": [entry(b, b["p"]) for b in best[:TOP_N]],
             "low": [entry(b, b["p"]) for b in letdowns(played, hurt)],
-            "stream": [entry(b, b["p"]) for b in best if free((b["p"] or b)["name"])][:STREAM_N], "inj": inj, "m": mins}
+            "stream": streams(day, best), "inj": inj, "m": mins}
 
 
 if __name__ == "__main__":

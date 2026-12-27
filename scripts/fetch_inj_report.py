@@ -4,7 +4,10 @@ For every listed player: status, body part, side, listed return date and a reaso
 (injury, injury management, rest, illness, personal), and the listed game status ("des").
 Both are classified from the report's wording; none of that wording is stored. Recent team games and back-to-back
 history come from data/schedule.json and the box score cache data/box3.json
-(a player listed in a box score played that game)."""
+(a player listed in a box score played that game).
+
+data/injlog.json remembers since when each injury has been listed, so an old one with a new date or status
+isn't taken for a new one: {ESPN id: [[body part, side, first day, last day, day of the game he got hurt in], ...]}, first day "" = before the log."""
 import datetime, json, os, re, sys, time, urllib.request
 from zoneinfo import ZoneInfo
 
@@ -67,6 +70,21 @@ def history(team, pid):
             b2b.append([b[0], int(pid in played[a[4]]), int(pid in played[b[4]])])
     return gp, b2b[-6:]
 
+def remember(log, players, day):
+    """Add one day's report. The same body part (and side) within two weeks is the same injury."""
+    old = lambda d, n: (datetime.date.fromisoformat(day) - datetime.date.fromisoformat(d)).days > n
+    for pid, e in players.items():
+        ty, sd, hd = e.get("ty"), e.get("sd"), e.get("hd")
+        if e["why"] in ("rest", "pers") or not ty:
+            continue
+        rows = log.setdefault(pid, [])
+        row = next((x for x in rows if x[0] == ty and (not x[1] or not sd or x[1] == sd) and not old(x[3], 14)), None)
+        if row:
+            row[1:] = row[1] or sd, min(row[2], hd or day), max(row[3], day), max(row[4] or "", hd or "") or None
+        else:
+            rows.append([ty, sd, min(hd or day, day), day, hd])
+    return {k: v for k, v in ((k, [x for x in rows if not old(x[3], 45)]) for k, rows in log.items()) if v}
+
 out = {}
 for t in rep.get("injuries", []):
     for i in t.get("injuries", []):
@@ -85,4 +103,9 @@ for t in rep.get("injuries", []):
 if not out:
     sys.exit("No injuries parsed")
 json.dump({"updated": int(time.time() * 1000), "p": out}, open(f"{OUT}/injreport.json", "w"), separators=(",", ":"))
+# a night's games run past midnight: until 6 AM it's still the day before
+now = datetime.datetime.now(ZoneInfo("America/New_York")) - datetime.timedelta(hours=6)
+log_file = f"{OUT}/injlog.json"
+log = json.load(open(log_file)) if os.path.exists(log_file) else {}
+json.dump(remember(log, out, now.date().isoformat()), open(log_file, "w"), separators=(",", ":"))
 print(len(out), "players on the injury report")
