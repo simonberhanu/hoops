@@ -1290,11 +1290,13 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .tfp b{font-size:15.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfp small{flex:none;font-size:12.5px;color:var(--mute)}
 .tfx{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}.tfx i{font-style:normal;font-weight:500;color:var(--mute);margin-right:4px}.tfx s{text-decoration:none;opacity:.55;margin:0 1px}.tfx .up{color:var(--good)}.tfx .dn{color:var(--bad)}.tfx .mr{color:var(--mute)}.tfm{margin-bottom:4px}.tfm span{color:var(--mute);font-weight:500}.tfm i,.tfm b{color:var(--ink);font-weight:700}.tfm em{font-style:normal;font-weight:600}
 .tdx>.tdx-n.tfn{display:block;font-size:14.5px;padding:10px 0}
+.tdx-hd:has(.trw)+.tfc{margin-top:10px}
 @media(min-width:900px){.tfc{max-width:640px}}
 .tfw{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:11px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}.tfw:active{opacity:.6}.tfw:last-child{border-bottom:0}
 .tfa{display:flex;width:62px}.tfa .av{flex:none;width:34px;height:34px}.tfa .av+.av{margin-left:-6px}.tfa.one,.tfa.one .av{width:38px;height:38px}.tfa .av+.av .ph{box-shadow:0 0 0 2px var(--bg)}
 .tfb{min-width:0}.tfb b,.tfb small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfb b{font-size:15.5px;font-weight:600}.tfb small{font-size:13px;color:var(--mute);margin-top:1px}.tfb .tfx{margin-top:4px;flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
-.tfw>em{font-style:normal;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}.tfw>em.up{color:var(--good)}.tfw>em.q{color:var(--mute)}
+.tfv{text-align:right;white-space:nowrap}.tfv em{display:block}.tfv small{display:block;font-size:11.5px;font-weight:600;line-height:1.35;color:var(--acc)}.tfb .tfx>span{flex:none}
+.tfw em{font-style:normal;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}.tfw em.up{color:var(--good)}.tfw em.q{color:var(--mute)}
 .tmore{display:block;width:100%;min-height:44px;margin:4px 0 0;border:0;background:none;color:var(--acc);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;touch-action:manipulation}.tmore:active{opacity:.6}
 .tback{display:flex;align-items:center;gap:5px;min-height:40px;font-weight:600;cursor:pointer}
 .trw{display:flex;align-items:center;gap:12px;min-width:0;flex:1}.trw .av{flex:none;width:44px;height:44px}.trw>div:last-child{min-width:0}.trw b,.trw small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tdx-hd .trw b{font-size:17px}.tdx-hd .trw small{margin:1px 0 0;font-weight:500}.tdx-hd .ib{background:none;color:var(--mute);margin-right:-10px}
@@ -2057,16 +2059,21 @@ function tradeIdeas(){const me=myTeam();if(!D.league||!me)return null;
   return {sell,buy,ideas}}
 /* ---------- trade finder: pick up to two categories, get fair trades that raise them (Dec 23) ---------- */
 let FIND={key:"",out:[]};
-function finderCats(){const rk=rosRanks(ctx(S.range)),ok=CATS.map((_,i)=>i).filter(i=>!S.punt.has(i));
+function finderCats(who){const rk=rosRanks(ctx(S.range)),ok=CATS.map((_,i)=>i).filter(i=>!S.punt.has(i));
+  if(who)return {rk,need:(S.pcats||[]).filter(i=>ok.includes(i))}; // one player: none picked means any trade that helps
   let need=(S.fcats||[]).filter(i=>ok.includes(i));if(!need.length&&!S.fcats)need=[...ok].sort((a,b)=>rk[b]-rk[a]).slice(0,1);
   return {rk,need}}
 /* The finder can be about one player: trades that send him away when he's mine, or bring him in when he isn't. */
 const TRPAGE=6;
-function tradeFor(n){const me=myTeam(),own=ownerOf(n),mine=!!(own&&me&&own.id===me.id);S.trFor=n;S.trN=0;S.idOpen=true;S.give=new Set(mine?[n]:[]);S.get=new Set(mine?[]:[n]);if(own&&!mine)S.trTeam=own.id}
+function tradeFor(n){const me=myTeam(),own=ownerOf(n),mine=!!(own&&me&&own.id===me.id);if(S.pfor!==n){S.pfor=n;S.pcats=[]}S.trFor=n;S.trN=0;S.idOpen=true;S.give=new Set(mine?[n]:[]);S.get=new Set(mine?[]:[n]);if(own&&!mine)S.trTeam=own.id}
 function trWho(){const me=myTeam(),own=S.trFor&&ownerOf(S.trFor);return own&&me?{n:S.trFor,mine:own.id===me.id,t:own}:null}
 const sameTrade=x=>x.give.length===S.give.size&&x.get.length===S.get.size&&x.give.every(n=>S.give.has(n))&&x.get.every(n=>S.get.has(n));
 /* Fair = the trade check says Take it or Close call, the other side gives up little rest-of-season value, and nobody is asked for a much better star.
-   Same number of players both ways, so no one has to drop or add. Best value for me first. */
+   Same number of players both ways, so no one has to drop or add.
+   Best value for me first, with a push for selling high and buying low, most of all when a trade does both. */
+const TIMEW=1.5;
+function timing(give,get,K){const g=give.map(K),r=get.map(K),hi=g.includes("hot"),lo=r.some(k=>k==="cold"||k==="shot");
+  return g.reduce((a,k)=>a+({hot:1,cold:-1,shot:-.5}[k]||0),0)+r.reduce((a,k)=>a+({cold:1,shot:.5,hot:-1}[k]||0),0)+(hi&&lo?.75:0)}
 function findTrades(need,who,punt=S.punt){
   const me=myTeam();if(!D.league||!me||(!need.length&&!who))return [];
   const key=[who?who.n:"",[...keepSet()],S.range,[...punt],need,D.league.updated,D.updated,etDay()].join("|");if(FIND.key===key)return FIND.out;
@@ -2079,10 +2086,11 @@ function findTrades(need,who,punt=S.punt){
   const rank=(id,vals,other,ov)=>nine.reduce((o,i)=>{o[i]=1+ts.filter(t=>t.id!==id&&(t.id===other?ov:sums.get(t.id))[i]>vals[i]).length;return o},{});
   const best=o=>Math.max(...o.ps.map(p=>p.z.ros)),ST=["","","tpm","pts","reb","ast","stl","blk","to"],MIN=[0,0,.5,2,1,.8,.2,.2,.3];
   const has=o=>o.ps.some(p=>norm(p.n)===norm(who.n));
+  const kinds=new Map(),K=k=>{if(!kinds.has(k))kinds.set(k,marketOf(k).kind);return kinds.get(k)};
   const mine=sums.get(me.id),mySides=sides(all.get(me.id)).filter(o=>!who||!who.mine||has(o)),res=[];
   for(const t of ts){if(t.id===me.id||(who&&!who.mine&&t.id!==who.t.id))continue;
     const th=sums.get(t.id),b=rank(me.id,mine),tb=rank(t.id,th);
-    if(need.length&&!need.some(i=>tb[i]<=n/2))continue;
+    if(!who&&!need.some(i=>tb[i]<=n/2))continue;
     const his=sides(all.get(t.id)).filter(o=>!who||who.mine||has(o));
     for(const g of mySides)for(const r of his){
       if(r.ps.length!==g.ps.length)continue;
@@ -2098,29 +2106,32 @@ function findTrades(need,who,punt=S.punt){
       if(need.some(i=>i>1?(i===8?-pg[i]:pg[i])<MIN[i]-1e-9:a[i]>=b[i]))continue;
       const gain=need.reduce((s,i)=>s+b[i]-a[i],0);if(!who&&!gain&&net<2)continue;
       const lift=need.reduce((s,i)=>s+r.cats[i]-g.cats[i],0);
-      res.push({t,give:g.ps.map(o=>o.n),get:r.ps.map(o=>o.n),gp:g.ps,rp:r.ps,d,b,a,tb,ta,gain,net,tnet,pg,score:(gain?6:0)+gain*2+lift+net*.7+Math.max(-4,Math.min(2,tnet))*.6-(g.ps.length+r.ps.length-2)*.7-Math.max(0,d0)*.1})}}
+      const give=g.ps.map(o=>o.n),get=r.ps.map(o=>o.n),tm=timing(give,get,K);
+      res.push({t,give,get,gp:g.ps,rp:r.ps,d,b,a,tb,ta,gain,net,tnet,pg,tm,val:d+tm*TIMEW,sell:give.filter(k=>K(k)==="hot"),buy:get.filter(k=>/cold|shot/.test(K(k))),score:tm*TIMEW+(gain?6:0)+gain*2+lift+net*.7+Math.max(-4,Math.min(2,tnet))*.6-(g.ps.length+r.ps.length-2)*.7-Math.max(0,d0)*.1})}}
   // one-for-one deals get in first, they are the easiest to offer. Variety: a player can only come up so often, and no team fills the list
-  res.sort((x,y)=>who?x.give.length-y.give.length||y.d-x.d:y.score-x.score);
+  res.sort((x,y)=>who?x.give.length-y.give.length||y.val-x.val:y.score-x.score);
   const out=[],cnt=new Map(),C=k=>cnt.get(k)||0,most=who?{team:who.mine?4:99,get:2,give:who.mine?3:4}:{team:4,get:1,give:5};
   for(const x of res){if(C("t"+x.t.id)>=most.team||x.get.some(k=>!(who&&k===who.n)&&C(k)>=most.get)||x.give.some(k=>!(who&&k===who.n)&&C(k)>=most.give))continue;
     ["t"+x.t.id,...x.get,...x.give].forEach(k=>cnt.set(k,C(k)+1));out.push(x);if(out.length>=24)break}
-  out.sort((x,y)=>(y.gain>0)-(x.gain>0)||y.d-x.d); // by category: trades that move you up in it come first
+  out.sort((x,y)=>(y.gain>0)-(x.gain>0)||y.val-x.val); // by category: trades that move you up in it come first
   FIND={key,out};return out}
 /* the button under a list that shows the next few trades */
 const moreBtn=(shown,total)=>total>shown?`<button class="tmore" data-trmore>More trades</button>`:"";
-function finderHTML(who){const f=who?{rk:null,need:[]}:finderCats(),{rk,need}=f,n=D.league.teams.length,every=findTrades(need,who).filter(x=>!sameTrade(x)),list=every.slice(0,TRPAGE+(S.trN||0));S._finds=list;
-  const pick=who?"":`<div class="tfc" role="group" aria-label="Categories to improve">${CATS.map((c,i)=>`<button data-fcat="${i}" aria-pressed="${need.includes(i)}"${S.punt.has(i)?" disabled":""} aria-label="${c}, you rank ${ord(rk[i])}"><i>${c}</i><b style="${heat((n+1)/2-rk[i],(n-1)/2)}">${ord(rk[i])}</b></button>`).join("")}</div>`;
+function finderHTML(who){const {rk,need}=finderCats(who),n=D.league.teams.length,every=findTrades(need,who).filter(x=>!sameTrade(x)),list=every.slice(0,TRPAGE+(S.trN||0));S._finds=list;
+  const pick=`<div class="tfc" role="group" aria-label="Categories to improve">${CATS.map((c,i)=>`<button data-fcat="${i}" aria-pressed="${need.includes(i)}"${S.punt.has(i)?" disabled":""} aria-label="${c}, you rank ${ord(rk[i])}"><i>${c}</i><b style="${heat((n+1)/2-rk[i],(n-1)/2)}">${ord(rk[i])}</b></button>`).join("")}</div>`;
+  // the player the list is about has his own label up top, so rows only mark the others
+  const tag=(l,t)=>l.some(k=>!who||norm(k)!==norm(who.n))?`<small>${t}</small>`:"";
   // one flat row per trade: who comes in (or, for a player you want, who goes out), the partner, the value and the biggest category moves
   const row=(x,k)=>{const get=who&&!who.mine,ps=get?x.gp:x.rp,rest=(get?x.rp:x.gp).filter(o=>!who||norm(o.n)!==norm(who.n)).map(o=>esc(prepNm(o.n))).join(" + "),v=quickVerdict(x.give,x.get);
     const sub=!who?`for ${rest} · ${esc(x.t.name)}`:get?(rest?`and get ${rest} too`:"straight up"):esc(x.t.name)+(rest?` · add ${rest}`:"");
-    const ch=CATS.map((_,i)=>i).filter(i=>x.a[i]!==x.b[i]&&!need.includes(i)&&!S.punt.has(i)),mv=i=>x.b[i]-x.a[i],up=ch.filter(i=>mv(i)>0).sort((p,q)=>mv(q)-mv(p)).slice(0,need.length?1:2),dn=ch.filter(i=>mv(i)<0).sort((p,q)=>mv(p)-mv(q)).slice(0,1);
-    return `<button class="tfw" data-find="${k}" aria-label="Check trade: give ${esc(x.give.join(", "))}, get ${esc(x.get.join(", "))}"><span class="tfa">${ps.map(o=>av0(o.n,o.x.p.team)).join("")}</span><span class="tfb"><b>${ps.map(o=>esc(prepNm(o.n))).join(" + ")}</b><small>${sub}</small><span class="tfx">${[...need,...up,...dn].map(i=>`<span class="${x.a[i]<x.b[i]?"up":x.a[i]>x.b[i]?"dn":""}"><i>${CATS[i]}</i>${x.a[i]===x.b[i]?fmt(x.pg[i]).replace("-","−"):`${x.b[i]}<s>→</s>${x.a[i]}`}</span>`).join("")}</span></span><em class="${v.cls}">${fmt(v.d).replace("-","−")}</em></button>`};
-  return pick+(who&&!list.length?`<p class="tdx-n tfn">No fair trade ${who.mine?"sends "+esc(prepNm(who.n))+" away":"brings in "+esc(prepNm(who.n))} without hurting your team right now. Build your own below.</p>`:!who&&!need.length?`<p class="tdx-n tfn">Tap a category you want to improve.</p>`:list.length?list.map(row).join("")+moreBtn(list.length,every.length):`<p class="tdx-n tfn">No fair trade raises ${need.map(i=>CATS[i]).join(" and ")} right now.${need.length>1?" Try one category at a time.":""}</p>`)}
+    const ch=CATS.map((_,i)=>i).filter(i=>x.a[i]!==x.b[i]&&!need.includes(i)&&!S.punt.has(i)),mv=i=>x.b[i]-x.a[i],up=ch.filter(i=>mv(i)>0).sort((p,q)=>mv(q)-mv(p)).slice(0,need.length>1?0:need.length?1:2),dn=ch.filter(i=>mv(i)<0).sort((p,q)=>mv(p)-mv(q)).slice(0,1);
+    return `<button class="tfw" data-find="${k}" aria-label="Check trade: give ${esc(x.give.join(", "))}, get ${esc(x.get.join(", "))}"><span class="tfa">${ps.map(o=>av0(o.n,o.x.p.team)).join("")}</span><span class="tfb"><b>${ps.map(o=>esc(prepNm(o.n))).join(" + ")}</b><small>${sub}</small><span class="tfx">${[...need,...up,...dn].map(i=>`<span class="${x.a[i]<x.b[i]?"up":x.a[i]>x.b[i]?"dn":""}"><i>${CATS[i]}</i>${x.a[i]===x.b[i]?fmt(x.pg[i]).replace("-","−"):`${x.b[i]}<s>→</s>${x.a[i]}`}</span>`).join("")}</span></span><span class="tfv"><em class="${v.cls}">${fmt(v.d).replace("-","−")}</em>${tag(x.sell,"Sell high")}${tag(x.buy,"Buy low")}</span></button>`};
+  return pick+(who&&need.length&&!list.length?`<p class="tdx-n tfn">No fair trade ${who.mine?"for":"that brings in"} ${esc(prepNm(who.n))} raises ${need.map(i=>CATS[i]).join(" and ")} right now.${need.length>1?" Try one category at a time.":""}</p>`:who&&!list.length?`<p class="tdx-n tfn">No fair trade ${who.mine?"sends "+esc(prepNm(who.n))+" away":"brings in "+esc(prepNm(who.n))} without hurting your team right now. Build your own below.</p>`:!who&&!need.length?`<p class="tdx-n tfn">Tap a category you want to improve.</p>`:list.length?list.map(row).join("")+moreBtn(list.length,every.length):`<p class="tdx-n tfn">No fair trade raises ${need.map(i=>CATS[i]).join(" and ")} right now.${need.length>1?" Try one category at a time.":""}</p>`)}
 function ideasHTML(){const T=tradeIdeas();if(!T)return "";
   const busy=S.give.size||S.get.size,open=S.idOpen!=null?S.idOpen:!busy,tab=S.idTab||"find",who=trWho();
   // with a trade open, the finder folds into one link back to the list
   if(!open)return S.give.size&&S.get.size?moreFor():`<div class="tdx"><div class="tdx-hd"><div><b>Trade finder</b></div><button class="tdx-tg" data-idopen aria-expanded="false">Show</button></div></div>`;
-  const head=who?`<div class="tdx-hd">${`<div class="trw">${av0(who.n,(look(ctx("season").idx,who.n)||{}).team)}<div><b>${who.mine?"Trade "+esc(prepNm(who.n)):"Get "+esc(prepNm(who.n))}</b><small>${who.mine?"What you could get back":"What you could offer "+esc(who.t.name)}</small></div></div>`}<button class="ib" data-trall aria-label="Close and see all trades">${ph("x",17)}</button></div>`:`<div class="tdx-hd"><div><b>Trade finder</b></div></div>`;
+  const head=who?`<div class="tdx-hd">${`<div class="trw">${av0(who.n,(look(ctx("season").idx,who.n)||{}).team)}<div><b>${who.mine?"Trade "+esc(prepNm(who.n)):"Get "+esc(prepNm(who.n))}</b><small>${(k=>who.mine?({hot:"Selling high",cold:"Selling low"}[k]||"What you could get back"):({hot:"Buying high from ",cold:"Buying low from "}[k]||"What you could offer ")+esc(who.t.name))(marketOf(who.n).kind)}</small></div></div>`}<button class="ib" data-trall aria-label="Close and see all trades">${ph("x",17)}</button></div>`:`<div class="tdx-hd"><div><b>Trade finder</b></div></div>`;
   if(who)return `<div class="tdx">${head}${finderHTML(who)}</div>`;
   const av=n=>{const p=look(ctx("season").idx,n),src=p&&photo(n,p.team);return `<div class="av"><div class="ph${pz(n)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(n))}'))">`:esc(ini(n))}</div></div>`};
   const row=(x,kind,sub)=>`<div class="tdx-r ${kind}" data-pl="${esc(x.name)}" role="button" tabindex="0">${av(x.name)}<div><b><span class="lab">${kind==="sell"?"SELL":"BUY"}</span>${esc(x.name)}</b><small>${esc(sub||x.why)}</small></div><div class="rk"><em class="${kind==="sell"?"up":"dn"}">2W #${x.w.rank}</em><span>Szn #${x.s.rank}</span></div></div>`;
@@ -2136,9 +2147,9 @@ function ideaClick(e){
   const t=e.target.closest("[data-idtab]");if(t){S.idTab=t.dataset.idtab;S.trN=0;render();return true}
   if(e.target.closest("[data-trmore]")){S.trN=(S.trN||0)+TRPAGE;render();return true}
   if(e.target.closest("[data-trall]")){S.trFor=null;S.trN=0;S.idOpen=true;if(!(S.give.size&&S.get.size)){S.give.clear();S.get.clear()}render();return true}
-  const ma=e.target.closest("[data-trlist]");if(ma){if(S.trList){S.trList=false;S.give.clear();S.get.clear();if(ma.dataset.trlist)tradeFor(ma.dataset.trlist)}S.trFor=ma.dataset.trlist||null;S.trN=0;S.idOpen=true;render();const r=$("#trIdeas");if(r)r.scrollIntoView({behavior:"smooth",block:"start"});return true}
+  const ma=e.target.closest("[data-trlist]");if(ma){if(S.trList){S.trList=false;S.give.clear();S.get.clear();if(ma.dataset.trlist)tradeFor(ma.dataset.trlist)}if(ma.dataset.trlist&&S.pfor!==ma.dataset.trlist){S.pfor=ma.dataset.trlist;S.pcats=[]}S.trFor=ma.dataset.trlist||null;S.trN=0;S.idOpen=true;render();const r=$("#trIdeas");if(r)r.scrollIntoView({behavior:"smooth",block:"start"});return true}
   if(e.target.closest("[data-idopen]")){const busy=S.give.size||S.get.size;S.idOpen=!(S.idOpen!=null?S.idOpen:!busy);render();return true}
-  const fc=e.target.closest("[data-fcat]");if(fc){S.trN=0;const k=+fc.dataset.fcat,cur=finderCats().need;S.fcats=cur.includes(k)?cur.filter(x=>x!==k):[...cur,k].slice(-2);render();return true}
+  const fc=e.target.closest("[data-fcat]");if(fc){S.trN=0;const k=+fc.dataset.fcat,who=trWho(),cur=finderCats(who).need;S[who?"pcats":"fcats"]=cur.includes(k)?cur.filter(x=>x!==k):[...cur,k].slice(-2);render();return true}
   const load=(team,give,get)=>{S.trTeam=team;S.give=new Set(give);S.get=new Set(get);S.trList=true;S.idOpen=false;render();const r=$("#trIdeas");if(r)r.scrollIntoView({behavior:"smooth",block:"start"});return true};
   const f=e.target.closest("[data-find]");if(f){const x=(S._finds||[])[+f.dataset.find];return x?load(x.t.id,x.give,x.get):true}
   const bl=e.target.closest("[data-bal]");if(bl){const x=(S._bal||[])[+bl.dataset.bal];return x?load(x.t.id,x.give,x.get):true}
