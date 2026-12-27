@@ -767,18 +767,18 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .acf{display:grid;gap:10px;padding:6px 0 4px}.acf input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
 .aerr{color:var(--bad);font-size:14.5px;margin:0}
-.tog{width:100%;display:flex;align-items:center;gap:12px;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;font:inherit}
-.tog.mw-on{border-bottom:0;padding-bottom:6px}
-.mw-box{margin:0 0 0 48px;padding:0 0 12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
-.mw-seg{display:flex;align-items:center;gap:4px;color:var(--mute)}
-.mw-seg svg{flex:none;margin-right:4px}
-.mw-seg button{flex:1;border:0;border-radius:99px;padding:6px 0;font:inherit;font-size:14px;font-weight:700;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
-.mw-seg button[aria-pressed="true"]{background:#8A76FF;color:#fff}
-.tog .tt{flex:1}.tog .tt b{display:block;font-size:15.5px}.tog .tt small{font-size:13px;color:var(--mute)}
-.tog .ti{width:36px;height:36px;border-radius:10px;background:var(--sf);display:grid;place-items:center;flex:none}
-.tog i{width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .2s}
-.tog i::after{content:"";position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s var(--ease)}
-.tog[aria-pressed=true] i{background:var(--good)}.tog[aria-pressed=true] i::after{left:22px}.tog:disabled{opacity:.5}
+/* alert settings: one flat line each, the choices open under the row you tap */
+.asl{margin:0 0 10px}.asl.off{opacity:.5}
+.asr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-bottom:1px solid var(--line)}.asr:last-child{border-bottom:0}
+.asn{display:flex;align-items:center;gap:14px;min-height:52px;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}.asn:active{transform:none;opacity:.6}
+.asn>svg,.acr>span>svg{flex:none;color:var(--mute)}.asn b,.acr b{font-size:15.5px;font-weight:600}.asn b{flex:1;white-space:nowrap}
+.asv{display:flex;align-items:center;gap:5px;font-size:14px;color:var(--mute);white-space:nowrap}.asv svg{transform:rotate(90deg);transition:transform .28s var(--ease);opacity:.7}.asr.open .asv svg{transform:rotate(-90deg)}
+.asw{display:flex;align-items:center;justify-content:flex-end;width:58px;height:52px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}.asw:active{transform:none;opacity:1}.asw.bd-sw i{width:42px;height:26px;border-radius:13px;background:var(--line)}.asw.bd-sw i::after{width:20px;height:20px}.asw.bd-sw[aria-checked=true] i{background:var(--acc)}.asw.bd-sw[aria-checked=true] i::after{transform:translateX(16px)}.asw.bd-sw i.wt::after{display:none}
+.asr>.ldr.ldr{width:20px;height:20px;margin:0 11px 0 27px}
+.asx{grid-column:1/-1;display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .28s var(--ease),visibility 0s .28s}.asr.open .asx{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+.asx>div{min-height:0;overflow:hidden;padding-left:34px}.asx p{margin:0;padding:0 0 12px;font-size:13.5px;line-height:1.35;color:var(--mute)}.asx .seg{margin:0 0 8px}.asx .seg:last-child{margin-bottom:14px}
+.asx .seg button{min-height:34px;padding:0 4px}
+.acr{display:flex;align-items:center;gap:8px;min-height:50px}.acr.mset{border-top:1px solid var(--line);padding-top:8px;min-height:58px}.acr .ib{width:36px;height:36px;margin-right:-8px;background:none;color:var(--mute)}.acr .seg{padding:2px}.acr .lnk{font-size:14.5px;min-height:44px}.acr>span{display:flex;align-items:center;gap:14px;flex:1;min-width:0}.acr b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fine{font-size:13px;color:var(--mute);text-align:center;margin:12px 0}
 .ib.acct .me1{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14.5px}
 .hero.wst{grid-template-columns:auto minmax(0,1fr) auto}
@@ -1244,8 +1244,8 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .tdx{margin:4px 0 12px}.tdx-hd{margin:0 0 4px}.tdx-r{grid-template-columns:38px minmax(0,1fr) auto}.tdx>.tdx-n{display:none}.tdx-l .tdx-r{padding:6px 0}
 .fr button{min-height:36px;padding:0 10px}.btn{min-height:47px}.acts{margin-top:16px}.acts .btn,.pp .acts .btn{min-height:52px;font-size:15.5px;border-radius:12px}
 .mi{min-height:54px}.mh small svg{display:inline-block;vertical-align:-2px}.mg button{min-height:38px;padding:0 11px;display:inline-flex;align-items:center;gap:5px}.done{min-height:47px;margin-top:12px}
-.mset{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}@media(min-width:900px){.mset{display:none}}
-.tog{padding:10px 0}.tog .ti{width:34px;height:34px}.tog i{transform:scale(.85);transform-origin:right}
+@media(min-width:900px){.mset.mset{display:none}}
+
 .foot{margin-top:12px;font-size:12.5px}
 .rsort{display:inline-flex;align-items:center;gap:3px;border:0;background:none;padding:6px 4px;margin:-6px 0;color:var(--mute);font:inherit}
 .tdx-seg,.lvr{gap:16px}.tdx-seg button,.lvr button,.tdx-seg button[aria-pressed=true],.lvr button[aria-pressed=true]{position:relative;border:0;background:none;padding:0;color:var(--mute);font-weight:600;min-height:36px}.tdx-seg button[aria-pressed=true],.lvr button[aria-pressed=true]{color:var(--ink)}.tdx-seg button[aria-pressed=true]::after,.lvr button[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:2px;border-radius:1px;background:var(--acc)}
@@ -1501,7 +1501,7 @@ body:not(.lgwk) #rangeCtl #lgWks,body.lgwk #rangeCtl #range,body.lgwk #rangeCtl 
 .boot{position:fixed;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none}.boot .btn{pointer-events:auto}body:has(#boot) #pages{visibility:hidden}@media (min-width:900px){.boot{left:216px}}
 .hdl{flex:none;display:flex}.hdl .ldr{margin-right:6px}@media (min-width:900px){.chrome .hdl{display:none}}@media (max-width:899px){body:has(.chrome .hdl .ldr) .mtop .ldr{visibility:hidden}}
 .mtop .ldr{align-self:center;margin-left:2px}.cl-t .ldr{margin-top:2px;vertical-align:top}.glog .ldr{width:14px;height:14px;vertical-align:-2px}.ra-x .ldr{margin-top:2px}
-.btn .ldr.ldr,.qsave .ldr.ldr{color:inherit;animation-delay:0s}.tog .ldr.ldr{width:20px;height:20px;margin:0 11px 0 19px}.tog:has(.ldr):disabled{opacity:1}.tog i.wt::after{display:none}.mh .ldr,.alh .ldr{margin-left:8px;vertical-align:-2px}.alh .ldr{align-self:center;margin:0}
+.btn .ldr.ldr,.qsave .ldr.ldr{color:inherit;animation-delay:0s}.mh .ldr,.alh .ldr{margin-left:8px;vertical-align:-2px}.alh .ldr{align-self:center;margin:0}
 .acf .btn .ldr{margin:auto}.acf .btn:has(.ldr){opacity:1}
 .qsave{position:relative}.qsave:has(.ldr){opacity:1;color:transparent}.qsave .ldr.ldr{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;color:var(--bg)}
 .tsave .btn:has(.ldr),.tsave .ib:has(.ldr){opacity:1}.tsave :disabled{opacity:.45}
@@ -2359,7 +2359,7 @@ function withTools(extra,fn){S._extraTools=extra;try{return fn()}finally{S._extr
 /* the order each list starts in. Two depend on what's showing: Cold runs coldest first, and favoring weak categories sorts by fit */
 const sort0=l=>l==="hc"?{k:"trend",d:S.pmode==="cold"?1:-1}:l==="fa"&&S.faNeed?{k:"fit",d:-1}:{...SORT0[l]};
 const resetBtn=(at,on)=>`<button class="lnk" ${at}${on?"":" disabled"}>Reset</button>`;
-function renderMenu(){const m=S.menu;if(!m)return;let h="";if(XMENU[m.type]){$("#menuBody").innerHTML=XMENU[m.type](m);return}
+function renderMenu(){const m=S.menu;if(!m)return;let h="";if(XMENU[m.type]){$("#menuBody").innerHTML=XMENU[m.type](m);syncSegs($("#menuBody"));return}
   if(m.type==="sort"){const {keys,defs}=SREG[m.list],s=S.sort[m.list];
     const main=keys.filter(k=>!/^c\d$/.test(k)),cats=keys.filter(k=>/^c\d$/.test(k));
     const it=k=>{const on=s.k===k;return `<button class="mi" data-sk="${m.list}" data-sv="${k}" aria-pressed="${on}"><span>${defs[k][0]}</span>${on?`<b>${s.d>0?"↑ Low to high":"↓ High to low"}</b>`:""}</button>`};
@@ -2824,7 +2824,7 @@ function closeSheet(){
 
 /* bottom sheets: iOS spring in, drag down to dismiss */
 let mnT=null,mdrag=null;
-function openMenu(m){const mn=$("#menu"),ms=mn.querySelector(".msheet");clearTimeout(mnT);mn.classList.remove("closing");S.menu=m;renderMenu();const was=!mn.hidden;mn.hidden=false;
+function openMenu(m){const mn=$("#menu"),ms=mn.querySelector(".msheet");clearTimeout(mnT);mn.classList.remove("closing");S.menu=m;renderMenu();const was=!mn.hidden;mn.hidden=false;syncSegs(ms);
   if(!was&&isMobile()&&!calm()){ms.style.transform="";ms.animate([{transform:"translateY(100%)"},{transform:"translateY(0)"}],{duration:440,easing:IOS});mn.querySelector(".scrim").animate([{opacity:0},{opacity:1}],{duration:300})}}
 function closeMenu(){const mn=$("#menu"),ms=mn.querySelector(".msheet");S.menu=null;if(mn.hidden||mn.dataset.closing)return;
   const fin=()=>{mn.hidden=true;delete mn.dataset.closing;ms.style.transform="";mn.classList.remove("closing");[ms,mn.querySelector(".scrim")].forEach(el=>el.getAnimations().forEach(x=>x.cancel()))};
@@ -3452,7 +3452,7 @@ barColor();drawThemes();
 
 /* ---------- your data: sign-in, watchlist, notes, trade log, alerts (synced through the hoops API) ---------- */
 const API="https://br-morning-river-bl7bp2n1-api.compute.c-17.us-east-1.aws.neon.tech";
-const ME={token:null,user:null,watch:new Map(),notes:new Map(),trades:[],signupOpen:null,err:"",busy:false,push:null,wait:false,busyK:null,tb:null,alBusy:0,alErr:false,links:null};
+const ME={token:null,user:null,watch:new Map(),notes:new Map(),trades:[],signupOpen:null,err:"",busy:false,push:null,wait:false,busyK:null,pend:null,alx:null,tb:null,alBusy:0,alErr:false,links:null};
 try{const c=JSON.parse(localStorage.getItem("hoops-me")||"null");if(c&&c.token){ME.token=c.token;ME.user=c.user;(c.watch||[]).forEach(w=>ME.watch.set(w.player,w));(c.notes||[]).forEach(n=>ME.notes.set(n.player,n));ME.trades=c.trades||[];ME.links=c.links||null}}catch(e){}
 const meSave=()=>{try{localStorage.setItem("hoops-me",JSON.stringify(ME.token?{token:ME.token,user:ME.user,watch:[...ME.watch.values()],notes:[...ME.notes.values()],trades:ME.trades,links:ME.links}:null))}catch(e){}};
 const signedIn=()=>!!ME.token;
@@ -3693,37 +3693,41 @@ async function pushOn(prefs){const perm=await Notification.requestPermission();i
 // alert settings: window + trigger thresholds per alert type (one set per user, saved by the API)
 const AL_EDIT=true;
 const MWL={g3:"last 3 games",w1:"last week",w2:"last 2 weeks"},ALDEF={inj:"all",min:3,fa:100,rk:25,min_win:"g3"};
-const ALOPT={injury:[["inj","filter","Which statuses",[["all","Any"],["out","Out only"]]]],
-  minutes:[["min_win","clock","Compare over",[["g3","3 games"],["w1","1 week"],["w2","2 weeks"]]],["min","sort","Minutes change",[[2,"±2 min"],[3,"±3 min"],[5,"±5 min"]]]],
-  hot_fa:[["fa","filter","Rank over 2 weeks",[[50,"Top 50"],[100,"Top 100"],[150,"Top 150"]]]],
-  rank:[["rk","tdn","Spots lost",[[15,"15+"],[25,"25+"],[40,"40+"]]]]};
+const ALOPT={injury:[["inj","Which statuses",[["all","Any status"],["out","Out only"]]]],
+  minutes:[["min_win","Compare over",[["g3","3 games"],["w1","1 week"],["w2","2 weeks"]]],["min","Minutes change",[[2,"±2 min"],[3,"±3 min"],[5,"±5 min"]]]],
+  hot_fa:[["fa","Rank over 2 weeks",[[50,"Top 50"],[100,"Top 100"],[150,"Top 150"]]]],
+  rank:[["rk","Spots lost",[[15,"15+"],[25,"25+"],[40,"40+"]]]]};
 // the daily recap switch is one setting for all your devices, on by default: stored as th.ret (5 = off)
 const recapOn=pr=>((pr&&pr.th)||{}).ret!==5;
 const alGet=(pr,o)=>o==="min_win"?(pr&&pr.min_win)||ALDEF.min_win:((pr&&pr.th)||{})[o]??ALDEF[o];
-const ALSUB={recap:()=>"Mornings after game days · all your devices",injury:g=>(g("inj")==="out"?"Out only":"Any status")+" · your players & watchlist",ret:()=>"Cleared to play · your player may lose minutes",minutes:g=>`±${g("min")} min · ${MWL[g("min_win")]} vs season`,hot_fa:g=>`Top ${g("fa")} over 2 weeks`,rank:g=>`Falls ${g("rk")}+ spots in a week`};
+// the one setting shown on a closed row
+const ALVAL={injury:g=>g("inj")==="out"?"Out only":"Any status",minutes:g=>`±${g("min")} min`,hot_fa:g=>"Top "+g("fa"),rank:g=>g("rk")+"+ spots"};
 async function setPref(k,opt){if(ME.wait)return;const has=ME.push&&ME.push.sub;
   const cur=Object.assign({injury:false,ret:false,minutes:false,hot_fa:false,rank:false},has?ME.push.prefs||{}:{});
   if(opt){const [o,v]=opt;if(alGet(cur,o)===v)return;if(o==="min_win")cur.min_win=v;else cur.th=Object.assign({},cur.th,{[o]:v})}
   else if(k==="recap")cur.th=Object.assign({},cur.th,{ret:has&&recapOn(cur)?5:1});else cur[k]=!cur[k];
-  ME.err="";ME.busy=true;ME.busyK=k||Object.keys(ALOPT).find(x=>ALOPT[x].some(q=>q[0]===opt[0]));renderMenu();
+  ME.err="";ME.busy=true;ME.busyK=k||Object.keys(ALOPT).find(x=>ALOPT[x].some(q=>q[0]===opt[0]));ME.pend=cur;renderMenu();
   try{if(!Object.values(cur).some(Boolean)){if(has){await api("/push?endpoint="+encodeURIComponent(ME.push.sub.endpoint),{method:"DELETE"});await ME.push.sub.unsubscribe()}ME.push={sub:null}}else await pushOn(cur)}catch(e){ME.err=e.message}
-  ME.busy=false;ME.busyK=null;renderMenu()}
+  ME.busy=false;ME.busyK=ME.pend=null;renderMenu()}
 
 /* the account sheet */
-const ALERTS=[["recap","news","Daily recap",""],["injury","aid","Injuries","Your players and watchlist"],["ret","aid","Teammate back","When a teammate is cleared"],["minutes","timer","Minutes & usage","±3 min vs season"],["hot_fa","fire","Hot free agents","Top 100 over 2 weeks"],["rank","tdn","Rank drops","Your player falls 25+ in a week"]];
+const ALERTS=[["recap","news","Daily recap","The morning after game days, on all your devices."],["injury","aid","Injuries","Your players and watchlist."],["ret","user","Teammate back","When a return may cost your player minutes."],["minutes","timer","Minutes & usage","Your players' recent games against their season."],["hot_fa","fire","Hot free agents","Ranked by their last 2 weeks."],["rank","tdn","Rank drops","Spots one of your players falls in a week."]];
+/* one line per alert: its name, its setting and a switch. The explanation and the choices open under one row at a time */
+function alxOpen(k){ME.alx=ME.alx===k?null:k;document.querySelectorAll("#menuBody .asr").forEach(r=>{const on=r.dataset.k===ME.alx;r.classList.toggle("open",on);r.querySelector(".asn").setAttribute("aria-expanded",on)})}
 function acctMenu(m){
   if(!signedIn()){const up=ME.signupOpen;if(up==null)return `<div class="mh"><b>Sign in</b></div>${ldw()}`;
     return `<div class="mh"><b>${up?"Create your account":"Sign in"}</b><small>${m.then==="note"?"Notes":m.then==="trade"?"Your trade history":m.then==="watch"?"Your watchlist":"Watchlist, notes and trades"} sync across your devices</small></div>
 <form class="acf" id="acForm" novalidate><input id="acEmail" type="email" autocomplete="email" placeholder="Email" required><input id="acPw" type="password" autocomplete="${up?"new-password":"current-password"}" placeholder="Password (8+ characters)" minlength="8" required>
 ${ME.err?`<p class="aerr">${esc(ME.err)}</p>`:""}<button class="btn done" type="submit"${ME.busy?" disabled":""}>${ME.busy?ldr("",up?"Creating your account":"Signing in"):up?"Create account":"Sign in"}</button></form>`}
-  const P=ME.push,on=k=>!!(P&&P.sub&&P.prefs&&(k==="recap"?recapOn(P.prefs):P.prefs[k]));
+  const P=ME.push,pr=ME.pend||(P&&P.sub&&P.prefs)||null,on=k=>!!pr&&!!(k==="recap"?recapOn(pr):pr[k]),g=o=>alGet(pr,o);
   const can=PUSH_OK()&&(standalone()||!/iP(hone|ad|od)/.test(navigator.userAgent));
-  return `<div class="mh"><b>Alerts${ME.wait&&can?ldr("sm"):""}</b><small>${ph("cloud",14)} ${esc(ME.user?ME.user.email:"Signed in")}</small></div>
-${ALERTS.map(([k,ic,t])=>{const g=o=>alGet(P&&P.prefs,o),opts=AL_EDIT&&on(k)?ALOPT[k]:null;
-  return `<button class="tog${opts?" mw-on":""}" data-pref="${k}" aria-pressed="${on(k)}"${!can||ME.busy?" disabled":""}><span class="ti">${ph(ic,20)}</span><span class="tt"><b>${t}</b><small>${ALSUB[k](g)}</small></span>${ME.busyK===k?ldr("","Saving"):ME.wait&&can?`<i class="wt"></i>`:"<i></i>"}</button>${opts?`<div class="mw-box">${opts.map(([o,oi,lab,vals])=>`<div class="mw-seg" role="group" aria-label="${lab}">${ph(oi,14)}${vals.map(([v,l])=>`<button data-alo="${o}" data-alv="${v}" aria-pressed="${g(o)===v}"${ME.busy?" disabled":""}>${l}</button>`).join("")}</div>`).join("")}</div>`:""}`}).join("")}
-${ME.err?`<p class="aerr">${esc(ME.err)}</p>`:""}<p class="fine">${can?"Alerts come at most once an hour.":"Add hoops to your Home Screen to get alerts."}</p>
-<button class="btn" data-signout>${ph("signout",16)} Sign out</button>`}
-async function openAcct(then){ME.err="";ME.wait=signedIn()&&!ME.push;openMenu({type:"acct",then});
+  const row=([k,ic,t,d])=>{const o=on(k),opts=o&&AL_EDIT&&ALOPT[k],op=ME.alx===k;
+    return `<div class="asr${op?" open":""}" data-k="${k}"><button class="asn" data-alx="${k}" aria-expanded="${op}">${ph(ic,20)}<b>${t}</b>${opts?`<span class="asv">${ALVAL[k](g)}${ph("next",11,"b")}</span>`:""}</button>${ME.busyK===k?ldr("","Saving"):`<button class="bd-sw asw" role="switch" data-pref="${k}" aria-checked="${o}" aria-label="${t} alerts"${!can||ME.busy||ME.wait?" disabled":""}><i${ME.wait&&can?' class="wt"':""}></i></button>`}
+<div class="asx"><div><p>${d}</p>${opts?opts.map(([q,lab,vals])=>`<div class="seg" role="group" aria-label="${lab}">${vals.map(([v,l])=>`<button data-alo="${q}" data-alv="${v}" aria-pressed="${g(q)===v}"${ME.busy?" disabled":""}>${l}</button>`).join("")}</div>`).join(""):""}</div></div></div>`};
+  return `<div class="mh"><b>Alerts${ME.wait&&can?ldr("sm"):""}</b></div>
+<div class="asl${can?"":" off"}">${ALERTS.map(row).join("")}</div>${ME.err?`<p class="aerr">${esc(ME.err)}</p>`:""}${can?"":`<p class="fine">Add hoops to your Home Screen to get alerts.</p>`}
+${setMenu()}<div class="acr"><span>${ph("cloud",20)}<b>${esc(ME.user?ME.user.email:"Signed in")}</b></span><button class="lnk" data-signout>Sign out</button></div>`}
+async function openAcct(then){ME.err="";ME.alx=null;ME.wait=signedIn()&&!ME.push;openMenu({type:"acct",then});
   if(!signedIn()){if(ME.signupOpen==null){try{ME.signupOpen=(await api("/auth/status")).signupOpen}catch(e){ME.signupOpen=false}renderMenu()}}
   else{ME.push=await pushState();ME.wait=false;renderMenu()}}
 document.addEventListener("submit",async e=>{if(e.target.id!=="acForm")return;e.preventDefault();
@@ -3740,6 +3744,7 @@ function xclick(e){
   if(e.target.closest("#acctBtn,#acctSide"))return false;
   const si=e.target.closest("[data-signin]");if(si){openAcct(si.dataset.signin);return true}
   if(e.target.closest("[data-signout]")){api("/auth/sign-out",{method:"POST",body:{}}).catch(()=>{});meReset();closeMenu();drawAcct();render();toast("Signed out");return true}
+  const ax=e.target.closest("[data-alx]");if(ax){alxOpen(ax.dataset.alx);return true}
   const pf=e.target.closest("[data-pref]");if(pf){if(!pf.disabled)setPref(pf.dataset.pref);return true}
   const alo=e.target.closest("[data-alo]");if(alo){if(!alo.disabled){const v=alo.dataset.alv;setPref(null,[alo.dataset.alo,/^\d+$/.test(v)?+v:v])}return true}
   const w=e.target.closest("[data-watch]");if(w){toggleWatch(w.dataset.watch);return true}
@@ -3771,8 +3776,8 @@ function xclick(e){
 document.addEventListener("click",e=>{if(xclick(e))e.stopPropagation()},true);
 document.addEventListener("focusout",e=>{if(e.target.id==="noteTx")saveNote(e.target.dataset.note,e.target.value)});
 document.addEventListener("input",e=>{if(e.target.id==="noteTx"){e.target.style.height="auto";e.target.style.height=e.target.scrollHeight+"px"}});
-const setMenu=()=>`<div class="mset"><div class="mg" role="group" aria-label="Theme">${THEMES.map(([k,l,p])=>`<button data-t="${k}" aria-pressed="${k===theme()}">${ph(p,14)} ${l}</button>`).join("")}</div><button class="ib" data-refresh aria-label="Refresh and reset" title="Refresh data and reset">${ph("refresh",18)}</button></div>`;
-const XMENU={acct:m=>acctMenu(m)+setMenu(),qoffer:qaHTML,tstat:m=>{const t=ME.trades.find(x=>x.id===m.id);if(!t)return"";return `<div class="mh"><b>Trade status</b><small>${t.give.map(esc).join(" + ")} ⇄ ${t.get.map(esc).join(" + ")}</small></div>${Object.entries(ST_LAB).map(([k,l])=>`<button class="mi" data-tsv="${k}" data-tid="${t.id}" aria-pressed="${t.status===k}"><span>${l}</span>${t.status===k?"<b>✓</b>":""}</button>`).join("")}<button class="mi" data-tre="${t.id}" data-go><span>Open in trade check</span><b>›</b></button><button class="mi del" data-tsv="delete" data-tid="${t.id}"><span>${ph("trash",16)} Delete</span></button>`}};
+const setMenu=()=>`<div class="mset acr"><span>${ph((THEMES.find(t=>t[0]===theme())||THEMES[2])[2],20)}<b>Theme</b></span><div class="seg icons" role="group" aria-label="Theme">${THEMES.map(([k,l,p])=>`<button data-t="${k}" aria-label="${l} theme" aria-pressed="${k===theme()}">${ph(p,16)}</button>`).join("")}</div><button class="ib" data-refresh aria-label="Refresh and reset" title="Refresh data and reset">${ph("refresh",19)}</button></div>`;
+const XMENU={acct:m=>acctMenu(m)+(signedIn()?"":setMenu()),qoffer:qaHTML,tstat:m=>{const t=ME.trades.find(x=>x.id===m.id);if(!t)return"";return `<div class="mh"><b>Trade status</b><small>${t.give.map(esc).join(" + ")} ⇄ ${t.get.map(esc).join(" + ")}</small></div>${Object.entries(ST_LAB).map(([k,l])=>`<button class="mi" data-tsv="${k}" data-tid="${t.id}" aria-pressed="${t.status===k}"><span>${l}</span>${t.status===k?"<b>✓</b>":""}</button>`).join("")}<button class="mi" data-tre="${t.id}" data-go><span>Open in trade check</span><b>›</b></button><button class="mi del" data-tsv="delete" data-tid="${t.id}"><span>${ph("trash",16)} Delete</span></button>`}};
 (()=>{const hb0=$(".top .hbtns");if(hb0&&!$("#bellBtn")){const b=document.createElement("a");b.className="ib bell";b.id="bellBtn";b.href="#alerts";b.setAttribute("aria-label","Alerts");hb0.appendChild(b)}
   const sr0=$(".side .sideRow");if(sr0&&!$("#bellSide")){const b=document.createElement("a");b.className="ib bell";b.id="bellSide";b.href="#alerts";b.setAttribute("aria-label","Alerts");sr0.appendChild(b)}
   const nb0=$("#bellBtn");if(nb0&&!$("#newsBtn")){const b=document.createElement("a");b.className="ib";b.id="newsBtn";b.href="#recap";b.setAttribute("aria-label","Daily recap");b.innerHTML=ph("news",20);nb0.before(b)}
