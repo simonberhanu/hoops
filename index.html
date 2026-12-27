@@ -1268,7 +1268,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 /* pages and sheets */
 .pph{min-height:49px;padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:2px}.pph .x{width:40px;height:40px;background:none}
 .pp h3{font-size:15px;margin:20px 0 6px;min-height:25px}.pp h3 small{font-size:12.5px}
-.pp .hero{gap:12px;padding:4px 0 14px}.pp .hero .av{width:62px;height:62px}.pp .hero .av .ph{font-size:16px}.pp .hero h2{font-size:20px;margin:0}
+.ijn{margin:-4px 0 14px;font-size:13px;color:var(--mute)}.pp .hero{gap:12px;padding:4px 0 14px}.pp .hero .av{width:62px;height:62px}.pp .hero .av .ph{font-size:16px}.pp .hero h2{font-size:20px;margin:0}
 .own,.own.me,.own.fa{margin:0;padding:0;background:none;color:var(--mute);font-size:14px;font-weight:500}.pp .hero .star{width:40px;height:40px;border:0}.pp .hero .star.on{background:none;color:var(--acc)}
 .rks{border-width:1px 0;border-radius:0}.rkc,.rkc[aria-pressed=true]{position:relative;border:0;padding:9px 0 11px;gap:1px;background:none}.rkc .badge b{font-size:20px}.rkc .badge{margin:0}.rkc[aria-pressed=true]::after{content:"";position:absolute;left:0;right:14px;bottom:0;height:2px;background:var(--acc)}
 .pp .xcard{margin:20px 0 0}.pp .xch{margin-bottom:6px;min-height:29px}.pp .xch b{font-size:15px}.pp .trk{font-size:20px}.pp .tleg{margin-top:4px}.tchart{margin-top:6px}.xrow{min-height:49px;border-bottom:0}.xnote textarea{min-height:45px;padding:8px 10px}
@@ -2844,14 +2844,22 @@ function injInfo(name,team,code){const e=injIdx().get(norm(name));code=(e&&e.cod
   const k0=Math.ceil(miss),b2bSit=kind==="out"&&lab!=="Season"&&lab!=="Indef."&&miss>=5?left.slice(k0).filter((g,i)=>{const pr=left[k0+i-1];return pr&&irNext1(pr[0],g[0])}).length:0;
   return {kind,lab,code,status:st,miss,b2bSit,left:n,avail:n?Math.max(0,(n-miss-b2bSit)/n):1,back,wkLeft:wkLeft.length,wkMiss:kind==="out"?wkMiss:0,since:e&&e.since}}
 const backTxt=b=>b?new Date(b[3]||b[0]+"T12:00:00").toLocaleDateString([], {month:"short",day:"numeric"}):"";
+/* the tag beside a name. An asterisk marks a status nobody has announced yet, with B2B when his next game is part of a back-to-back */
 function injTag(s,name,team){
-  const R=name&&D.injreport?irInfo(name,team):null;
-  if(R){const why=R.why==="mgmt"?"Managed":R.why==="rest"?"Rest":R.why==="pers"?"Personal":R.why==="ill"?"Illness":"";
-    return `<span class="inj">${R.yc}${why?`<em class="ir"> · ${why}</em>`:R.out&&R.ret&&!R.ofs?`<em> · ${esc(IRMD(R.ret))}</em>`:""}</span>`}
+  const R=name&&D.injreport?irInfo(name,team):null,U=unoff(name,team,R),au=U?` title="${esc(unoffTxt(U))}"`:"",st=U?"*":"",bb=U&&U.b2b?'<em class="ir"> · B2B</em>':"";
+  if(R){const why=R.why==="pers"?"Personal":R.why==="ill"?"Illness":bb?"B2B":R.why==="mgmt"?"Managed":R.why==="rest"?"Rest":"";
+    return `<span class="inj"${au}>${R.yc}${st}${why?`<em class="ir"> · ${why}</em>`:R.out&&R.ret&&!R.ofs?`<em> · ${esc(IRMD(R.ret))}</em>`:""}</span>`}
   const I=name?injInfo(name,team,s):null;
-  if(!I){if(!s||/^(Off|IN$|GLG)/.test(s))return "";const out=/^INJ/.test(s);return `<span class="inj">${out?"INJ":esc(s.split(" ")[0])}</span>`}
-  if(I.kind==="q")return `<span class="inj">${esc(I.lab)}</span>`;
-  return `<span class="inj">${I.lab==="Season"?"OFS":I.lab==="1g"?"O":/^\d+g$/.test(I.lab)&&+I.lab.slice(0,-1)<3?"O":"INJ"}${I.back?`<em> · ${esc(backTxt(I.back))}</em>`:""}</span>`}
+  if(!I){if(!s||/^(Off|IN$|GLG)/.test(s))return "";const c=/^INJ/.test(s)?"INJ":s.split(" ")[0];return YFULL[c]?`<span class="inj"${au}>${c}${st}${bb}</span>`:`<span class="inj">${esc(c)}</span>`}
+  if(I.kind==="q")return `<span class="inj"${au}>${esc(I.lab)}${st}${bb}</span>`;
+  return `<span class="inj"${au}>${I.lab==="Season"?"OFS":I.lab==="1g"?"O":/^\d+g$/.test(I.lab)&&+I.lab.slice(0,-1)<3?"O":"INJ"}${st}${I.back?`<em> · ${esc(backTxt(I.back))}</em>`:""}</span>`}
+/* not announced: neither the league site nor the NBA injury report gives him this status. null = official or no tag to mark */
+function unoff(name,team,R){if(!name)return null;
+  if(R?R.out||R.ofs||R.e.des||offStatus(name,team):offStatus(name,team)!=="")return null;
+  const all=(D.schedule||{})[espn(team)]||[],g=R?R.next[0]:teamLeft(team)[0];return {b2b:g?b2bNight(all,g):0}}
+const unoffTxt=U=>"Not official yet"+(U.b2b?` · ${U.b2b===2?"2nd":"1st"} night of a back-to-back`:"");
+// the line under a player's name that explains the asterisk
+function unoffNote(s,name,team){const U=injTag(s,name,team).includes("*")&&unoff(name,team,D.injreport?irInfo(name,team):null);return U?`<p class="ijn">* ${unoffTxt(U)}</p>`:""}
 
 /* health filter on the Players lists: 1 hides injured players, 2 shows only them. Injured = the tag beside the name
    says he's out (O, INJ, OFS); questionable and doubtful players may still play, so they are not counted as injured */
@@ -2863,6 +2871,8 @@ function healthOk(m,name,team,code){return !m||isOut(name,team,code)===(m===2)}
 const IRWD=d=>new Date(d+"T12:00:00").toLocaleDateString([], {weekday:"short"});
 const IRMD=d=>new Date(d+"T12:00:00").toLocaleDateString([], {month:"short",day:"numeric"});
 const irNext1=(a,b)=>(new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5===1;
+// 2 = second night of a back-to-back, 1 = first night, 0 = neither
+const b2bNight=(all,g)=>{const i=all.indexOf(g);return (all[i-1]&&irNext1(all[i-1][0],g[0]))?2:(all[i+1]&&irNext1(g[0],all[i+1][0]))?1:0};
 let IRN=null,OTAG=null;
 /* the announced status: the league site's tag for rostered players, else the NBA injury report's listing.
    "" = not listed, null = unclear (day-to-day with nothing announced yet). Alerts use only this, never an estimate */
@@ -2880,7 +2890,7 @@ function irInfo(name,team){const e=irEntry(name,team);if(!e)return null;
   const yc=e.fs==="OFS"?"OFS":off||(out?(far?"INJ":"O"):"Q");
   const next=all.filter(g=>!g[5]&&g[0]>=today).slice(0,3);if(!next.length)return null;
   const ret=e.ret||null,ofs=e.fs==="OFS";
-  const b2bWith=g=>{const i=all.indexOf(g);return (all[i-1]&&irNext1(all[i-1][0],g[0]))?2:(all[i+1]&&irNext1(g[0],all[i+1][0]))?1:0};
+  const b2bWith=g=>b2bNight(all,g);
   const soft=/^(soreness|spasms|not specified|tightness|inflammation|rest)$/i.test(e.dt||"")||!e.dt;
   let why=e.why;if(why==="inj"&&dtd&&soft&&b2bWith(next[0]))why="mgmt";
   const st0=out?(ofs||!ret||ret>next[0][0]?"o":"q"):"q";
@@ -3185,7 +3195,7 @@ function vPlayer(){
   $("#ppBody").innerHTML=`
 <div class="hero wst"><div class="av"><div class="ph${pz(real)}">${src?`<img src="${esc(src)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(ini(real))}'))">`:esc(ini(real))}</div></div>
 <div><h2 id="ppName">${esc(real)}${hcIcon(hc)}</h2><div class="meta">${esc(tm3(team))} · ${esc(pos)} ${injTag(base.inj,real,team)}</div>${ownChip}</div>${mine?"":outBtn(outLink("player",real),"gobt",own?"Trade":"Add",(own?"Trade for ":"Add ")+real+" in the league app")}</div>
-${injCard(real,team)}<div class="rks">${rkc("season",sz,"Season")}${rkc("m1",mo,"1M")}${rkc("w2",two,"2W")}${rkc("w1",one,"1W")}</div>${bdNote(real)}
+${unoffNote(base.inj,real,team)}${injCard(real,team)}<div class="rks">${rkc("season",sz,"Season")}${rkc("m1",mo,"1M")}${rkc("w2",two,"2W")}${rkc("w1",one,"1W")}</div>${bdNote(real)}
 ${muCard(real,team)}${trendCard(real)}${noteCard(real)}
 <h3><span>Hot categories</span><small>last 2 weeks vs season</small></h3>${hcs}
 <h3><span>Per game</span></h3>${prof}
