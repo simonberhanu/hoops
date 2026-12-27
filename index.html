@@ -3705,7 +3705,7 @@ function alSpec(a){const t=a.title||"",b=a.body||"",name=a.player||"",tm=(look(c
     return {i:"timer",v:x?muSg(x[2]-x[1],0):"",u:x?"min":"",c:"bad",s:mate+(/Probable/.test(b)?" probable":" back"),pr:2,mate}}
   if(a.kind==="minutes"){const num=x=>parseFloat(x.replace("−","-")),m=/([+\-−]?\d+(?:\.\d)?) min/.exec(t),u=/([+\-−]\d+(?:\.\d)?)% usage/.exec(t),dm=m?num(m[1]):0,du=u?num(u[1]):0;
     const usg=Math.abs(dm)<3&&Math.abs(du)>=3,d=usg?du:dm,mate=(/^(.+?) out(?: for the season)?: /.exec(b)||/Why: (.+?) is out/.exec(b)||[])[1];
-    const W=muWhy(name,tm),r=mate&&W&&W.R.find(y=>y.last===mate),q=d>0&&W&&W.role&&W.role.up&&W.role.who?W.role:null;
+    const W=muWhy(name,tm),r=mate&&W&&W.R.find(y=>y.last===mate),q=d>0&&W&&W.role&&W.role.up&&W.role.who&&(mate?W.role.last===mate:W.role.run<=4)?W.role:null; // the spot he has only when that's what this alert is about
     const s=q?`Starting for ${q.last}`:mate?`${mate} out${r&&r.ofs?" for season":""}`:/last 3 games/.test(b)?"Last 3 games":/last week/.test(b)?"Last week":"Last 2 weeks";
     return {i:usg?"ball":"timer",v:muSg(d,0)+(usg?"%":""),u:usg?"usage":"min",c:d>=0?"good":"bad",s,pr:3}}
   if(a.kind==="rank"){const m=/#(\d+)\s*$/.exec(t),d=/Down (\d+)/.exec(b);return {i:"tdn",v:d?d[1]:"",c:"bad",s:m?`Now #${m[1]}`:"Season rank",pr:4}}

@@ -112,7 +112,7 @@ def near(a, b):
 
 games_by_day = sorted(cache.values(), key=lambda g: g[0])
 team_games = {t: [g[4] for g in gs if g[5]] for t, gs in sched.items()}
-inj = []
+splits = {}  # injured player -> teammate -> [without him, with him], each a list of (minutes, usage, started)
 for tid, e in report.items():
     st = (e.get("st") or "").lower()
     if not (st.startswith("out") or "question" in st or "doubt" in st):
@@ -136,18 +136,30 @@ for tid, e in report.items():
         for pid, r in lines.items():
             if pid == tid or r[4] != side or team_of.get(pid) != team or not near(pid, tid):
                 continue
-            m = mates.setdefault(pid, [[0, 0.0, 0.0, 0], [0, 0.0, 0.0, 0]])  # [without, with]: games, minutes, usage, starts
-            b = m[1] if played else m[0]
-            b[0] += 1; b[1] += r[0]; b[2] += usg_of(lines, pid) or 0; b[3] += r[5] if len(r) > 5 else 0
-    out = {}
+            m = mates.setdefault(pid, [[], []])
+            m[1 if played else 0].append((r[0], usg_of(lines, pid) or 0, r[5] if len(r) > 5 else 0))
+    splits[tid] = mates
+enough = lambda wo, w: len(wo) >= 2 and len(w) >= 3
+avg = lambda L, i: sum(x[i] for x in L) / len(L)
+# whose spot he has: he starts when that teammate is out and comes off the bench when he plays. Other teammates'
+# absences are then compared over his starts only, or they'd get credit for the minutes he gained by starting
+spot = {}
+for tid, mates in splits.items():
     for pid, (wo, w) in mates.items():
-        if wo[0] < 2 or w[0] < 3:
+        if (report[tid].get("st") or "").lower().startswith("out") and enough(wo, w) and avg(wo, 2) >= 0.8 and avg(w, 2) <= 0.2:
+            spot.setdefault(pid, set()).add(tid)
+inj = []
+for tid, mates in splits.items():
+    e, out = report[tid], {}
+    for pid, (wo, w) in mates.items():
+        if tid not in spot.get(pid, {tid}):
+            wo, w = ([x for x in L if x[2]] for L in (wo, w))
+        if not enough(wo, w):
             continue
-        dm, du = wo[1] / wo[0] - w[1] / w[0], wo[2] / wo[0] - w[2] / w[0]
-        if dm >= 2 or du >= 2:
-            out[pid] = [wo[0], round(wo[1] / wo[0], 1), round(wo[2] / wo[0], 1), w[0], round(w[1] / w[0], 1), round(w[2] / w[0], 1), wo[3], w[3]]
+        if avg(wo, 0) - avg(w, 0) >= 2 or avg(wo, 1) - avg(w, 1) >= 2:
+            out[pid] = [v for L in (wo, w) for v in (len(L), round(avg(L, 0), 1), round(avg(L, 1), 1))] + [sum(x[2] for x in L) for L in (wo, w)]
     if out:
-        inj.append({"id": tid, "n": e.get("n"), "t": team, "st": e.get("st"), "ret": e.get("ret"), "since": e.get("d"), "m": out})
+        inj.append({"id": tid, "n": e.get("n"), "t": e.get("t"), "st": e.get("st"), "ret": e.get("ret"), "since": e.get("d"), "m": out})
 # starting role: starts in the last week vs before, or a switch in his last two games
 role, runs = {}, {}
 for pid in acc:
