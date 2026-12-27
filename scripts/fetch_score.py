@@ -1,7 +1,8 @@
 """Write data/score.json: this week's day-by-day lineups and stat lines for my
 team and this week's opponent, plus every team's totals per finished day and
 today's starters, read from the league's public team pages (URL in $LEAGUE_URL).
-The app adds live box scores for today on top."""
+The app adds live box scores for today on top. "Today" is the game day: after
+midnight it's still last night until its last game is over."""
 import datetime, html, json, os, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
@@ -10,6 +11,7 @@ BASE = os.environ.get("LEAGUE_URL", "").rstrip("/")
 OUT = sys.argv[1] if len(sys.argv) > 1 else "data/score.json"
 DATA = os.path.dirname(OUT) or "."
 ET = ZoneInfo("America/New_York")
+SCORES = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
 
 def get(url):
     for attempt in range(3):
@@ -90,6 +92,27 @@ def week_so_far(league, today, pages):
                     "t": [[r["name"], r["nba"], r["line"]] for r in starters(pages.get((tid, now), []))]}
     return out
 
+def unfinished(day, now):
+    """whether a game of that day is still on or to come, from the public scoreboard"""
+    try:
+        with urllib.request.urlopen(f"{SCORES}?dates={day:%Y%m%d}", timeout=30) as r:
+            return any(e["status"]["type"]["state"] != "post" for e in json.load(r).get("events", []))
+    except Exception as e:  # late games end around 1 AM
+        print("no scoreboard for", day, e)
+        return now.date() == day or now.hour < 2
+
+def game_day(league, now):
+    """The day the app shows as today, and whether it's done: its games are over and the next file moves on.
+    The league itself only starts a new week at 3 AM, so the last day of a week lasts until then."""
+    today = now.date()
+    w = (league.get("weeks") or {}).get(str(league.get("week")))
+    first, last = (datetime.date.fromisoformat(x) for x in w) if w else (datetime.date.min, None)
+    if now.hour < 6:
+        before = today - datetime.timedelta(days=1)
+        if before >= first and (last == before or unfinished(before, now)):
+            today = before
+    return today, today != last and not unfinished(today, now)
+
 def main():
     league = json.load(open(f"{DATA}/league.json"))
     mine = (json.load(open(f"{DATA}/roster.json")).get("team") or "").lower()
@@ -102,7 +125,7 @@ def main():
     opp_id = m["b"] if m["a"] == me["id"] else m["a"]
     names = {t["id"]: t["name"] for t in league["teams"]}
 
-    today = datetime.datetime.now(ET).date()
+    today, done = game_day(league, datetime.datetime.now(ET))
     monday = today - datetime.timedelta(days=today.weekday())
     days = [(monday + datetime.timedelta(days=k)).isoformat() for k in range(7)]
     teams = {}
@@ -115,7 +138,7 @@ def main():
     except Exception as e:  # the app falls back to the hourly totals in league.json
         print("no league-wide totals", e)
         everyone = None
-    json.dump({"updated": int(time.time() * 1000), "week": league.get("week"), "today": today.isoformat(),
+    json.dump({"updated": int(time.time() * 1000), "week": league.get("week"), "today": today.isoformat(), "done": done,
                "days": days, "me": me["id"], "opp": opp_id, "teams": teams, **({"all": everyone} if everyone else {})},
               open(OUT, "w"), separators=(",", ":"))
     print("score:", names[me["id"]], "vs", names[opp_id], "-", sum(len(t["days"]) for t in teams.values()), "team-days")

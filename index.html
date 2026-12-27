@@ -1860,11 +1860,11 @@ function sumCats(players){return CATS.map((_,i)=>players.reduce((a,p)=>a+((p&&p.
 
 /* week + schedule helpers */
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-function monday(off=0){const d=new Date();d.setHours(12,0,0,0);const wd=(d.getDay()+6)%7;d.setDate(d.getDate()-wd+off*7);return d}
+function monday(off=0){const d=new Date(etDay()+"T12:00:00");const wd=(d.getDay()+6)%7;d.setDate(d.getDate()-wd+off*7);return d}
 function weekDays(off){const m=monday(off);return [...Array(7)].map((_,i)=>{const d=new Date(m);d.setDate(m.getDate()+i);return d})}
 let SCHED=null;
 function games(team,days){if(!SCHED){SCHED={};for(const[t,gs]of Object.entries(D.schedule||{}))SCHED[t]=new Map(gs.map(g=>[g[0],g]))}const m=SCHED[espn(team)];return days.map(d=>m&&m.get(ymd(d))||null)}
-function gamesLeft(team){const days=weekDays(0),today=ymd(new Date()),now=Date.now();return games(team,days).filter((g,i)=>{if(!g)return false;const d=ymd(days[i]);if(d!==today)return d>today;return !D.score||!g[3]||new Date(g[3]).getTime()>now}).length}
+function gamesLeft(team){const days=weekDays(0),today=etDay(),now=Date.now();return games(team,days).filter((g,i)=>{if(!g)return false;const d=ymd(days[i]);if(d!==today)return d>today;return !D.score||!g[3]||new Date(g[3]).getTime()>now}).length}
 
 /* league helpers */
 function myTeam(){if(!D.league)return null;const nm=(D.rosterFile.team||"").toLowerCase();return D.league.teams.find(t=>t.name.toLowerCase()===nm)||null}
@@ -2541,7 +2541,7 @@ function schedAv(r,p,g){if(!p)return {w:g.map(x=>x?1:0),code:null,n:g.filter(Boo
   return {w,code:A.code,n:g.filter((x,i)=>x&&w[i]>=.5).length}}
 function activeSlots(){const r=rosterOf(myTeam());const n=r.filter(x=>!/^(BN|IL)/.test(x.slot)).length;return n||10}
 function vSchedule(){
-  const days=weekDays(S.wk),today=ymd(new Date());
+  const days=weekDays(S.wk),today=etDay();
   const lw=leagueWeek(S.wk);
   const f=d=>d.toLocaleDateString([], {month:"short",day:"numeric"});
   $("#wkLabel").textContent=`${lw?"Week "+lw+" · ":""}${f(days[0])} – ${f(days[6])}`;
@@ -3043,7 +3043,10 @@ function muCard(name,team,opt={}){const W=muWhy(name,team);if(!W)return "";
   return `<div class="mu${opt.flat?" flat":""}">${hd}${rows.slice(0,2).join("")}</div>`}
 /* ---------- live scores ---------- */
 const NBA="https://site.api.espn.com/apis/site/v2/sports/basketball/nba";
-const etDay=(d=new Date())=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
+const ETF=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"});
+/* the game day (ET), which is what "today" means everywhere in the app. After midnight it's still last night until that day's games
+   are over: the hourly score file says when it has their final numbers (done). From 6 AM it's the new day in any case */
+const etDay=()=>{const now=Date.now(),t=ETF.format(now),sc=D&&D.score;return sc&&!sc.done&&sc.today<t&&sc.today===ETF.format(now-6*36e5)?sc.today:t};
 const LV={games:null,at:0,box:{},bat:{},prev:{},cats:null,flash:{},day:"",timer:null,last:0,busy:false};
 const ZERO=()=>({fgm:0,fga:0,ftm:0,fta:0,tpm:0,pts:0,reb:0,ast:0,stl:0,blk:0,to:0});
 const addL=(t,l)=>{for(const k in t)if(k!=="gp")t[k]+=+l[k]||0};
@@ -3258,7 +3261,7 @@ function vPlayer(){
   const pct=(v,a)=>v==null?"–":(v.toFixed(3).replace(/^0/,""));
   const st=cur?[["MIN",cur.min],["USG%",cur.usg!=null?cur.usg.toFixed(1):null],["FG%",pct(cur.fgp)],["FT%",pct(cur.ftp)],["3P%",pct(cur.tpp)],["3PM",cur.tpm],["PTS",cur.pts],["REB",cur.reb],["AST",cur.ast],["STL",cur.stl],["BLK",cur.blk],["TO",cur.to]]:[];
   const stl=`<div class="stl">${st.map(([l,v])=>`<div><b>${v??"–"}</b><small>${l}</small></div>`).join("")}</div>${cur&&cur.fga!=null?`<p class="hint" style="margin:8px 0 0">Volume: ${cur.fga} FGA, ${cur.fta} FTA${cur.tpa!=null?` and ${cur.tpa.toFixed(1)} 3PA`:""} per game. More attempts means FG% and FT% swing your weekly totals more.</p>`:""}`;
-  const today=ymd(new Date());
+  const today=etDay();
   const prev=d=>{const x=new Date(d);x.setDate(x.getDate()-1);return ymd(x)};const sm=SCHED&&SCHED[espn(team)];
   const wk=(off,lab)=>{const days=weekDays(off),g=games(team,days);const n=g.filter((x,i)=>x&&(off>0||ymd(days[i])>=today)).length;
     return `<div class="wkr"><span class="wl">${lab}<br><span style="font-weight:500">${n} G${off===0?" left":""}</span></span>${g.map((x,i)=>x?`<span class="g${ymd(days[i])<today?" past":""}${sm&&sm.get(prev(days[i]))?" b2b":""}">${x[2]?"":"@"}${esc(x[1])}</span>`:'<span class="no"></span>').join("")}</div>`};
