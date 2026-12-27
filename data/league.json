@@ -1,5 +1,5 @@
 {
- "updated": 1798332008063,
+ "updated": 1798342969222,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -23,7 +23,8 @@
     {
      "slot": "G",
      "name": "Donte DiVincenzo",
-     "el": "G,F"
+     "el": "G,F",
+     "st": "O"
     },
     {
      "slot": "F",
@@ -231,7 +232,7 @@
      "slot": "BN",
      "name": "Luka Don\u010di\u0107",
      "el": "G",
-     "st": "Q"
+     "st": "D"
     },
     {
      "slot": "IL",
@@ -428,7 +429,8 @@
     {
      "slot": "F",
      "name": "John Collins",
-     "el": "F,C"
+     "el": "F,C",
+     "st": "O"
     },
     {
      "slot": "F",
@@ -686,7 +688,8 @@
     {
      "slot": "Util",
      "name": "Stephen Curry",
-     "el": "G"
+     "el": "G",
+     "st": "P"
     },
     {
      "slot": "Util",
@@ -941,7 +944,7 @@
      "slot": "IL",
      "name": "Terrence Shannon Jr.",
      "el": "G,F",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "IL",
