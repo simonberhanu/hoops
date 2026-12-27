@@ -177,7 +177,8 @@ try:
                         picked.setdefault(tm.group(1), []).append(move)
                         if d >= mon:
                             adds.setdefault(tm.group(1), []).append(move)
-            if done or len(rows) < 25:
+            # a page can list fewer than 25 moves while older ones still follow, so only the date ends it
+            if done:
                 break
 except Exception as e:
     print("no transactions", e)
