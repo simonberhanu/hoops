@@ -996,18 +996,18 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .msheet:has(.qa){max-height:92vh;padding-bottom:0}
 .qseg{display:grid;grid-template-columns:1fr 1fr;background:var(--sf);border-radius:12px;padding:3px;margin:4px 0 6px}
 .qseg button{border:0;background:none;padding:9px 0;font:inherit;font-size:14.5px;font-weight:700;border-radius:9px;color:var(--mute);cursor:pointer}.qseg button[aria-pressed=true]{background:var(--chip);color:var(--acc)}
-.qlab{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:14px 0 7px;display:flex;justify-content:space-between}.qlab em{font-style:normal;color:var(--acc);letter-spacing:0;text-transform:none;font-weight:700}
+.qlab{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:14px 0 7px;display:flex;justify-content:space-between}.qlab em{font-style:normal;color:var(--acc);letter-spacing:0;font-weight:700}
 .qteams{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.qteams::-webkit-scrollbar{display:none}
 .qteams button{flex:none;min-height:36px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:none;font:inherit;font-size:14px;font-weight:600;color:var(--mute);cursor:pointer}
 .qteams button[aria-pressed=true]{background:var(--chip);border-color:var(--acc);color:var(--ink)}
 .qpl{display:flex;flex-wrap:wrap;gap:6px}
 .qc{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 10px 4px 4px;border-radius:99px;background:var(--sf);border:1.5px solid transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-.qc i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-size:10.5px;font-weight:700}
+.qc i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-size:14px;font-weight:600}
 .qc s{text-decoration:none;color:var(--mute);font-size:12.5px;font-weight:700}
 .qc[aria-pressed=true]{border-color:var(--acc);background:rgba(var(--accrgb),.16)}.qc[aria-pressed=true] i{background:var(--acc);color:var(--bg)}
 .qc.out{opacity:.45}
 .qbar{position:sticky;bottom:0;margin:16px -16px 0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
-.qbar small{display:block;font-size:12.5px;color:var(--mute);font-weight:600}.qbar b{display:block;font-size:16px;font-weight:700}.qbar b.up{color:var(--good)}.qbar b.dn{color:var(--bad)}.qbar b.mu{font-size:15.5px;color:var(--mute)}.qbar b span{font-size:14.5px;margin-left:6px}
+.qbar small{display:block;font-size:12.5px;color:var(--mute);font-weight:600}.qbar b{display:block;font-size:16px;font-weight:700}.qbar b.up{color:var(--good)}.qbar b.dn{color:var(--bad)}.qbar b.nv{font-size:15.5px;color:var(--mute)}.qbar b span{font-size:14.5px;margin-left:6px}
 .qbar .lnk{padding:4px 0 0;font-size:13px;color:var(--acc);font-weight:700;background:none;border:0;cursor:pointer}
 .qsave{min-height:48px;padding:0 22px;border-radius:14px;border:0;background:var(--acc);color:var(--bg);font:inherit;font-size:15.5px;font-weight:700;cursor:pointer}.qsave:disabled{opacity:.35}
 @media (min-width:900px){.qbar{padding-bottom:4px}}
@@ -1552,6 +1552,14 @@ body:not(.lgwk) #rangeCtl #lgWks,body.lgwk #rangeCtl #range,body.lgwk #rangeCtl 
 .pn{font-family:"Fira Sans Extra Condensed","Arial Narrow",system-ui,sans-serif;font-size:1.1em;line-height:1;font-weight:700;letter-spacing:0;text-transform:uppercase}
 /* inside a sentence a name reads like the words around it */
 p .pn{font:inherit}
+/* a name stays on one line, and the lines that hold several of them wrap instead of cutting the last one off */
+.pn{white-space:nowrap}.tfb small,.qt small{white-space:normal;text-wrap:balance}.mh b{flex:none}.mh small{text-align:right}
+.pr-wm,.pr-wo{flex-wrap:wrap;gap:3px 10px}.pr-who{flex:none}
+/* tight columns: smaller, and a double name may break after its hyphen */
+.sched .pn{font-size:1em}.cl-p{gap:7px}.cl-p small{line-height:1.1}.cl-p .pn{white-space:normal}
+@media (max-width:899px){.sched th:first-child,.sched td:first-child{width:33%}}
+/* team names that share a line with a score */
+.lvhero .n,.vs .t{font-family:"Fira Sans Extra Condensed","Arial Narrow",system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -3801,14 +3809,14 @@ function qaOpen(){if(!D.league)return;const me=myTeam(),others=D.league.teams.fi
 function qaHTML(){const Q=S.qa,c=ctx(S.range),me=myTeam(),others=D.league.teams.filter(t=>!me||t.id!==me.id),ot=others.find(t=>t.id===Q.team);
   const rk=n=>{const p=look(c.idx,n);return p?p.rank:null};
   const chips=(ros,side,set)=>ros.slice().sort((a,b)=>(rk(a.name)||1e4)-(rk(b.name)||1e4)).map(r=>{const on=set.has(r.name),k=rk(r.name);
-    return `<button class="qc${on?" on":""}${longOut(r)?" out":""}" data-qp="${side}" data-n="${esc(r.name)}" aria-pressed="${on}"><i>${on?"✓":esc(ini(r.name))}</i>${pn(r.name)}${k?`<s>#${k}</s>`:""}</button>`}).join("");
+    return `<button class="qc${on?" on":""}${longOut(r)?" out":""}" data-qp="${side}" data-n="${esc(r.name)}" aria-pressed="${on}"><i>${on?"✓":"+"}</i>${pn(r.name)}${k?`<s>#${k}</s>`:""}</button>`}).join("");
   const v=quickVerdict([...Q.give],[...Q.get]);
   return `<div class="qa"><div class="mh"><b>New offer</b></div>
 <div class="qseg" role="group"><button data-qdir="received" aria-pressed="${Q.dir==="received"}">They offered</button><button data-qdir="offered" aria-pressed="${Q.dir==="offered"}">I offered</button></div>
 <div class="qlab">Team</div><div class="qteams">${others.map(t=>`<button data-qteam="${t.id}" aria-pressed="${t.id===Q.team}">${esc(t.name)}</button>`).join("")}</div>
 <div class="qlab">You give${Q.give.size?`<em>${Q.give.size} picked</em>`:""}</div><div class="qpl">${chips(rosterOf(me),"give",Q.give)}</div>
 <div class="qlab">You get${Q.get.size?`<em>${Q.get.size} picked</em>`:""}</div><div class="qpl">${ot?chips(ot.roster,"get",Q.get):""}</div>
-<div class="qbar"><div>${v?`<small>Verdict · rest of season</small><b class="${v.cls}">${v.lab}<span>${fmt(v.d)}</span></b><button class="lnk" data-qfull>Full trade check ›</button>`:`<small>Tap players on both sides</small><b class="mu">No verdict yet</b>`}</div><button class="qsave" data-qsave${v&&!Q.busy?"":" disabled"}>Save offer${Q.busy?ldr("","Saving"):""}</button></div></div>`}
+<div class="qbar"><div>${v?`<small>Verdict · rest of season</small><b class="${v.cls}">${v.lab}<span>${fmt(v.d)}</span></b><button class="lnk" data-qfull>Full trade check ›</button>`:`<small>Tap players on both sides</small><b class="nv">No verdict yet</b>`}</div><button class="qsave" data-qsave${v&&!Q.busy?"":" disabled"}>Save offer${Q.busy?ldr("","Saving"):""}</button></div></div>`}
 async function qaSave(){const Q=S.qa;if(!Q||Q.busy||!Q.give.size||!Q.get.size)return;
   if(!signedIn()){closeMenu();toast("Sign in to save offers");openAcct("trade");return}
   const v=quickVerdict([...Q.give],[...Q.get]);
