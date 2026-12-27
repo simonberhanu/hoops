@@ -143,13 +143,15 @@ try:
 except Exception as e:
     print("no league calendar", e)
 
-# adds each team has made this week (the weekly add limit), newest first from the transactions list
-adds = {}
+# adds each team has made this week (the weekly add limit), newest first from the transactions list,
+# and everyone picked up in the last few days, also across weeks (the recap's streamers)
+adds, picked = {}, {}
 try:
     import datetime as dt
     mon_s = (cal.get("weeks") or {}).get(str(week), [None])[0]
     if mon_s:
         mon = dt.date.fromisoformat(mon_s); today = dt.date.today(); done = False
+        since = min(mon, today - dt.timedelta(days=5))
         for off in range(0, 200, 25):
             h = get(f"{BASE}/transactions?transactionsfilter=add" + (f"&count={off}" if off else ""))
             rows = re.findall(r"<tr>(.*?)</tr>", h, flags=re.S)
@@ -166,12 +168,15 @@ try:
                 # the fantasy day rolls over at 3 AM: a move at 2:22 am Monday still counts toward the week before
                 if ts.group(3) == "am" and int(ts.group(2)) % 12 < 3:
                     d -= dt.timedelta(days=1)
-                if d < mon:
+                if d < since:
                     done = True
                     break
                 for nm, h6 in re.findall(r'target="sports">([^<]+)</a>.*?<h6[^>]*>([^<]*)</h6>', row, flags=re.S):
                     if not h6.strip().startswith("To"):
-                        adds.setdefault(tm.group(1), []).append([str(d), html.unescape(nm.strip())])
+                        move = [str(d), html.unescape(nm.strip())]
+                        picked.setdefault(tm.group(1), []).append(move)
+                        if d >= mon:
+                            adds.setdefault(tm.group(1), []).append(move)
             if done or len(rows) < 25:
                 break
 except Exception as e:
@@ -213,5 +218,5 @@ except Exception as e:
     print("no past weeks", e)
 
 json.dump({"updated": int(time.time() * 1000), "week": week, "days": [f"{d} {md}" for d, md in days],
-           "teams": list(teams.values()), "matchups": matchups, "sched": sched, "adds": adds, **cal}, open(OUT, "w"), indent=1)
+           "teams": list(teams.values()), "matchups": matchups, "sched": sched, "adds": adds, "picked": picked, **cal}, open(OUT, "w"), indent=1)
 print("week", week, "-", len(teams), "teams,", len(matchups), "matchups")
