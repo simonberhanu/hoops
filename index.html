@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>hoops</title>
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#F4F1FF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12101F" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -23,18 +23,18 @@ try{const t=localStorage.getItem("hoops-theme");if(t==="light"||t==="dark")docum
 </script>
 <style>
 :root{
-  --bg:#FFFFFF;--sf:#F2F2F2;--ink:#000000;--mute:#6B6B6B;--line:#E6E6E6;--chip:#FFFFFF;--neu:#F1F1F1;
-  --acc:#000000;--pos:4,168,118;--neg:224,36,94;--bad:#E0245E;--hot:#E82C30;--hotrgb:232,44,48;--cold:#5B8DEF;--good:#04A876;--shadow:0 1px 2px rgba(0,0,0,.12);
+  --bg:#F4F1FF;--sf:#E8E2FD;--ink:#12101F;--mute:#5A5480;--line:#DAD3F6;--chip:#FFFFFF;--neu:#ECE7FE;
+  --acc:#6A3AE6;--accrgb:106,58,230;--vio:#6A3AE6;--pos:0,124,82;--neg:208,20,82;--bad:#D01452;--hot:#D21A20;--hotrgb:210,26,32;--cold:#2F66D0;--good:#007C52;--shadow:0 1px 3px rgba(48,32,120,.2);
   color-scheme:light;
 }
 :root[data-theme=dark]{
   --bg:#12101F;--sf:#1C1930;--ink:#FFFFFF;--mute:#A19CC4;--line:#2B2745;--chip:#2A2645;--neu:#17142A;
-  --acc:#9D8CFF;--pos:45,226,166;--neg:255,92,138;--bad:#FF5C8A;--good:#2DE2A6;--hot:#FF453A;--hotrgb:255,69,58;--shadow:0 1px 2px rgba(0,0,0,.6);color-scheme:dark;
+  --acc:#9D8CFF;--accrgb:157,140,255;--vio:#8A76FF;--cold:#5B8DEF;--pos:45,226,166;--neg:255,92,138;--bad:#FF5C8A;--good:#2DE2A6;--hot:#FF453A;--hotrgb:255,69,58;--shadow:0 1px 2px rgba(0,0,0,.6);color-scheme:dark;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme=light]){
     --bg:#12101F;--sf:#1C1930;--ink:#FFFFFF;--mute:#A19CC4;--line:#2B2745;--chip:#2A2645;--neu:#17142A;
-    --acc:#9D8CFF;--pos:45,226,166;--neg:255,92,138;--bad:#FF5C8A;--good:#2DE2A6;--hot:#FF453A;--hotrgb:255,69,58;--shadow:0 1px 2px rgba(0,0,0,.6);color-scheme:dark;
+    --acc:#9D8CFF;--accrgb:157,140,255;--vio:#8A76FF;--cold:#5B8DEF;--pos:45,226,166;--neg:255,92,138;--bad:#FF5C8A;--good:#2DE2A6;--hot:#FF453A;--hotrgb:255,69,58;--shadow:0 1px 2px rgba(0,0,0,.6);color-scheme:dark;
   }
 }
 *{box-sizing:border-box;min-width:0}
@@ -43,6 +43,8 @@ button,a,select{touch-action:manipulation}
 button,.tabbar,.side nav,.seg{-webkit-user-select:none;user-select:none}
 button:active{transform:scale(.97)}
 select{font-size:16px}
+:root[data-theme=light] ::placeholder{color:var(--mute);opacity:1}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) ::placeholder{color:var(--mute);opacity:1}}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 13px/1.35 "Hanken Grotesk",system-ui,-apple-system,sans-serif;font-feature-settings:"tnum" 1}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -664,7 +666,7 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
 .tverd>div>b{font-size:20px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
 .tverd.up{background:rgba(var(--pos),.12)}.tverd.up>div>b{color:rgb(var(--pos))}
 .tverd.dn{background:rgba(var(--neg),.1)}.tverd.dn>div>b{color:rgb(var(--neg))}
-.tverd.q{background:rgba(157,140,255,.14)}.tverd.q>div>b{color:#8A76FF}
+.tverd.q{background:rgba(var(--accrgb),.14)}.tverd.q>div>b{color:var(--vio)}
 .tvn{text-align:right}.tvb{display:flex;gap:6px;justify-content:flex-end;align-items:baseline;font-size:16px;font-weight:700}.tvb .vs{color:var(--mute);font-size:15px}.tvb .up{color:rgb(var(--pos))}.tvb .dn{color:rgb(var(--neg))}
 .tcols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .tch{display:flex;flex-direction:column;margin:2px 2px 6px}.tch span{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.tch small{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -789,10 +791,10 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .ib.acct .me1{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14.5px}
 .hero.wst{grid-template-columns:auto minmax(0,1fr) auto}
 /* ---------- mobile: native paging between tabs + Liquid Glass tab bar (iOS 26 geometry: 62pt capsule, 21pt from the sides and bottom, search on its own glass circle) ---------- */
-:root{--sep:rgba(60,60,67,.29);--bar:249,249,249;--bgrgb:255,255,255;
-  --glass:rgba(250,250,252,.56);--glassGlow:rgba(255,255,255,.55);--rimA:rgba(255,255,255,.98);--rimB:rgba(255,255,255,.22);--glassRim:rgba(0,0,0,.06);
-  --glassShadow:0 10px 28px rgba(0,0,0,.10),0 1px 4px rgba(0,0,0,.06);
-  --lens:rgba(0,0,0,.065);--lensPress:rgba(255,255,255,.42);--tabInk:#1A1A1A}
+:root{--sep:rgba(72,56,150,.28);--bar:244,241,255;--bgrgb:244,241,255;
+  --glass:rgba(228,220,255,.6);--glassGlow:rgba(255,255,255,.55);--rimA:rgba(255,255,255,.98);--rimB:rgba(255,255,255,.3);--glassRim:rgba(72,48,190,.12);
+  --glassShadow:0 10px 28px rgba(48,32,120,.16),0 1px 4px rgba(48,32,120,.08);
+  --lens:rgba(106,58,230,.13);--lensPress:rgba(255,255,255,.42);--tabInk:#1E1A33}
 :root[data-theme=dark]{--sep:rgba(84,84,88,.65);--bar:18,16,31;--bgrgb:18,16,31;
   --glass:rgba(52,46,92,.55);--glassGlow:rgba(255,255,255,.07);--rimA:rgba(255,255,255,.38);--rimB:rgba(255,255,255,.06);--glassRim:rgba(255,255,255,.05);
   --glassShadow:0 10px 28px rgba(0,0,0,.55),0 1px 4px rgba(0,0,0,.3);
@@ -956,7 +958,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .alav{position:relative;flex:none}.alav .ph{font-size:14.5px}
 .alk{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;border:2px solid var(--bg);display:grid;place-items:center;color:#fff}
 .alkind .alk{position:static;border:0;width:20px;height:20px}
-.k-hot{background:linear-gradient(135deg,#FF3B5C,#FF8A2F)}.k-inj{background:var(--hot)}.k-min{background:#8A76FF}.k-ret{background:var(--good);color:#0c1a14}.k-rank{background:var(--bad)}
+.k-hot{background:linear-gradient(135deg,#FF3B5C,#FF8A2F)}.k-inj{background:var(--hot)}.k-min{background:var(--vio)}.k-ret{background:var(--good);color:var(--bg)}.k-rank{background:var(--bad)}
 
 .alr.alal{grid-template-columns:minmax(0,1fr) auto;min-height:52px}.alal .alw small{font-size:15px;margin:0}
 .alempty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:56px 0;color:var(--mute);font-size:15px;font-weight:600}
@@ -999,7 +1001,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .qc{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 10px 4px 4px;border-radius:99px;background:var(--sf);border:1.5px solid transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .qc i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-size:10.5px;font-weight:700}
 .qc s{text-decoration:none;color:var(--mute);font-size:12.5px;font-weight:700}
-.qc[aria-pressed=true]{border-color:var(--acc);background:rgba(157,140,255,.16)}.qc[aria-pressed=true] i{background:var(--acc);color:var(--bg)}
+.qc[aria-pressed=true]{border-color:var(--acc);background:rgba(var(--accrgb),.16)}.qc[aria-pressed=true] i{background:var(--acc);color:var(--bg)}
 .qc.out{opacity:.45}
 .qbar{position:sticky;bottom:0;margin:16px -16px 0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
 .qbar small{display:block;font-size:12.5px;color:var(--mute);font-weight:600}.qbar b{display:block;font-size:16px;font-weight:700}.qbar b.up{color:var(--good)}.qbar b.dn{color:var(--bad)}.qbar b.mu{font-size:15.5px;color:var(--mute)}.qbar b span{font-size:14.5px;margin-left:6px}
@@ -1007,9 +1009,9 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .qsave{min-height:48px;padding:0 22px;border-radius:14px;border:0;background:var(--acc);color:var(--bg);font:inherit;font-size:15.5px;font-weight:700;cursor:pointer}.qsave:disabled{opacity:.35}
 @media (min-width:900px){.qbar{padding-bottom:4px}}
 /* scoreboard v2 (Dec 21) */
-.lvhero{background:linear-gradient(140deg,rgba(157,140,255,.30),var(--sf) 72%);color:var(--ink);border:1px solid var(--line)}
+.lvhero{background:linear-gradient(140deg,rgba(var(--accrgb),.30),var(--sf) 72%);color:var(--ink);border:1px solid var(--line)}
 .lvhero .logo{background:var(--chip);color:var(--ink)}
-.lvhero .bar{background:rgba(127,127,127,.22)}.lvhero .bar i{background:linear-gradient(90deg,#9D8CFF,var(--good))}
+.lvhero .bar{background:rgba(127,127,127,.22)}.lvhero .bar i{background:linear-gradient(90deg,var(--acc),var(--good))}
 .lvhd{position:sticky;top:calc(60px + env(safe-area-inset-top));z-index:2;display:grid;grid-template-columns:1.25fr 1.15fr repeat(7,1fr);padding:8px 16px 6px;background:var(--bg);border-bottom:1px solid var(--line);font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--mute);text-align:center}
 .lvtot{padding:10px 16px 8px;background:var(--sf);border-bottom:1px solid var(--line)}
 .lvtot .t{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--mute)}.lvtot .t b{color:var(--ink);font-weight:700}
@@ -1061,7 +1063,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .inj.r{color:var(--acc)}
 .mu{border-radius:18px;padding:13px 14px 12px;margin:14px 0 6px;background:linear-gradient(150deg,rgba(138,118,255,.15),rgba(138,118,255,.03) 70%);border:1px solid rgba(138,118,255,.24)}
 .mu-hd{display:flex;align-items:center;gap:18px;font-size:16.5px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.mu-hd span{display:inline-flex;align-items:center;gap:6px}.mu-hd svg{color:#8A76FF}.mu-hd em{font-style:normal;font-size:14.5px}.mu-hd em.up{color:var(--good)}.mu-hd em.dn{color:var(--bad)}
+.mu-hd span{display:inline-flex;align-items:center;gap:6px}.mu-hd svg{color:var(--vio)}.mu-hd em{font-style:normal;font-size:14.5px}.mu-hd em.up{color:var(--good)}.mu-hd em.dn{color:var(--bad)}
 .mu-hd small{margin-left:auto;font-size:12.5px;letter-spacing:0;color:var(--mute);font-weight:700}
 .mu-r{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
 .mu-av{flex:none;position:relative;width:38px;height:38px;padding:0;border:0;background:none;color:inherit}
@@ -1077,7 +1079,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .mu-r:first-child{margin-top:0;padding-top:0;border-top:0}
 .mu.flat{margin-top:12px}
 .ij2{border-radius:18px;padding:14px;margin:14px 0;background:linear-gradient(150deg,rgba(var(--k),.13),rgba(var(--k),.03) 70%);border:1px solid rgba(var(--k),.2)}
-.ij2.k-inj{--k:var(--hotrgb)}.ij2.k-rest{--k:157,140,255}
+.ij2.k-inj{--k:var(--hotrgb)}.ij2.k-rest{--k:var(--accrgb)}
 .ij2t{display:flex;align-items:center;gap:12px}
 .ij2i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--k),.16);color:rgb(var(--k))}
 .ij2b{flex:1;min-width:0}.ij2b b,.ij2r b{display:block;font-size:16.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1113,7 +1115,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .tdx-n{font-size:12.5px;color:var(--mute);margin:4px 2px 0;line-height:1.4}
 
 /* matchup prep (Dec 21) */
-.pr{border-radius:18px;background:linear-gradient(150deg,rgba(157,140,255,.18),var(--sf) 60%);padding:14px;margin:4px 0 18px}
+.pr{border-radius:18px;background:linear-gradient(150deg,rgba(var(--accrgb),.18),var(--sf) 60%);padding:14px;margin:4px 0 18px}
 .pr-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.pr-hd small{display:block;font-size:13px;color:var(--mute);font-weight:600}.pr-hd b{display:block;font-size:16.5px;font-weight:700;margin-top:2px}
 .pr-sc{text-align:right}.pr-sc b{font-size:20px;font-weight:700;margin:0;font-variant-numeric:tabular-nums}.pr-sc small{font-size:12.5px}
 .pr-g{display:flex;align-items:center;gap:8px;margin:12px 0 8px;font-size:12.5px;color:var(--mute)}.pr-g b{color:var(--ink);font-size:14.5px}
@@ -1129,11 +1131,11 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .pr-who em{font-style:normal;overflow:hidden;text-overflow:ellipsis;min-width:0}.pr-who b{flex:none}.pr-who>i{font-style:normal;font-weight:700;color:var(--good)}.pr-who.up b{color:var(--good)}.pr-who.dn b{color:var(--bad)}
 .av.pr-av{flex:none;width:18px;height:18px;border-radius:22%}
 .av.pr-av .ph{font-size:9.5px;font-weight:700;color:var(--mute)}
-.pr-plan .k.sw{background:rgba(157,140,255,.2);color:#8A76FF}.pr-plan .k.lost{background:rgba(var(--neg),.14);color:var(--bad)}.pr-plan .k.safe{background:rgba(var(--pos),.15);color:var(--good)}
+.pr-plan .k.sw{background:rgba(var(--accrgb),.2);color:var(--vio)}.pr-plan .k.lost{background:rgba(var(--neg),.14);color:var(--bad)}.pr-plan .k.safe{background:rgba(var(--pos),.15);color:var(--good)}
 .pr-pl{margin:12px 0 4px;padding:10px 12px 8px;border-radius:14px;background:color-mix(in srgb,var(--bg) 55%,transparent)}
 .pr-plh{display:flex;justify-content:space-between;align-items:baseline}.pr-plh b{font-size:15px;font-weight:700}.pr-plh span{font-size:12.5px;color:var(--mute);font-weight:700}
 .pr-av{width:26px;height:26px}.pr-av.dim{opacity:.55}
-.pr-pips{display:inline-flex;align-items:center;gap:4px}.pr-pips i{width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--mute);opacity:.6}.pr-pips i.u{background:var(--mute)}.pr-pips i.p{background:#8A76FF;box-shadow:none;opacity:1}.pr-pips em{font-style:normal;margin-left:3px}
+.pr-pips{display:inline-flex;align-items:center;gap:4px}.pr-pips i{width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--mute);opacity:.6}.pr-pips i.u{background:var(--mute)}.pr-pips i.p{background:var(--vio);box-shadow:none;opacity:1}.pr-pips em{font-style:normal;margin-left:3px}
 .pr-rs{margin:-8px 12px -8px auto;padding:8px 0;font-size:13px;line-height:1}
 .pr-day{margin-top:14px}.pr-dh{display:flex;justify-content:space-between;align-items:center;padding-bottom:2px;font-size:13px;font-weight:700;color:var(--mute)}.pr-dh>b{color:var(--ink);font-size:14.5px;font-weight:700}.pr-dh span{display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}.pr-dh span b{color:var(--good);font-weight:700}
 .pr-m+.pr-m{border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
@@ -1141,7 +1143,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .pr-pair{display:inline-flex;align-items:center;flex:none}.pr-pair .av.pr-av{width:26px;height:26px}.pr-pair .av.pr-av+.av.pr-av{width:34px;height:34px;margin-left:-9px;box-shadow:0 0 0 2px var(--sf)}
 .pr-mx{flex:1;min-width:0}.pr-mx>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;color:var(--mute);font-weight:600}.pr-mx b{font-size:15.5px;font-weight:700;color:var(--ink);cursor:pointer}.pr-mx span{cursor:pointer}
 .pr-mx small{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pr-mx em{font-style:normal;color:var(--good);font-weight:700}
-.pr-ob{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:36px;height:36px;padding:0 10px;border:0;border-radius:99px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--mute);font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.pr-ob.ev{color:var(--acc);background:rgba(157,140,255,.16)}
+.pr-ob{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:36px;height:36px;padding:0 10px;border:0;border-radius:99px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--mute);font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.pr-ob.ev{color:var(--acc);background:rgba(var(--accrgb),.16)}
 .pr-os{margin:0 0 10px;padding:4px 10px;border-radius:12px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
 .pr-og>span{display:block;padding:8px 0 0;font-size:12.5px;font-weight:600;color:var(--mute)}
 .pr-op{display:flex;align-items:center;gap:9px;width:100%;min-height:40px;padding:0;border:0;background:none;color:var(--ink);font-family:inherit;text-align:left;cursor:pointer}.pr-op b{flex:1;min-width:0;font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pr-op small{font-size:13px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}.pr-op small.up{color:var(--good)}
@@ -1149,9 +1151,9 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .pr-og+.pr-og:last-of-type,.pr-nv{border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}.pr-nv b{color:var(--mute)}
 .pr-ij{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:2px 0 6px}.pr-ijm,.pr-ijo{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:5px}.pr-ijo{align-items:flex-end}.pr-ijo{justify-content:flex-end}
 .pr-ijc{display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}.pr-ijc .pr-av{width:22px;height:22px}
-.pr-ijc em{font-style:normal;font-size:13px;font-weight:700}.pr-ijc b{font-size:10.5px;font-weight:700;color:#fff;background:var(--hot);border-radius:4px;padding:1px 4px}.pr-ijc b.mg{background:#8A76FF}.pr-ijc small{font-size:12px;font-weight:700;color:var(--mute)}
-.pr-kp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0 2px}.pr-kp>span{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#8A76FF;text-transform:uppercase;letter-spacing:.04em}
-.pr-kp button{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:99px;padding:4px 9px;font-family:inherit;font-size:13px;font-weight:700;line-height:1;color:var(--ink);background:rgba(157,140,255,.2);cursor:pointer}.pr-kp i{font-style:normal;color:var(--mute);font-size:14.5px}
+.pr-ijc em{font-style:normal;font-size:13px;font-weight:700}.pr-ijc b{font-size:10.5px;font-weight:700;color:#fff;background:var(--hot);border-radius:4px;padding:1px 4px}.pr-ijc b.mg{background:var(--vio)}.pr-ijc small{font-size:12px;font-weight:700;color:var(--mute)}
+.pr-kp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0 2px}.pr-kp>span{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--vio);text-transform:uppercase;letter-spacing:.04em}
+.pr-kp button{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:99px;padding:4px 9px;font-family:inherit;font-size:13px;font-weight:700;line-height:1;color:var(--ink);background:rgba(var(--accrgb),.2);cursor:pointer}.pr-kp i{font-style:normal;color:var(--mute);font-size:14.5px}
 .pr-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:3px;margin:8px 0 4px;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
 .pr-tabs button{border:0;background:none;border-radius:9px;padding:6px 4px;font-family:inherit;color:var(--mute);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;-webkit-tap-highlight-color:transparent}
 .pr-tabs b{font-size:14px;font-weight:700;white-space:nowrap}.pr-tabs small{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -1161,9 +1163,9 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .pr-r.h{border-top:0;font-size:12px;color:var(--mute);font-weight:700;padding:0 0 4px}
 .pr-r .ya{text-align:right;color:var(--mute)}.pr-r .yo{color:var(--mute)}.pr-r .yb{color:var(--ink);font-weight:700}
 .pr-r .yc{text-align:center;font-size:12px;font-weight:700;color:var(--mute)}
-.pr-r.safe .ybar i{background:var(--good)}.pr-r.lost .ybar i{background:var(--bad)}.pr-r.sw .ybar i{background:#8A76FF}
+.pr-r.safe .ybar i{background:var(--good)}.pr-r.lost .ybar i{background:var(--bad)}.pr-r.sw .ybar i{background:var(--vio)}
 .pr-r .ytg{justify-self:end;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;white-space:nowrap}
-.pr-r.safe .ytg{background:rgba(var(--pos),.15);color:var(--good)}.pr-r.lost .ytg{background:rgba(var(--neg),.14);color:var(--bad)}.pr-r.sw .ytg{background:rgba(157,140,255,.2);color:#8A76FF}.pr-r.off .ytg{color:var(--mute)}
+.pr-r.safe .ytg{background:rgba(var(--pos),.15);color:var(--good)}.pr-r.lost .ytg{background:rgba(var(--neg),.14);color:var(--bad)}.pr-r.sw .ytg{background:rgba(var(--accrgb),.2);color:var(--vio)}.pr-r.off .ytg{color:var(--mute)}
 .pr-plan{display:flex;flex-direction:column;gap:6px;margin:12px 0 2px}.pr-plan div{display:flex;align-items:center;gap:8px;font-size:14.5px}
 .pr-plan .k{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:6px;min-width:74px;text-align:center}
 /* players › top 200 */
@@ -1301,7 +1303,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .trp{padding:14px 0 4px;border-bottom:1px solid var(--line)}.trph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px}.trph b{font-size:15.5px;font-weight:700}.trph em{font-style:normal;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}.trph em.up{color:var(--good)}.trph em.q{color:var(--mute)}
 .trp .tfw{border:0;padding:9px 0;grid-template-columns:64px minmax(0,1fr) auto}.trp .tfw em{font-size:14px;font-weight:600;color:var(--mute)}.trp .tfb b{white-space:normal}.trph .tfx{margin-left:12px;margin-right:auto}
 .tfa.n3,.tfa.n4{flex-wrap:wrap;gap:3px}.tfa.n3 .av,.tfa.n4 .av{width:28px;height:28px}.tfa.n3 .av+.av,.tfa.n4 .av+.av{margin-left:0}.trw .tfa{flex:none}.tdx-hd .trw:has(.tfa) b,.tdx-hd .trw:has(.tfa) small{white-space:normal}.trw .tfa .av{width:34px;height:34px}.trw .tfa.n3 .av,.trw .tfa.n4 .av{width:28px;height:28px}.tdx-hd .hbtn{flex:none;white-space:nowrap;min-height:44px;padding:0 6px}
-.tpk{justify-content:flex-start;gap:12px}.tpk .av{flex:none;width:34px;height:34px}.tpk span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tpk .av span{flex:none}.tpk small{color:var(--mute);font-size:13.5px}.tpk>i svg{opacity:0;transition:opacity .15s}.tpk[aria-pressed=true]>i svg{opacity:1}.tpk>i{flex:none;transition:background .15s;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;color:var(--bg)}.tpk[aria-pressed=true]>i{background:var(--acc);box-shadow:none}.tpk:disabled{opacity:.4}
+.tpk{justify-content:flex-start;gap:12px}.tpk .av{flex:none;width:34px;height:34px}.tpk span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tpk .av span{flex:none}.tpk small{color:var(--mute);font-size:13.5px}.tpk>i svg{opacity:0;transition:opacity .15s}.tpk[aria-pressed=true]>i svg{opacity:1}.tpk>i{flex:none;transition:background .15s;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;color:var(--bg)}.tpk[aria-pressed=true]>i{background:var(--acc);box-shadow:none}.tpk:disabled{opacity:.4}.tpk>i>svg{width:13px;height:13px}.tpk.held>i{box-shadow:none;color:var(--ink)}.tpk.held>i svg{opacity:1}.tnop{margin:0 0 6px;font-size:14px;line-height:1.4;color:var(--mute)}.tdx-hd .tnob{gap:5px;margin-left:auto}.tnob svg{width:14px;height:14px}.tnob small{color:var(--mute);font-size:inherit;font-weight:500}
 /* the button sits in a solid bar across the bottom of the sheet, so rows scroll under it and never show through */
 .msheet:has(.tpkb){padding-bottom:0;scroll-padding-bottom:110px}.tpk:nth-last-child(2){border-bottom:0}
 .tpkb{position:sticky;bottom:0;z-index:2;margin:0 -16px;padding:12px 16px max(16px,env(safe-area-inset-bottom));background:var(--bg);box-shadow:0 -1px 0 var(--line)}
@@ -1690,7 +1692,7 @@ const THEMES=[["light","Light","sun"],["dark","Dark","moon"],["system","System",
 function theme(){let t="system";try{t=localStorage.getItem("hoops-theme")||"system"}catch(e){}return t}
 function setTheme(t){const apply=()=>{try{localStorage.setItem("hoops-theme",t)}catch(e){}if(t==="system")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;barColor();drawThemes();render()};
   if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.startViewTransition(apply);else apply()}
-function barColor(){const t=theme();document.querySelectorAll('meta[name=theme-color]').forEach(m=>{const sys=m.media.includes("dark")?"#12101F":"#FFFFFF";m.content=t==="system"?sys:(t==="dark"?"#12101F":"#FFFFFF")})}
+function barColor(){const t=theme();document.querySelectorAll('meta[name=theme-color]').forEach(m=>{const sys=m.media.includes("dark")?"#12101F":"#F4F1FF";m.content=t==="system"?sys:(t==="dark"?"#12101F":"#F4F1FF")})}
 function drawThemeBtn(){const t=theme();const b=document.querySelector("#themeBtn");if(b){b.innerHTML=ph(t==="light"?"sun":t==="dark"?"moon":"system",20);b.setAttribute("aria-label",`Theme: ${t}. Tap to change`)}}
 function drawThemes(){setTimeout(()=>syncSegs(),0);drawThemeBtn();const cur=theme();document.querySelectorAll(".themes").forEach(el=>{el.innerHTML=`<div class="seg icons" role="group" aria-label="Theme">${THEMES.map(([k,l,p])=>`<button data-t="${k}" aria-label="${l} theme" aria-pressed="${k===cur}">${ph(p,16)}</button>`).join("")}</div>`})}
 const isDark=()=>document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);
@@ -1946,7 +1948,7 @@ function row(name,slot,opt={}){
   return rowLine({name,team,p,cls:opt.cls,mv:mvSmall(d,RG==="season"?"over the last 2 weeks":"vs season"),sub:[esc(b.pos||""),esc(tm3(team)),inj||(opt.extra?few:info),opt.extra].filter(Boolean).join(" · ")})}
 function longOut(r){if(/^IL/.test(r.slot||""))return true;const sz=look(ctx("season").idx,r.name),I=injInfo(r.name,(sz||{}).team||"",(sz||{}).inj);return !!I&&I.kind==="out"&&I.miss>=3}
 /* players who can't be part of a suggested trade: anyone out on another team; of mine only those back too late to matter */
-function noDeal(r,mine){if(!mine)return longOut(r);const p=look(ctx0("season").idx,r.name),L=p&&lateOut(r.name,p.team,p.inj);return !p||!!L&&L.w<.6}
+function noDeal(r,mine){if(!mine)return longOut(r);if(noGive().has(norm(r.name)))return true;const p=look(ctx0("season").idx,r.name),L=p&&lateOut(r.name,p.team,p.inj);return !p||!!L&&L.w<.6}
 function homeRows(roster){const sorted=sortItems(roster,"roster",r=>r.name,r=>r.slot),on=sorted.filter(r=>!longOut(r)),out=sorted.filter(longOut),r1=r=>row(r.name,r.slot);
   return rowHead("Roster",on.length+outBtn(outLink("lineup"),"goln","Set lineup","Set your lineup in the league app"),"roster")+on.map(r1).join("")+(out.length?rowHead("Out",out.length,null,"dim")+`<div class="outg">${out.map(r1).join("")}</div>`:"")}
 function rosterRows(roster,list){sortBar(list,PKEYS,PSORT);return rowHead("Roster",`<button class="rsort" data-sm="${list}" aria-label="Sort">${ph("sort",13)}${PSORT[S.sort[list].k][0]}</button>`,list)+sortItems(roster,list,r=>r.name,r=>r.slot).map(r=>row(r.name,r.slot)).join("")}
@@ -2062,7 +2064,7 @@ function marketHTML(G,R){
 function tradeIdeas(){const me=myTeam();if(!D.league||!me)return null;
   const cs=ctx("season"),cm=ctx("m1"),cw=ctx("w2"),owner=new Map();D.league.teams.forEach(t=>t.roster.forEach(r=>owner.set(norm(r.name),t)));
   const info=n=>{const s=look(cs.idx,n),w=look(cw.idx,n),m=look(cm.idx,n);if(!s||!w||s.g<10||w.g<3)return null;const tv=s.value*.7+(m?m.value:s.value)*.3;return {name:n,s,w,m,tv,d:w.value-tv,t:owner.get(norm(n))}};
-  const sell=me.roster.map(r=>info(r.name)).filter(x=>x&&marketOf(x.name).kind==="hot").sort((a,b)=>b.d-a.d);
+  const held=noGive(),sell=me.roster.map(r=>info(r.name)).filter(x=>x&&!held.has(norm(x.name))&&marketOf(x.name).kind==="hot").sort((a,b)=>b.d-a.d);
   sell.forEach(x=>{const fg=x.w.fgp-x.s.fgp,mi=Math.abs(x.w.min-x.s.min)<1.5;
     x.why=fg>=.03?`Shooting ${f3(x.w.fgp)} vs ${f3(x.s.fgp)}${mi?", same minutes":x.w.min-x.s.min>=2?", minutes up to "+Math.round(x.w.min):""}`:x.w.tpm-x.s.tpm>=.8?`3PM ${x.w.tpm.toFixed(1)} vs ${x.s.tpm.toFixed(1)}`:x.w.min-x.s.min>=2?`Minutes up to ${Math.round(x.w.min)}, may not last`:`Same ${Math.round(x.w.min)} minutes, production spiked`});
   const skip=noTrade(),buy=D.league.teams.filter(t=>t.id!==me.id&&!skip.has(t.id)).flatMap(t=>t.roster.map(r=>info(r.name))).filter(x=>{if(!x||x.d>-.1||x.s.rank>120||x.w.rank<x.s.rank+25||x.s.min-x.w.min>=4)return false;const I=injInfo(x.name,x.s.team,x.s.inj);return !(I&&I.kind==="out")}).sort((a,b)=>a.d-b.d);
@@ -2092,7 +2094,14 @@ function timing(give,get,K){const g=give.map(K),r=get.map(K),hi=g.includes("hot"
   return g.reduce((a,k)=>a+({hot:1,cold:-1,shot:-.5}[k]||0),0)+r.reduce((a,k)=>a+({cold:1,shot:.5,hot:-1}[k]||0),0)+(hi&&lo?.75:0)}
 /* Teams I can't or won't trade with, by id. Each team's page has the switch. */
 function noTrade(){try{const v=JSON.parse(localStorage.getItem("hoops-notrade")||"null");return new Set(Array.isArray(v)?v:[11])}catch(e){return new Set([11])}}
-function toggleNoTrade(id){const s=noTrade();s.has(id)?s.delete(id):s.add(id);try{localStorage.setItem("hoops-notrade",JSON.stringify([...s]))}catch(e){}FIND.key=PLAN.key=BAL.key=BDM.key="";if(RACE){delete RACE.mv;delete RACE.busy;delete RACE.bd}}
+function toggleNoTrade(id){const s=noTrade();s.has(id)?s.delete(id):s.add(id);try{localStorage.setItem("hoops-notrade",JSON.stringify([...s]))}catch(e){}tradeReset()}
+/* My players I don't want to trade: never offered in a suggestion. Separate from the keep list, which is about dropping. */
+const NOGIVE=["Karl-Anthony Towns"];
+function noGive(){let v=null;try{v=JSON.parse(localStorage.getItem("hoops-nogive")||"null")}catch(e){}return new Set((Array.isArray(v)?v:NOGIVE).map(norm))}
+const noGiveMine=()=>{const g=noGive();return myTeam().roster.map(r=>r.name).filter(n=>g.has(norm(n)))};
+function toggleNoGive(n){const g=noGive(),k=norm(n);g.has(k)?g.delete(k):g.add(k);try{localStorage.setItem("hoops-nogive",JSON.stringify([...g]))}catch(e){}tradeReset()}
+/* suggestions start over after a change; a fresh race object also stops a search that is still running on the old lists */
+function tradeReset(){FIND.key=PLAN.key=BAL.key=BDM.key="";if(RACE&&RACE.S){RACE={...RACE};["mv","busy","bd","pl"].forEach(k=>delete RACE[k])}}
 /* What each team is building, read off its season roster: the categories it stacks (core) and the ones it lets go (punt), against its own average.
    A team only wants a trade that suits that: core counts more, a given-up category counts for next to nothing. */
 const BIGC=[0,4,7],GRDC=[1,2,3,5];
@@ -2201,16 +2210,23 @@ function planHTML(who,need){const every=findPlans(need,who.all);if(!every){S._pl
     return `<div class="trp"><div class="trph"><b>${x.ls.length>1?"Two trades":"One trade"}</b><span class="tfx" data-plo="${k}">${x.odds||""}</span><em class="${x.d>0?"up":"q"}">${fmt(x.d).replace("-","−")}</em></div><div class="tfx">${[...need,...up,...dn].map(i=>moveTx(x.b,x.a,i)).join("")}</div>${x.ls.map((l,j)=>leg(l,k,j)).join("")}</div>`}).join("")+moreBtn(list.length,every.length)}
 /* the sheet that picks which of my players to trade */
 const pickN=k=>k?`${k} of ${PLMAX}`:`Pick up to ${PLMAX}`,pickGo=k=>k?`Find trades for ${k} player${k>1?"s":""}`:"Pick a player to start";
-function pickHTML(){const c=ctx(S.range),P=S.trPick||[],rk=n=>{const p=look(c.idx,n);return p?p.rank:1e9};
-  return `<div class="mh"><b>Trade players</b><small>${pickN(P.length)}</small></div>${myTeam().roster.map(r=>r.name).filter(n=>look(c.idx,n)).sort((a,b)=>rk(a)-rk(b)).map(n=>{const p=look(c.idx,n),on=P.includes(n);
-    return `<button class="mi tpk" data-tpk="${esc(n)}" aria-pressed="${on}"${!on&&P.length>=PLMAX?" disabled":""}>${av0(n,p.team)}<span>${esc(n)}</span><small>#${p.rank}</small><i>${ph("check",13,"b")}</i></button>`}).join("")}<div class="tpkb"><button class="qsave" data-tpdone${P.length?"":" disabled"}>${pickGo(P.length)}</button></div>`}
+function pickHTML(){const c=ctx(S.range),g=noGive(),P=S.trPick||[],rk=n=>{const p=look(c.idx,n);return p?p.rank:1e9};
+  return `<div class="mh"><b>Trade players</b><small>${pickN(P.length)}</small></div>${myTeam().roster.map(r=>r.name).filter(n=>look(c.idx,n)).sort((a,b)=>rk(a)-rk(b)).map(n=>{const p=look(c.idx,n),on=P.includes(n),held=g.has(norm(n));
+    return `<button class="mi tpk${held?" held":""}" data-tpk="${esc(n)}" aria-pressed="${on}"${held?` aria-label="${esc(n)}, on your no-trade list"`:""}${held||!on&&P.length>=PLMAX?" disabled":""}>${av0(n,p.team)}<span>${esc(n)}</span><small>#${p.rank}</small><i>${held?LOCK:ph("check",13,"b")}</i></button>`}).join("")}<div class="tpkb"><button class="qsave" data-tpdone${P.length?"":" disabled"}>${pickGo(P.length)}</button></div>`}
+/* the sheet with my no-trade list; every tap counts at once, and the page behind catches up when the sheet closes */
+const noTx=k=>k?`${k} player${k>1?"s":""}`:"Nobody yet";
+function noGiveHTML(){const c=ctx(S.range),g=noGive(),rk=n=>{const p=look(c.idx,n);return p?p.rank:1e9};
+  return `<div class="mh"><b>No-trade list</b><small>${noTx(noGiveMine().length)}</small></div><p class="tnop">Players you lock stay out of every trade suggestion.</p>${myTeam().roster.map(r=>r.name).sort((a,b)=>rk(a)-rk(b)).map(n=>{const p=look(c.idx,n);
+    return `<button class="mi tpk" data-tnog="${esc(n)}" aria-pressed="${g.has(norm(n))}">${av0(n,p&&p.team)}<span>${esc(n)}</span><small>${p?"#"+p.rank:""}</small><i>${LOCK}</i></button>`}).join("")}<div class="tpkb"><button class="qsave" data-mclose>Done</button></div>`}
 /* a tap changes only the marks and the button, so photos don't reload and the list keeps its place */
 function pickSync(){const P=S.trPick,m=$("#menuBody"),go=m.querySelector("[data-tpdone]");
-  m.querySelectorAll("[data-tpk]").forEach(b=>{const on=P.includes(b.dataset.tpk);b.setAttribute("aria-pressed",on);b.disabled=!on&&P.length>=PLMAX});
+  m.querySelectorAll("[data-tpk]").forEach(b=>{const on=P.includes(b.dataset.tpk);b.setAttribute("aria-pressed",on);b.disabled=!on&&P.length>=PLMAX||b.classList.contains("held")});
   m.querySelector(".mh small").textContent=pickN(P.length);go.disabled=!P.length;go.textContent=pickGo(P.length)}
 /* the button under a list that shows the next few trades */
 const moreBtn=(shown,total)=>total>shown?`<button class="tmore" data-trmore>More trades</button>`:"";
-function finderHTML(who){const {rk,need}=finderCats(who),n=D.league.teams.length,multi=!!who&&who.all.length>1,every=multi?[]:findTrades(need,who).filter(x=>!sameTrade(x)),list=every.slice(0,TRPAGE+(S.trN||0));S._finds=list;
+function finderHTML(who){const held=who&&who.mine?who.all.filter(n=>noGive().has(norm(n))):[];
+  if(held.length)return `<p class="tdx-n tfn">${held.map(n=>esc(prepNm(n))).join(" and ")} ${held.length>1?"are":"is"} left out of every trade suggestion.</p><button class="tmore" data-tnoff="${esc(held.join("|"))}">Take ${held.length>1?"them":esc(prepNm(held[0]))} off the list</button>`;
+  const {rk,need}=finderCats(who),n=D.league.teams.length,multi=!!who&&who.all.length>1,every=multi?[]:findTrades(need,who).filter(x=>!sameTrade(x)),list=every.slice(0,TRPAGE+(S.trN||0));S._finds=list;
   const pick=`<div class="tfc" role="group" aria-label="Categories to improve">${CATS.map((c,i)=>`<button data-fcat="${i}" aria-pressed="${need.includes(i)}"${S.punt.has(i)?" disabled":""} aria-label="${c}, you rank ${ord(rk[i])}"><i>${c}</i><b style="${heat((n+1)/2-rk[i],(n-1)/2)}">${ord(rk[i])}</b></button>`).join("")}</div>`;
   if(multi)return pick+planHTML(who,need);
   // the player the list is about has his own label up top, so rows only mark the others
@@ -2227,10 +2243,10 @@ function ideasHTML(){const T=tradeIdeas();if(!T)return "";
   // with a trade open, the finder folds into one link back to the list
   if(!open)return S.give.size&&S.get.size?moreFor():`<div class="tdx"><div class="tdx-hd"><div><b>Trade finder</b></div><button class="tdx-tg" data-idopen aria-expanded="false">Show</button></div></div>`;
   const add=(t,l)=>`<button class="hbtn" data-tpick aria-label="${l}">${t}</button>`,team=n=>(look(ctx("season").idx,n)||{}).team,K=n=>marketOf(n).kind;
-  const wsub=!who?"":who.all.length>1?(hot=>hot.length?"Selling high on "+hot.map(n=>esc(prepNm(n))).join(", "):"In one trade, or split over two teams")(who.all.filter(n=>K(n)==="hot"))
+  const held=who&&who.mine&&who.all.some(n=>noGive().has(norm(n))),wsub=!who?"":held?"On your no-trade list":who.all.length>1?(hot=>hot.length?"Selling high on "+hot.map(n=>esc(prepNm(n))).join(", "):"In one trade, or split over two teams")(who.all.filter(n=>K(n)==="hot"))
     :who.mine?({hot:"Selling high",cold:"Selling low"}[K(who.n)]||"What you could get back"):({hot:"Buying high from ",cold:"Buying low from "}[K(who.n)]||"What you could offer ")+esc(who.t.name);
-  const head=who?`<div class="tdx-hd"><div class="trw">${who.all.length>1?`<span class="tfa n${who.all.length}">${who.all.map(n=>av0(n,team(n))).join("")}</span>`:av0(who.n,team(who.n))}<div><b>${who.mine?(who.all.length>1?who.all.map(n=>esc(prepNm(n))).join(" + "):"Trade "+esc(prepNm(who.n))):"Get "+esc(prepNm(who.n))}</b><small>${wsub}</small></div></div>${who.mine?add(who.all.length>1?"Edit":'<span aria-hidden="true">+</span> Add',"Choose which players to trade"):""}<button class="ib" data-trall aria-label="Close and see all trades">${ph("x",17)}</button></div>`:`<div class="tdx-hd"><div><b>Trade finder</b></div>${add("Pick players","Pick which of your players to trade")}</div>`;
-  if(who)return `<div class="tdx">${head}${finderHTML(who)}</div>`;
+  const head=who?`<div class="tdx-hd"><div class="trw">${who.all.length>1?`<span class="tfa n${who.all.length}">${who.all.map(n=>av0(n,team(n))).join("")}</span>`:av0(who.n,team(who.n))}<div><b>${who.mine?(who.all.length>1?who.all.map(n=>esc(prepNm(n))).join(" + "):"Trade "+esc(prepNm(who.n))):"Get "+esc(prepNm(who.n))}</b><small>${wsub}</small></div></div>${who.mine&&!held?add(who.all.length>1?"Edit":'<span aria-hidden="true">+</span> Add',"Choose which players to trade"):""}<button class="ib" data-trall aria-label="Close and see all trades">${ph("x",17)}</button></div>`:`<div class="tdx-hd"><div><b>Trade finder</b></div><button class="hbtn tnob" data-tno aria-label="No-trade list, ${noGiveMine().length} player${noGiveMine().length===1?"":"s"}">${LOCK}No-trade${noGiveMine().length?`<small>${noGiveMine().length}</small>`:""}</button>${add("Pick players","Pick which of your players to trade")}</div>`;
+  if(who)return `<div class="tdx">${head}${finderHTML(who)}${who.mine&&who.all.length===1&&!noGive().has(norm(who.n))?`<button class="tmore ntr" data-tnoff="${esc(who.n)}">Don't trade ${esc(prepNm(who.n))}</button>`:""}</div>`;
   const av=n=>{const p=look(ctx("season").idx,n),src=p&&photo(n,p.team);return `<div class="av"><div class="ph${pz(n)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(n))}'))">`:esc(ini(n))}</div></div>`};
   const row=(x,kind,sub)=>`<div class="tdx-r ${kind}" data-pl="${esc(x.name)}" role="button" tabindex="0">${av(x.name)}<div><b><span class="lab">${kind==="sell"?"SELL":"BUY"}</span>${esc(x.name)}</b><small>${esc(sub||x.why)}</small></div><div class="rk"><em class="${kind==="sell"?"up":"dn"}">2W #${x.w.rank}</em><span>Szn #${x.s.rank}</span></div></div>`;
   const seg=`<div class="tdx-seg" role="group" aria-label="Trade ideas">${[["find","By category",""],["ideas","Ideas",T.ideas.length],["sell","Sell high",T.sell.length],["buy","Buy low",T.buy.length]].map(([k,l,n])=>`<button data-idtab="${k}" aria-pressed="${tab===k}">${l}<span>${n}</span></button>`).join("")}</div>`;
@@ -2242,6 +2258,8 @@ function ideasHTML(){const T=tradeIdeas();if(!T)return "";
   S._ideas=T.ideas;
   return `<div class="tdx">${head}${seg}${body}<p class="tdx-n">Sell high: your players ranked far better over 2 weeks than their season, on a jump that may not last. Buy low: players on other teams ranked far worse lately, with their minutes intact. Verdicts use rest-of-season value.</p></div>`}
 function ideaClick(e){
+  if(e.target.closest("[data-tno]")){openMenu({type:"tno"});return true}
+  const no=e.target.closest("[data-tnoff]");if(no){const l=no.dataset.tnoff.split("|"),on=!noGive().has(norm(l[0]));l.forEach(toggleNoGive);render();toast(on?`${shortName(l[0])} is on your no-trade list`:`${l.map(shortName).join(" and ")} can be traded`);return true}
   const nt=e.target.closest("[data-notrade]");if(nt){toggleNoTrade(+nt.dataset.notrade);render();return true}
   const t=e.target.closest("[data-idtab]");if(t){S.idTab=t.dataset.idtab;S.trN=0;render();return true}
   if(e.target.closest("[data-trmore]")){S.trN=(S.trN||0)+TRPAGE;render();return true}
@@ -2250,7 +2268,7 @@ function ideaClick(e){
   if(e.target.closest("[data-idopen]")){const busy=S.give.size||S.get.size;S.idOpen=!(S.idOpen!=null?S.idOpen:!busy);render();return true}
   const fc=e.target.closest("[data-fcat]");if(fc){S.trN=0;const k=+fc.dataset.fcat,who=trWho(),cur=finderCats(who).need;S[who?"pcats":"fcats"]=cur.includes(k)?cur.filter(x=>x!==k):[...cur,k].slice(-2);render();return true}
   const load=(team,give,get)=>{S.trTeam=team;S.give=new Set(give);S.get=new Set(get);S.trList=true;S.idOpen=false;render();const r=$("#trIdeas");if(r)r.scrollIntoView({behavior:"smooth",block:"start"});return true};
-  if(e.target.closest("[data-tpick]")){const w=trWho();S.trPick=w&&w.mine?[...w.all]:[];openMenu({type:"tpick"});return true}
+  if(e.target.closest("[data-tpick]")){const w=trWho();S.trPick=w&&w.mine?w.all.filter(n=>!noGive().has(norm(n))):[];openMenu({type:"tpick"});return true}
   const pl=e.target.closest("[data-plan]");if(pl){const x=(S._plans||[])[+pl.dataset.plan],l=x&&x.ls[+pl.dataset.leg];return l?load(l.t.id,l.give,l.get):true}
   const f=e.target.closest("[data-find]");if(f){const x=(S._finds||[])[+f.dataset.find];return x?load(x.t.id,x.give,x.get):true}
   const bl=e.target.closest("[data-bal]");if(bl){const x=(S._bal||[])[+bl.dataset.bal];return x?load(x.t.id,x.give,x.get):true}
@@ -2258,6 +2276,7 @@ function ideaClick(e){
   const i=e.target.closest("[data-idea]");if(i){const x=(S._ideas||[])[+i.dataset.idea];return x?load(x.b.t.id,[x.a.name],[x.b.name]):true}
   return false}
 function pickClick(e){
+  const g=e.target.closest("[data-tnog]");if(g){toggleNoGive(g.dataset.tnog);S.noDirty=true;g.setAttribute("aria-pressed",noGive().has(norm(g.dataset.tnog)));$("#menuBody .mh small").textContent=noTx(noGiveMine().length);return true}
   const k=e.target.closest("[data-tpk]");if(k){const n=k.dataset.tpk,P=S.trPick;S.trPick=P.includes(n)?P.filter(x=>x!==n):[...P,n].slice(0,PLMAX);pickSync();return true}
   if(e.target.closest("[data-tpdone]")){const [n,...more]=S.trPick;if(!n)return true;const cats=S.trFor?S.pcats||[]:S.idTab&&S.idTab!=="find"?[]:finderCats().need;S.pfor=n;S.pcats=cats;tradeFor(n,more);closeMenu();render();return true}
   return false}
@@ -2299,6 +2318,7 @@ function tradeHTML(c){
   for(const x of [...G,...R])if(x.p&&x.p.g<10)why.push({t:"warn",h:`${esc(x.name)} has played only ${x.p.g} game${x.p.g>1?"s":""}`,s:`His #${x.p.rank} rank is a small sample, so treat it with care.`});
   if(up.length)why.push({t:"up",h:`Improves ${up.slice(0,3).map(x=>x.lab).join(", ")}`,s:up.slice(0,3).map(x=>`${x.lab} ${ord(x.b)} → ${ord(x.a)}`).join(" · ")});
   if(dn.length)why.push({t:"dn",h:`Costs you ${dn.slice(0,3).map(x=>x.lab).join(", ")}`,s:dn.slice(0,3).map(x=>`${x.lab} ${ord(x.b)} → ${ord(x.a)}`).join(" · ")});
+  for(const x of G)if(noGive().has(norm(x.name)))why.push({t:"dn",h:`${esc(x.name)} is on your no-trade list`,s:"Suggestions skip this player. You can still check a trade by hand."});
   if(ot&&noTrade().has(ot.id))why.push({t:"dn",h:`${esc(ot.name)} is left out of trades`,s:"You can change that on its team page."});
   if(ot&&G.length&&R.length){const F=buildFit(ot.id,[...S.give],[...S.get]),B=F.B,nm=l=>l.map(i=>CATS[i]).join(", ");
     if(B.core.length&&!F.ok)why.push({t:"dn",h:`${esc(ot.name)} may say no`,s:`They build ${B.kind?B.kind+": ":"on "}${nm(B.core)}${B.punt.length?`, and let ${nm(B.punt)} go`:""}. This trade doesn't suit that.`});
@@ -2944,9 +2964,9 @@ function closeSheet(){
 
 /* bottom sheets: iOS spring in, drag down to dismiss */
 let mnT=null,mdrag=null;
-function openMenu(m){const mn=$("#menu"),ms=mn.querySelector(".msheet");clearTimeout(mnT);mn.classList.remove("closing");S.menu=m;renderMenu();const was=!mn.hidden;mn.hidden=false;syncSegs(ms);
+function openMenu(m){const mn=$("#menu"),ms=mn.querySelector(".msheet");clearTimeout(mnT);mn.classList.remove("closing");S.menu=m;renderMenu();const was=!mn.hidden;mn.hidden=false;if(!was)ms.scrollTop=0;syncSegs(ms);
   if(!was&&isMobile()&&!calm()){ms.style.transform="";ms.animate([{transform:"translateY(100%)"},{transform:"translateY(0)"}],{duration:440,easing:IOS});mn.querySelector(".scrim").animate([{opacity:0},{opacity:1}],{duration:300})}}
-function closeMenu(){const mn=$("#menu"),ms=mn.querySelector(".msheet");S.menu=null;if(mn.hidden||mn.dataset.closing)return;
+function closeMenu(){const mn=$("#menu"),ms=mn.querySelector(".msheet");S.menu=null;if(S.noDirty){S.noDirty=false;setTimeout(render,300)}if(mn.hidden||mn.dataset.closing)return;
   const fin=()=>{mn.hidden=true;delete mn.dataset.closing;ms.style.transform="";mn.classList.remove("closing");[ms,mn.querySelector(".scrim")].forEach(el=>el.getAnimations().forEach(x=>x.cancel()))};
   if(isMobile()&&!calm()){mn.dataset.closing=1;const cur=mdrag&&mdrag.dy||0;mdrag=null;
     ms.animate([{transform:`translateY(${cur}px)`},{transform:"translateY(100%)"}],{duration:260,easing:IOS,fill:"forwards"}).onfinish=fin;
@@ -3396,7 +3416,7 @@ ${unoffNote(base.inj,real,team)}${injCard(real,team)}<div class="rks">${rkc("sea
 ${muCard(real,team)}${trendCard(real)}${noteCard(real)}
 <h3><span>Hot categories</span><small>last 2 weeks vs season</small></h3>${hcs}
 <h3><span>Per game</span></h3>${prof}
-<h3><span>Schedule</span><small>red underline = back-to-back</small></h3>${dayHead}${wk(0,"This wk")}${wk(1,"Next wk")}
+<h3><span>Schedule</span><small>underline = back-to-back</small></h3>${dayHead}${wk(0,"This wk")}${wk(1,"Next wk")}
 <h3><span>Minutes</span><small id="minSub">last 15 games</small></h3><div id="minChart">${logWait(id)}</div>
 <h3><span>Game log</span><small id="glSub"></small></h3><div id="glog">${logWait(id)}</div>`;
   drawTrends($("#ppBody"));
@@ -3917,7 +3937,7 @@ document.addEventListener("click",e=>{if(xclick(e))e.stopPropagation()},true);
 document.addEventListener("focusout",e=>{if(e.target.id==="noteTx")saveNote(e.target.dataset.note,e.target.value)});
 document.addEventListener("input",e=>{if(e.target.id==="noteTx"){e.target.style.height="auto";e.target.style.height=e.target.scrollHeight+"px"}});
 const setMenu=()=>`<div class="mset acr"><span>${ph((THEMES.find(t=>t[0]===theme())||THEMES[2])[2],20)}<b>Theme</b></span><div class="seg icons" role="group" aria-label="Theme">${THEMES.map(([k,l,p])=>`<button data-t="${k}" aria-label="${l} theme" aria-pressed="${k===theme()}">${ph(p,16)}</button>`).join("")}</div><button class="ib" data-refresh aria-label="Refresh and reset" title="Refresh data and reset">${ph("refresh",19)}</button></div>`;
-const XMENU={acct:m=>acctMenu(m)+(signedIn()?"":setMenu()),qoffer:qaHTML,tpick:pickHTML,tstat:m=>{const t=ME.trades.find(x=>x.id===m.id);if(!t)return"";return `<div class="mh"><b>Trade status</b><small>${t.give.map(esc).join(" + ")} ⇄ ${t.get.map(esc).join(" + ")}</small></div>${Object.entries(ST_LAB).map(([k,l])=>`<button class="mi" data-tsv="${k}" data-tid="${t.id}" aria-pressed="${t.status===k}"><span>${l}</span>${t.status===k?"<b>✓</b>":""}</button>`).join("")}<button class="mi" data-tre="${t.id}" data-go><span>Open in trade check</span><b>›</b></button><button class="mi del" data-tsv="delete" data-tid="${t.id}"><span>${ph("trash",16)} Delete</span></button>`}};
+const XMENU={acct:m=>acctMenu(m)+(signedIn()?"":setMenu()),qoffer:qaHTML,tpick:pickHTML,tno:noGiveHTML,tstat:m=>{const t=ME.trades.find(x=>x.id===m.id);if(!t)return"";return `<div class="mh"><b>Trade status</b><small>${t.give.map(esc).join(" + ")} ⇄ ${t.get.map(esc).join(" + ")}</small></div>${Object.entries(ST_LAB).map(([k,l])=>`<button class="mi" data-tsv="${k}" data-tid="${t.id}" aria-pressed="${t.status===k}"><span>${l}</span>${t.status===k?"<b>✓</b>":""}</button>`).join("")}<button class="mi" data-tre="${t.id}" data-go><span>Open in trade check</span><b>›</b></button><button class="mi del" data-tsv="delete" data-tid="${t.id}"><span>${ph("trash",16)} Delete</span></button>`}};
 (()=>{const hb0=$(".top .hbtns");if(hb0&&!$("#bellBtn")){const b=document.createElement("a");b.className="ib bell";b.id="bellBtn";b.href="#alerts";b.setAttribute("aria-label","Alerts");hb0.appendChild(b)}
   const sr0=$(".side .sideRow");if(sr0&&!$("#bellSide")){const b=document.createElement("a");b.className="ib bell";b.id="bellSide";b.href="#alerts";b.setAttribute("aria-label","Alerts");sr0.appendChild(b)}
   const nb0=$("#bellBtn");if(nb0&&!$("#newsBtn")){const b=document.createElement("a");b.className="ib";b.id="newsBtn";b.href="#recap";b.setAttribute("aria-label","Daily recap");b.innerHTML=ph("news",20);nb0.before(b)}
