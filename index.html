@@ -1295,7 +1295,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .trp{padding:14px 0 4px;border-bottom:1px solid var(--line)}.trph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px}.trph b{font-size:15.5px;font-weight:700}.trph em{font-style:normal;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}.trph em.up{color:var(--good)}.trph em.q{color:var(--mute)}
 .trp .tfw{border:0;padding:9px 0;grid-template-columns:64px minmax(0,1fr) auto}.trp .tfw em{font-size:14px;font-weight:600;color:var(--mute)}.trp .tfb b{white-space:normal}.trph .tfx{margin-left:12px;margin-right:auto}
 .tfa.n3,.tfa.n4{flex-wrap:wrap;gap:3px}.tfa.n3 .av,.tfa.n4 .av{width:28px;height:28px}.tfa.n3 .av+.av,.tfa.n4 .av+.av{margin-left:0}.trw .tfa{flex:none}.tdx-hd .trw:has(.tfa) b,.tdx-hd .trw:has(.tfa) small{white-space:normal}.trw .tfa .av{width:34px;height:34px}.trw .tfa.n3 .av,.trw .tfa.n4 .av{width:28px;height:28px}.tdx-hd .hbtn{flex:none;white-space:nowrap;min-height:44px;padding:0 6px}
-.tpk{justify-content:flex-start;gap:12px}.tpk .av{flex:none;width:34px;height:34px}.tpk span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tpk .av span{flex:none}.tpk small{color:var(--mute);font-size:13.5px}.tpk>i svg{opacity:0;transition:opacity .15s}.tpk[aria-pressed=true]>i svg{opacity:1}.tpk>i{flex:none;transition:background .15s;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;color:var(--bg)}.tpk[aria-pressed=true]>i{background:var(--acc);box-shadow:none}.tpk:disabled{opacity:.4}
+.tpk{justify-content:flex-start;gap:12px}.tpk .av{flex:none;width:34px;height:34px}.tpk span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tpk .av span{flex:none}.tpk small{color:var(--mute);font-size:13.5px}.tpk>i svg{opacity:0;transition:opacity .15s}.tpk[aria-pressed=true]>i svg{opacity:1}.tpk>i{flex:none;transition:background .15s;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;color:var(--bg)}.tpk[aria-pressed=true]>i{background:var(--acc);box-shadow:none}.tpk:disabled{opacity:.4}.tpk>i>svg{width:13px;height:13px}.tpk.held>i{box-shadow:none;color:var(--ink)}.tpk.held>i svg{opacity:1}.tnop{margin:0 0 6px;font-size:14px;line-height:1.4;color:var(--mute)}.tdx-hd .tnob{gap:5px;margin-left:auto}.tnob svg{width:14px;height:14px}.tnob small{color:var(--mute);font-size:inherit;font-weight:500}
 /* the button sits in a solid bar across the bottom of the sheet, so rows scroll under it and never show through */
 .msheet:has(.tpkb){padding-bottom:0;scroll-padding-bottom:110px}.tpk:nth-last-child(2){border-bottom:0}
 .tpkb{position:sticky;bottom:0;z-index:2;margin:0 -16px;padding:12px 16px max(16px,env(safe-area-inset-bottom));background:var(--bg);box-shadow:0 -1px 0 var(--line)}
@@ -1940,7 +1940,7 @@ function row(name,slot,opt={}){
   return rowLine({name,team,p,cls:opt.cls,mv:mvSmall(d,RG==="season"?"over the last 2 weeks":"vs season"),sub:[esc(b.pos||""),esc(tm3(team)),inj||(opt.extra?few:info),opt.extra].filter(Boolean).join(" · ")})}
 function longOut(r){if(/^IL/.test(r.slot||""))return true;const sz=look(ctx("season").idx,r.name),I=injInfo(r.name,(sz||{}).team||"",(sz||{}).inj);return !!I&&I.kind==="out"&&I.miss>=3}
 /* players who can't be part of a suggested trade: anyone out on another team; of mine only those back too late to matter */
-function noDeal(r,mine){if(!mine)return longOut(r);const p=look(ctx0("season").idx,r.name),L=p&&lateOut(r.name,p.team,p.inj);return !p||!!L&&L.w<.6}
+function noDeal(r,mine){if(!mine)return longOut(r);if(noGive().has(norm(r.name)))return true;const p=look(ctx0("season").idx,r.name),L=p&&lateOut(r.name,p.team,p.inj);return !p||!!L&&L.w<.6}
 function homeRows(roster){const sorted=sortItems(roster,"roster",r=>r.name,r=>r.slot),on=sorted.filter(r=>!longOut(r)),out=sorted.filter(longOut),r1=r=>row(r.name,r.slot);
   return rowHead("Roster",on.length+outBtn(outLink("lineup"),"goln","Set lineup","Set your lineup in the league app"),"roster")+on.map(r1).join("")+(out.length?rowHead("Out",out.length,null,"dim")+`<div class="outg">${out.map(r1).join("")}</div>`:"")}
 function rosterRows(roster,list){sortBar(list,PKEYS,PSORT);return rowHead("Roster",`<button class="rsort" data-sm="${list}" aria-label="Sort">${ph("sort",13)}${PSORT[S.sort[list].k][0]}</button>`,list)+sortItems(roster,list,r=>r.name,r=>r.slot).map(r=>row(r.name,r.slot)).join("")}
@@ -2056,7 +2056,7 @@ function marketHTML(G,R){
 function tradeIdeas(){const me=myTeam();if(!D.league||!me)return null;
   const cs=ctx("season"),cm=ctx("m1"),cw=ctx("w2"),owner=new Map();D.league.teams.forEach(t=>t.roster.forEach(r=>owner.set(norm(r.name),t)));
   const info=n=>{const s=look(cs.idx,n),w=look(cw.idx,n),m=look(cm.idx,n);if(!s||!w||s.g<10||w.g<3)return null;const tv=s.value*.7+(m?m.value:s.value)*.3;return {name:n,s,w,m,tv,d:w.value-tv,t:owner.get(norm(n))}};
-  const sell=me.roster.map(r=>info(r.name)).filter(x=>x&&marketOf(x.name).kind==="hot").sort((a,b)=>b.d-a.d);
+  const held=noGive(),sell=me.roster.map(r=>info(r.name)).filter(x=>x&&!held.has(norm(x.name))&&marketOf(x.name).kind==="hot").sort((a,b)=>b.d-a.d);
   sell.forEach(x=>{const fg=x.w.fgp-x.s.fgp,mi=Math.abs(x.w.min-x.s.min)<1.5;
     x.why=fg>=.03?`Shooting ${f3(x.w.fgp)} vs ${f3(x.s.fgp)}${mi?", same minutes":x.w.min-x.s.min>=2?", minutes up to "+Math.round(x.w.min):""}`:x.w.tpm-x.s.tpm>=.8?`3PM ${x.w.tpm.toFixed(1)} vs ${x.s.tpm.toFixed(1)}`:x.w.min-x.s.min>=2?`Minutes up to ${Math.round(x.w.min)}, may not last`:`Same ${Math.round(x.w.min)} minutes, production spiked`});
   const skip=noTrade(),buy=D.league.teams.filter(t=>t.id!==me.id&&!skip.has(t.id)).flatMap(t=>t.roster.map(r=>info(r.name))).filter(x=>{if(!x||x.d>-.1||x.s.rank>120||x.w.rank<x.s.rank+25||x.s.min-x.w.min>=4)return false;const I=injInfo(x.name,x.s.team,x.s.inj);return !(I&&I.kind==="out")}).sort((a,b)=>a.d-b.d);
@@ -2086,7 +2086,14 @@ function timing(give,get,K){const g=give.map(K),r=get.map(K),hi=g.includes("hot"
   return g.reduce((a,k)=>a+({hot:1,cold:-1,shot:-.5}[k]||0),0)+r.reduce((a,k)=>a+({cold:1,shot:.5,hot:-1}[k]||0),0)+(hi&&lo?.75:0)}
 /* Teams I can't or won't trade with, by id. Each team's page has the switch. */
 function noTrade(){try{const v=JSON.parse(localStorage.getItem("hoops-notrade")||"null");return new Set(Array.isArray(v)?v:[11])}catch(e){return new Set([11])}}
-function toggleNoTrade(id){const s=noTrade();s.has(id)?s.delete(id):s.add(id);try{localStorage.setItem("hoops-notrade",JSON.stringify([...s]))}catch(e){}FIND.key=PLAN.key=BAL.key=BDM.key="";if(RACE){delete RACE.mv;delete RACE.busy;delete RACE.bd}}
+function toggleNoTrade(id){const s=noTrade();s.has(id)?s.delete(id):s.add(id);try{localStorage.setItem("hoops-notrade",JSON.stringify([...s]))}catch(e){}tradeReset()}
+/* My players I don't want to trade: never offered in a suggestion. Separate from the keep list, which is about dropping. */
+const NOGIVE=["Karl-Anthony Towns"];
+function noGive(){let v=null;try{v=JSON.parse(localStorage.getItem("hoops-nogive")||"null")}catch(e){}return new Set((Array.isArray(v)?v:NOGIVE).map(norm))}
+const noGiveMine=()=>{const g=noGive();return myTeam().roster.map(r=>r.name).filter(n=>g.has(norm(n)))};
+function toggleNoGive(n){const g=noGive(),k=norm(n);g.has(k)?g.delete(k):g.add(k);try{localStorage.setItem("hoops-nogive",JSON.stringify([...g]))}catch(e){}tradeReset()}
+/* suggestions start over after a change; a fresh race object also stops a search that is still running on the old lists */
+function tradeReset(){FIND.key=PLAN.key=BAL.key=BDM.key="";if(RACE&&RACE.S){RACE={...RACE};["mv","busy","bd","pl"].forEach(k=>delete RACE[k])}}
 /* What each team is building, read off its season roster: the categories it stacks (core) and the ones it lets go (punt), against its own average.
    A team only wants a trade that suits that: core counts more, a given-up category counts for next to nothing. */
 const BIGC=[0,4,7],GRDC=[1,2,3,5];
@@ -2195,16 +2202,23 @@ function planHTML(who,need){const every=findPlans(need,who.all);if(!every){S._pl
     return `<div class="trp"><div class="trph"><b>${x.ls.length>1?"Two trades":"One trade"}</b><span class="tfx" data-plo="${k}">${x.odds||""}</span><em class="${x.d>0?"up":"q"}">${fmt(x.d).replace("-","−")}</em></div><div class="tfx">${[...need,...up,...dn].map(i=>moveTx(x.b,x.a,i)).join("")}</div>${x.ls.map((l,j)=>leg(l,k,j)).join("")}</div>`}).join("")+moreBtn(list.length,every.length)}
 /* the sheet that picks which of my players to trade */
 const pickN=k=>k?`${k} of ${PLMAX}`:`Pick up to ${PLMAX}`,pickGo=k=>k?`Find trades for ${k} player${k>1?"s":""}`:"Pick a player to start";
-function pickHTML(){const c=ctx(S.range),P=S.trPick||[],rk=n=>{const p=look(c.idx,n);return p?p.rank:1e9};
-  return `<div class="mh"><b>Trade players</b><small>${pickN(P.length)}</small></div>${myTeam().roster.map(r=>r.name).filter(n=>look(c.idx,n)).sort((a,b)=>rk(a)-rk(b)).map(n=>{const p=look(c.idx,n),on=P.includes(n);
-    return `<button class="mi tpk" data-tpk="${esc(n)}" aria-pressed="${on}"${!on&&P.length>=PLMAX?" disabled":""}>${av0(n,p.team)}<span>${esc(n)}</span><small>#${p.rank}</small><i>${ph("check",13,"b")}</i></button>`}).join("")}<div class="tpkb"><button class="qsave" data-tpdone${P.length?"":" disabled"}>${pickGo(P.length)}</button></div>`}
+function pickHTML(){const c=ctx(S.range),g=noGive(),P=S.trPick||[],rk=n=>{const p=look(c.idx,n);return p?p.rank:1e9};
+  return `<div class="mh"><b>Trade players</b><small>${pickN(P.length)}</small></div>${myTeam().roster.map(r=>r.name).filter(n=>look(c.idx,n)).sort((a,b)=>rk(a)-rk(b)).map(n=>{const p=look(c.idx,n),on=P.includes(n),held=g.has(norm(n));
+    return `<button class="mi tpk${held?" held":""}" data-tpk="${esc(n)}" aria-pressed="${on}"${held?` aria-label="${esc(n)}, on your no-trade list"`:""}${held||!on&&P.length>=PLMAX?" disabled":""}>${av0(n,p.team)}<span>${esc(n)}</span><small>#${p.rank}</small><i>${held?LOCK:ph("check",13,"b")}</i></button>`}).join("")}<div class="tpkb"><button class="qsave" data-tpdone${P.length?"":" disabled"}>${pickGo(P.length)}</button></div>`}
+/* the sheet with my no-trade list; every tap counts at once, and the page behind catches up when the sheet closes */
+const noTx=k=>k?`${k} player${k>1?"s":""}`:"Nobody yet";
+function noGiveHTML(){const c=ctx(S.range),g=noGive(),rk=n=>{const p=look(c.idx,n);return p?p.rank:1e9};
+  return `<div class="mh"><b>No-trade list</b><small>${noTx(noGiveMine().length)}</small></div><p class="tnop">Players you lock stay out of every trade suggestion.</p>${myTeam().roster.map(r=>r.name).sort((a,b)=>rk(a)-rk(b)).map(n=>{const p=look(c.idx,n);
+    return `<button class="mi tpk" data-tnog="${esc(n)}" aria-pressed="${g.has(norm(n))}">${av0(n,p&&p.team)}<span>${esc(n)}</span><small>${p?"#"+p.rank:""}</small><i>${LOCK}</i></button>`}).join("")}<div class="tpkb"><button class="qsave" data-mclose>Done</button></div>`}
 /* a tap changes only the marks and the button, so photos don't reload and the list keeps its place */
 function pickSync(){const P=S.trPick,m=$("#menuBody"),go=m.querySelector("[data-tpdone]");
-  m.querySelectorAll("[data-tpk]").forEach(b=>{const on=P.includes(b.dataset.tpk);b.setAttribute("aria-pressed",on);b.disabled=!on&&P.length>=PLMAX});
+  m.querySelectorAll("[data-tpk]").forEach(b=>{const on=P.includes(b.dataset.tpk);b.setAttribute("aria-pressed",on);b.disabled=!on&&P.length>=PLMAX||b.classList.contains("held")});
   m.querySelector(".mh small").textContent=pickN(P.length);go.disabled=!P.length;go.textContent=pickGo(P.length)}
 /* the button under a list that shows the next few trades */
 const moreBtn=(shown,total)=>total>shown?`<button class="tmore" data-trmore>More trades</button>`:"";
-function finderHTML(who){const {rk,need}=finderCats(who),n=D.league.teams.length,multi=!!who&&who.all.length>1,every=multi?[]:findTrades(need,who).filter(x=>!sameTrade(x)),list=every.slice(0,TRPAGE+(S.trN||0));S._finds=list;
+function finderHTML(who){const held=who&&who.mine?who.all.filter(n=>noGive().has(norm(n))):[];
+  if(held.length)return `<p class="tdx-n tfn">${held.map(n=>esc(prepNm(n))).join(" and ")} ${held.length>1?"are":"is"} left out of every trade suggestion.</p><button class="tmore" data-tnoff="${esc(held.join("|"))}">Take ${held.length>1?"them":esc(prepNm(held[0]))} off the list</button>`;
+  const {rk,need}=finderCats(who),n=D.league.teams.length,multi=!!who&&who.all.length>1,every=multi?[]:findTrades(need,who).filter(x=>!sameTrade(x)),list=every.slice(0,TRPAGE+(S.trN||0));S._finds=list;
   const pick=`<div class="tfc" role="group" aria-label="Categories to improve">${CATS.map((c,i)=>`<button data-fcat="${i}" aria-pressed="${need.includes(i)}"${S.punt.has(i)?" disabled":""} aria-label="${c}, you rank ${ord(rk[i])}"><i>${c}</i><b style="${heat((n+1)/2-rk[i],(n-1)/2)}">${ord(rk[i])}</b></button>`).join("")}</div>`;
   if(multi)return pick+planHTML(who,need);
   // the player the list is about has his own label up top, so rows only mark the others
@@ -2221,10 +2235,10 @@ function ideasHTML(){const T=tradeIdeas();if(!T)return "";
   // with a trade open, the finder folds into one link back to the list
   if(!open)return S.give.size&&S.get.size?moreFor():`<div class="tdx"><div class="tdx-hd"><div><b>Trade finder</b></div><button class="tdx-tg" data-idopen aria-expanded="false">Show</button></div></div>`;
   const add=(t,l)=>`<button class="hbtn" data-tpick aria-label="${l}">${t}</button>`,team=n=>(look(ctx("season").idx,n)||{}).team,K=n=>marketOf(n).kind;
-  const wsub=!who?"":who.all.length>1?(hot=>hot.length?"Selling high on "+hot.map(n=>esc(prepNm(n))).join(", "):"In one trade, or split over two teams")(who.all.filter(n=>K(n)==="hot"))
+  const held=who&&who.mine&&who.all.some(n=>noGive().has(norm(n))),wsub=!who?"":held?"On your no-trade list":who.all.length>1?(hot=>hot.length?"Selling high on "+hot.map(n=>esc(prepNm(n))).join(", "):"In one trade, or split over two teams")(who.all.filter(n=>K(n)==="hot"))
     :who.mine?({hot:"Selling high",cold:"Selling low"}[K(who.n)]||"What you could get back"):({hot:"Buying high from ",cold:"Buying low from "}[K(who.n)]||"What you could offer ")+esc(who.t.name);
-  const head=who?`<div class="tdx-hd"><div class="trw">${who.all.length>1?`<span class="tfa n${who.all.length}">${who.all.map(n=>av0(n,team(n))).join("")}</span>`:av0(who.n,team(who.n))}<div><b>${who.mine?(who.all.length>1?who.all.map(n=>esc(prepNm(n))).join(" + "):"Trade "+esc(prepNm(who.n))):"Get "+esc(prepNm(who.n))}</b><small>${wsub}</small></div></div>${who.mine?add(who.all.length>1?"Edit":'<span aria-hidden="true">+</span> Add',"Choose which players to trade"):""}<button class="ib" data-trall aria-label="Close and see all trades">${ph("x",17)}</button></div>`:`<div class="tdx-hd"><div><b>Trade finder</b></div>${add("Pick players","Pick which of your players to trade")}</div>`;
-  if(who)return `<div class="tdx">${head}${finderHTML(who)}</div>`;
+  const head=who?`<div class="tdx-hd"><div class="trw">${who.all.length>1?`<span class="tfa n${who.all.length}">${who.all.map(n=>av0(n,team(n))).join("")}</span>`:av0(who.n,team(who.n))}<div><b>${who.mine?(who.all.length>1?who.all.map(n=>esc(prepNm(n))).join(" + "):"Trade "+esc(prepNm(who.n))):"Get "+esc(prepNm(who.n))}</b><small>${wsub}</small></div></div>${who.mine&&!held?add(who.all.length>1?"Edit":'<span aria-hidden="true">+</span> Add',"Choose which players to trade"):""}<button class="ib" data-trall aria-label="Close and see all trades">${ph("x",17)}</button></div>`:`<div class="tdx-hd"><div><b>Trade finder</b></div><button class="hbtn tnob" data-tno aria-label="No-trade list, ${noGiveMine().length} player${noGiveMine().length===1?"":"s"}">${LOCK}No-trade${noGiveMine().length?`<small>${noGiveMine().length}</small>`:""}</button>${add("Pick players","Pick which of your players to trade")}</div>`;
+  if(who)return `<div class="tdx">${head}${finderHTML(who)}${who.mine&&who.all.length===1&&!noGive().has(norm(who.n))?`<button class="tmore ntr" data-tnoff="${esc(who.n)}">Don't trade ${esc(prepNm(who.n))}</button>`:""}</div>`;
   const av=n=>{const p=look(ctx("season").idx,n),src=p&&photo(n,p.team);return `<div class="av"><div class="ph${pz(n)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(n))}'))">`:esc(ini(n))}</div></div>`};
   const row=(x,kind,sub)=>`<div class="tdx-r ${kind}" data-pl="${esc(x.name)}" role="button" tabindex="0">${av(x.name)}<div><b><span class="lab">${kind==="sell"?"SELL":"BUY"}</span>${esc(x.name)}</b><small>${esc(sub||x.why)}</small></div><div class="rk"><em class="${kind==="sell"?"up":"dn"}">2W #${x.w.rank}</em><span>Szn #${x.s.rank}</span></div></div>`;
   const seg=`<div class="tdx-seg" role="group" aria-label="Trade ideas">${[["find","By category",""],["ideas","Ideas",T.ideas.length],["sell","Sell high",T.sell.length],["buy","Buy low",T.buy.length]].map(([k,l,n])=>`<button data-idtab="${k}" aria-pressed="${tab===k}">${l}<span>${n}</span></button>`).join("")}</div>`;
@@ -2236,6 +2250,8 @@ function ideasHTML(){const T=tradeIdeas();if(!T)return "";
   S._ideas=T.ideas;
   return `<div class="tdx">${head}${seg}${body}<p class="tdx-n">Sell high: your players ranked far better over 2 weeks than their season, on a jump that may not last. Buy low: players on other teams ranked far worse lately, with their minutes intact. Verdicts use rest-of-season value.</p></div>`}
 function ideaClick(e){
+  if(e.target.closest("[data-tno]")){openMenu({type:"tno"});return true}
+  const no=e.target.closest("[data-tnoff]");if(no){const l=no.dataset.tnoff.split("|"),on=!noGive().has(norm(l[0]));l.forEach(toggleNoGive);render();toast(on?`${shortName(l[0])} is on your no-trade list`:`${l.map(shortName).join(" and ")} can be traded`);return true}
   const nt=e.target.closest("[data-notrade]");if(nt){toggleNoTrade(+nt.dataset.notrade);render();return true}
   const t=e.target.closest("[data-idtab]");if(t){S.idTab=t.dataset.idtab;S.trN=0;render();return true}
   if(e.target.closest("[data-trmore]")){S.trN=(S.trN||0)+TRPAGE;render();return true}
@@ -2244,7 +2260,7 @@ function ideaClick(e){
   if(e.target.closest("[data-idopen]")){const busy=S.give.size||S.get.size;S.idOpen=!(S.idOpen!=null?S.idOpen:!busy);render();return true}
   const fc=e.target.closest("[data-fcat]");if(fc){S.trN=0;const k=+fc.dataset.fcat,who=trWho(),cur=finderCats(who).need;S[who?"pcats":"fcats"]=cur.includes(k)?cur.filter(x=>x!==k):[...cur,k].slice(-2);render();return true}
   const load=(team,give,get)=>{S.trTeam=team;S.give=new Set(give);S.get=new Set(get);S.trList=true;S.idOpen=false;render();const r=$("#trIdeas");if(r)r.scrollIntoView({behavior:"smooth",block:"start"});return true};
-  if(e.target.closest("[data-tpick]")){const w=trWho();S.trPick=w&&w.mine?[...w.all]:[];openMenu({type:"tpick"});return true}
+  if(e.target.closest("[data-tpick]")){const w=trWho();S.trPick=w&&w.mine?w.all.filter(n=>!noGive().has(norm(n))):[];openMenu({type:"tpick"});return true}
   const pl=e.target.closest("[data-plan]");if(pl){const x=(S._plans||[])[+pl.dataset.plan],l=x&&x.ls[+pl.dataset.leg];return l?load(l.t.id,l.give,l.get):true}
   const f=e.target.closest("[data-find]");if(f){const x=(S._finds||[])[+f.dataset.find];return x?load(x.t.id,x.give,x.get):true}
   const bl=e.target.closest("[data-bal]");if(bl){const x=(S._bal||[])[+bl.dataset.bal];return x?load(x.t.id,x.give,x.get):true}
@@ -2252,6 +2268,7 @@ function ideaClick(e){
   const i=e.target.closest("[data-idea]");if(i){const x=(S._ideas||[])[+i.dataset.idea];return x?load(x.b.t.id,[x.a.name],[x.b.name]):true}
   return false}
 function pickClick(e){
+  const g=e.target.closest("[data-tnog]");if(g){toggleNoGive(g.dataset.tnog);S.noDirty=true;g.setAttribute("aria-pressed",noGive().has(norm(g.dataset.tnog)));$("#menuBody .mh small").textContent=noTx(noGiveMine().length);return true}
   const k=e.target.closest("[data-tpk]");if(k){const n=k.dataset.tpk,P=S.trPick;S.trPick=P.includes(n)?P.filter(x=>x!==n):[...P,n].slice(0,PLMAX);pickSync();return true}
   if(e.target.closest("[data-tpdone]")){const [n,...more]=S.trPick;if(!n)return true;const cats=S.trFor?S.pcats||[]:S.idTab&&S.idTab!=="find"?[]:finderCats().need;S.pfor=n;S.pcats=cats;tradeFor(n,more);closeMenu();render();return true}
   return false}
@@ -2293,6 +2310,7 @@ function tradeHTML(c){
   for(const x of [...G,...R])if(x.p&&x.p.g<10)why.push({t:"warn",h:`${esc(x.name)} has played only ${x.p.g} game${x.p.g>1?"s":""}`,s:`His #${x.p.rank} rank is a small sample, so treat it with care.`});
   if(up.length)why.push({t:"up",h:`Improves ${up.slice(0,3).map(x=>x.lab).join(", ")}`,s:up.slice(0,3).map(x=>`${x.lab} ${ord(x.b)} → ${ord(x.a)}`).join(" · ")});
   if(dn.length)why.push({t:"dn",h:`Costs you ${dn.slice(0,3).map(x=>x.lab).join(", ")}`,s:dn.slice(0,3).map(x=>`${x.lab} ${ord(x.b)} → ${ord(x.a)}`).join(" · ")});
+  for(const x of G)if(noGive().has(norm(x.name)))why.push({t:"dn",h:`${esc(x.name)} is on your no-trade list`,s:"Suggestions skip this player. You can still check a trade by hand."});
   if(ot&&noTrade().has(ot.id))why.push({t:"dn",h:`${esc(ot.name)} is left out of trades`,s:"You can change that on its team page."});
   if(ot&&G.length&&R.length){const F=buildFit(ot.id,[...S.give],[...S.get]),B=F.B,nm=l=>l.map(i=>CATS[i]).join(", ");
     if(B.core.length&&!F.ok)why.push({t:"dn",h:`${esc(ot.name)} may say no`,s:`They build ${B.kind?B.kind+": ":"on "}${nm(B.core)}${B.punt.length?`, and let ${nm(B.punt)} go`:""}. This trade doesn't suit that.`});
@@ -2938,9 +2956,9 @@ function closeSheet(){
 
 /* bottom sheets: iOS spring in, drag down to dismiss */
 let mnT=null,mdrag=null;
-function openMenu(m){const mn=$("#menu"),ms=mn.querySelector(".msheet");clearTimeout(mnT);mn.classList.remove("closing");S.menu=m;renderMenu();const was=!mn.hidden;mn.hidden=false;syncSegs(ms);
+function openMenu(m){const mn=$("#menu"),ms=mn.querySelector(".msheet");clearTimeout(mnT);mn.classList.remove("closing");S.menu=m;renderMenu();const was=!mn.hidden;mn.hidden=false;if(!was)ms.scrollTop=0;syncSegs(ms);
   if(!was&&isMobile()&&!calm()){ms.style.transform="";ms.animate([{transform:"translateY(100%)"},{transform:"translateY(0)"}],{duration:440,easing:IOS});mn.querySelector(".scrim").animate([{opacity:0},{opacity:1}],{duration:300})}}
-function closeMenu(){const mn=$("#menu"),ms=mn.querySelector(".msheet");S.menu=null;if(mn.hidden||mn.dataset.closing)return;
+function closeMenu(){const mn=$("#menu"),ms=mn.querySelector(".msheet");S.menu=null;if(S.noDirty){S.noDirty=false;setTimeout(render,300)}if(mn.hidden||mn.dataset.closing)return;
   const fin=()=>{mn.hidden=true;delete mn.dataset.closing;ms.style.transform="";mn.classList.remove("closing");[ms,mn.querySelector(".scrim")].forEach(el=>el.getAnimations().forEach(x=>x.cancel()))};
   if(isMobile()&&!calm()){mn.dataset.closing=1;const cur=mdrag&&mdrag.dy||0;mdrag=null;
     ms.animate([{transform:`translateY(${cur}px)`},{transform:"translateY(100%)"}],{duration:260,easing:IOS,fill:"forwards"}).onfinish=fin;
@@ -3891,7 +3909,7 @@ document.addEventListener("click",e=>{if(xclick(e))e.stopPropagation()},true);
 document.addEventListener("focusout",e=>{if(e.target.id==="noteTx")saveNote(e.target.dataset.note,e.target.value)});
 document.addEventListener("input",e=>{if(e.target.id==="noteTx"){e.target.style.height="auto";e.target.style.height=e.target.scrollHeight+"px"}});
 const setMenu=()=>`<div class="mset acr"><span>${ph((THEMES.find(t=>t[0]===theme())||THEMES[2])[2],20)}<b>Theme</b></span><div class="seg icons" role="group" aria-label="Theme">${THEMES.map(([k,l,p])=>`<button data-t="${k}" aria-label="${l} theme" aria-pressed="${k===theme()}">${ph(p,16)}</button>`).join("")}</div><button class="ib" data-refresh aria-label="Refresh and reset" title="Refresh data and reset">${ph("refresh",19)}</button></div>`;
-const XMENU={acct:m=>acctMenu(m)+(signedIn()?"":setMenu()),qoffer:qaHTML,tpick:pickHTML,tstat:m=>{const t=ME.trades.find(x=>x.id===m.id);if(!t)return"";return `<div class="mh"><b>Trade status</b><small>${t.give.map(esc).join(" + ")} ⇄ ${t.get.map(esc).join(" + ")}</small></div>${Object.entries(ST_LAB).map(([k,l])=>`<button class="mi" data-tsv="${k}" data-tid="${t.id}" aria-pressed="${t.status===k}"><span>${l}</span>${t.status===k?"<b>✓</b>":""}</button>`).join("")}<button class="mi" data-tre="${t.id}" data-go><span>Open in trade check</span><b>›</b></button><button class="mi del" data-tsv="delete" data-tid="${t.id}"><span>${ph("trash",16)} Delete</span></button>`}};
+const XMENU={acct:m=>acctMenu(m)+(signedIn()?"":setMenu()),qoffer:qaHTML,tpick:pickHTML,tno:noGiveHTML,tstat:m=>{const t=ME.trades.find(x=>x.id===m.id);if(!t)return"";return `<div class="mh"><b>Trade status</b><small>${t.give.map(esc).join(" + ")} ⇄ ${t.get.map(esc).join(" + ")}</small></div>${Object.entries(ST_LAB).map(([k,l])=>`<button class="mi" data-tsv="${k}" data-tid="${t.id}" aria-pressed="${t.status===k}"><span>${l}</span>${t.status===k?"<b>✓</b>":""}</button>`).join("")}<button class="mi" data-tre="${t.id}" data-go><span>Open in trade check</span><b>›</b></button><button class="mi del" data-tsv="delete" data-tid="${t.id}"><span>${ph("trash",16)} Delete</span></button>`}};
 (()=>{const hb0=$(".top .hbtns");if(hb0&&!$("#bellBtn")){const b=document.createElement("a");b.className="ib bell";b.id="bellBtn";b.href="#alerts";b.setAttribute("aria-label","Alerts");hb0.appendChild(b)}
   const sr0=$(".side .sideRow");if(sr0&&!$("#bellSide")){const b=document.createElement("a");b.className="ib bell";b.id="bellSide";b.href="#alerts";b.setAttribute("aria-label","Alerts");sr0.appendChild(b)}
   const nb0=$("#bellBtn");if(nb0&&!$("#newsBtn")){const b=document.createElement("a");b.className="ib";b.id="newsBtn";b.href="#recap";b.setAttribute("aria-label","Daily recap");b.innerHTML=ph("news",20);nb0.before(b)}
