@@ -1295,8 +1295,12 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .trp{padding:14px 0 4px;border-bottom:1px solid var(--line)}.trph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px}.trph b{font-size:15.5px;font-weight:700}.trph em{font-style:normal;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}.trph em.up{color:var(--good)}.trph em.q{color:var(--mute)}
 .trp .tfw{border:0;padding:9px 0;grid-template-columns:64px minmax(0,1fr) auto}.trp .tfw em{font-size:14px;font-weight:600;color:var(--mute)}.trp .tfb b{white-space:normal}.trph .tfx{margin-left:12px;margin-right:auto}
 .tfa.n3,.tfa.n4{flex-wrap:wrap;gap:3px}.tfa.n3 .av,.tfa.n4 .av{width:28px;height:28px}.tfa.n3 .av+.av,.tfa.n4 .av+.av{margin-left:0}.trw .tfa{flex:none}.tdx-hd .trw:has(.tfa) b,.tdx-hd .trw:has(.tfa) small{white-space:normal}.trw .tfa .av{width:34px;height:34px}.trw .tfa.n3 .av,.trw .tfa.n4 .av{width:28px;height:28px}.tdx-hd .hbtn{flex:none;white-space:nowrap;min-height:44px;padding:0 6px}
-.tpk{justify-content:flex-start;gap:12px}.tpk .av{flex:none;width:34px;height:34px}.tpk span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tpk .av span{flex:none}.tpk small{color:var(--mute);font-size:13.5px}.tpk>i{flex:none;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;color:var(--bg)}.tpk[aria-pressed=true]>i{background:var(--acc);box-shadow:none}.tpk:disabled{opacity:.4}
-.tpkb{position:sticky;bottom:0;padding:12px 0 4px;background:inherit}.tpkb .qsave{width:100%}
+.tpk{justify-content:flex-start;gap:12px}.tpk .av{flex:none;width:34px;height:34px}.tpk span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tpk .av span{flex:none}.tpk small{color:var(--mute);font-size:13.5px}.tpk>i svg{opacity:0;transition:opacity .15s}.tpk[aria-pressed=true]>i svg{opacity:1}.tpk>i{flex:none;transition:background .15s;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;color:var(--bg)}.tpk[aria-pressed=true]>i{background:var(--acc);box-shadow:none}.tpk:disabled{opacity:.4}
+/* the button sits in a solid bar across the bottom of the sheet, so rows scroll under it and never show through */
+.msheet:has(.tpkb){padding-bottom:0;scroll-padding-bottom:110px}.tpk:nth-last-child(2){border-bottom:0}
+.tpkb{position:sticky;bottom:0;z-index:2;margin:0 -16px;padding:12px 16px max(16px,env(safe-area-inset-bottom));background:var(--bg);box-shadow:0 -1px 0 var(--line)}
+.tpkb .qsave{display:block;width:100%;min-height:50px;transition:background .2s,color .2s}.tpkb .qsave:disabled{opacity:1;background:var(--line);color:var(--mute);cursor:default}
+@media (min-width:900px){.tpkb{margin:0 -18px;padding:12px 18px 18px}}
 .tfw{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:11px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}.tfw:active{opacity:.6}.tfw:last-child{border-bottom:0}
 .tfa{display:flex;width:62px}.tfa .av{flex:none;width:34px;height:34px}.tfa .av+.av{margin-left:-6px}.tfa.one,.tfa.one .av{width:38px;height:38px}.tfa .av+.av .ph{box-shadow:0 0 0 2px var(--bg)}
 .tfb{min-width:0}.tfb b,.tfb small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfb b{font-size:15.5px;font-weight:600}.tfb small{font-size:13px;color:var(--mute);margin-top:1px}.tfb .tfx{margin-top:4px;flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
@@ -2190,9 +2194,14 @@ function planHTML(who,need){const every=findPlans(need,who.all);if(!every){S._pl
   return list.map((x,k)=>{const ch=CATS.map((_,i)=>i).filter(i=>x.a[i]!==x.b[i]&&!need.includes(i)&&!S.punt.has(i)),mv=i=>x.b[i]-x.a[i],up=ch.filter(i=>mv(i)>0).sort((p,q)=>mv(q)-mv(p)).slice(0,need.length>1?1:2),dn=ch.filter(i=>mv(i)<0).sort((p,q)=>mv(p)-mv(q)).slice(0,2);
     return `<div class="trp"><div class="trph"><b>${x.ls.length>1?"Two trades":"One trade"}</b><span class="tfx" data-plo="${k}">${x.odds||""}</span><em class="${x.d>0?"up":"q"}">${fmt(x.d).replace("-","−")}</em></div><div class="tfx">${[...need,...up,...dn].map(i=>moveTx(x.b,x.a,i)).join("")}</div>${x.ls.map((l,j)=>leg(l,k,j)).join("")}</div>`}).join("")+moreBtn(list.length,every.length)}
 /* the sheet that picks which of my players to trade */
+const pickN=k=>k?`${k} of ${PLMAX}`:`Pick up to ${PLMAX}`,pickGo=k=>k?`Find trades for ${k} player${k>1?"s":""}`:"Pick a player to start";
 function pickHTML(){const c=ctx(S.range),P=S.trPick||[],rk=n=>{const p=look(c.idx,n);return p?p.rank:1e9};
-  return `<div class="mh"><b>Trade players</b><small>${P.length?`${P.length} of ${PLMAX}`:`Pick up to ${PLMAX}`}</small></div>${myTeam().roster.map(r=>r.name).filter(n=>look(c.idx,n)).sort((a,b)=>rk(a)-rk(b)).map(n=>{const p=look(c.idx,n),on=P.includes(n);
-    return `<button class="mi tpk" data-tpk="${esc(n)}" aria-pressed="${on}"${!on&&P.length>=PLMAX?" disabled":""}>${av0(n,p.team)}<span>${esc(n)}</span><small>#${p.rank}</small><i>${on?ph("check",13,"b"):""}</i></button>`}).join("")}<div class="tpkb"><button class="qsave" data-tpdone${P.length?"":" disabled"}>Find trades</button></div>`}
+  return `<div class="mh"><b>Trade players</b><small>${pickN(P.length)}</small></div>${myTeam().roster.map(r=>r.name).filter(n=>look(c.idx,n)).sort((a,b)=>rk(a)-rk(b)).map(n=>{const p=look(c.idx,n),on=P.includes(n);
+    return `<button class="mi tpk" data-tpk="${esc(n)}" aria-pressed="${on}"${!on&&P.length>=PLMAX?" disabled":""}>${av0(n,p.team)}<span>${esc(n)}</span><small>#${p.rank}</small><i>${ph("check",13,"b")}</i></button>`}).join("")}<div class="tpkb"><button class="qsave" data-tpdone${P.length?"":" disabled"}>${pickGo(P.length)}</button></div>`}
+/* a tap changes only the marks and the button, so photos don't reload and the list keeps its place */
+function pickSync(){const P=S.trPick,m=$("#menuBody"),go=m.querySelector("[data-tpdone]");
+  m.querySelectorAll("[data-tpk]").forEach(b=>{const on=P.includes(b.dataset.tpk);b.setAttribute("aria-pressed",on);b.disabled=!on&&P.length>=PLMAX});
+  m.querySelector(".mh small").textContent=pickN(P.length);go.disabled=!P.length;go.textContent=pickGo(P.length)}
 /* the button under a list that shows the next few trades */
 const moreBtn=(shown,total)=>total>shown?`<button class="tmore" data-trmore>More trades</button>`:"";
 function finderHTML(who){const {rk,need}=finderCats(who),n=D.league.teams.length,multi=!!who&&who.all.length>1,every=multi?[]:findTrades(need,who).filter(x=>!sameTrade(x)),list=every.slice(0,TRPAGE+(S.trN||0));S._finds=list;
@@ -2243,7 +2252,7 @@ function ideaClick(e){
   const i=e.target.closest("[data-idea]");if(i){const x=(S._ideas||[])[+i.dataset.idea];return x?load(x.b.t.id,[x.a.name],[x.b.name]):true}
   return false}
 function pickClick(e){
-  const k=e.target.closest("[data-tpk]");if(k){const n=k.dataset.tpk,P=S.trPick;S.trPick=P.includes(n)?P.filter(x=>x!==n):[...P,n].slice(0,PLMAX);const el=$("#menu .msheet"),y=el.scrollTop;renderMenu();el.scrollTop=y;return true}
+  const k=e.target.closest("[data-tpk]");if(k){const n=k.dataset.tpk,P=S.trPick;S.trPick=P.includes(n)?P.filter(x=>x!==n):[...P,n].slice(0,PLMAX);pickSync();return true}
   if(e.target.closest("[data-tpdone]")){const [n,...more]=S.trPick;if(!n)return true;const cats=S.trFor?S.pcats||[]:S.idTab&&S.idTab!=="find"?[]:finderCats().need;S.pfor=n;S.pcats=cats;tradeFor(n,more);closeMenu();render();return true}
   return false}
 /* rest-of-season view of a player: per-game value and the games he's expected to play */
