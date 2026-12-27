@@ -3100,7 +3100,7 @@ function openLive(){S.sbCat.clear();S.depth++;location.hash="live"}
 const fmtC=(k,v)=>v==null?"–":k==="fgp"||k==="ftp"?(+v).toFixed(3).replace(/^0/,""):String(v);
 function sbCellsHTML(l,name,week){if(!l)return "";const f=!week&&LV.flash[name]&&LV.flash[name].until>Date.now()?LV.flash[name].ch:null;
   const C=[["FG",`${l.fgm}/${l.fga}`,"fgm"],["FT",`${l.ftm}/${l.fta}`,"ftm"],["3PM",l.tpm,"tpm"],["PTS",l.pts,"pts"],["REB",l.reb,"reb"],["AST",l.ast,"ast"],["STL",l.stl,"stl"],["BLK",l.blk,"blk"],["TO",l.to,"to"]];
-  const HI={tpm:4,pts:20,reb:8,ast:6,stl:3,blk:3},hi=k=>!week&&(HI[k]!=null&&+l[k]>=HI[k]?" hi":k==="to"&&+l.to>=5?" lo":"");
+  const HI={tpm:4,pts:20,reb:8,ast:6,stl:3,blk:3},hi=k=>week?"":HI[k]!=null&&+l[k]>=HI[k]?" hi":k==="to"&&+l.to>=5?" lo":"";
   return `<div class="lvc">${C.map(([lab,v,k])=>`<div class="c${f&&f.has(k)?" fl":""}${hi(k)}"><i>${lab}</i><em${String(v).length>4?' class="sm"':""}>${v}</em></div>`).join("")}</div>`}
 /* one header for the stat columns, a totals row, and today's players grouped by game state */
 const SBH=`<div class="lvhd" aria-hidden="true"><span>FG</span><span>FT</span><span>3PM</span><span>PTS</span><span>REB</span><span>AST</span><span>STL</span><span>BLK</span><span>TO</span></div>`;
@@ -3108,8 +3108,10 @@ function sbTotRow(ps,week){const t={fgm:0,fga:0,ftm:0,fta:0,tpm:0,pts:0,reb:0,as
   for(const p of ps){const l=week?p.wk:p.line;if(!l)continue;n++;for(const k in t)t[k]+=+l[k]||0}
   const pc=(m,a)=>a?(m/a).toFixed(3).replace(/^0/,""):"–";
   return `<div class="lvtot"><div class="t"><b>${week?"Starters this week":"Starters today"}</b><span>${n} played</span></div><div class="lvc tot">${[pc(t.fgm,t.fga),pc(t.ftm,t.fta),t.tpm,t.pts,t.reb,t.ast,t.stl,t.blk,t.to].map(v=>`<div class="c"><em>${v}</em></div>`).join("")}</div></div>`}
-function sbList(side,week){const ps=side.players,act=ps.filter(p=>p.active),bn=ps.filter(p=>!p.active).sort((x,y)=>/^IL/.test(x.slot)-/^IL/.test(y.slot));
-  if(week)for(const p of ps)p.wk=side.week[p.name]||null;
+/* the week lists everyone who started a game, also if he sits today or is off the roster by now, so the rows add up to the category totals */
+function sbList(side,week){const ps=side.players.slice();
+  if(week){for(const n in side.week)if(!ps.some(p=>p.name===n))ps.push({name:n,slot:"",off:true,...liveLine(n,side.nba[n]),active:false});for(const p of ps)p.wk=side.week[p.name]||null}
+  const inn=p=>p.active||week&&!!p.wk,act=ps.filter(inn).sort((x,y)=>y.active-x.active),bn=ps.filter(p=>!inn(p)).sort((x,y)=>/^IL/.test(x.slot)-/^IL/.test(y.slot));
   let h=SBH+sbTotRow(act,week);
   if(week)h+=act.map(p=>sbRow(p,true)).join("");
   else{const grp=p=>{if(p.dnp)return 3;const c=gStatus(p.g,p.ab).cls;return c==="live"?0:c==="fin"?1:c==="pre"?2:3};
@@ -3124,8 +3126,8 @@ function sbRow(p,week){const name=p.name,src=p.pi&&p.pi.photo,st=gStatus(p.g,p.a
   const line=week?w:p.line;
   const right=week?(w&&w.gp?`<div class="mn"><b>${w.gp}</b><span>GP</span></div>`:'<div class="mn dim">–</div>'):line?`<div class="mn"><b>${esc(String(line.min).replace(/:\d\d$/,""))}</b><span>MIN</span></div>`:'<div class="mn dim">–</div>';
   const live=!week&&st.cls==="live"&&!p.dnp;
-  return `<div class="lvp${live?" live":""}${p.active?"":" bn"}" data-pl="${esc(name)}"><div class="lvt"><div class="av"><div class="ph${pz(name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name))}'))">`:esc(ini(name))}</div></div>
-<div class="lvn"><b>${esc(name)}</b><div class="sub"><span class="lvslot">${esc(p.slot)}</span>${week?`<span class="lvgm">${esc(tm3(p.ab))}</span>`:status}</div></div>${right}</div>${sbCellsHTML(line,name,week)}</div>`}
+  return `<div class="lvp${live?" live":""}${p.active||w?"":" bn"}" data-pl="${esc(name)}"><div class="lvt"><div class="av"><div class="ph${pz(name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name))}'))">`:esc(ini(name))}</div></div>
+<div class="lvn"><b>${esc(name)}</b><div class="sub">${p.off?"":`<span class="lvslot">${esc(p.slot)}</span>`}${week?`<span class="lvgm">${esc(tm3(p.ab))}${p.off?" · off the roster":""}</span>`:status}</div></div>${right}</div>${sbCellsHTML(line,name,week)}</div>`}
 /* tap a category: the starters who did the most for it this week, on each side. For a percentage that's how far a player's shots
    lift his team's number, for turnovers how far he stays under both teams' usual number over his games */
 const CSPLIT={fgp:["fgm","fga"],ftp:["ftm","fta"]};
