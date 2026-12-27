@@ -1,5 +1,5 @@
 {
- "updated": 1798375130007,
+ "updated": 1798385221522,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -222,7 +222,7 @@
      "slot": "BN",
      "name": "Coby White",
      "el": "G",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -336,13 +336,13 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Josh Giddey",
+     "name": "Ja Morant",
      "el": "G"
     },
     {
      "slot": "G",
-     "name": "Ja Morant",
-     "el": "G"
+     "name": "Devin Vassell",
+     "el": "G,F"
     },
     {
      "slot": "F",
@@ -351,8 +351,8 @@
     },
     {
      "slot": "F",
-     "name": "Zaccharie Risacher",
-     "el": "F"
+     "name": "Giannis Antetokounmpo",
+     "el": "F,C"
     },
     {
      "slot": "C",
@@ -366,28 +366,28 @@
     },
     {
      "slot": "Util",
-     "name": "Zion Williamson",
-     "el": "F,C"
-    },
-    {
-     "slot": "Util",
      "name": "Anthony Davis",
      "el": "F,C",
      "st": "Q"
     },
     {
+     "slot": "Util",
+     "name": "Kris Dunn",
+     "el": "G"
+    },
+    {
      "slot": "BN",
-     "name": "Giannis Antetokounmpo",
+     "name": "Zaccharie Risacher",
+     "el": "F"
+    },
+    {
+     "slot": "BN",
+     "name": "Zion Williamson",
      "el": "F,C"
     },
     {
      "slot": "BN",
-     "name": "Devin Vassell",
-     "el": "G,F"
-    },
-    {
-     "slot": "BN",
-     "name": "Kris Dunn",
+     "name": "Josh Giddey",
      "el": "G"
     },
     {
@@ -791,7 +791,7 @@
      "slot": "BN",
      "name": "Jusuf Nurki\u0107",
      "el": "C",
-     "st": "O"
+     "st": "Q"
     },
     {
      "slot": "BN",
@@ -902,17 +902,17 @@
     },
     {
      "slot": "F",
-     "name": "Derik Queen",
-     "el": "F,C"
-    },
-    {
-     "slot": "F",
      "name": "Evan Mobley",
      "el": "F,C"
     },
     {
+     "slot": "F",
+     "name": "Jaden McDaniels",
+     "el": "F"
+    },
+    {
      "slot": "C",
-     "name": "Daniel Gafford",
+     "name": "Rudy Gobert",
      "el": "C"
     },
     {
@@ -922,8 +922,8 @@
     },
     {
      "slot": "Util",
-     "name": "Rudy Gobert",
-     "el": "C"
+     "name": "Dylan Harper",
+     "el": "G,F"
     },
     {
      "slot": "Util",
@@ -932,13 +932,13 @@
     },
     {
      "slot": "BN",
-     "name": "Jaden McDaniels",
-     "el": "F"
+     "name": "Daniel Gafford",
+     "el": "C"
     },
     {
      "slot": "BN",
-     "name": "Dylan Harper",
-     "el": "G,F"
+     "name": "Derik Queen",
+     "el": "F,C"
     },
     {
      "slot": "IL",
@@ -1069,8 +1069,8 @@
     },
     "12": {
      "played": 27,
-     "max": 32,
-     "left": 5
+     "max": 34,
+     "left": 7
     }
    },
    "totals": {
@@ -1117,8 +1117,8 @@
     },
     "5": {
      "played": 32,
-     "max": 36,
-     "left": 4
+     "max": 39,
+     "left": 7
     }
    },
    "totals": {
