@@ -622,8 +622,11 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
 .lvc .c{background:var(--sf);border-radius:7px;height:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
 .lvc .c i{font-style:normal;font-size:10px;font-weight:700;color:var(--mute);letter-spacing:.03em}.lvc .c em{display:block;font-style:normal;font-size:15px;font-weight:700}
 .lvc .c em.sm{font-size:13px;letter-spacing:-.02em}
-.lvc .c.fl{animation:flash 3.5s ease-out}
-@keyframes flash{0%,40%{background:var(--ink);color:var(--bg)}100%{background:var(--sf)}}
+/* a live number that just changed: green when that helps its side, red when it hurts. Only a color fade, so Reduce Motion keeps it */
+.fl{border-radius:6px;padding:2px 4px;margin:-2px -4px;animation:flup 2s linear}.fl.dn{animation-name:fldn}
+.mc em.fl{width:fit-content;margin:0 auto;padding:0 5px}
+@keyframes flup{7%,40%{background:rgba(var(--pos),.28);color:var(--good)}}@keyframes fldn{7%,40%{background:rgba(var(--neg),.3);color:var(--bad)}}
+@media (prefers-reduced-motion:reduce){.fl.fl{animation:flup 2s linear!important}.fl.fl.dn{animation-name:fldn!important}}
 .lvsep{padding:14px 16px 6px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line)}
 .lvfoot{text-align:center;margin:16px 0 6px}
 .lv .lnk{display:flex;align-items:center;gap:4px;justify-content:center;width:100%}
@@ -1300,7 +1303,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 @media(min-width:900px){.tmore,.tfw,.tdx-hd:has(.trw){max-width:640px}}
 /* scoreboard */
 .lvhero{padding:13px 14px;border-radius:12px}.lvhero .logo{width:31px;height:31px;border-radius:8px;font-size:13px}.lvhero .odds{margin-top:8px}.lvhero .bar{height:4px}.lvhero .odds .l{margin-top:4px}
-.lvh{margin:20px 0 6px}.lvh h3{margin:0}.lvcats{border:0;border-radius:0}.lvcats .cr{height:39px}.lvcats .cr.w,.lvcats .cr.l{background:none}.lvcats .v{padding:0 2px;font-size:15.5px}.lvcats .k{flex-direction:row;justify-content:center;gap:6px;font-size:12.5px;font-weight:600}.lvcats .k .lvod,.lvcats .k .lvod.w,.lvcats .k .lvod.l{margin:0;padding:0;background:none;font-size:12.5px}
+.lvh{margin:20px 0 6px}.lvh h3{margin:0}.lvcats{border:0;border-radius:0;overflow:visible}.lvcats .cr{height:39px}.lvcats .cr.w,.lvcats .cr.l{background:none}.lvcats .v{padding:0 2px;font-size:15.5px}.lvcats .k{flex-direction:row;justify-content:center;gap:6px;font-size:12.5px;font-weight:600}.lvcats .k .lvod,.lvcats .k .lvod.w,.lvcats .k .lvod.l{margin:0;padding:0;background:none;font-size:12.5px}.lvcats .k .lvod.fl{padding:2px 4px;margin:-2px -4px}
 .lvp{padding:8px 16px}.lvn .sub{margin:0}.lvc{margin-top:4px;gap:0}.lvc .c{height:31px;background:none}.lvc .c em{font-size:14.5px}.lvc .c em.sm{font-size:13px}.lvp .mn b{font-size:16.5px}.lvgames .gm{padding:5px 18px 5px 9px}
 .lvcats .cr[data-sbcat]{cursor:pointer;touch-action:manipulation}.lvcats .cr[data-sbcat]:active{opacity:.6}
 .cwho{overflow:hidden}.cwho>div{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 0 9px}
@@ -2416,7 +2419,7 @@ function matchCalc(){
   const g=m.games||{};
   return {me,opp,cats,live,proj,winP,exp,counted,gm:g[me.id]||{},go:g[opp.id]||{},gpA:A.gp,gpB:B.gp}}
 const pctTxt=p=>p==null?"–":Math.round(p*100)+"%";
-function muCells(cats){return cats.map(c=>{const p=c.p,k=p==null||c.off?"off":p>=.6?"w":p<=.4?"l":"t",lock=p!=null&&(p>=.995||p<=.005);return `<div class="mc ${k}${lock?" lock":""}" title="${c.lab}: ${pctTxt(p)} to win"><i>${c.lab}</i><em>${p==null?"–":Math.round(p*100)}</em></div>`}).join("")}
+function muCells(cats){return cats.map(c=>{const p=c.p,k=p==null||c.off?"off":p>=.6?"w":p<=.4?"l":"t",lock=p!=null&&(p>=.995||p<=.005);return `<div class="mc ${k}${lock?" lock":""}" title="${c.lab}: ${pctTxt(p)} to win"><i>${c.lab}</i><em${c.off?"":flc("p|"+c.k)}>${p==null?"–":Math.round(p*100)}</em></div>`}).join("")}
 function oddsCells(cats){return cats.map(c=>`<div class="c${c.p==null?" off":""}" style="${c.p==null?"":heat((c.p-.5)*2,1)}" title="${c.lab}: ${pctTxt(c.p)} to win"><i>${c.lab}</i><em>${pctTxt(c.p)}</em></div>`).join("")}
 
 /* ---------- team ---------- */
@@ -3023,7 +3026,7 @@ function muCard(name,team,opt={}){const W=muWhy(name,team);if(!W)return "";
 /* ---------- live scores ---------- */
 const NBA="https://site.api.espn.com/apis/site/v2/sports/basketball/nba";
 const etDay=(d=new Date())=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
-const LV={games:null,at:0,box:{},bat:{},prev:{},flash:{},timer:null,last:0,busy:false};
+const LV={games:null,at:0,box:{},bat:{},prev:{},cats:null,flash:{},day:"",timer:null,last:0,busy:false};
 const ZERO=()=>({fgm:0,fga:0,ftm:0,fta:0,tpm:0,pts:0,reb:0,ast:0,stl:0,blk:0,to:0});
 const addL=(t,l)=>{for(const k in t)if(k!=="gp")t[k]+=+l[k]||0};
 const ACTIVE=s=>!!s&&!/^(BN|IL|NA)/.test(s);
@@ -3086,12 +3089,32 @@ async function liveTick(){clearTimeout(LV.timer);if(!D||document.hidden)return;
   await liveGames(true);
   await Promise.all(liveWanted().map(g=>liveBox(g,g.state==="in")));
   LV.last=Date.now();LV.busy=false;
-  // remember what changed for the flash
-  const T=sbTeams();if(T)for(const t of T)if(t)for(const p of t.players){if(!p.line)continue;const k=p.name,prev=LV.prev[k];
-    if(prev){const ch=["fgm","ftm","tpm","pts","reb","ast","stl","blk","to"].filter(x=>prev[x]!==p.line[x]);if(ch.length)LV.flash[k]={ch:new Set(ch),until:Date.now()+3500}}
-    LV.prev[k]={...p.line}}
+  liveMarks();
   liveRedraw();
   LV.timer=setTimeout(liveTick,anyLive()?30000:120000)}
+/* what changed since the last look. Every number flashes for its own side: green when it got better, red when it got worse */
+const FLMS=2000,flId=p=>p.pi&&p.pi.id||p.name;
+// class and style for a number; a redraw halfway picks the flash up where it was
+const flc=(k,c="")=>{const f=LV.flash[k],t=f?Date.now()-f.at:FLMS;return t<FLMS?` class="fl ${f.d>0?"up":"dn"} ${c}" style="animation-delay:-${t}ms"`:c?` class="${c}"`:""};
+// shots: did the percentage go up. When it can't move (still perfect, still zero), a make is good and a miss is bad
+const flShot=(o,l,m,a)=>o[m]===l[m]&&o[a]===l[a]?0:Math.sign((l[a]?l[m]/l[a]:.5)-(o[a]?o[m]/o[a]:.5))||(l[m]>o[m]?1:-1);
+function liveMarks(){const T=sbTeams(),at=Date.now(),day=etDay()+"|"+((D.score||{}).week||""),put=(k,d)=>{if(d)LV.flash[k]={d,at}};
+  if(LV.day!==day){LV.day=day;LV.prev={};LV.cats=null;LV.flash={}}
+  // only numbers from the live feed count: the hourly file runs behind, and catching up with it isn't news
+  const seen=p=>!!p.g&&(p.g.state==="pre"||!!LV.box[p.g.id]),ps=(T||[]).flatMap(t=>t?t.players:[]);
+  if(S.player&&S.glArgs)ps.push(liveLine(S.player,S.glArgs.ab));
+  const now={};for(const p of ps)if(seen(p))now[flId(p)]=p.line;
+  for(const id in now){const l=now[id],was=LV.prev[id];
+    if(l&&was!==undefined){const o=was||ZERO();put(id+"|fgm",flShot(o,l,"fgm","fga"));put(id+"|ftm",flShot(o,l,"ftm","fta"));
+      for(const k of ["tpm","pts","reb","ast","stl","blk"])put(id+"|"+k,l[k]-o[k]);put(id+"|to",o.to-l.to)}
+    if(l||was===undefined)LV.prev[id]=l&&{...l}}
+  if(!LV.games||!T||!T.every(t=>t&&t.players.every(p=>!p.active||!p.g||seen(p))))return;
+  const M=matchCalc();if(!M)return;const was=LV.cats,left=M.gpA+"|"+M.gpB;
+  if(was)M.cats.forEach((c,i)=>{const o=was.c[i];
+    for(const x of ["a","b"])if(fmtC(c.k,o[x])!==fmtC(c.k,c[x]))put(x+"|"+c.k,(c[x]-(o[x]??.5))*(c.k==="to"?-1:1));
+    // the odds also drop when a game tips off (its expected stats are gone, the real ones still to come): that's no stat change
+    if(was.left===left&&pctTxt(o.p)!==pctTxt(c.p))put("p|"+c.k,c.p-o.p)});
+  LV.cats={c:M.cats,left}}
 function liveRedraw(){const sheet=!$("#sheet").hidden;
   if(!LV.busy&&$("#muCard .ldr"))$("#muCard").innerHTML=muCardHTML();
   if(sheet&&S.live)vLive();
@@ -3103,10 +3126,10 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&D&&Date.n
 function openLive(){S.sbCat.clear();S.depth++;location.hash="live"}
 /* the scoreboard page */
 const fmtC=(k,v)=>v==null?"–":k==="fgp"||k==="ftp"?(+v).toFixed(3).replace(/^0/,""):String(v);
-function sbCellsHTML(l,name,week){if(!l)return "";const f=!week&&LV.flash[name]&&LV.flash[name].until>Date.now()?LV.flash[name].ch:null;
+function sbCellsHTML(l,p,week){if(!l)return "";const id=!week||p.active?flId(p):"";
   const C=[["FG",`${l.fgm}/${l.fga}`,"fgm"],["FT",`${l.ftm}/${l.fta}`,"ftm"],["3PM",l.tpm,"tpm"],["PTS",l.pts,"pts"],["REB",l.reb,"reb"],["AST",l.ast,"ast"],["STL",l.stl,"stl"],["BLK",l.blk,"blk"],["TO",l.to,"to"]];
   const HI={tpm:4,pts:20,reb:8,ast:6,stl:3,blk:3},hi=k=>week?"":HI[k]!=null&&+l[k]>=HI[k]?" hi":k==="to"&&+l.to>=5?" lo":"";
-  return `<div class="lvc">${C.map(([lab,v,k])=>`<div class="c${f&&f.has(k)?" fl":""}${hi(k)}"><i>${lab}</i><em${String(v).length>4?' class="sm"':""}>${v}</em></div>`).join("")}</div>`}
+  return `<div class="lvc">${C.map(([lab,v,k])=>`<div class="c${hi(k)}"><i>${lab}</i><em${flc(id+"|"+k,String(v).length>4?"sm":"")}>${v}</em></div>`).join("")}</div>`}
 /* one header for the stat columns, a totals row, and today's players grouped by game state */
 const SBH=`<div class="lvhd" aria-hidden="true"><span>FG</span><span>FT</span><span>3PM</span><span>PTS</span><span>REB</span><span>AST</span><span>STL</span><span>BLK</span><span>TO</span></div>`;
 function sbTotRow(ps,week){const t={fgm:0,fga:0,ftm:0,fta:0,tpm:0,pts:0,reb:0,ast:0,stl:0,blk:0,to:0};let n=0;
@@ -3132,7 +3155,7 @@ function sbRow(p,week){const name=p.name,src=p.pi&&p.pi.photo,st=gStatus(p.g,p.a
   const right=week?(w&&w.gp?`<div class="mn"><b>${w.gp}</b><span>GP</span></div>`:'<div class="mn dim">–</div>'):line?`<div class="mn"><b>${esc(String(line.min).replace(/:\d\d$/,""))}</b><span>MIN</span></div>`:'<div class="mn dim">–</div>';
   const live=!week&&st.cls==="live"&&!p.dnp;
   return `<div class="lvp${live?" live":""}${p.active||w?"":" bn"}" data-pl="${esc(name)}"><div class="lvt"><div class="av"><div class="ph${pz(name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name))}'))">`:esc(ini(name))}</div></div>
-<div class="lvn"><b>${esc(name)}</b><div class="sub">${p.off?"":`<span class="lvslot">${esc(p.slot)}</span>`}${week?`<span class="lvgm">${esc(tm3(p.ab))}${p.off?" · off the roster":""}</span>`:status}</div></div>${right}</div>${sbCellsHTML(line,name,week)}</div>`}
+<div class="lvn"><b>${esc(name)}</b><div class="sub">${p.off?"":`<span class="lvslot">${esc(p.slot)}</span>`}${week?`<span class="lvgm">${esc(tm3(p.ab))}${p.off?" · off the roster":""}</span>`:status}</div></div>${right}</div>${sbCellsHTML(line,p,week)}</div>`}
 /* tap a category: the starters who did the most for it this week, on each side. For a percentage that's how far a player's shots
    lift his team's number, for turnovers how far he stays under both teams' usual number over his games */
 const CSPLIT={fgp:["fgm","fga"],ftp:["ftm","fta"]};
@@ -3143,8 +3166,9 @@ function sbWho(t,k,toG){const sp=CSPLIT[k],rows=[];
     const p=t.players.find(x=>x.name===name),td=p&&p.active&&p.line&&p.line[k];
     const by=k==="to"?toG*w.gp-w.to:w[k];if(by>0)rows.push({name,by,v:w[k],s:w.gp+" GP"+(td?" · +"+td:"")})}
   return rows.sort((a,b)=>b.by-a.by||t.week[a.name].gp-t.week[b.name].gp).slice(0,3)}
+const sbWhoFl=(t,k,name)=>{const p=t.players.find(x=>x.name===name);return p&&p.active?flc(flId(p)+"|"+(CSPLIT[k]||[k])[0]):""};
 function sbWhoHTML(k,T){const n=t=>Object.values(t.week).reduce((a,w)=>a+w.gp,0),toG=(T[0].tot.to+T[1].tot.to)/(n(T[0])+n(T[1])||1);
-  return `<div class="cwho"><div>${T.map((t,i)=>`<div${i?' class="cwho-r"':""}>${sbWho(t,k,toG).map(r=>`<div class="cwho-p" data-pl="${esc(r.name)}" role="button" tabindex="0">${av0(r.name,t.nba[r.name])}<span class="cwho-n"><b>${esc(prepNm(r.name))}</b><small>${r.s}</small></span><em>${r.v}</em></div>`).join("")||'<p class="cwho-0">No one yet</p>'}</div>`).join("")}</div></div>`}
+  return `<div class="cwho"><div>${T.map((t,i)=>`<div${i?' class="cwho-r"':""}>${sbWho(t,k,toG).map(r=>`<div class="cwho-p" data-pl="${esc(r.name)}" role="button" tabindex="0">${av0(r.name,t.nba[r.name])}<span class="cwho-n"><b>${esc(prepNm(r.name))}</b><small>${r.s}</small></span><em${sbWhoFl(t,k,r.name)}>${r.v}</em></div>`).join("")||'<p class="cwho-0">No one yet</p>'}</div>`).join("")}</div></div>`}
 function sbCatTap(row){const k=row.dataset.sbcat,old=row.nextElementSibling,on=!S.sbCat.has(k),T=sbTeams();if(!T||!T[0]||!T[1])return;
   const has=old&&old.classList.contains("cwho")?old:null,run=(el,a,b)=>el.animate([a,b],{duration:260,easing:IOS,fill:"forwards"});
   row.setAttribute("aria-expanded",on);
@@ -3174,7 +3198,7 @@ function vLive(){const T=sbTeams();$("#ppTitle").textContent="Scoreboard";
 <div class="lvtm r"><div class="logo">${esc(ini(B.name))}</div><div class="n">${esc(B.name)}</div></div></div>
 ${M?`<div class="odds"><div class="bar"><i style="width:${Math.round(M.winP*100)}%"></i></div><div class="l"><span>${pctTxt(M.winP)} to win</span><span>${Math.round(M.gpA)} games left vs ${Math.round(M.gpB)}</span></div></div>`:""}</div>
 <div class="lvh"><h3>Categories</h3><span>week · <b>+today</b></span></div>
-<div class="lvcats">${cats.map(c=>`<div class="cr ${c.off?"off":c.w===1?"w":c.w===-1?"l":"t"}" data-sbcat="${c.k}" role="button" tabindex="0" aria-expanded="${S.sbCat.has(c.k)}"><div class="v me">${fmtC(c.k,c.a)}<small>${c.ta}</small></div><div class="k"${c.k==="to"?' title="Low wins"':""}><span>${c.lab}${c.k==="to"?'<sup class="lo">↓</sup>':""}</span>${(()=>{const q=M&&!c.off?M.cats.find(x=>x.k===c.k):null;if(!q||q.p==null)return "";const p=q.p;return `<span class="lvod ${p>=.6?"w":p<=.4?"l":"t"}">${p>=.995?"✓":p<=.005?"✕":pctTxt(p)}</span>`})()}</div><div class="v op"><small>${c.tb}</small>${fmtC(c.k,c.b)}</div></div>${S.sbCat.has(c.k)?sbWhoHTML(c.k,T):""}`).join("")}</div>
+<div class="lvcats">${cats.map(c=>`<div class="cr ${c.off?"off":c.w===1?"w":c.w===-1?"l":"t"}" data-sbcat="${c.k}" role="button" tabindex="0" aria-expanded="${S.sbCat.has(c.k)}"><div class="v me"><span${flc("a|"+c.k)}>${fmtC(c.k,c.a)}</span><small>${c.ta}</small></div><div class="k"${c.k==="to"?' title="Low wins"':""}><span>${c.lab}${c.k==="to"?'<sup class="lo">↓</sup>':""}</span>${(()=>{const q=M&&!c.off?M.cats.find(x=>x.k===c.k):null;if(!q||q.p==null)return "";const p=q.p;return `<span${flc("p|"+c.k,"lvod "+(p>=.6?"w":p<=.4?"l":"t"))}>${p>=.995?"✓":p<=.005?"✕":pctTxt(p)}</span>`})()}</div><div class="v op"><small>${c.tb}</small><span${flc("b|"+c.k)}>${fmtC(c.k,c.b)}</span></div></div>${S.sbCat.has(c.k)?sbWhoHTML(c.k,T):""}`).join("")}</div>
 ${gms.length?`<div class="lvh"><h3>Games today</h3><span>${gms.filter(g=>g.state==="in").length} live</span></div><div class="lvgames">${gms.map(chip).join("")}</div>`:""}
 <div class="lvh"><h3>Players</h3><span>${week?"this week":"today"}</span></div>
 <div class="seg lvseg" role="group"><button data-sbs="0" aria-pressed="${!S.sbSide}">${esc(A.name)}</button><button data-sbs="1" aria-pressed="${!!S.sbSide}">${esc(B.name)}</button></div>
@@ -3266,9 +3290,10 @@ function drawLog(log,sz){
     if(k==="TO")return v>=Math.max(3,a*1.6)?-1:0;
     return v>=Math.max(a*1.5,a+2)?1:v<=a/2&&a-v>=1.5?-1:0};
   // a game still going on can't be a bad one yet, only turnovers can
-  const cell=(x,c,live)=>{const v=val(x,c);if(c[2]===2)return `<td>${esc(v)}</td>`;if(c[2]===4)return `<td class="us">${v==null?"–":Math.round(v)}</td>`;
+  const FK={"FGM/A":"fgm","FG%":"fgm","FTM/A":"ftm","FT%":"ftm"};
+  const cell=(x,c,live,now)=>{const v=val(x,c),f=now?flc(A.id+"|"+(FK[c[0]]||AVG[c[0]])):"";if(c[2]===2)return `<td><span${f}>${esc(v)}</span></td>`;if(c[2]===4)return `<td class="us">${v==null?"–":Math.round(v)}</td>`;
     const m=mark(x,c,v),q=m>0?"hi":m<0&&!(live&&c[0]!=="TO")?"bad":"";
-    return `<td class="${q}"><span${q?` title="${q==="hi"?"Better":"Worse"} than usual"`:""}>${esc(v??"–")}</span>${c[0]==="MIN"&&started(x)?'<i class="gsd" role="img" aria-label="Started"></i>':""}</td>`};
+    return `<td class="${q}"><span${f}${q?` title="${q==="hi"?"Better":"Worse"} than usual"`:""}>${esc(v??"–")}</span>${c[0]==="MIN"&&started(x)?'<i class="gsd" role="img" aria-label="Started"></i>':""}</td>`};
   const played=log.filter(x=>+x.s.minutes>0),l5=played.slice(0,5);
   const avg=c=>{if(c[2]===2||c[2]===3){const t=l5.reduce((a,x)=>{const[m,n]=split(x.s[c[1]]);return [a[0]+m,a[1]+n]},[0,0]);return c[2]===3?pc(t[0],t[1]):l5.length?`${(t[0]/l5.length).toFixed(1)}/${(t[1]/l5.length).toFixed(1)}`:"–"}const v=l5.map(x=>val(x,c)).filter(v=>v!=null);return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):"–"};
   // the team's schedule fills in upcoming games, the game on now and games he sat out
@@ -3296,7 +3321,7 @@ function drawLog(log,sz){
   for(const r of now){if(r.kind==="dnp"){html.push(`<tr class="dnp">${first(r,`DNP · ${esc(r.why||"")}`)}${C.map(()=>"<td>–</td>").join("")}</tr>`);continue}
     const sub=`<i class="ld"></i>${esc(r.st.t)}${r.st.cls==="live"?", ":" "}${esc(r.st.s.replace(/ (vs|@) .*$/,""))}`;
     const b=r.b,x=b?{gs:b.gs,s:{minutes:String(b.min).replace(/:\d\d$/,""),"fieldGoalsMade-fieldGoalsAttempted":`${b.fgm}-${b.fga}`,"freeThrowsMade-freeThrowsAttempted":`${b.ftm}-${b.fta}`,"threePointFieldGoalsMade-threePointFieldGoalsAttempted":`${b.tpm}-${b.tpa||0}`,points:b.pts,totalRebounds:b.reb,assists:b.ast,steals:b.stl,blocks:b.blk,turnovers:b.to}}:null;
-    html.push(`<tr class="${r.st.cls==="live"?"lvrow":""}">${first(r,sub,r.st.cls==="live"?"live":"")}${x?C.map(c=>cell(x,c,r.st.cls==="live")).join(""):blank}</tr>`)}
+    html.push(`<tr class="${r.st.cls==="live"?"lvrow":""}">${first(r,sub,r.st.cls==="live"?"live":"")}${x?C.map(c=>cell(x,c,r.st.cls==="live",true)).join(""):blank}</tr>`)}
   for(const r of pastShown){if(r.kind==="dnp"){const res=r.res?r.res.replace(" ",", "):"";html.push(`<tr class="dnp">${first(r,`<span class="${res[0]||""}">${esc(res)}</span> · DNP`)}${C.map(()=>"<td>–</td>").join("")}</tr>`);continue}
     const x=r.x,dnp=!(+x.s.minutes>0);html.push(`<tr class="${dnp?"dnp":""}">${first(r,`<span class="${esc(x.res)}">${esc(x.res)}</span>, ${esc(x.score)}`)}${C.map(c=>cell(x,c)).join("")}</tr>`)}
   const miss=past.filter(r=>r.kind==="dnp").length;
@@ -3304,7 +3329,10 @@ function drawLog(log,sz){
   // last 5, oldest to newest: filled = started, hollow = off the bench
   const f5=l5.map(started).reverse(),l5s=f5.length&&f5.every(v=>v!=null)?`<span class="gs5" role="img" aria-label="Started ${f5.reduce((a,b)=>a+b,0)} of the last ${f5.length}, oldest to newest: ${f5.map(v=>v?"started":"bench").join(", ")}">${f5.map(v=>`<i class="gsd${v?"":" bn"}"></i>`).join("")}</span>`:"";
   $("#glSub").innerHTML=gs.length?`<i class="gsd"></i>Started ${gs.reduce((a,b)=>a+b,0)} of ${gs.length}`:`${played.length} games${miss?` · ${miss} missed`:""}`;
+  const sx=($("#glog .glw")||{}).scrollLeft||0;
   $("#glog").innerHTML=`<div class="glw"><table class="glog"><thead><tr><th>Game</th>${C.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${l5.length?`<tr class="avg"><td>Last ${l5.length} avg${l5s}</td>${C.map(c=>`<td>${c[2]===4&&UG===false?ldr("sm"):avg(c)}</td>`).join("")}</tr>`:""}${html.join("")}</tbody></table></div>${past.length>10?`<button class="btn more" id="glMore">${S.glAll?"Show last 10":"Show all "+past.length+" games"}</button>`:""}`;
+  // a live game redraws this every 30 seconds: stay on the columns in view
+  if(sx)$("#glog .glw").scrollLeft=sx;
 }
 
 /* ---------- player search ---------- */
