@@ -83,16 +83,27 @@ def sgn(v, unit=""):
     return f"{'+' if v >= 0 else '−'}{abs(v):.0f}{unit}"
 
 
+def absence(r):
+    """(last game he played, first game he's missed since) from the report's last 8 team games. The report's own
+    date can't tell when an absence began: it moves with every update. No first miss: he played the latest game.
+    No last game played: he's been out for longer than the 8 games."""
+    gp = r.get("gp") or []
+    i = max((n for n, g in enumerate(gp) if g[1]), default=-1)
+    return gp[i][0] if i >= 0 else None, gp[i + 1][0] if i + 1 < len(gp) else None
+
+
 def teammates_out(U, report, status):
     """{player id: [why his minutes or usage are up]}: teammates officially out (or doubtful/questionable),
     from data/usage.json's with/without splits."""
-    today = dt.date.today().isoformat()
     rep = report.get("p", {})
     out = {}
     for e in U.get("inj", []):
         r, code = rep.get(e["id"]), status(e["n"], e["id"])
         if not r or code not in ("O", "INJ", "OFS", "D", "Q"):
             continue
+        if not r.get("ty"):
+            continue  # listed with no injury named: a placeholder the report drops again within hours
+        last_in, missed = absence(r)
         # a real absence, not a single missed game: ruled out, and not just day-to-day
         lasts = code == "OFS" or (code in ("O", "INJ") and r.get("fs") == "OUT")
         last = {"OFS": "He's out for the season.", "D": "Decided closer to tip-off.", "Q": "Decided closer to tip-off."}.get(code, "")
@@ -106,7 +117,7 @@ def teammates_out(U, report, status):
             short = f"Why: {mate} is {stw} ({mn:.0f} min without him vs {mn0:.0f} with). {last}".strip()
             out.setdefault(p, []).append({"id": e["id"], "name": e["n"], "mate": mate, "st": stw, "code": code, "dm": mn - mn0, "du": us - us0, "min": mn,
                                           "usg": us, "min0": mn0, "usg0": us0, "g": g, "last": last, "short": short,
-                                          "since": r.get("d") or today, "lasts": lasts, "team": e["t"]})
+                                          "in": last_in, "missed": missed, "lasts": lasts, "team": e["t"]})
     for v in out.values():
         v.sort(key=lambda w: (w["lasts"], w["code"] in SIDELINED, w["dm"]), reverse=True)
     return out
@@ -129,8 +140,31 @@ def last_games(box, ug, pid, n):
     return {"min": sum(r[2] for r in rows) / n, "g": n, "usg": sum(us) / len(us) if us else None}
 
 
+def usual_min(box, pid, win):
+    """His minutes in the 7 games right before the alert window, or None with fewer than 3 to go on."""
+    rows = sorted(((day, lines[pid][0]) for day, lines in box.values() if pid in lines), reverse=True)
+    if win == "g3":
+        rows = rows[3:]
+    else:
+        start = (dt.date.today() - dt.timedelta(days=7 if win == "w1" else 14)).isoformat()
+        rows = [r for r in rows if r[0] < start]
+    rows = rows[:7]
+    return sum(r[1] for r in rows) / len(rows) if len(rows) >= 3 else None
+
+
+def told(cur, key, days=None):
+    """(dedupe key, day) of the latest alert whose key starts with this, in the last so many days."""
+    cur.execute("""select dedupe_key, created_at::date from alert where starts_with(dedupe_key, %s)
+        and created_at > now() - make_interval(days => %s) order by created_at desc limit 1""", (key, days or 365))
+    return cur.fetchone()
+
+
 def find(cur):
-    """Yield (kind, player, title, body, dedupe_key)."""
+    """Yield (kind, player, title, body, dedupe_key, push).
+
+    An alert is for something that just changed. Whatever was already going on (a teammate who's been out for
+    weeks, minutes he's been playing for a while, a free agent who's still hot) isn't news again because a
+    week went by or the injury report was edited."""
     ranks, league, roster = load("rankings.json"), load("league.json"), load("roster.json")
     if not ranks:
         return
@@ -148,8 +182,6 @@ def find(cur):
     cur.execute("select distinct player from watchlist")
     watch = [r[0] for r in cur.fetchall()]
     follow = list(dict.fromkeys(mine + watch))
-    week = dt.date.today().isocalendar()
-    wk = f"{week[0]}-{week[1]}"
 
     # injuries: an official status that changed since the last run (kept in app_config). The first run only
     # records where everyone stands.
@@ -188,8 +220,10 @@ def find(cur):
                 held.setdefault(w["id"], {"n": w["name"], "last": w["mate"], "p": {}})["p"][p] = [round(w["min"]), round(w["min0"])]
     for i, m in mates.items():
         st = status(m["n"], i)
+        if st in SIDELINED and U.get("inj"):
+            continue  # still out: held has the players it matters to by today's numbers
         if st not in ("", "P"):
-            held.setdefault(i, m)  # still out, or unclear: keep waiting
+            held.setdefault(i, m)  # might play, or unclear: keep waiting
             continue
         for p, (wo, w) in m["p"].items():
             if p not in mine:
@@ -201,8 +235,9 @@ def find(cur):
     cur.execute("""insert into app_config (key, value) values ('injury_state', %s)
         on conflict (key) do update set value=excluded.value""", (json.dumps({"p": now, "m": held}),))
 
-    # minutes + usage: the chosen window (last 3 games, last week or last 2 weeks) vs season, my players,
-    # once a week per direction. The window is a setting on the alert preferences (any device; default last 3 games).
+    # minutes + usage: the chosen window (last 3 games, last week or last 2 weeks) vs season, my players. It also has
+    # to differ from the games right before the window, so a role he's had for a while isn't news, and the same change
+    # is told once. The window is a setting on the alert preferences (any device; default last 3 games).
     usage = U.get("p", {})
     win = next((p["min_win"] for p in allp if p.get("min_win") in WINDOWS), "g3")
     label, short = WINDOWS[win]
@@ -220,32 +255,42 @@ def find(cur):
         d = t["min"] - s["min"]
         if abs(d) < TH["min"]:
             continue
+        way = "up" if d > 0 else "dn"
+        prior = usual_min(box, i, win)
+        if prior is not None and (t["min"] - prior) * (1 if d > 0 else -1) < TH["min"]:
+            continue
+        ago = told(cur, f"minutes:{p}:", 21)
+        if ago and ago[0].split(":")[3] == way:
+            continue
         us, u1 = usage.get(i, {}).get("season"), t.get("usg")
         du = f" · {u1 - us:+.1f}% usage" if us is not None and u1 is not None else ""
         ub = (f" · {u1:.0f}% usage", f" · {us:.0f}%") if du else ("", "")
         # the teammate whose starting spot he has comes first
         r = U.get("role", {}).get(i, [])
         spot = r[4] if len(r) > 4 and r[4] and r[4]["why"] == "out" else {}
-        w = sorted(why.get(i, []), key=lambda x: x["id"] != spot.get("id"))
+        # (someone out for longer than 8 games didn't cause a change that just happened)
+        w = sorted((x for x in why.get(i, []) if x["in"]), key=lambda x: x["id"] != spot.get("id"))
         reason = f" {w[0]['short']}" if d > 0 and w else ""
         pb = f"{t['min']:.0f} min" + (f" · {u1:.0f}% USG ({sgn(u1 - us)})" if du else "") + f" · {short}"
         if reason:
             pb += f"\n🏀 Starting for {w[0]['mate']}" if w[0]["id"] == spot.get("id") else f"\n🚑 {w[0]['mate']} {w[0]['st']}"
         yield ("minutes", p, f"{p}: {d:+.1f} min{du}",
                f"{t['min']:.0f} min{ub[0]} {label} vs {s['min']:.0f} min{ub[1]} for the season.{reason}",
-               f"minutes:{p}:{wk}:{'up' if d > 0 else 'dn'}" + ("" if win == "w1" else f":{win}"),
+               f"minutes:{p}:{today}:{way}:{win}",
                (f"⏱ {short_name(p)} {'▲' if d > 0 else '▼'} {sgn(d, ' min')}", pb))
 
-    # a teammate just went out (or is doubtful): my players and watchlist who got more minutes or usage without him
+    # a teammate just went out: my players and watchlist who got more minutes or usage without him
     fresh = (dt.date.today() - dt.timedelta(days=2)).isoformat()
     for p in follow:
-        # only a new absence that's still going, and only the biggest one per player
-        for w in [w for w in why.get(str(pid.get(norm(p)) or ""), [])
-                              if w["lasts"] and w["since"] >= fresh and (w["dm"] >= TH["min"] or w["du"] >= 3)][:1]:
+        # only a new absence (he hasn't missed a game yet, or only in the last 2 days), and only the biggest one per player
+        for w in [w for w in why.get(str(pid.get(norm(p)) or ""), []) if w["lasts"] and w["in"]
+                  and (not w["missed"] or w["missed"] >= fresh) and (w["dm"] >= TH["min"] or w["du"] >= 3)][:1]:
+            if told(cur, f"mate:{p}:{w['mate']}:", 3):
+                continue  # the same absence: his last game can still move while the box scores catch up
             yield ("minutes", p, f"{p}: {w['dm']:+.1f} min · {w['du']:+.1f}% usage",
                    f"{w['mate']} {w['st']}: {w['min']:.0f} min · {w['usg']:.0f}% usage without him vs "
                    f"{w['min0']:.0f} min · {w['usg0']:.0f}% with him ({w['g']} games). {w['last']}".strip(),
-                   f"mate:{p}:{w['mate']}:{w['since']}",
+                   f"mate:{p}:{w['mate']}:{w['in']}",
                    (f"⏱ {short_name(p)} ▲ " + (sgn(w['dm'], ' min') if w['dm'] >= w['du'] else sgn(w['du'], '% USG')),
                     f"🚑 {w['mate']} out → {w['min']:.0f} min · {w['usg']:.0f}% USG"))
 
@@ -257,7 +302,12 @@ def find(cur):
             continue
         hot.append((t["rank"], p, s["rank"]))
     for r, p, sr in sorted(hot)[:3]:
-        yield ("hot_fa", p, f"{p} is heating up", f"Free agent: #{r} over the last 2 weeks (#{sr} for the season).", f"hot_fa:{p}:{wk}",
+        ago = told(cur, f"hot_fa:{p}:")
+        if ago:  # still the same hot stretch, unless he cooled off since
+            cur.execute("select 1 from rank_daily where player=%s and win='w2' and day>%s and rank>%s limit 1", (p, ago[1], TH["fa"] * 1.5))
+            if not cur.fetchone():
+                continue
+        yield ("hot_fa", p, f"{p} is heating up", f"Free agent: #{r} over the last 2 weeks (#{sr} for the season).", f"hot_fa:{p}:{today}",
                (f"🔥 {short_name(p)} · #{r}", f"Free agent · #{r} last 2 wks · #{sr} season"))
 
     # rank drops: my players down 25+ in season rank over 7 days (the history is saved under the rankings' names)
@@ -267,8 +317,8 @@ def find(cur):
         where a.win='season' and a.day=(select max(day) from rank_daily where win='season') and a.player = any(%s)""", (list(listed),))
     for p, now, then in cur.fetchall():
         p = listed[p]
-        if now - then >= TH["rk"]:
-            yield ("rank", p, f"{p} fell to #{now}", f"Down {now - then} spots in a week (#{then} → #{now}).", f"rank:{p}:{wk}",
+        if now - then >= TH["rk"] and not told(cur, f"rank:{p}:", 7):  # a drop stays in the 7-day comparison for a week
+            yield ("rank", p, f"{p} fell to #{now}", f"Down {now - then} spots in a week (#{then} → #{now}).", f"rank:{p}:{today}",
                    (f"📉 {short_name(p)} ▼ {now - then}", f"#{then} → #{now} season rank · 7 days"))
 
 
