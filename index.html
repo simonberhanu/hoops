@@ -825,8 +825,8 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
   .pages{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .pages::-webkit-scrollbar{display:none}
   .pages>.view{flex:0 0 100%;width:100%;height:100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;background:var(--bg);
-    padding:var(--hdrFull,150px) calc(16px + env(safe-area-inset-right)) 104px calc(16px + env(safe-area-inset-left))}
-  .pages>#v-schedule{padding-top:var(--hdrMin,70px)}
+    padding:calc(var(--hdrFull,95px) + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 104px calc(16px + env(safe-area-inset-left))}
+  .pages>#v-schedule{padding-top:calc(var(--hdrMin,51px) + env(safe-area-inset-top))}
   /* pushed pages (matchup, trade) slide over the current tab */
   .pages>#v-matchup,.pages>#v-trade{position:fixed;inset:0;z-index:3;box-shadow:-12px 0 32px rgba(0,0,0,.08)}
   /* soft scroll-edge fade under the floating bar */
@@ -1316,7 +1316,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
   .chrome{padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(8px + env(safe-area-inset-right));padding-bottom:0}
   .chrome>.top{padding:5px 0 0;min-height:49px;gap:4px}.chrome #rangeCtl{margin:0 0 4px}
   .pages>.view{padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(14px + env(safe-area-inset-right));padding-bottom:104px}
-  body.plno .pages>#v-players{padding-top:var(--hdrMin,60px)}
+  body.plno .pages>#v-players{padding-top:calc(var(--hdrMin,51px) + env(safe-area-inset-top))}
   .mvr2{grid-template-columns:38px minmax(0,1fr) 72px 50px;column-gap:10px}.sched,.wls,.fr,.tchips{margin-left:-14px;margin-right:-14px}.wls{padding-left:14px;padding-right:14px}.mvtop,.mvr2,.srow{padding-left:14px;padding-right:14px}
   #v-trade .tdx{margin-top:8px}.plq{margin:0 0 8px}.sin.plq{height:45px}
   .list,.teams{margin:0 -14px;border-top:0}.pp .list{margin:0 -16px}
@@ -1710,8 +1710,9 @@ function flushDirty(){clearTimeout(flushT);if(!PAGER()||!D)return;
   flushT=setTimeout(()=>{if(pgTouch||performance.now()-pgLast<250){flushDirty();return}
     const tabs=TABS(),i=tabs.indexOf(tabK);const k=tabs.filter(t=>dirty.has(t)).sort((a,b)=>Math.abs(tabs.indexOf(a)-i)-Math.abs(tabs.indexOf(b)-i))[0];
     if(k){renderView(k);syncSegs();flushDirty()}},90)}
+/* the header's own height, without the status bar: an iPhone can report that one only after the first layout, so the CSS adds it live */
 function headerMetrics(){if(!PAGER())return;const top=$("#chrome .top"),ctl=$("#rangeCtl"),root=document.documentElement;
-  const min=top.getBoundingClientRect().bottom+2;if(!document.body.classList.contains("noctl"))ctlH=Math.max(ctlH,ctl.getBoundingClientRect().height);
+  const min=top.getBoundingClientRect().height+2;if(!document.body.classList.contains("noctl"))ctlH=Math.max(ctlH,ctl.getBoundingClientRect().height);
   const ch=(ctlH||ctl.scrollHeight)+4;
   root.style.setProperty("--hdrMin",min+"px");root.style.setProperty("--hdrFull",(min+ch)+"px")}
 function edgeState(){if(!PAGER())return;const el=pageEl(S.view);if(el)$("#chrome").classList.toggle("edge",el.scrollTop>2)}
