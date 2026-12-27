@@ -1,5 +1,5 @@
 {
- "updated": 1798320430373,
+ "updated": 1798332008063,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -117,7 +117,7 @@
     },
     {
      "slot": "C",
-     "name": "Charles Bassey",
+     "name": "Jakob Poeltl",
      "el": "C"
     },
     {
@@ -151,20 +151,15 @@
      "el": "G"
     },
     {
-     "slot": "BN",
+     "slot": "IL",
      "name": "Kel'el Ware",
-     "el": "C"
+     "el": "C",
+     "st": "Q"
     },
     {
      "slot": "IL",
      "name": "Jalen Johnson",
      "el": "F",
-     "st": "O"
-    },
-    {
-     "slot": "IL",
-     "name": "Jakob Poeltl",
-     "el": "C",
      "st": "O"
     }
    ],
@@ -397,7 +392,8 @@
     {
      "slot": "BN",
      "name": "Alex Caruso",
-     "el": "G,F"
+     "el": "G,F",
+     "st": "O"
     },
     {
      "slot": "IL",
@@ -437,8 +433,7 @@
     {
      "slot": "F",
      "name": "Naji Marshall",
-     "el": "G,F",
-     "st": "P"
+     "el": "G,F"
     },
     {
      "slot": "C",
@@ -473,7 +468,8 @@
     {
      "slot": "BN",
      "name": "Shai Gilgeous-Alexander",
-     "el": "G"
+     "el": "G",
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -539,13 +535,13 @@
     {
      "slot": "Util",
      "name": "Caleb Wilson",
-     "el": "F",
-     "st": "O"
+     "el": "F"
     },
     {
      "slot": "BN",
      "name": "Victor Wembanyama",
-     "el": "C"
+     "el": "C",
+     "st": "D"
     },
     {
      "slot": "BN",
@@ -646,8 +642,7 @@
     {
      "slot": "IL",
      "name": "Tyler Herro",
-     "el": "G",
-     "st": "O"
+     "el": "G"
     },
     {
      "slot": "IL",
@@ -696,7 +691,8 @@
     {
      "slot": "Util",
      "name": "Isaiah Hartenstein",
-     "el": "C"
+     "el": "C",
+     "st": "O"
     },
     {
      "slot": "Util",
@@ -1327,10 +1323,6 @@
    [
     "2026-12-23",
     "Kris Dunn"
-   ],
-   [
-    "2026-12-22",
-    "Zaccharie Risacher"
    ]
   ]
  },
