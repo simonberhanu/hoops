@@ -1,5 +1,5 @@
 {
- "updated": 1798483238758,
+ "updated": 1798493495591,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -54,8 +54,7 @@
     {
      "slot": "Util",
      "name": "Donte DiVincenzo",
-     "el": "G,F",
-     "st": "Q"
+     "el": "G,F"
     },
     {
      "slot": "BN",
@@ -441,7 +440,7 @@
      "slot": "F",
      "name": "Rui Hachimura",
      "el": "F",
-     "st": "Q"
+     "st": "D"
     },
     {
      "slot": "C",
@@ -620,13 +619,14 @@
     },
     {
      "slot": "Util",
-     "name": "Ryan Kalkbrenner",
-     "el": "C"
+     "name": "Tyler Herro",
+     "el": "G"
     },
     {
      "slot": "Util",
-     "name": "Tyler Herro",
-     "el": "G"
+     "name": "Naz Reid",
+     "el": "F,C",
+     "st": "Q"
     },
     {
      "slot": "BN",
@@ -645,15 +645,14 @@
     },
     {
      "slot": "BN",
-     "name": "Moussa Diabat\u00e9",
-     "el": "F,C",
-     "st": "O"
+     "name": "Grayson Allen",
+     "el": "G,F"
     },
     {
      "slot": "IL",
-     "name": "Naz Reid",
+     "name": "Moussa Diabat\u00e9",
      "el": "F,C",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "IL",
@@ -696,12 +695,6 @@
     },
     {
      "slot": "Util",
-     "name": "Stephen Curry",
-     "el": "G",
-     "st": "O"
-    },
-    {
-     "slot": "Util",
      "name": "Julius Randle",
      "el": "F"
     },
@@ -709,6 +702,17 @@
      "slot": "Util",
      "name": "Darius Acuff Jr.",
      "el": "G"
+    },
+    {
+     "slot": "Util",
+     "name": "Ja'Kobe Walter",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Stephen Curry",
+     "el": "G",
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -720,11 +724,6 @@
      "name": "Isaiah Hartenstein",
      "el": "F,C",
      "st": "Q"
-    },
-    {
-     "slot": "BN",
-     "name": "Ja'Kobe Walter",
-     "el": "G"
     },
     {
      "slot": "IL",
@@ -800,7 +799,7 @@
      "slot": "BN",
      "name": "Jonathan Kuminga",
      "el": "F",
-     "st": "D"
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -977,8 +976,8 @@
    "games": {
     "1": {
      "played": 0,
-     "max": 26,
-     "left": 26
+     "max": 41,
+     "left": 41
     },
     "2": {
      "played": 0,
@@ -1169,13 +1168,13 @@
    "games": {
     "6": {
      "played": 0,
-     "max": 42,
-     "left": 42
+     "max": 38,
+     "left": 38
     },
     "8": {
      "played": 0,
-     "max": 37,
-     "left": 37
+     "max": 27,
+     "left": 27
     }
    },
    "totals": {
@@ -1217,8 +1216,8 @@
    "games": {
     "9": {
      "played": 0,
-     "max": 25,
-     "left": 25
+     "max": 29,
+     "left": 29
     },
     "12": {
      "played": 0,
@@ -1467,6 +1466,12 @@
   ]
  },
  "adds": {
+  "8": [
+   [
+    "2026-12-28",
+    "Grayson Allen"
+   ]
+  ],
   "6": [
    [
     "2026-12-28",
@@ -1495,6 +1500,20 @@
   ]
  },
  "picked": {
+  "8": [
+   [
+    "2026-12-28",
+    "Grayson Allen"
+   ],
+   [
+    "2026-12-26",
+    "Ryan Kalkbrenner"
+   ],
+   [
+    "2026-12-24",
+    "Zach Edey"
+   ]
+  ],
   "6": [
    [
     "2026-12-28",
@@ -1561,16 +1580,6 @@
    [
     "2026-12-23",
     "Bones Hyland"
-   ]
-  ],
-  "8": [
-   [
-    "2026-12-26",
-    "Ryan Kalkbrenner"
-   ],
-   [
-    "2026-12-24",
-    "Zach Edey"
    ]
   ],
   "3": [
