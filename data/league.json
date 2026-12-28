@@ -1,5 +1,5 @@
 {
- "updated": 1798418690494,
+ "updated": 1798429880295,
  "week": 9,
  "days": [
   "Mon 12/21",
@@ -43,7 +43,8 @@
     {
      "slot": "Util",
      "name": "Donovan Clingan",
-     "el": "C"
+     "el": "C",
+     "st": "Q"
     },
     {
      "slot": "Util",
@@ -168,8 +169,7 @@
     {
      "slot": "G",
      "name": "Jalen Brunson",
-     "el": "G",
-     "st": "Q"
+     "el": "G"
     },
     {
      "slot": "G",
@@ -435,8 +435,7 @@
     {
      "slot": "C",
      "name": "Joel Embiid",
-     "el": "C",
-     "st": "O"
+     "el": "C"
     },
     {
      "slot": "Util",
@@ -534,8 +533,7 @@
     {
      "slot": "Util",
      "name": "Austin Reaves",
-     "el": "G,F",
-     "st": "Q"
+     "el": "G,F"
     },
     {
      "slot": "BN",
