@@ -195,7 +195,8 @@ def my_team(day, played, old):
     for t in (me, opp):
         for r in rows[t, day]:  # the league's own numbers count, but they can trail a late game
             b = box.get(norm(r["name"]))
-            if b and (not r["line"] or int(r["line"]["min"] or 0) < b["min"]):
+            # minutes read "30:55" there until the next day, and box scores round them
+            if b and (not r["line"] or int((r["line"]["min"] or "0").split(":")[0]) < b["min"] - 1):
                 r["line"] = {k: b[k] for k in LINE}
         today.append(day_totals(rows[t, day]))
         week_so_far.append([sum(x) for x in zip(today[-1], *(known.get((t, d)) or day_totals(rows[t, d]) for d in before))])
