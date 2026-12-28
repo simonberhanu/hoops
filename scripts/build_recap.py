@@ -6,6 +6,8 @@
           played: add is the day they were picked up (that day or one of the STREAM_DAYS - 1 before it), by the team
   inj     injuries from the night: hurt in the game, or newly out for it. new = this injury wasn't on the report
           before (data/injlog.json); a new date or status on an old one doesn't count
+  my      my fantasy team's day against its opponent: both teams' totals that day and for the week up to it (games, then
+          STATS as in weeks.json), end = the week's last game day, and my players' lines: on = started, bn = left on the bench
 
 A game is scored on the rankings' own scale: every category value in rankings.json is a straight line in the
 stat behind it, so those lines (and each category's weight in the overall value) are fitted from the season list
@@ -15,10 +17,11 @@ In top and low, k is his streak: how many times he has been on that list since h
 kd is the day he was last on the same list this season, whatever came between.
 data/nights.json keeps both lists' names for every day of the season, so they reach back past the 7 days shown."""
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 import datetime as dt, json, os, sys, time, urllib.request
 from zoneinfo import ZoneInfo
 
-from fetch_score import day_page, starters
+from fetch_score import STATS as LINE, day_page, day_totals, starters
 from names import norm
 
 API = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
@@ -123,6 +126,9 @@ def entry(b, p):
             "l": [b[k] for k in keys], "c": [round(x, 2) for x in b["cats"]], "v": round(b["v"], 2)}
 
 
+page = lru_cache(None)(day_page)  # one team's lineup and lines on one day
+
+
 def lineups(day, moves):
     """{player: whether he was in the lineup} for everyone who was on a team that day."""
     teams = league.get("teams", [])
@@ -130,7 +136,7 @@ def lineups(day, moves):
         if not os.environ.get("LEAGUE_URL"):
             raise OSError("no league pages")
         with ThreadPoolExecutor(4) as pool:
-            pages = list(pool.map(lambda t: day_page(t["id"], day), teams))
+            pages = list(pool.map(lambda t: page(t["id"], day), teams))
         if not all(pages):
             raise OSError("empty team page")
     except Exception as e:  # close enough: today's rosters without the later pickups
@@ -154,6 +160,48 @@ def streams(day, best):
             d, team = added[n]
             (fresh if on[n] else free if d == day else []).append({**entry(b, b["p"]), "add": d, "by": team})
     return sorted(free[:STREAM_N] + fresh[:STREAM_N], key=lambda x: -x["v"])
+
+
+def my_team(day, played, old):
+    """My team's day against this week's opponent, or None without one. old: the days already on file.
+    Without played, only the totals, as the league has them."""
+    mine = ((load("roster") or {}).get("team") or "").lower()
+    me = next((t["id"] for t in league.get("teams", []) if t["name"].lower() == mine), None)
+    week, now = league.get("week"), (league.get("weeks") or {}).get(str(league.get("week")))
+    if not me or not now:
+        return None
+    if not os.environ.get("LEAGUE_URL"):
+        raise OSError("no league pages")
+    first, last = now
+    pairs = [(m["a"], m["b"]) for m in league.get("matchups", [])]
+    if day < first:  # the league has already moved on to the next week
+        week, last = week - 1, (dt.date.fromisoformat(first) - dt.timedelta(days=1)).isoformat()
+        d = dt.date.fromisoformat(day)
+        first = next((x["my"]["w"][1] for x in old if x.get("my") and x["my"]["w"][0] == week), (d - dt.timedelta(days=d.weekday())).isoformat())
+        pairs = ((load("weeks") or {}).get("m") or {}).get(str(week), [])
+    opp = next((a if b == me else b for a, b in pairs if me in (a, b)), None)
+    if not opp:
+        return None
+    before = [(dt.date.fromisoformat(first) + dt.timedelta(days=k)).isoformat() for k in range((dt.date.fromisoformat(day) - dt.date.fromisoformat(first)).days)]
+    score = load("score") or {}
+    known = {(int(t), d): x for t, a in (score.get("all") or {}).items() for d, x in a["d"].items()} if score.get("week") == week else {}
+    jobs = [(t, d) for t in (me, opp) for d in before + [day] if d == day or (t, d) not in known]
+    with ThreadPoolExecutor(4) as pool:
+        rows = dict(zip(jobs, pool.map(lambda j: page(*j), jobs)))
+    if not all(rows.values()):
+        raise OSError("empty team page")
+    box = {norm(x): b for b in played.values() for x in {b["name"], (b["p"] or b)["name"]}}
+    today, week_so_far = [], []
+    for t in (me, opp):
+        for r in rows[t, day]:  # the league's own numbers count, but they can trail a late game
+            b = box.get(norm(r["name"]))
+            if b and (not r["line"] or int(r["line"]["min"] or 0) < b["min"]):
+                r["line"] = {k: b[k] for k in LINE}
+        today.append(day_totals(rows[t, day]))
+        week_so_far.append([sum(x) for x in zip(today[-1], *(known.get((t, d)) or day_totals(rows[t, d]) for d in before))])
+    best = lambda rs: [entry(b, b["p"]) for b in sorted((box[norm(r["name"])] for r in rs if norm(r["name"]) in box), key=lambda b: -b["v"])]
+    return {"w": [week, first], "opp": opp, "day": today, "week": week_so_far, "on": best(starters(rows[me, day])),
+            "bn": best(r for r in rows[me, day] if r["slot"] == "BN"), **({} if any(day < g[0] <= last for gs in sched.values() for g in gs) else {"end": 1})}
 
 
 def injuries(day, played):
@@ -245,7 +293,7 @@ def names(day):
             "low": [b["p"]["name"] for b in letdowns(n[1], hurt)]}
 
 
-def recap(day):
+def recap(day, old=()):
     n = night(day)
     if not n or not n[0] or not n[1]:
         return None
@@ -254,7 +302,11 @@ def recap(day):
     inj = injuries(day, mins)
     hurt = {x["n"] for x in inj if x["how"] == "left"}
     best = sorted(played.values(), key=lambda b: -b["v"])
-    return {"d": day, "g": games, "top": [entry(b, b["p"]) for b in best[:TOP_N]],
+    try:
+        my = {"my": my_team(day, played, old)}
+    except Exception as e:  # tried again next run
+        my = print("no team recap for", day, e) or {}
+    return {**my, "d": day, "g": games, "top": [entry(b, b["p"]) for b in best[:TOP_N]],
             "low": [entry(b, b["p"]) for b in letdowns(played, hurt)],
             "stream": streams(day, best), "inj": inj, "m": mins}
 
@@ -269,11 +321,22 @@ if __name__ == "__main__":
         r = old.get(day)
         if not r:
             try:
-                r = recap(day)
+                r = recap(day, old.values())
             except Exception as e:  # tried again next run
                 print("skip", day, e)
-        elif not days and r.get("m"):  # the latest day: its injuries keep updating until the next one
+        elif "my" not in r:
+            try:
+                r["my"] = my_team(day, night(day)[1], old.values())
+            except Exception as e:
+                print("no team recap for", day, e)
+        if old.get(day) and not days and r.get("m"):  # the latest day: its injuries keep updating until the next one
             r["inj"] = injuries(day, r["m"])
+            try:  # and the league can still correct a stat, which can decide a category
+                my = r.get("my") and my_team(day, {}, old.values())
+                if my and all(a[0] >= b[0] for a, b in zip(my["day"], r["my"]["day"])):
+                    r["my"] |= {k: my[k] for k in ("day", "week")}
+            except Exception as e:
+                print("team totals kept for", day, e)
         if r:
             if days:
                 r.pop("m", None)
