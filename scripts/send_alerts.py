@@ -211,6 +211,9 @@ def find(cur):
         elif p in mine and old in SIDELINED + ("D", "Q"):
             yield ("injury", p, f"{p} is back", f"{p} is off the injury list.", f"injury:{p}:back:{today}",
                    (f"✅ {short_name(p)} · Back", "Off the injury list"))
+    # out himself (or likely to be): no teammate's absence gives him minutes, so the minutes alerts below skip him.
+    # One that's still news when he's cleared to play is sent then.
+    sidelined = {p for p in follow if now[p] in SIDELINED + ("D",)}
 
     # a teammate who was out is cleared (probable, or off the list), which ends one of my players' minutes bump
     held = {}
@@ -226,7 +229,7 @@ def find(cur):
             held.setdefault(i, m)  # might play, or unclear: keep waiting
             continue
         for p, (wo, w) in m["p"].items():
-            if p not in mine:
+            if p not in mine or p in sidelined:
                 continue
             say = "is off the injury list" if st == "" else "is listed Probable"
             yield ("ret", p, f"{p}: {m['last']} cleared", f"{m['last']} {say}. {p}: {wo} min without him, {w} with him.",
@@ -243,6 +246,8 @@ def find(cur):
     label, short = WINDOWS[win]
     box, ug = (load("boxu.json") or {}), (load("usage_games.json") or {}).get("g", {})
     for p in mine:
+        if p in sidelined:
+            continue
         i = str(pid.get(norm(p)) or "")
         s = R["season"].get(norm(p))
         if win == "g3":
@@ -282,6 +287,8 @@ def find(cur):
     # a teammate just went out: my players and watchlist who got more minutes or usage without him
     fresh = (dt.date.today() - dt.timedelta(days=2)).isoformat()
     for p in follow:
+        if p in sidelined:
+            continue
         # only a new absence (he hasn't missed a game yet, or only in the last 2 days), and only the biggest one per player
         for w in [w for w in why.get(str(pid.get(norm(p)) or ""), []) if w["lasts"] and w["in"]
                   and (not w["missed"] or w["missed"] >= fresh) and (w["dm"] >= TH["min"] or w["du"] >= 3)][:1]:

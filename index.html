@@ -3222,9 +3222,11 @@ function muCard(name,team,opt={}){const W=muWhy(name,team);if(!W)return "";
     else{const out=R.who.why==="out",[b0,b1]=R.who.b||[0,0];
       const sub=R.who.why==="trade"?"Traded · should stick":!out?"Benched · no end date":R.ofs?"Out for season · should stick":(R.back&&!R.n&&!(R.I&&R.I.out)?"Could end "+alWhen(R.back[0]):lasts(R))+(R.back&&b1>=3&&b0/b1<.7?" · could keep it":"");
       rows.push(line(face(R.who.id,R.mate,out&&R.I?R.I.yc:""),"Starting for "+shortName(R.mate),sub,v,u))}}
-  W.R.filter(x=>!(R&&R.up&&R.who&&R.who.id===x.e.id)).forEach(x=>{const usg=Math.abs(x.dm)<3&&Math.abs(x.du)>=3,d=usg?x.du:x.dm;
+  // a teammate who's back before he is himself won't be giving him any minutes
+  const me=irInfo(name,team),gone=x=>me&&me.out&&!!x.back&&(me.ofs||(me.ret&&x.I.ret<=me.ret));
+  W.R.filter(x=>!(R&&R.up&&R.who&&R.who.id===x.e.id)&&!gone(x)).forEach(x=>{const usg=Math.abs(x.dm)<3&&Math.abs(x.du)>=3,d=usg?x.du:x.dm;
     rows.push(line(face(x.e.id,x.mate,x.code),x.out||x.ofs?shortName(x.mate)+" out":`If ${shortName(x.mate)} sits`,x.maybe?YFULL[x.code]:lasts(x),muSg(d,0)+(usg?"%":""),usg?"usage":"min",d>=0?"up":"dn"))});
-  return `<div class="mu${opt.flat?" flat":""}">${hd}${rows.slice(0,2).join("")}</div>`}
+  return rows.length?`<div class="mu${opt.flat?" flat":""}">${hd}${rows.slice(0,2).join("")}</div>`:""}
 /* ---------- live scores ---------- */
 const NBA="https://site.api.espn.com/apis/site/v2/sports/basketball/nba";
 const ETF=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"});
