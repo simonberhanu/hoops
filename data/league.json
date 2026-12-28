@@ -1,5 +1,5 @@
 {
- "updated": 1798462059826,
+ "updated": 1798472563335,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -70,7 +70,7 @@
      "slot": "BN",
      "name": "Donte DiVincenzo",
      "el": "G,F",
-     "st": "O"
+     "st": "Q"
     },
     {
      "slot": "BN",
@@ -181,7 +181,7 @@
      "slot": "G",
      "name": "Luka Don\u010di\u0107",
      "el": "G",
-     "st": "O"
+     "st": "Q"
     },
     {
      "slot": "F",
@@ -217,13 +217,13 @@
      "slot": "BN",
      "name": "Kyshawn George",
      "el": "G,F",
-     "st": "O"
+     "st": "Q"
     },
     {
      "slot": "BN",
      "name": "Coby White",
      "el": "G",
-     "st": "O"
+     "st": "Q"
     },
     {
      "slot": "BN",
@@ -259,7 +259,7 @@
      "slot": "G",
      "name": "Aaron Nesmith",
      "el": "G,F",
-     "st": "O"
+     "st": "Q"
     },
     {
      "slot": "G",
@@ -348,12 +348,12 @@
     },
     {
      "slot": "F",
-     "name": "Toumani Camara",
-     "el": "F"
+     "name": "Giannis Antetokounmpo",
+     "el": "F,C"
     },
     {
      "slot": "F",
-     "name": "Giannis Antetokounmpo",
+     "name": "Zion Williamson",
      "el": "F,C"
     },
     {
@@ -378,13 +378,13 @@
     },
     {
      "slot": "BN",
-     "name": "Zaccharie Risacher",
+     "name": "Toumani Camara",
      "el": "F"
     },
     {
      "slot": "BN",
-     "name": "Zion Williamson",
-     "el": "F,C"
+     "name": "Zaccharie Risacher",
+     "el": "F"
     },
     {
      "slot": "BN",
@@ -441,7 +441,7 @@
      "slot": "C",
      "name": "Pascal Siakam",
      "el": "F,C",
-     "st": "O"
+     "st": "Q"
     },
     {
      "slot": "Util",
@@ -462,7 +462,7 @@
      "slot": "BN",
      "name": "John Collins",
      "el": "F,C",
-     "st": "O"
+     "st": "Q"
     },
     {
      "slot": "BN",
@@ -534,7 +534,7 @@
      "slot": "Util",
      "name": "Brandon Ingram",
      "el": "G,F",
-     "st": "O"
+     "st": "Q"
     },
     {
      "slot": "Util",
@@ -560,13 +560,13 @@
      "slot": "BN",
      "name": "Victor Wembanyama",
      "el": "C",
-     "st": "O"
+     "st": "Q"
     },
     {
      "slot": "IL",
      "name": "Darius Garland",
      "el": "G",
-     "st": "O"
+     "st": "Q"
     },
     {
      "slot": "IL",
@@ -647,7 +647,7 @@
      "slot": "IL",
      "name": "Naz Reid",
      "el": "F,C",
-     "st": "O"
+     "st": "Q"
     },
     {
      "slot": "IL",
@@ -767,11 +767,6 @@
     },
     {
      "slot": "Util",
-     "name": "Amen Thompson",
-     "el": "G,F"
-    },
-    {
-     "slot": "Util",
      "name": "Ace Bailey",
      "el": "F"
     },
@@ -781,9 +776,14 @@
      "el": "C"
     },
     {
-     "slot": "BN",
+     "slot": "Util",
      "name": "Yaxel Lendeborg",
      "el": "F"
+    },
+    {
+     "slot": "BN",
+     "name": "Amen Thompson",
+     "el": "G,F"
     },
     {
      "slot": "BN",
@@ -806,7 +806,7 @@
      "slot": "IL",
      "name": "Jusuf Nurki\u0107",
      "el": "C",
-     "st": "O"
+     "st": "Q"
     },
     {
      "slot": "IL",
@@ -842,7 +842,7 @@
      "slot": "F",
      "name": "LeBron James",
      "el": "F",
-     "st": "O"
+     "st": "Q"
     },
     {
      "slot": "C",
@@ -1019,13 +1019,13 @@
    "games": {
     "3": {
      "played": 0,
-     "max": 24,
-     "left": 24
+     "max": 28,
+     "left": 28
     },
     "10": {
      "played": 0,
-     "max": 29,
-     "left": 29
+     "max": 28,
+     "left": 28
     }
    },
    "totals": {
@@ -1067,13 +1067,13 @@
    "games": {
     "4": {
      "played": 0,
-     "max": 32,
-     "left": 32
+     "max": 35,
+     "left": 35
     },
     "7": {
      "played": 0,
-     "max": 36,
-     "left": 36
+     "max": 44,
+     "left": 44
     }
    },
    "totals": {
@@ -1115,13 +1115,13 @@
    "games": {
     "5": {
      "played": 0,
-     "max": 24,
-     "left": 24
+     "max": 38,
+     "left": 38
     },
     "11": {
      "played": 0,
-     "max": 19,
-     "left": 19
+     "max": 22,
+     "left": 22
     }
    },
    "totals": {
@@ -1163,8 +1163,8 @@
    "games": {
     "6": {
      "played": 0,
-     "max": 36,
-     "left": 36
+     "max": 39,
+     "left": 39
     },
     "8": {
      "played": 0,
