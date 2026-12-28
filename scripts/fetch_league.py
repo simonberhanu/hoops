@@ -102,15 +102,16 @@ for w in range(week + 1, 27):
     except Exception as e:
         print("no pairings for week", w, e)
 
-# league calendar: playoff weeks, IL slots, and each remaining week's dates. Weeks run Monday to Sunday, except
-# the one with the All-Star break, which runs two weeks; checked against the playoffs' last day.
+# league calendar: playoff weeks, IL slots, active roster spots (lineup and bench), and each remaining week's dates.
+# Weeks run Monday to Sunday, except the one with the All-Star break, which runs two weeks; checked against the playoffs' last day.
 cal = {}
 try:
     st = text(get(f"{BASE}/settings"))
     m = re.search(r"Playoffs:\s*(\d+) teams - Weeks? ([\d, and]+?) \(ends \w+, (\w{3}) (\d+)\)", st)
     po = [int(x) for x in re.findall(r"\d+", m.group(2))] if m else []
     slots = re.search(r"Roster\s+Positions:\s*([A-Za-z, ]+?)\s+Players", st)
-    il = slots.group(1).replace(" ", "").split(",").count("IL") if slots else 0
+    spots = slots.group(1).replace(" ", "").split(",") if slots else []
+    il = spots.count("IL")
     import datetime as dt
     today = dt.date.today()
     mon = dt.datetime.strptime(f"{days[0][1]}/{today.year}", "%m/%d/%Y").date() if days else None
@@ -134,7 +135,7 @@ try:
         weeks[str(w)] = [str(start), str(end)]
         start, w = end + dt.timedelta(days=1), w + 1
     mx = re.search(r"Max Acquisitions per Week:\s*(\d+)", st)
-    cal = {"po": po, **({"pon": int(m.group(1))} if m else {}), "il": il, "weeks": weeks, **({"maxadds": int(mx.group(1))} if mx else {})}
+    cal = {"po": po, **({"pon": int(m.group(1))} if m else {}), "il": il, **({"act": len(spots) - il} if spots else {}), "weeks": weeks, **({"maxadds": int(mx.group(1))} if mx else {})}
     if m and po and weeks.get(str(max(po))):
         last = dt.datetime.strptime(f"{m.group(3)} {m.group(4)} {weeks[str(max(po))][1][:4]}", "%b %d %Y").date()
         if str(last) != weeks[str(max(po))][1]:
