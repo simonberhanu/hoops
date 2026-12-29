@@ -1,5 +1,5 @@
 {
- "updated": 1798569723525,
+ "updated": 1798580013456,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -27,13 +27,13 @@
     },
     {
      "slot": "F",
-     "name": "Tari Eason",
+     "name": "Dyson Daniels",
      "el": "G,F"
     },
     {
      "slot": "F",
-     "name": "Dyson Daniels",
-     "el": "G,F"
+     "name": "Morez Johnson Jr.",
+     "el": "F,C"
     },
     {
      "slot": "C",
@@ -58,13 +58,14 @@
     },
     {
      "slot": "BN",
-     "name": "Day'Ron Sharpe",
-     "el": "C"
+     "name": "Tari Eason",
+     "el": "G,F",
+     "st": "Q"
     },
     {
      "slot": "BN",
-     "name": "Morez Johnson Jr.",
-     "el": "F,C"
+     "name": "Day'Ron Sharpe",
+     "el": "C"
     },
     {
      "slot": "BN",
@@ -162,6 +163,12 @@
      "name": "Jalen Johnson",
      "el": "F",
      "st": "O"
+    },
+    {
+     "slot": "IL",
+     "name": "Will Riley",
+     "el": "F",
+     "st": "Q"
     }
    ],
    "record": "37-44-0",
@@ -363,11 +370,6 @@
     },
     {
      "slot": "Util",
-     "name": "Zaccharie Risacher",
-     "el": "F"
-    },
-    {
-     "slot": "Util",
      "name": "Josh Giddey",
      "el": "G"
     },
@@ -375,6 +377,11 @@
      "slot": "Util",
      "name": "Alex Caruso",
      "el": "G,F"
+    },
+    {
+     "slot": "Util",
+     "name": "Damian Lillard",
+     "el": "G"
     },
     {
      "slot": "BN",
@@ -389,7 +396,8 @@
     {
      "slot": "BN",
      "name": "Anthony Davis",
-     "el": "F,C"
+     "el": "F,C",
+     "st": "Q"
     },
     {
      "slot": "BN",
@@ -399,12 +407,6 @@
     {
      "slot": "IL",
      "name": "Anthony Edwards",
-     "el": "G",
-     "st": "O"
-    },
-    {
-     "slot": "IL",
-     "name": "Damian Lillard",
      "el": "G",
      "st": "O"
     }
@@ -528,11 +530,6 @@
     },
     {
      "slot": "Util",
-     "name": "Alex Sarr",
-     "el": "C"
-    },
-    {
-     "slot": "Util",
      "name": "Brandon Ingram",
      "el": "G,F"
     },
@@ -540,6 +537,17 @@
      "slot": "Util",
      "name": "Austin Reaves",
      "el": "G,F"
+    },
+    {
+     "slot": "Util",
+     "name": "Nic Claxton",
+     "el": "C",
+     "st": "P"
+    },
+    {
+     "slot": "BN",
+     "name": "Alex Sarr",
+     "el": "C"
     },
     {
      "slot": "BN",
@@ -554,11 +562,6 @@
     {
      "slot": "BN",
      "name": "Miles Bridges",
-     "el": "F"
-    },
-    {
-     "slot": "BN",
-     "name": "Cameron Johnson",
      "el": "F"
     },
     {
@@ -595,7 +598,7 @@
      "slot": "F",
      "name": "Jaylen Brown",
      "el": "G,F",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "F",
@@ -751,12 +754,12 @@
     },
     {
      "slot": "F",
-     "name": "OG Anunoby",
+     "name": "Saddiq Bey",
      "el": "F"
     },
     {
      "slot": "F",
-     "name": "Saddiq Bey",
+     "name": "Kelly Oubre Jr.",
      "el": "F"
     },
     {
@@ -781,6 +784,11 @@
     },
     {
      "slot": "BN",
+     "name": "OG Anunoby",
+     "el": "F"
+    },
+    {
+     "slot": "BN",
      "name": "Immanuel Quickley",
      "el": "G"
     },
@@ -793,12 +801,6 @@
      "slot": "BN",
      "name": "Jonathan Kuminga",
      "el": "F",
-     "st": "O"
-    },
-    {
-     "slot": "BN",
-     "name": "Aaron Wiggins",
-     "el": "G,F",
      "st": "O"
     },
     {
@@ -975,8 +977,8 @@
     },
     "2": {
      "played": 3,
-     "max": 27,
-     "left": 24
+     "max": 39,
+     "left": 36
     }
    },
    "totals": {
@@ -1071,8 +1073,8 @@
     },
     "7": {
      "played": 4,
-     "max": 44,
-     "left": 40
+     "max": 45,
+     "left": 41
     }
    },
    "totals": {
@@ -1113,9 +1115,9 @@
    ],
    "games": {
     "5": {
-     "played": 3,
-     "max": 38,
-     "left": 35
+     "played": 4,
+     "max": 26,
+     "left": 22
     },
     "11": {
      "played": 4,
@@ -1167,8 +1169,8 @@
     },
     "8": {
      "played": 3,
-     "max": 41,
-     "left": 38
+     "max": 38,
+     "left": 35
     }
    },
    "totals": {
@@ -1460,16 +1462,36 @@
   ]
  },
  "adds": {
-  "9": [
+  "2": [
+   [
+    "2026-12-29",
+    "Will Riley"
+   ],
    [
     "2026-12-28",
-    "Christian Braun"
+    "Collin Gillespie"
    ]
   ],
   "7": [
    [
+    "2026-12-29",
+    "Nic Claxton"
+   ],
+   [
     "2026-12-28",
     "Cameron Johnson"
+   ]
+  ],
+  "10": [
+   [
+    "2026-12-29",
+    "Kelly Oubre Jr."
+   ]
+  ],
+  "9": [
+   [
+    "2026-12-28",
+    "Christian Braun"
    ]
   ],
   "8": [
@@ -1489,26 +1511,28 @@
     "2026-12-28",
     "Payton Pritchard"
    ]
-  ],
-  "2": [
-   [
-    "2026-12-28",
-    "Collin Gillespie"
-   ]
   ]
  },
  "picked": {
-  "9": [
+  "2": [
    [
-    "2026-12-28",
-    "Christian Braun"
+    "2026-12-29",
+    "Will Riley"
    ],
    [
-    "2026-12-25",
-    "Quentin Grimes"
+    "2026-12-28",
+    "Collin Gillespie"
+   ],
+   [
+    "2026-12-27",
+    "CJ McCollum"
    ]
   ],
   "7": [
+   [
+    "2026-12-29",
+    "Nic Claxton"
+   ],
    [
     "2026-12-28",
     "Cameron Johnson"
@@ -1524,6 +1548,26 @@
    [
     "2026-12-25",
     "Cameron Johnson"
+   ]
+  ],
+  "10": [
+   [
+    "2026-12-29",
+    "Kelly Oubre Jr."
+   ],
+   [
+    "2026-12-25",
+    "Matisse Thybulle"
+   ]
+  ],
+  "9": [
+   [
+    "2026-12-28",
+    "Christian Braun"
+   ],
+   [
+    "2026-12-25",
+    "Quentin Grimes"
    ]
   ],
   "8": [
@@ -1568,16 +1612,6 @@
     "Donte DiVincenzo"
    ]
   ],
-  "2": [
-   [
-    "2026-12-28",
-    "Collin Gillespie"
-   ],
-   [
-    "2026-12-27",
-    "CJ McCollum"
-   ]
-  ],
   "3": [
    [
     "2026-12-25",
@@ -1590,18 +1624,24 @@
     "Derrick Jones Jr."
    ]
   ],
-  "10": [
-   [
-    "2026-12-25",
-    "Matisse Thybulle"
-   ]
-  ],
   "5": [
    [
     "2026-12-24",
     "Alex Caruso"
    ]
   ]
+ },
+ "wv": {
+  "Kawhi Leonard": "2026-12-30",
+  "Donte DiVincenzo": "2026-12-30",
+  "Collin Gillespie": "2026-12-31",
+  "Jaxson Hayes": "2026-12-30",
+  "Cameron Johnson": "2026-12-31",
+  "Zaccharie Risacher": "2026-12-31",
+  "Aaron Wiggins": "2026-12-31",
+  "Ryan Kalkbrenner": "2026-12-30",
+  "Naji Marshall": "2026-12-30",
+  "Nikola Vu\u010devi\u0107": "2026-12-30"
  },
  "po": [
   19,
