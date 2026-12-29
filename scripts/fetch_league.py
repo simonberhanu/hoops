@@ -187,6 +187,29 @@ try:
 except Exception as e:
     print("no transactions", e)
 
+# dropped players still on waivers, and the day each one clears: nobody can add them before that day
+wv = {}
+try:
+    import datetime as dt
+    today = dt.date.today()
+    for off in range(0, 100, 25):
+        h = get(f"{BASE}/players?status=W" + (f"&count={off}" if off else ""))
+        n = 0
+        for row in re.findall(r"<tr[^>]*>(.*?)</tr>", h, flags=re.S):
+            nm = re.search(r'class="[^"]*\bname\b[^"]*"[^>]*>([^<]+)</a>', row)
+            m = re.search(r">\s*W \((\w{3} \d+)\)", row)
+            if not nm or not m:
+                continue
+            n += 1
+            d = dt.datetime.strptime(f"{m.group(1)} {today.year}", "%b %d %Y").date()
+            if d < today - dt.timedelta(days=30):
+                d = d.replace(year=today.year + 1)
+            wv[html.unescape(nm.group(1).strip())] = str(d)
+        if n < 25:
+            break
+except Exception as e:
+    print("no waivers", e)
+
 # what every team did in the finished weeks (games and category totals, and who played whom), for the playoff race and
 # the weekly totals. Each week is read once, and last week again in the first days of a new one, when stat corrections come in
 past_file = os.path.join(os.path.dirname(OUT) or ".", "weeks.json")
@@ -223,5 +246,5 @@ except Exception as e:
     print("no past weeks", e)
 
 json.dump({"updated": int(time.time() * 1000), "week": week, "days": [f"{d} {md}" for d, md in days],
-           "teams": list(teams.values()), "matchups": matchups, "sched": sched, "adds": adds, "picked": picked, **cal}, open(OUT, "w"), indent=1)
+           "teams": list(teams.values()), "matchups": matchups, "sched": sched, "adds": adds, "picked": picked, "wv": wv, **cal}, open(OUT, "w"), indent=1)
 print("week", week, "-", len(teams), "teams,", len(matchups), "matchups")
