@@ -2776,11 +2776,11 @@ function prepClick(e){const pc=e.target.closest("[data-prcat]");if(pc&&!e.target
   if(w||z){const R=PREPC&&PREPC.R,P=R&&R.plans[prepPi(R)];if(P){if(z)P.cus=null;else{const [i,j]=w.dataset.prsw.split("|").map(Number);P.cus=(P.cus||P).pick(i,j)}}S.prepOpen=null;vSchedule();return true}
   const b=e.target.closest("[data-pkeep]");if(!b)return false;const n=b.dataset.pkeep,was=keepSet().has(n);toggleKeep(n);const sh=!!S.menu;redo();if(!sh)toast(was?`${shortName(n)} can be dropped`:`Keeping ${shortName(n)}`);return true}
 const LOCK=`<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>`;
-// per-game projection: 70% last month, 30% season (season alone when he's barely played lately)
+// per-game projection: 70% last month, 30% season (season alone when he's barely played lately). The season odds pass a smaller share, see RMIX
 const PBL=["pts","tpm","reb","ast","stl","blk","to","fga","fta"];
-function blendP(name){const s=look(ctx0("season").idx,name);if(!s)return null;const m=look(ctx0("m1").idx,name);if(!m||!(m.g>=3))return s;
-  const p={...s};PBL.forEach(k=>p[k]=.7*(m[k]||0)+.3*(s[k]||0));const mk=(pc,a)=>.7*(m[pc]||0)*(m[a]||0)+.3*(s[pc]||0)*(s[a]||0);
-  p.fgp=p.fga?mk("fgp","fga")/p.fga:s.fgp;p.ftp=p.fta?mk("ftp","fta")/p.fta:s.ftp;p.value=.7*(m.value||0)+.3*(s.value||0);return p}
+function blendP(name,f=.7){const s=look(ctx0("season").idx,name);if(!s)return null;const m=look(ctx0("m1").idx,name);if(!m||!(m.g>=3))return s;
+  const p={...s};PBL.forEach(k=>p[k]=f*(m[k]||0)+(1-f)*(s[k]||0));const mk=(pc,a)=>f*(m[pc]||0)*(m[a]||0)+(1-f)*(s[pc]||0)*(s[a]||0);
+  p.fgp=p.fga?mk("fgp","fga")/p.fga:s.fgp;p.ftp=p.fta?mk("ftp","fta")/p.fta:s.ftp;p.value=f*(m.value||0)+(1-f)*(s.value||0);return p}
 // eligible lineup positions: the league's own list for rostered players, else from the ranking position
 const elOf=(el,pos)=>el?el.split(","):/G$/.test(pos||"")?["G"]:/F$/.test(pos||"")?["F"]:pos==="C"?["C"]:[];
 const tipped=g=>g[3]?Date.parse(g[3])<=Date.now():g[0]<etDay();
@@ -3132,6 +3132,7 @@ function closeMenu(){const mn=$("#menu"),ms=mn.querySelector(".msheet");S.menu=n
    and about 8 in 10 were back within a week of it. So the season odds, builds and trades all count a player back a week after
    the listed date, or a quarter of the wait later when that is longer. Injury cards and lineups keep the listed date. */
 const LATE=[7,.25],LATEQ=3,LATENO=[14,45]; // days late when out, day-to-day, and days out when no date is given (short, long injury)
+const LATESIT=14; // after a long absence, players sat a third of the second nights in their first two weeks back, then one in ten like everyone else
 function lateBack(name,team,code){const e=irEntry(name,team),i=injIdx().get(norm(name)),t=etDay(),day=(d,n)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+Math.round(n));return ymd(x)},wait=d=>Math.max(0,(new Date(d+"T12:00:00")-new Date(t+"T12:00:00"))/864e5);
   code=(i&&i.code)||code||"";const st=(i&&i.status)||"",left=teamLeft(team);if(e&&e.fs==="OFS"||/season/i.test(st))return {d:"9999",listed:null};
   if(e&&e.des==="P")return null;const out=e?/^out/i.test(e.st||""):/^(INJ|OUT|X)/.test(code)||!code&&/^out/i.test(st),n=+(/(\d+)\s*g/.exec(code)||[])[1]||0;
@@ -3141,9 +3142,10 @@ function lateBack(name,team,code){const e=irEntry(name,team),i=injIdx().get(norm
   let d=ret?[late(ret),est].sort().pop():est?late(est):day(t,LATENO[/^(INJ|X)/.test(code)?1:0]);
   if(/^X/.test(code)&&d<day(t,LATENO[1]))d=day(t,LATENO[1]); // listed as out indefinitely
   return {d,listed:ret||null,long:left.filter(g=>g[0]<(ret||est||d)).length>=5}}
-/* the same for his team's games left: how many he plays, and the first one. After a long absence he sits the second night of back-to-backs */
+/* the same for his team's games left: how many he plays, and the first one. After a long absence he sits the second night of back-to-backs for two weeks */
 function lateOut(name,team,code){const L=lateBack(name,team,code);if(!L)return null;const left=teamLeft(team),n=left.length,k=left.filter(g=>g[0]<L.d).length;
-  L.sit=new Set(L.long?left.slice(k).filter((g,i)=>{const p=left[k+i-1];return p&&irNext1(p[0],g[0])}).map(g=>g[0]):[]);L.miss=k;L.back=left[k]||null;L.w=n?(n-k-L.sit.size)/n:0;return L}
+  const end=k<n?new Date(left[k][0]+"T12:00:00"):null;if(end)end.setDate(end.getDate()+LATESIT);
+  L.sit=new Set(L.long&&end?left.slice(k).filter((g,i)=>{const p=left[k+i-1];return p&&irNext1(p[0],g[0])&&g[0]<=ymd(end)}).map(g=>g[0]):[]);L.miss=k;L.back=left[k]||null;L.w=n?(n-k-L.sit.size)/n:0;return L}
 let INJ=null;
 function injIdx(){if(!INJ){INJ=new Map();for(const x of ((D.injuries||{}).list||[]))INJ.set(norm(x.name),x)}return INJ}
 function teamLeft(team){const now=Date.now();return ((D.schedule||{})[espn(team)]||[]).filter(g=>g[3]?new Date(g[3]).getTime()>now:g[0]>etDay())}
@@ -4341,10 +4343,12 @@ function vRecap(){if(!D)return;const L=rcDays(),i=Math.max(0,L.findIndex(d=>d.d=
   $("#ppBody").innerHTML=`<div class="rq${go?" go":""}"><h2 class="alh">${D0(R.d).toLocaleDateString([],{weekday:"long"})}<small>${R.g.length} game${R.g.length>1?"s":""}</small></h2>${strip}
 <div class="rq-k" role="group" aria-label="Section">${RCT.map(([k,ic,l])=>`<button class="rk-${k}" data-rct="${k}" aria-pressed="false"${H[k]?"":" disabled"}>${ph(ic,17,"f")}<span>${l}</span></button>`).join("")}<i class="rq-u"></i></div><div class="rq-v">${RCT.filter(([k])=>H[k]).map(([k])=>`<section class="rq-s rk-${k}" data-k="${k}">${H[k]}</section>`).join("")}</div></div>`;rcSwipe(go)}
 /* ---------- playoff race (Dec 25): play out the rest of the season many times with today's rosters ----------
-   Every remaining week is projected for every team (perfect lineups, 70/30 form, return dates), nudged toward what the team
+   Every remaining week is projected for every team (perfect lineups, season form, return dates), nudged toward what the team
    has really produced and how many games its manager really gets in, then simulated. All settings below were fitted by
    replaying weeks 2-8 from each Monday's rosters, box scores up to that day and the category totals that followed. */
 const RCN=["tpm","pts","reb","ast","stl","blk","to"],RSIM=8000,RSTREAM=3,
+  RMIX=.15,                                    // share of the last month in a player's numbers, the rest is his season. Over two seasons of box scores
+                                               // this called the next 6 to 13 weeks best; 70% was 13-15% further off. The week plans keep 70/30
   RKEEP=[.73,.8,.87,.86,.93,.92,.65,.82,.8], // how much of a player's edge over the average rostered player lasts (this season and last)
   RATT=[.77,.09],RNOW=.93,                     // share of games he'll play: barely depends on how many he has missed so far; this week's news is known
   RHIST=4,RVOL=5,                              // weeks of results it takes to count as much as the roster projection (stats, games)
@@ -4361,11 +4365,11 @@ function raceNew(){const L=D.league,po=L.po.slice().sort((a,b)=>a-b),wks=[];
   const nn=L.teams.length,rnd=(s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296})(1),Z=new Float32Array(65536);
   for(let i=0;i<65536;i+=2){const r=Math.sqrt(-2*Math.log(1-rnd())),a=2*Math.PI*rnd();Z[i]=r*Math.cos(a);Z[i+1]=r*Math.sin(a)}
   // a typical pickup: the average of the best free agents, for lineup spots a team would stream into
-  const tk=rostered(),fa=ctx0("season").list.filter(p=>!tk.has(norm(p.name))&&!/^INJ/.test(p.inj||"")).slice(0,25).map(p=>blendP(p.name)).filter(Boolean),avg=k=>fa.reduce((a,p)=>a+(p[k]||0),0)/(fa.length||1);
+  const tk=rostered(),fa=ctx0("season").list.filter(p=>!tk.has(norm(p.name))&&!/^INJ/.test(p.inj||"")).slice(0,25).map(p=>blendP(p.name,RMIX)).filter(Boolean),avg=k=>fa.reduce((a,p)=>a+(p[k]||0),0)/(fa.length||1);
   const fx={};[...RCN,"fga","fta"].forEach(k=>fx[k]=avg(k));const mk=(pc,a)=>fa.reduce((q,p)=>q+(p[pc]||0)*(p[a]||0),0)/((fa.length||1)*(fx[a]||1));fx.fgp=mk("fgp","fga");fx.ftp=mk("ftp","fta");
   const R={L,wks,reg:wks.filter(x=>!x.po),post:wks.filter(x=>x.po),n:nn,Z,pl:new Map(),slots:lineupSlots(),act:myTeam().roster.filter(r=>!/^IL/.test(r.slot)).length,spots:L.pon||8,off:new Map(),vol:new Map()};
   // the average rostered player, which everyone's numbers lean toward a little
-  const ro=L.teams.flatMap(t=>t.roster).map(r=>blendP(r.name)).filter(Boolean),mean=g=>ro.reduce((a,p)=>a+g(p),0)/(ro.length||1);
+  const ro=L.teams.flatMap(t=>t.roster).map(r=>blendP(r.name,RMIX)).filter(Boolean),mean=g=>ro.reduce((a,p)=>a+g(p),0)/(ro.length||1);
   R.avg={};RCN.forEach(k=>R.avg[k]=mean(p=>p[k]||0));R.avg.fg=mean(p=>(p.fgp||0)*(p.fga||0))/(mean(p=>p.fga||0)||1);R.avg.ft=mean(p=>(p.ftp||0)*(p.fta||0))/(mean(p=>p.fta||0)||1);
   // each team's finished weeks: [games, FGM, FGA, FTM, FTA, 3PM, PTS, REB, AST, STL, BLK, TO]
   const pw=Object.entries((D.past||{}).w||{}).filter(([w])=>+w<L.week).map(([,x])=>x).filter(x=>L.teams.every(t=>x[t.id]&&x[t.id][0]));R.past=new Map();
@@ -4375,7 +4379,7 @@ function raceNew(){const L=D.league,po=L.po.slice().sort((a,b)=>a-b),wks=[];
 /* a player's numbers for the weeks ahead */
 function raceLean(R,p){const q={...p};RCN.forEach((k,i)=>q[k]=R.avg[k]+((p[k]||0)-R.avg[k])*RKEEP[i+2]);q.fgp=R.avg.fg+((p.fgp||0)-R.avg.fg)*RKEEP[0];q.ftp=R.avg.ft+((p.ftp||0)-R.avg.ft)*RKEEP[1];return q}
 /* one player's games each week, as chances to play: out until a late return (lateBack) */
-function racePl(R,name,el){const k=name+"|"+(el||"");if(R.pl.has(k))return R.pl.get(k);const p0=blendP(name),p=p0&&raceLean(R,p0);let o=null;
+function racePl(R,name,el){const k=name+"|"+(el||"");if(R.pl.has(k))return R.pl.get(k);const p0=blendP(name,RMIX),p=p0&&raceLean(R,p0);let o=null;
   if(p){const L=lateOut(name,p.team,p.inj),gone=g=>!!L&&(g[0]<L.d||L.sit.has(g[0]));
     const sz=look(ctx("season").idx,name),tg=((D.schedule||{})[espn(p.team)]||[]).filter(g=>g[5]).length,att=RATT[0]+RATT[1]*Math.min(1,(sz.g||0)/(tg||1));
     o={name,p,att,el:elOf(el,p.pos),av:R.wks.map((W,wi)=>{const raw=games(p.team,W.days);if(!wi)return availW(name,p,raw,raw.map(g=>g&&!tipped(g)?g:null)).w.map((v,i)=>raw[i]&&gone(raw[i])?0:v);return raw.map(g=>g&&!gone(g)?1:0)})}}
@@ -4434,8 +4438,10 @@ function raceGet(){if(!raceOn())return null;const key=raceKey();if(RACE&&RACE.ke
   const Q=RACE={key};setTimeout(()=>{if(RACE!==Q)return;const R=Q.R=raceNew(),P=Q.P=raceBase(R);Q.tr=new Map();raceRun(raceSim(R,P),S0=>{Q.cat=raceCatAvg(R,P);Q.S=S0;raceDraw()},()=>RACE===Q)},60);return null}
 function raceDraw(){const c=$("#raceCard");if(c)c.innerHTML=raceCard();if(S.race&&!$("#sheet").hidden)vRace();if(S.bd&&!$("#sheet").hidden)vBuild();raceTrade();racePlans()}
 const raceMe=o=>o.by[myTeam().id],rcPc=v=>v>0&&v<.01?"<1%":v<1&&v>.99?">99%":Math.round(v*100)+"%";
+/* About 70% of the gain a trade promised came true (see BDTRUE), so that is what every page shows. A loss is shown in full */
+const raceTrue=o=>{const a=raceMe(RACE.S),k=(x,y)=>y>x?x+(y-x)*BDTRUE:y;return {...o,in:k(a.in,o.in),title:k(a.title,o.title)}};
 function raceDeal(t,give,get,done){const Q=RACE,k=t.id+"|"+give.slice().sort()+"|"+get.slice().sort();if(Q.tr.has(k))return done(Q.tr.get(k));
-  raceRun(raceSim(Q.R,raceSwap(Q.R,Q.P,t,give,get)),o=>{Q.tr.set(k,raceMe(o));done(raceMe(o))},()=>RACE===Q)}
+  raceRun(raceSim(Q.R,raceSwap(Q.R,Q.P,t,give,get)),o=>{const v=raceTrue(raceMe(o));Q.tr.set(k,v);done(v)},()=>RACE===Q)}
 /* fair trades from the finder, best for the season first: a quick pass over all of them, then the full simulation for the leaders */
 function raceMoves(){const Q=RACE;if(Q.mv||Q.busy)return;Q.busy=true;const me=myTeam();
   // one step at a time, so the page never stalls
@@ -4457,7 +4463,7 @@ function racePlans(){const Q=raceGet(),l=S._plans||[];if(!Q)return;
       if(i<T.pool.length)return setTimeout(step,4);planPick();if($("[data-plw]"))render()};setTimeout(step,0);return}
   if(!$("[data-plo]"))return;
   const k=l.findIndex(x=>!x.odds);if(k<0||Q.pl)return;const x=l[k];Q.pl=true;
-  raceRun(raceSim(Q.R,raceSwaps(Q.R,Q.P,x.ls)),o=>{Q.pl=false;x.odds=rcMv("Playoffs",raceMe(Q.S).in,raceMe(o).in);const i=(S._plans||[]).indexOf(x),el=i>=0&&$(`[data-plo="${i}"]`);if(el)el.innerHTML=x.odds;racePlans()},()=>RACE===Q)}
+  raceRun(raceSim(Q.R,raceSwaps(Q.R,Q.P,x.ls)),o=>{Q.pl=false;x.odds=rcMv("Playoffs",raceMe(Q.S).in,raceTrue(raceMe(o)).in);const i=(S._plans||[]).indexOf(x),el=i>=0&&$(`[data-plo="${i}"]`);if(el)el.innerHTML=x.odds;racePlans()},()=>RACE===Q)}
 const RAT=[["race","league","Race"],["weeks","schedule","Weeks"],["moves","trade","Moves"]];
 function vRace(){if(!D)return;$("#ppTitle").textContent="Playoff race";
   if(!raceOn()){$("#ppBody").innerHTML=`<h2 class="alh" id="ppName">Playoff race</h2><p class="empty">${D.league&&D.league.po&&D.league.week>=Math.min(...D.league.po)?"The playoffs have started.":"Odds show up with the next data refresh."}</p>`;return}
