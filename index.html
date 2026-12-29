@@ -3397,13 +3397,25 @@ function liveWanted(){const out=new Set();const sheet=!$("#sheet").hidden;
 async function liveTick(){clearTimeout(LV.timer);if(!D||document.hidden)return;
   // the first look, or the first one after a break: the page is still missing today's stats, so say so
   if(Date.now()-LV.last>3*60e3){LV.busy=true;liveRedraw()}
-  await liveGames(true);
+  const day=etDay();await Promise.all([liveGames(true),lgTick()]);if(etDay()!==day)await liveGames(true);
   await Promise.all(liveWanted().map(g=>liveBox(g,g.state==="in")));
   LV.last=Date.now();LV.busy=false;
   liveMarks();
-  liveRedraw();
+  if(!lgDraw())liveRedraw();
   prepLive();
   LV.timer=setTimeout(liveTick,anyLive()?30000:120000)}
+/* rosters and lineups change during the evening too (a trade, a drop, a bench swap before tip-off): a page that stays open
+   looks for a newer copy of the league's data every 2 minutes and swaps it in */
+let lgAt=0,lgNew=false;
+async function lgTick(){if(Date.now()-lgAt<115e3)return;lgAt=Date.now();
+  const get=f=>fetch(`data/${f}.json`,{cache:"no-cache",signal:AbortSignal.timeout(6000)}).then(r=>r.ok?r.json():null),newer=(a,b)=>a&&a.updated>((b||{}).updated||0);
+  try{const sc=await get("score");if(!newer(sc,D.score))return;
+    const lg=await get("league"),who=x=>JSON.stringify([x.week,x.teams]);if(!lg||!D.league||!newer(sc,D.score))return;
+    D.score=sc;if(newer(lg,D.league)){if(who(lg)!==who(D.league))lgNew=true;D.league=lg;SIDX=null}
+    LV.cats=null}catch(e){}} // a player who left takes his stats along: that's no stat change, so nothing flashes
+// the tabs show rosters as well: redraw them once nothing is open on top and nobody is touching or typing
+function lgDraw(){if(!lgNew||!$("#sheet").hidden||S.menu||pgTouch||S.view==="schedule"&&S.prepOpen!=null||/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||""))return false;
+  lgNew=false;const y=window.scrollY;render();window.scrollTo(0,y);return true}
 /* what changed since the last look. Every number flashes for its own side: green when it got better, red when it got worse */
 const FLMS=2000,flId=p=>p.pi&&p.pi.id||p.name;
 // class and style for a number; a redraw halfway picks the flash up where it was
@@ -4627,7 +4639,7 @@ function boot(){return Promise.all([...["rankings","roster","players","teams","l
   const first=!D,bt=$("#boot");
   if(!rk||!ro){if(first)bt.innerHTML=ldErr("Couldn't load your team.","data-boot");return}
   if(S.punt.size&&!(BLD.season&&BLD.w1)){S.punt=new Set();setTimeout(()=>toast("Couldn't load your build, showing normal ranks"),600)}
-  const y=window.scrollY;loadedAt=Date.now();SCHED=null;SIDX=null;
+  const y=window.scrollY;loadedAt=lgAt=Date.now();lgNew=false;SCHED=null;SIDX=null;
   for(const r in rk.ranks)for(const p of rk.ranks[r]||[])if(p.cats)p.cats=SRC_ORD.map(i=>p.cats[i]);
   if(th&&th.p&&pl)for(const r in rk.ranks)for(const p of rk.ranks[r]||[]){const n=norm(p.name),e=pl[n]||pl["~"+n.split(" ").pop()+"|"+espn(p.team||"")],t=e&&th.p[e.id]&&th.p[e.id][r];if(t&&t[2]){p.tpp=t[1]?t[0]/t[1]:null;p.tpa=t[1]/t[2]}}
   // usage % per range (reference only, like 3P%: not a league category, not in any math)

@@ -1,0 +1,33 @@
+name: Watch lineups on game nights
+
+# From two hours before the first game until the last tip-off: when a lineup in my matchup changes (a trade, a drop,
+# a bench swap), start a quick refresh instead of waiting for the hourly one, which can run hours late.
+on:
+  schedule:
+    - cron: "12,42 14-23 * * *"
+    - cron: "12,42 0-4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+# one at a time: the next one waits, and stops by itself when there is nothing left to watch
+concurrency:
+  group: lineups
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compare the lineups until the last tip-off
+        env:
+          LEAGUE_URL: ${{ secrets.LEAGUE_URL }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/watch_lineups.py
