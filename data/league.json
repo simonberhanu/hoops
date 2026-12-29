@@ -1,5 +1,5 @@
 {
- "updated": 1798548423997,
+ "updated": 1798558917014,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -22,8 +22,8 @@
     },
     {
      "slot": "G",
-     "name": "Dyson Daniels",
-     "el": "G,F"
+     "name": "VJ Edgecombe",
+     "el": "G"
     },
     {
      "slot": "F",
@@ -32,8 +32,8 @@
     },
     {
      "slot": "F",
-     "name": "Isaiah Hartenstein",
-     "el": "F,C"
+     "name": "Dyson Daniels",
+     "el": "G,F"
     },
     {
      "slot": "C",
@@ -42,8 +42,8 @@
     },
     {
      "slot": "Util",
-     "name": "VJ Edgecombe",
-     "el": "G"
+     "name": "Isaiah Hartenstein",
+     "el": "F,C"
     },
     {
      "slot": "Util",
@@ -52,13 +52,13 @@
     },
     {
      "slot": "Util",
-     "name": "Morez Johnson Jr.",
-     "el": "F,C"
+     "name": "Walker Kessler",
+     "el": "C"
     },
     {
      "slot": "BN",
-     "name": "Walker Kessler",
-     "el": "C"
+     "name": "Morez Johnson Jr.",
+     "el": "F,C"
     },
     {
      "slot": "BN",
@@ -720,7 +720,7 @@
      "slot": "BN",
      "name": "Stephen Curry",
      "el": "G",
-     "st": "O"
+     "st": "Q"
     },
     {
      "slot": "IL",
@@ -749,8 +749,8 @@
     },
     {
      "slot": "G",
-     "name": "Immanuel Quickley",
-     "el": "G"
+     "name": "Amen Thompson",
+     "el": "G,F"
     },
     {
      "slot": "F",
@@ -784,8 +784,8 @@
     },
     {
      "slot": "BN",
-     "name": "Amen Thompson",
-     "el": "G,F"
+     "name": "Immanuel Quickley",
+     "el": "G"
     },
     {
      "slot": "BN",
@@ -1026,8 +1026,8 @@
     },
     "10": {
      "played": 4,
-     "max": 28,
-     "left": 24
+     "max": 29,
+     "left": 25
     }
    },
    "totals": {
