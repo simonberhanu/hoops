@@ -72,7 +72,7 @@ def history(team, pid):
     return gp, b2b[-6:]
 
 def rests():
-    """Players who sat the second night of a back-to-back twice or more after playing the first: {ESPN id: [times sat, chances,
+    """Players who have sat the second night of a back-to-back after playing the first: {ESPN id: [times sat, chances,
     day of his team's last game if he missed it]}. Counts this season with every team he's played for."""
     path = f"{OUT}/boxu.json"
     box = json.load(open(path)) if os.path.exists(path) else {}
@@ -93,7 +93,7 @@ def rests():
         for pid in {p for x in g[-6:-1] for p in x[1]}:
             if pid in out and not on(pid, len(g) - 1) and sum(on(pid, len(g) - k) for k in (2, 3, 4, 5)) >= 2:
                 out[pid][2] = g[-1][0]
-    return {k: v if v[2] else v[:2] for k, v in out.items() if v[0] > 1}
+    return {k: v if v[2] else v[:2] for k, v in out.items() if v[0]}
 
 def remember(log, players, day):
     """Add one day's report. The same body part (and side) within two weeks is the same injury."""

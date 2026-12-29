@@ -2793,6 +2793,7 @@ function prepClick(e){const pc=e.target.closest("[data-prcat]");if(pc&&!e.target
   if(e.target.closest("[data-prset]")){openMenu({type:"prep"});return true}
   const t=e.target.closest("[data-prpl]");if(t){S.prepPl=t.dataset.prpl;redo();return true}
   if(e.target.closest("[data-prhis]")){prepHis=!prepHis;redo();return true}
+  const sb=e.target.closest("[data-prsit]");if(sb){const r=PREPC&&PREPC.R&&PREPC.R.sits.find(r=>r.x.name===sb.dataset.prsit);if(r){sitSay(r)?prSay.delete(r.x.name):prSay.set(r.x.name,(r.sit?"plays|":"sits|")+r.day);redo()}return true}
   const bk=e.target.closest("[data-prback]");if(bk){const b=PREPC&&PREPC.R&&PREPC.R.backs.find(b=>b.x.name===bk.dataset.prback);if(b){const i=ilBack(b.x);prSay.set(b.x.name,(i.out||b.stay&&!i.said?"back|":"out|")+prRet(b.x));redo()}return true}
   const o=!e.target.closest("[data-pl]")&&e.target.closest("[data-propen]"),w=e.target.closest("[data-prsw]"),z=e.target.closest("[data-prreset]");
   if(o){const i=+o.dataset.propen;S.prepOpen=S.prepOpen===i?null:i;vSchedule();return true}
@@ -2812,11 +2813,11 @@ const tipped=g=>g[3]?Date.parse(g[3])<=Date.now():g[0]<etDay();
 // Questionable ~60% and Doubtful ~25% for the next game, and managed players on the 2nd night of a back-to-back at the rate they've played those
 const PQ={Q:.6,D:.25};
 const dayBefore=d=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()-1);return x};
-/* not on the report, but he keeps sitting second nights after playing the first (twice or more). Players without such
-   a record sit about one in nine, and his own record counts more the longer it is. A lower chance = no change */
+/* not on the report, but he has sat second nights after playing the first. Players without such a record sit about one in
+   nine, and his own record counts more the longer it is. From `min` on he's tagged B2B and left out of the lineup, below it only that chance is taken off */
 const REST={p:.12,n:2,min:.5};
-function restOdds(name,team){const R=(D.injreport||{}).rest,id=R&&espnId(name,team),r=id&&R[id];if(!r)return null;const q=(r[0]+REST.p*REST.n)/(r[1]+REST.n);return q>=REST.min?{q,sat:r[0],n:r[1],miss:r[2]}:null}
-function availW(name,p,raw,gs){const e=irEntry(name,p.team),w=gs.map(g=>g?1:0),first=gs.findIndex(Boolean),longInj=/^INJ/.test(p.inj||"");let code=null;
+function restOdds(name,team){const R=(D.injreport||{}).rest,id=R&&espnId(name,team),r=id&&R[id];if(!r)return null;const q=(r[0]+REST.p*REST.n)/(r[1]+REST.n);return {q,sat:r[0],n:r[1],miss:r[2]}}
+function availW(name,p,raw,gs){const e=irEntry(name,p.team),w=gs.map(g=>g?1:0),first=gs.findIndex(Boolean),longInj=/^INJ/.test(p.inj||"");let code=null,lt=0;
   if(e&&e.fs==="OFS")return {w:w.map(()=>0),code:"OFS"};
   if(!e||!e.ret){if(longInj)return {w:w.map(()=>0),code:"INJ"}}
   if(e){const st=e.st||"";
@@ -2829,13 +2830,15 @@ function availW(name,p,raw,gs){const e=irEntry(name,p.team),w=gs.map(g=>g?1:0),f
     const b=e.b2b||[];if(b.length>=2&&(e.why==="mgmt"||e.why==="rest")){const r=b.filter(x=>x[2]).length/b.length;
       gs.forEach((g,i)=>{if(!g||!w[i])return;const prev=new Date(g[0]+"T12:00:00");prev.setDate(prev.getDate()-1);
         if(i>0?raw[i-1]:games(p.team,[prev])[0]){if(r<w[i]){w[i]=r;code=code||"B2B"}}});return {w,code}}}
-  const r=restOdds(name,p.team);if(r)gs.forEach((g,i)=>{if(!g||!w[i]||r.miss===ymd(dayBefore(g[0])))return;if((i>0?raw[i-1]:games(p.team,[dayBefore(g[0])])[0])&&1-r.q<w[i]){w[i]=1-r.q;code=code||"B2B"}});
-  return {w,code}}
+  const r=restOdds(name,p.team);if(r)gs.forEach((g,i)=>{if(!g||!w[i]||r.miss===ymd(dayBefore(g[0])))return;if((i>0?raw[i-1]:games(p.team,[dayBefore(g[0])])[0])&&1-r.q<w[i]){w[i]=1-r.q;if(r.q>=REST.min)code=code||"B2B";else lt=r.q}});
+  return {w,code,lt}}
 function prepEntry(name,p,el,days){const raw=games(p.team,days),gs=raw.map(g=>g&&!tipped(g)?g:null),A=availW(name,p,raw,gs);
-  return {name,p,el:elOf(el,p.pos),gs,av:A.w,code:A.code,lost:gs.reduce((a,g,i)=>a+(g?1-A.w[i]:0),0),from:0,to:6}}
-// healthy players, plus injured-list players who are due back this week (from their return date)
-function prepPool(t,days){const c=ctx("season").idx,end=ymd(days[6]);return t.roster.filter(r=>{if(!/^IL/.test(r.slot))return true;const p=look(c,r.name),e=p&&irEntry(r.name,p.team);return !!(e&&e.ret&&e.fs!=="OFS"&&e.ret<=end)})
-  .map(r=>{const p=blendP(r.name);return p?{...prepEntry(r.name,p,r.el,days),il:/^IL/.test(r.slot)}:null}).filter(Boolean)}
+  return {name,p,el:elOf(el,p.pos),gs,av:A.w,code:A.code,lt:A.lt||0,lost:gs.reduce((a,g,i)=>a+(g?1-A.w[i]:0),0),from:0,to:6}}
+// healthy players, plus injured-list players who are due back this week (from their return date, or their next game once nobody lists them as hurt)
+function prepPool(t,days){const c=ctx("season").idx,end=ymd(days[6]);return t.roster.filter(r=>{if(!/^IL/.test(r.slot))return true;const p=look(c,r.name),e=p&&irEntry(r.name,p.team);if(p&&!e&&/^[PQD]?$/.test(r.st||"")&&!/^INJ/.test(p.inj||""))return true;return !!(e&&e.ret&&e.fs!=="OFS"&&e.ret<=end)})
+  .map(r=>{const p=blendP(r.name);if(!p)return null;const x={...prepEntry(r.name,p,r.el,days),il:/^IL/.test(r.slot)};
+    // on IL with a tag but no report: he misses his next game, unless he's one who only rests second nights (availW has those)
+    if(x.il&&r.st&&!irEntry(r.name,p.team)&&!((restOdds(r.name,p.team)||{}).q>=REST.min)){const i=x.gs.findIndex(Boolean);if(i>=0)x.av[i]=0}return x}).filter(Boolean)}
 // the same players within the roster limit: someone due back from IL takes an open spot, else the spot of the weakest player from his
 // first game on. On your team nobody ranked in the top 120 or on your keep list goes, and he stays on IL instead
 function prepRoom(t,days){const l=prepPool(t,days),me=myTeam(),own=!!me&&t.id===me.id,keep=keepSet(),ok=okSet(),c=ctx("season").idx;let room=rosterCap()-actN(t),out=l.filter(x=>!x.il);
@@ -2905,8 +2908,11 @@ function prepCalc(lw,days,done){const key=prepKey(lw);if(PREPJ&&PREPJ.key===key)
 // the plan search for one team, yours or your opponent's. pool = its players this week, tot = its totals so far, vs(list) = the other
 // team's projected week, left = adds left, keep = players it never drops, fresh = this week's adds (they can be streamed out again),
 // now = the spots already locked today and the live games (clSide), any = hot players can be dropped too: your plan won't suggest it, but your opponent might still do it
-function prepSide({t,pool,tot,now:td,vs,left,fas,days,keep,ok:okd,stay,fresh,seen,any}){
-  const c=ctx0("season"),act=pool.filter(x=>!x.il),spare=Math.max(0,rosterCap()-actN(t));
+// rest = your players who are likely to sit: {x, i: the day he can go to IL, j: his next game (7 = not this week)}. fill = weak players off IL, who can be dropped again
+function prepSide({t,pool,tot,now:td,vs,left,fas,days,keep,ok:okd,stay,rest=[],fill=new Set(),fresh,seen,any}){
+  const c=ctx0("season"),rs=new Map(rest.map(r=>[r.x.name,r])),act=pool.filter(x=>!x.il).map(x=>rs.has(x.name)?{...x,to:rs.get(x.name).i-1}:x);
+  // open spots, each from the day it opens
+  const spots=[...Array(Math.max(0,rosterCap()-actN(t))).fill(0).map(f=>({f})),...rest.map(r=>({f:r.i,x:r.x}))].sort((a,b)=>a.f-b.f),spare=spots.length;
   const res=(list,A)=>{const cs=prepOdds(A,vs(list));return {list,A,cs,win:prepWin(cs),cats:cs.reduce((a,q)=>a+(q.p||0),0)}},run=list=>res(list,weekProj(list,days,tot,td));
   // the same odds, quicker: the search meets the same players on the same day thousands of times, so each day's lineup is added up
   // once and found again by the sum of its players' random numbers (.h) in `seen`
@@ -2920,18 +2926,20 @@ function prepSide({t,pool,tot,now:td,vs,left,fas,days,keep,ok:okd,stay,fresh,see
   const ODDS=r=>r.win+.04*r.cats+.015*r.A.gp,WIN=r=>r.win+.02*r.cats,GAMES=r=>r.A.gp+.3*r.win;
   // who can go: the players you said you'd drop, then this week's adds, then the weakest ones
   const std=dropStd(t.roster,fresh,any).map(n=>act.find(x=>x.name===n)).filter(x=>x&&!x.code),yes=okd?act.filter(x=>okd.has(x.name)).sort((a,b)=>a.p.value-b.p.value):[];
-  const drops=[...yes,...std.filter(x=>!yes.includes(x)).sort((a,b)=>fresh.has(norm(b.name))-fresh.has(norm(a.name)))].filter(x=>!keep.has(x.name)).slice(0,Math.max(PREP_DROPS,Math.min(5,yes.length)));
+  const drops=[...yes,...std.filter(x=>!yes.includes(x)).sort((a,b)=>fresh.has(norm(b.name))-fresh.has(norm(a.name)))].filter(x=>!keep.has(x.name)&&!rs.has(x.name)).slice(0,Math.max(PREP_DROPS,Math.min(5,yes.length)));
   // a move: {k:"add" or "back" (off IL), f: day, add: who comes in, drop: who goes, or null for an open spot}
-  const nm=x=>x?x.name:null,isDrop=x=>drops.some(d=>d.name===x.name),open=mv=>mv.filter(m=>!m.drop).length;
+  const nm=x=>x?x.name:null,isDrop=x=>drops.some(d=>d.name===x.name),opens=mv=>mv.filter(m=>!m.drop).sort((a,b)=>a.f-b.f),open=mv=>opens(mv).length,strm=m=>m.k==="add"||fill.has(m.add.name);
   const build=(mv,how=run)=>{const last=new Map(mv.filter(m=>m.drop).map(m=>[m.drop.name,m.f-1])),to=n=>last.has(n)?last.get(n):6;
     return how([...act.map(x=>last.has(x.name)?{...x,to:to(x.name)}:x),...mv.map(m=>({...m.add,from:m.f,to:to(m.add.name)}))])},est=mv=>build(mv,fast);
+  // someone who only rests a second night loses his tag after it, and a healthy player on IL blocks every add until he's back in the lineup
+  const shut=new Set(rest.filter(r=>r.x.code==="B2B").flatMap(r=>[...Array(r.j-r.i-1)].map((_,k)=>r.i+1+k)));
   // every open spot is used once, nobody goes twice, and a streamer has to be here before he goes
-  const ok=mv=>{const gone=new Set();if(open(mv)>spare)return false;return mv.every(m=>{if(!m.drop)return true;if(gone.has(m.drop.name))return false;gone.add(m.drop.name);const a=mv.find(q=>q.add.name===m.drop.name);return a?a.k==="add"&&a.f<m.f:isDrop(m.drop)})};
+  const ok=mv=>{const gone=new Set(),op=opens(mv);if(op.length>spare||op.some((m,i)=>m.f<spots[i].f)||mv.some(m=>m.k==="add"&&shut.has(m.f)))return false;return mv.every(m=>{if(!m.drop)return true;if(gone.has(m.drop.name))return false;gone.add(m.drop.name);const a=mv.find(q=>q.add.name===m.drop.name);return a?strm(a)&&a.f<m.f:isDrop(m.drop)})};
   const sorted=mv=>mv.slice().sort((a,b)=>a.f-b.f||(a.k==="back"?0:1)-(b.k==="back"?0:1)||!!a.drop-!!b.drop);
   // players due back take an open spot first come first served, else the spot whose player is missed least. No one to drop: he stays on IL
   const backs=pool.filter(x=>x.il).map(ilBack).filter(b=>b.f>=0).sort((a,b)=>a.f-b.f);
-  let base=[];for(const b of backs){if(b.out)continue;if(stay&&stay.has(b.x.name)){b.stay=1;continue}let bv=null;
-    for(const d of [null,...drops]){const mv=[...base,{k:"back",f:b.f,add:b.x,drop:d}];if(!ok(mv))continue;const v=ODDS(build(mv));if(!bv||v>bv.v)bv={v,mv};if(!d)break}
+  let base=[];for(const b of [...backs,...rest.filter(r=>r.j<7).map(r=>({x:r.x,f:r.j,rest:1}))].sort((a,b)=>a.f-b.f||!!a.rest-!!b.rest)){if(b.out)continue;if(stay&&stay.has(b.x.name)){b.stay=1;continue}let bv=null;
+    for(const d of [null,...drops,...base.filter(m=>fill.has(m.add.name)).map(m=>m.add)]){const mv=[...base,{k:"back",f:b.f,add:b.x,drop:d,...(b.rest?{rest:1}:{})}];if(!ok(mv))continue;const v=ODDS(build(mv));if(!bv||v>bv.v)bv={v,mv};if(!d)break}
     if(bv){base=bv.mv;b.drop=base[base.length-1].drop}else b.full=true}
   const now=build(base);
   const shortBy=sc=>fas.map(x=>({x,e:sc(fast([...now.list,x]))})).sort((a,b)=>b.e-a.e).slice(0,24).map(o=>o.x);
@@ -2941,13 +2949,13 @@ function prepSide({t,pool,tot,now:td,vs,left,fas,days,keep,ok:okd,stay,fresh,see
   // or ahead of another streamer, who then comes in on a later day
   const more=(mv,s,f)=>{const gone=new Set(mv.map(m=>nm(m.drop))),N={k:"add",f,add:s},L=[],left=drops.filter(d=>!gone.has(d.name));
     if(open(mv)<spare)L.push([...mv,{...N,drop:null}]);for(const d of left)L.push([...mv,{...N,drop:d}]);
-    for(const z of mv)if(z.k==="add"&&z.f<f&&!gone.has(z.add.name))L.push([...mv,{...N,drop:z.add}]);
+    for(const z of mv)if(strm(z)&&z.f<f&&!gone.has(z.add.name))L.push([...mv,{...N,drop:z.add}]);
     mv.forEach((m,i)=>{if(m.k==="back"&&m.f>f)for(const d of [s,...left]){const nx=mv.map((q,j)=>j===i?{...q,drop:d}:q).concat({...N,drop:m.drop});if(ok(nx))L.push(nx)}
-      if(m.k==="add")for(let g=f+1;g<7;g++)if(m.add.av[g]>=.5){const nx=mv.map((q,j)=>j===i?{...q,f:g,drop:s}:q).concat({...N,drop:m.drop});if(ok(nx))L.push(nx)}});return L};
+      if(m.k==="add")for(let g=f+1;g<7;g++)if(m.add.av[g]>=.5){const nx=mv.map((q,j)=>j===i?{...q,f:g,drop:s}:q).concat({...N,drop:m.drop});if(ok(nx))L.push(nx)}});return rest.length?L.filter(ok):L};
   const swapAdd=(mv,i,s)=>mv.map((q,k)=>k===i?{...q,add:s}:nm(q.drop)===mv[i].add.name?{...q,drop:s}:q);
   const skip=(mv,i)=>mv.filter((q,k)=>k!==i).map(q=>nm(q.drop)===mv[i].add.name?{...q,drop:mv[i].drop}:q);
   // the same move through another spot. If another move uses that spot, the two trade places
-  const swapDrop=(mv,i)=>{const m=mv[i];return [null,...drops,...mv.filter(q=>q.k==="add"&&q.f<m.f).map(q=>q.add)].filter(d=>nm(d)!==nm(m.drop)).map(d=>{
+  const swapDrop=(mv,i)=>{const m=mv[i];return [null,...drops,...mv.filter(q=>strm(q)&&q.f<m.f).map(q=>q.add)].filter(d=>nm(d)!==nm(m.drop)).map(d=>{
     const j=d||open(mv)>=spare?mv.findIndex((q,k)=>k!==i&&nm(q.drop)===nm(d)):-1;return {d,j,mv:mv.map((q,k)=>k===i?{...q,drop:d}:k===j?{...q,drop:m.drop}:q)}}).filter(o=>ok(o.mv))};
   const adds=mv=>mv.map((m,i)=>i).filter(i=>mv[i].k==="add");
   // an add that doesn't move the odds is worth more in hand, in case someone gets hurt
@@ -2967,9 +2975,9 @@ function prepSide({t,pool,tot,now:td,vs,left,fas,days,keep,ok:okd,stay,fresh,see
     best.mv.forEach((m,i)=>{const d0=best.mv[i].drop;if(!d0||!isDrop(d0))return;const e=swapDrop(best.mv,i).filter(o=>o.j<0&&o.d&&isDrop(o.d)&&srk(o.d.name)>srk(d0.name)).map(o=>at(o.mv)).filter(o=>o.v>=best.v-eps).sort((a,b)=>srk(b.mv[i].drop.name)-srk(a.mv[i].drop.name))[0];if(e)best=e});
     return pack(best.mv)};
   // a finished plan: moves by day, the odds after each add (players due back are counted from the start), and what changing a single move does to the whole plan
-  const pack=mv0=>{const mv=sorted(mv0),end=build(mv),st=[];let q=mv,r=end;for(const i of adds(mv).reverse()){st[i]=r;q=skip(q,i);r=build(q)}
+  const pack=mv0=>{const mv=sorted(mv0),end=build(mv),st=[],via=new Map(opens(mv).map((m,i)=>[m,spots[i].x]));let q=mv,r=end;for(const i of adds(mv).reverse()){st[i]=r;q=skip(q,i);r=build(q)}
     const memo=[];let p=now;
-    const plan=mv.map((m,i)=>{const y=end.list.find(x=>x.name===m.add.name),o={...m,win:p.win,use:end.A.on.map(on=>on.includes(y)?1:0)};
+    const plan=mv.map((m,i)=>{const y=end.list.find(x=>x.name===m.add.name),o={...m,via:via.get(m),win:p.win,use:end.A.on.map(on=>on.includes(y)?1:0)};
       if(m.k==="add"){o.gain=st[i].cs.map((x,j)=>(x.p||0)-(p.cs[j].p||0));p=st[i];o.win=p.win}return o});
     const opts=i=>{if(memo[i])return memo[i];const m=mv[i],inP=new Set(mv.flatMap(x=>[x.add.name,nm(x.drop)])),D_=[],A_=[],put=(l,k,x,nx)=>{const win=est(nx).win;if(win>=end.win-.06)l.push({k,x,win,even:win>=end.win-.02,mv:nx})};
       for(const o of swapDrop(mv,i))if(!(o.j>=0&&o.j<i&&mv[o.j].f===m.f))put(D_,"drop",o.d,o.mv); // same-day pair: offered on the first move
@@ -2977,7 +2985,7 @@ function prepSide({t,pool,tot,now:td,vs,left,fas,days,keep,ok:okd,stay,fresh,see
       const by=(a,b)=>b.win-a.win;return memo[i]=[...D_.sort(by).slice(0,2),...A_.sort(by).slice(0,3),...(m.k==="add"?[{k:"skip",win:build(skip(mv,i)).win,mv:skip(mv,i)}]:[])]};
     return {cur:end,mv,plan,n:adds(mv).length,win:end.win,rec:prepRec(end.cs),gp:end.A.gp,opts,pick:(i,j)=>pack(opts(i)[j].mv)}};
   const short0=shortBy(ODDS);
-  return {now,backs,spare,std:std.map(nm),near:short0,stuck:open(base)>=spare&&drops.every(d=>base.some(m=>nm(m.drop)===d.name)),fast,est,pack,search,skip,swapAdd,trim,ODDS,WIN,GAMES}}
+  return {now,backs,spare,std:std.map(nm),near:short0,rest,stuck:!rest.length&&open(base)>=spare&&drops.every(d=>base.some(m=>nm(m.drop)===d.name)),fast,est,pack,search,skip,swapAdd,trim,ODDS,WIN,GAMES}}
 // the adds your opponent has left can hurt you: the moves that help them most against `mine`, your projected week, and what's left of
 // those moves when you take one of the players first (they take the next best one instead)
 function* prepReply(o,mine,ban){const Z=prepSide({...o,vs:()=>mine,fas:o.fas.filter(x=>!ban.has(x.name))}),P=yield* Z.search(Z.WIN,.01),mem=new Map(),adds=P.plan.filter(m=>m.k==="add").map(m=>m.add.name);
@@ -2990,11 +2998,21 @@ function* prepReply(o,mine,ban){const Z=prepSide({...o,vs:()=>mine,fas:o.fas.fil
   return {adds,A:list=>of(list).A,mv:list=>of(list).mv.filter(m=>m.k==="add").sort((a,b)=>a.f-b.f)}}
 // whether your opponent's adds are counted. On unless you turn it off on the plan's card
 let prepHis=true;
+// your players who might miss a game this week: likely (q >= half: he's left out of that day's lineup) or a fair chance (second night of a
+// back-to-back, already taken off his numbers). i = the day he can go to IL, j = his next game after it (7 = none this week).
+// Say he sits or plays (Adjust) and the plan follows that
+const SITMIN=.22,sitSay=q=>{const [w,d]=(prSay.get(q.x.name)||"").split("|");return d===q.day?w:""};
+function prepSits(t,pool){return pool.filter(x=>!x.il&&(x.code||x.lt>=SITMIN)).map(x=>{const like=x.av.findIndex((w,k)=>x.gs[k]&&w<.5),i=like>=0?like:x.lt>=SITMIN?x.av.findIndex((w,k)=>x.gs[k]&&w===1-x.lt):-1;if(i<0)return null;
+    const said=sitSay({x,day:x.gs[i][0]}),sit=said?said==="sits":like>=0,q=1-x.av[i];
+    if(said){const w=sit?0:1;x.lost-=w-x.av[i];x.av[i]=w;if(sit)x.code=x.code||"B2B"}
+    // the league already lists him as hurt: he can go to IL today
+    const st=(t.roster.find(r=>r.name===x.name)||{}).st,j=x.av.findIndex((w,k)=>k>i&&w>=.5);
+    return {x,g:i,i:st&&!x.av.some((w,k)=>k<i&&w>=.5)?0:i,j:j<0?7:j,q,sit,said,day:x.gs[i][0]}}).filter(Boolean).sort((a,b)=>a.i-b.i)}
 function* prepCalc0(lw,days){const me=myTeam(),opp=weekOpp(lw);if(!me||!opp)return null;
   const live=lw===D.league.week,SB=live&&D.score?sbTotals():null,TS=SB&&sbTeams(),now0=(t,l)=>clNow(t,TS&&TS.find(x=>x.id===t.id),days,l),tot=t=>live?(SB&&SB[t.id]?baseOf(SB[t.id]):liveBase(t.id)):null,bB=tot(opp);
   // the weekly add limit, less the adds already made this week (live week). A team that's locked out can't add anyone
   const maxA=D.league.maxadds||PREP_ADDS,made=t=>live?((D.league.adds||{})[t.id]||[]):[],leftOf=t=>Math.max(0,maxA-made(t).length),left=leftOf(me),hisLeft=noTrade().has(opp.id)?0:leftOf(opp);
-  const mine=prepPool(me,days),theirs=prepPool(opp,days),taken=rostered(),keep=keepSet();
+  const mine=prepPool(me,days),theirs=prepPool(opp,days),taken=rostered(),keep=keepSet(),sits=prepSits(me,mine);
   const fas=ctx0("season").list.filter(p=>!taken.has(norm(p.name))&&!/^INJ/.test(p.inj||"")&&p.rank<=300&&p.g>=5).map(p=>{const x={...prepEntry(p.name,blendP(p.name)||p,null,days),fa:1},w=wvDay(p.name);if(w>etDay()){x.wv=w;x.av=x.av.map((v,i)=>ymd(days[i])<w?0:v)}return x}).filter(x=>(!x.code||x.code==="B2B")&&x.av.some(w=>w>=.5));
   [...mine,...theirs,...fas].forEach(x=>{x.h=1+Math.floor(Math.random()*2**46)});
   const args=(t,pool,l,kp)=>({t,pool,tot:tot(t),now:now0(t,pool),left:l,fas,days,keep:kp,fresh:new Set(made(t).map(a=>norm(a[1]))),seen:days.map(()=>new Map())}),M={...args(me,mine,left,keep),ok:okSet()},O={...args(opp,theirs,hisLeft,new Set()),any:1};
@@ -3002,8 +3020,14 @@ function* prepCalc0(lw,days){const me=myTeam(),opp=weekOpp(lw);if(!me||!opp)retu
   // first your best plan against the team they have now, then their best answer to it, then your plans against that
   let Q=prepSide({...M,vs:()=>B0}),his=null;
   // someone weak due back from IL, who needs a drop: leave him out when your odds are better without him (unless you said he's back)
-  const weak=Q.backs.filter(b=>!b.out&&!b.said&&b.drop&&!keep.has(b.x.name)&&(look(ctx0("season").idx,b.x.name)||{rank:999}).rank>120);
-  if(weak.length){const a=yield* Q.search(Q.WIN,.01),stay=new Set(weak.map(b=>b.x.name)),Z=prepSide({...M,stay,vs:()=>B0}),z=yield* Z.search(Z.WIN,.01);if(z.win>a.win+.01){M.stay=stay;Q=Z}}
+  const rk=n=>(look(ctx0("season").idx,n)||{rank:999}).rank,weakIL=me.roster.filter(r=>/^IL/.test(r.slot)&&!keep.has(r.name)&&rk(r.name)>120&&!Q.backs.some(b=>b.x.name===r.name&&b.said&&!b.out)).map(r=>r.name).sort((a,b)=>rk(b)-rk(a));
+  const weak=Q.backs.filter(b=>!b.out&&b.drop&&weakIL.includes(b.x.name)).map(b=>b.x.name),sit=sits.filter(r=>r.sit),room=(D.league.il||0)-me.roster.filter(r=>/^IL/.test(r.slot)).length;
+  const ways=weak.length?[{stay:weak}]:[];
+  // someone who's likely to sit: on IL he opens a spot until his next game. If IL is full, a weak player there makes room, dropped or back in the lineup that day
+  const cap=Math.max(0,room+weakIL.length),sets=!left||!cap?[]:sit.length>cap&&cap===1?sit.slice(0,3).map(r=>[r]):sit.length?[sit.slice(0,cap)]:[];
+  for(const rest of sets){const cut=weakIL.slice(0,Math.max(0,rest.length-room)),fill=new Set(weakIL);
+    ways.push({rest,fill,stay:[...new Set([...weak,...cut])],cut});if(cut.length&&cut.every(n=>Q.backs.some(b=>b.x.name===n&&!b.out&&b.f<=rest[0].i)))ways.push({rest,fill,stay:[]})}
+  if(ways.length){let a=yield* Q.search(Q.WIN,.01);for(const w of ways){const N={...M,stay:new Set(w.stay),rest:w.rest,fill:w.fill,cut:w.cut},Z=prepSide({...N,vs:()=>B0}),z=yield* Z.search(Z.WIN,.01);if(z.win>a.win+.01){a=z;Q=Z;Object.assign(M,N)}}}
   if(count){const P=yield* Q.search(Q.WIN,.01);his=yield* prepReply(O,P.cur.A,new Set(adds(P)));if(his)Q=prepSide({...M,vs:his.A})}
   // category leans: guard stats (3PM, STL, AST, FT%) or big stats (REB, BLK, FG%)
   const lean=ix=>r=>Q.ODDS(r)+.25*ix.reduce((a,i)=>a+(r.cs[i].p||0),0);
@@ -3020,7 +3044,7 @@ function* prepCalc0(lw,days){const me=myTeam(),opp=weekOpp(lw);if(!me||!opp)retu
   // Long shots are left out, and categories that matter less than a third as much as the first one
   const with1=fas.map(x=>Q.fast([...now.list,x]).cs),aim=now.cs.map((q,j)=>{const best=with1.map(cs=>cs[j].p==null?0:cs[j].p-q.p).sort((a,b)=>b-a).slice(0,3),up=best.reduce((a,b)=>a+b,0)/3;
     return {lab:q.lab,i:j,gain:q.p==null||q.p<=.1||S.punt.has(j)?0:prepWin(now.cs.map((z,k)=>k===j?{...z,p:Math.min(1,z.p+up)}:z))-now.win}}).sort((a,b)=>b.gain-a.gain).filter((o,i,l)=>o.gain>=.01&&o.gain>=l[0].gain/3).slice(0,4);
-  return {me,opp,live,B0,now,plans,mine,theirs,backs:Q.backs,spare:Q.spare,std:Q.std,stuck:Q.stuck,keep,win0:now.win,rec0:prepRec(now.cs),left,used:made(me).length,maxA,aim,hisLeft,his,count}}
+  return {me,opp,live,B0,now,plans,mine,theirs,backs:Q.backs,rest:Q.rest,cut:M.cut||[],sits,spare:Q.spare,std:Q.std,stuck:Q.stuck,keep,win0:now.win,rec0:prepRec(now.cs),left,used:made(me).length,maxA,aim,hisLeft,his,count}}
 // who decides a category: top producers on each side (for FG%/FT%, the biggest help or drag on the team's percentage)
 const PLG={fgp:.47,ftp:.78};
 function prepWho(P,k){const rows=[];for(const [x,g] of P.st){const p=x.p;
@@ -3048,15 +3072,15 @@ function prepHTML(lw,days,open){if(!D.league||lw==null||days.every(d=>ymd(d)<etD
   const mvRow=(m,i)=>{const o=PL.opts(i),w0=i?R.plan[i-1].win:R.win0,up=Math.round(m.win*100)>Math.round(w0*100),ev=o.filter(x=>x.even).length,open=S.prepOpen===i,on=m.use.map((u,j)=>u?PD3[j]:"").filter(Boolean).join(", ");
     const opt=(x,j)=>`<button class="pr-op" data-prsw="${i}|${j}">${x.x?prAv(x.x):`<span class="pr-sk">${ph("x",12,"b")}</span>`}<b>${x.x?pn(x.x.name):x.k==="drop"?"Nobody, use the open spot":"Skip, save the add"}</b><small class="${x.win>PL.win+.005?"up":""}">${x.even&&Math.round(x.win*100)===Math.round(PL.win*100)?"Even · ":""}${pctTxt(x.win)}</small></button>`;
     const grp=(k,l)=>{const h=o.map((x,j)=>x.k===k?opt(x,j):"").join("");return h?`<div class="pr-og">${l?`<span>${l}</span>`:""}${h}</div>`:""};
-    return `<div class="pr-m${open?" open":""}"><div class="pr-mr" data-propen="${i}"><span class="pr-dd">${i&&R.plan[i-1].f===m.f?"":`<small>${dayNm(m.f)}</small><b>${days[m.f].getDate()}</b>`}</span><span class="pr-pp" data-pl="${esc(m.add.name)}">${prAv(m.add)}</span><div class="pr-mx"><b data-pl="${esc(m.add.name)}">${pn(m.add.name)}</b><small>${m.k==="back"?"off IL"+(m.drop?", ":""):""}${m.drop?`for ${pn(m.drop.name)}`:m.k==="back"?"":"open spot"}${m.add.wv?" · waiver claim":""}</small></div><button class="pr-ob${ev?" ev":""}" aria-expanded="${open}" aria-label="${m.k==="add"?pctTxt(m.win)+" to win. ":""}Details and other options${ev?`, ${ev} within 2%`:""}">${m.k==="add"?`<span${up?' class="up"':""}>${pctTxt(m.win)}</span>`:""}${ph("next",11,"b")}</button></div>
+    return `<div class="pr-m${open?" open":""}"><div class="pr-mr" data-propen="${i}"><span class="pr-dd">${i&&R.plan[i-1].f===m.f?"":`<small>${dayNm(m.f)}</small><b>${days[m.f].getDate()}</b>`}</span><span class="pr-pp" data-pl="${esc(m.add.name)}">${prAv(m.add)}</span><div class="pr-mx"><b data-pl="${esc(m.add.name)}">${pn(m.add.name)}</b><small>${m.k==="back"?"off IL"+(m.drop?", ":""):""}${m.drop?`for ${pn(m.drop.name)}`:m.k==="back"?"":m.via?pn(m.via.name)+" to IL":"open spot"}${m.add.wv?" · waiver claim":""}</small></div><button class="pr-ob${ev?" ev":""}" aria-expanded="${open}" aria-label="${m.k==="add"?pctTxt(m.win)+" to win. ":""}Details and other options${ev?`, ${ev} within 2%`:""}">${m.k==="add"?`<span${up?' class="up"':""}>${pctTxt(m.win)}</span>`:""}${ph("next",11,"b")}</button></div>
 ${open?`<div class="pr-os"><p class="pr-od">${on?`Plays ${on}`:"Bench"}${m.k==="add"&&lift(m)?" · "+lift(m):""}${m.add.wv?`. On waivers until ${new Date(m.add.wv+"T12:00").toLocaleDateString([],{weekday:"short"})}, so put in a claim`:""}</p>${grp("drop",m.drop?`Drop instead of ${pn(m.drop.name)}`:"Or drop")}${grp("add",`Add instead of ${pn(m.add.name)}`)}${grp("skip","")}${!m.drop||m.drop.fa?"":`<button class="pr-op pr-nv" data-pdrop="${esc(m.drop.name)}"><span class="pr-sk">${LOCK}</span><b>Never drop ${pn(m.drop.name)}</b></button>`}</div>`:""}</div>`};
   // who misses games this week, on each side: injury code and games lost, or the day he's back
   const d0=ymd(days[0]),d6=ymd(days[6]);
-  const hurt=list=>list.filter(x=>{if(!x.code)return false;const e=irEntry(x.name,x.p.team),back=e&&e.ret&&e.ret>d0&&e.ret<=d6;return x.lost>=.35||x.il&&back}).sort((a,b)=>b.p.value-a.p.value).slice(0,3);
+  const hurt=list=>list.filter(x=>{if(!x.code&&!(x.lt>=SITMIN))return false;const e=irEntry(x.name,x.p.team),back=e&&e.ret&&e.ret>d0&&e.ret<=d6;return x.lost>=(x.code?.35:SITMIN)||x.il&&back}).sort((a,b)=>b.p.value-a.p.value).slice(0,3);
   const chip=x=>{
     const n=x.gs.filter(Boolean).length,bi=x.gs.findIndex((g,i)=>g&&x.av[i]>=.5),zero=x.av.some((w,i)=>x.gs[i]&&w===0);
-    const bk=x.il?ilBack(x):null,t=bk&&bk.f>=0?bk.out?"out":"back "+PDN[bk.f]:x.code==="Q"||x.code==="D"||x.code==="B2B"?"−"+(Math.round(x.lost*10)/10)+"G":bi<0||x.lost>=n-.01&&!x.il?"out":zero||x.il?"back "+PDN[bi]:"−"+Math.round(x.lost)+"G";
-    return `<span class="pr-ijc" data-pl="${esc(x.name)}">${prAv(x)}<em>${pn(x.name)}</em><b class="${x.code==="B2B"?"mg":""}">${x.code}</b><small>${t}</small></span>`};
+    const bk=x.il?ilBack(x):null,t=bk&&bk.f>=0?bk.out?"out":"back "+PDN[bk.f]:!x.code||x.code==="Q"||x.code==="D"||x.code==="B2B"?"−"+(Math.round(x.lost*10)/10)+"G":bi<0||x.lost>=n-.01&&!x.il?"out":zero||x.il?"back "+PDN[bi]:"−"+Math.round(x.lost)+"G";
+    return `<span class="pr-ijc" data-pl="${esc(x.name)}">${prAv(x)}<em>${pn(x.name)}</em><b class="${!x.code||x.code==="B2B"?"mg":""}">${x.code||"B2B"}</b><small>${t}</small></span>`};
   const hm=hurt(R.mine),ho=hurt(R.theirs),hn=hm.length+ho.length;
   // what the plan assumes, in a few words. A tap opens the sheet where you change it
   const outs=R.backs.filter(b=>b.out||b.full||b.stay).map(b=>`${shortName(b.x.name)} ${b.out?"out":b.stay?"left out":"stays on IL"}`),ok=okSet(),nd=R.me.roster.filter(r=>!/^IL/.test(r.slot)&&!R.keep.has(r.name)&&(ok.has(r.name)||R.std.includes(r.name))).length;
@@ -3066,10 +3090,11 @@ ${open?`<div class="pr-os"><p class="pr-od">${on?`Plays ${on}`:"Bench"}${m.k==="
   const none=PL.n?"":P0&&P0.cus?"No adds in this scenario.":!R.left?"No adds left this week.":R.stuck?"No spot to stream with.":"No add beats your roster this week.";
   const fix=none&&R.stuck&&R.left?R.backs.filter(b=>b.drop).map(b=>`<button data-prback="${esc(b.x.name)}">If ${shortName(b.x.name)} isn't back</button>`).join("")+'<button data-prset>Choose who to drop</button>':"";
   // a player on IL who has been cleared blocks every add until he's activated or dropped
-  const blk=R.backs.filter(b=>b.stay&&PL.plan.some(m=>m.k==="add"&&m.f>=b.f)).map(b=>shortName(b.x.name)),note=blk.length?`<p class="pr-none">Once ${blk.join(" and ")} ${blk.length>1?"are":"is"} cleared, drop ${blk.length>1?"them":"him"} to be able to add.</p>`:"";
+  const via=[...new Set(PL.plan.filter(m=>m.via).map(m=>m.via.name))].map(n=>R.rest.find(q=>q.x.name===n)),cut=via.length?R.cut:[],ilNote=via.map(q=>`Once ${shortName(q.x.name)} is listed out or questionable${q.i===q.g?" "+PD3[q.g]:""}, ${cut.length?`drop ${cut.map(shortName).join(" and ")} to make room for him on IL.`:"move him to IL."}`).join(" ");
+  const blk=R.backs.filter(b=>b.stay&&!cut.includes(b.x.name)&&PL.plan.some(m=>m.k==="add"&&m.f>=b.f)).map(b=>shortName(b.x.name)),note=blk.length?`<p class="pr-none">Once ${blk.join(" and ")} ${blk.length>1?"are":"is"} cleared, drop ${blk.length>1?"them":"him"} to be able to add.</p>`:"",ilHow=ilNote?`<p class="pr-none">${ilNote}</p>`:"";
   const W=Math.round(R.win*100),h=`<div class="pr"><div class="pr-hd"><div><b>vs ${esc(R.opp.name)}</b><small>${Math.round(A.gp)} vs ${Math.round(R.B.gp)} games${hn?` · <button data-prhurt aria-expanded="${!!S.prepHurt}">${hn} may sit${ph("next",10,"b")}</button>`:""}</small></div><div class="pr-sc"><b class="${W>50?"up":W<50?"dn":""}">${pctTxt(R.win)}</b><small>to win · ${R.rec[0]}-${R.rec[1]}</small></div></div>
 ${hn&&S.prepHurt?`<div class="pr-ij"><span class="pr-ijm">${hm.map(chip).join("")}</span><span class="pr-ijo">${ho.map(chip).join("")}</span></div>`:""}
-<div class="pr-pl"><div class="pr-plh"><b>${ttl}</b>${P0&&P0.cus?`<button class="lnk" data-prreset>Reset</button>`:R.left?`<span>${R.left} add${R.left>1?"s":""} left</span>`:""}</div>${R.plan.map(mvRow).join("")}${note}${none?`<p class="pr-none">${none}</p>${fix?`<div class="pr-fix">${fix}</div>`:""}`:""}<button class="pr-set" data-prset>${ph("filter",16)}<span>Adjust</span><small>${esc(say)}</small>${ph("next",11,"b")}</button></div>
+<div class="pr-pl"><div class="pr-plh"><b>${ttl}</b>${P0&&P0.cus?`<button class="lnk" data-prreset>Reset</button>`:R.left?`<span>${R.left} add${R.left>1?"s":""} left</span>`:""}</div>${R.plan.map((m,i)=>m.rest&&!m.drop?"":mvRow(m,i)).join("")}${ilHow}${note}${none?`<p class="pr-none">${none}</p>${fix?`<div class="pr-fix">${fix}</div>`:""}`:""}<button class="pr-set" data-prset>${ph("filter",16)}<span>Adjust</span><small>${esc(say)}</small>${ph("next",11,"b")}</button></div>
 <div class="pr-t"><div class="pr-r h"><span class="ya">You</span><span class="yc"></span><span class="yo">Them</span><span class="ybar"></span><span class="ypc">Odds</span><span class="ytg"></span></div>${rows}</div></div>`;
   PREPH={lw,h};return h}
 const prAv=x=>{const src=photo(x.name,x.p.team);return `<span class="av pr-av"><span class="ph${pz(x.name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(x.name))}'))">`:esc(ini(x.name))}</span></span>`};
@@ -3079,11 +3104,12 @@ function prepSheet(){const R=PREPC&&PREPC.R;if(!R)return "";const busy=prepCache
   const sw=(on,at,l)=>`<button class="asw bd-sw" role="switch" aria-checked="${on}" aria-label="${l}" ${at}><i></i></button>`,sec=(l,h)=>h?`<div class="ms">${l}</div>${h}`:"";
   const plans=R.plans.length>1?`<div class="pr-tabs" role="tablist">${R.plans.map((P,i)=>`<button role="tab" aria-selected="${i===pi}" class="${i===pi?"on":""}" data-prpl="${P.k}"><b>${P.lab}</b><small>${pctTxt((P.cus||P).win)} · ${Math.round((P.cus||P).gp)}G</small></button>`).join("")}</div>`:"";
   const backs=R.backs.map(b=>{const i=ilBack(b.x),st=b.stay&&!i.said,o=i.out||st;return `<div class="pr-sw">${prAv(b.x)}<div class="ml"><b>${pn(b.x.name)}</b><p>${st?"Better odds without him":o?"Not back this week":b.full&&!busy?"No spot: nobody you'd drop for "+shortName(b.x.name):"Back "+PD3[b.f>=0?b.f:0]}</p></div>${sw(!o,`data-prback="${esc(b.x.name)}"`,"Back this week")}</div>`}).join("");
+  const sits=R.sits.map(q=>{const b=restOdds(q.x.name,q.x.p.team),B=!irEntry(q.x.name,q.x.p.team)&&b,ps=sitSay(q),on=ps?ps==="sits":q.said?!q.sit:q.sit;return `<div class="pr-sw">${prAv(q.x)}<div class="ml"><b>${pn(q.x.name)}</b><p>${ps?on?`Sits ${PD3[q.g]}`:`Plays ${PD3[q.g]}`:B?`${PD3[q.g]}, ${Math.round(q.q*100)}% to sit. Sat ${B.sat} of ${B.n} second nights`:`${PD3[q.g]}, ${Math.round(q.q*100)}% to sit`}</p></div>${sw(on,`data-prsit="${esc(q.x.name)}"`,"Sits "+PD3[q.g])}</div>`}).join("");
   const h=R.his&&R.count?R.his.mv(PL.cur.list):[],his=R.hisLeft?`<div class="pr-sw"><div class="ml"><b>Count their ${R.hisLeft} add${R.hisLeft>1?"s":""}</b><p>${!prepHis?"Your odds assume they add nobody":busy||!R.count?"The adds that hurt you most":h.length?`Worst case: ${h.map(m=>`${shortName(m.add.name)} ${PD3[m.f]}`).join(", ")}. ${pctTxt(prepWin(prepOdds(PL.cur.A,R.B0)))} if they add nobody`:"No add would hurt you much"}</p></div>${sw(prepHis,"data-prhis","Count their adds")}</div>`:"";
   // everyone on your active roster, lowest ranked first. Lit = the plan can drop him
   const ok=okSet(),lk=R.me.roster.filter(r=>!/^IL/.test(r.slot)).map(r=>({n:r.name,k:(look(idx,r.name)||{}).rank,on:!keep.has(r.name)&&(ok.has(r.name)||R.std.includes(r.name))})).sort((a,b)=>(b.k||999)-(a.k||999)),few=lk.filter((x,i)=>S.prepAll||i<PREP_SHOW||x.on);
   const dr=few.map(x=>`<button aria-pressed="${x.on}" data-pdrop="${esc(x.n)}">${x.on?ph("check",13,"b"):LOCK}${pn(x.n)}${x.k?`<small>#${x.k}</small>`:""}</button>`).join("")+(few.length<lk.length?`<button data-pmore aria-label="Show everyone">+${lk.length-few.length}</button>`:"");
-  return `<div class="mh"><b>Adjust plan</b><small>${busy?ldr("sm","Working out the plan"):pctTxt(PL.win)+" to win"}</small></div>${plans}${sec("Back from IL",backs)}${sec(esc(R.opp.name),his)}${sec("Tap who you'd drop",`<div class="pr-lk">${dr}</div>`)}<button class="btn done" data-mclose>Done</button>`}
+  return `<div class="mh"><b>Adjust plan</b><small>${busy?ldr("sm","Working out the plan"):pctTxt(PL.win)+" to win"}</small></div>${plans}${sec("Sits this week",sits)}${sec("Back from IL",backs)}${sec(esc(R.opp.name),his)}${sec("Tap who you'd drop",`<div class="pr-lk">${dr}</div>`)}<button class="btn done" data-mclose>Done</button>`}
 /* ---------- matchup ---------- */
 function vMatchup(){
   const M=matchCalc();if(!M){$("#mu").innerHTML='<div class="empty">Matchup data isn\'t available yet.</div>';return}
