@@ -1,5 +1,5 @@
 {
- "updated": 1798558917014,
+ "updated": 1798569723525,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -47,24 +47,24 @@
     },
     {
      "slot": "Util",
-     "name": "Day'Ron Sharpe",
+     "name": "Walker Kessler",
      "el": "C"
     },
     {
      "slot": "Util",
-     "name": "Walker Kessler",
+     "name": "Donovan Clingan",
+     "el": "C",
+     "st": "Q"
+    },
+    {
+     "slot": "BN",
+     "name": "Day'Ron Sharpe",
      "el": "C"
     },
     {
      "slot": "BN",
      "name": "Morez Johnson Jr.",
      "el": "F,C"
-    },
-    {
-     "slot": "BN",
-     "name": "Donovan Clingan",
-     "el": "C",
-     "st": "Q"
     },
     {
      "slot": "BN",
@@ -133,6 +133,12 @@
     },
     {
      "slot": "Util",
+     "name": "CJ McCollum",
+     "el": "G",
+     "st": "O"
+    },
+    {
+     "slot": "BN",
      "name": "Isaiah Joe",
      "el": "G,F"
     },
@@ -148,19 +154,8 @@
     },
     {
      "slot": "BN",
-     "name": "Collin Gillespie",
-     "el": "G"
-    },
-    {
-     "slot": "BN",
      "name": "Karl-Anthony Towns",
      "el": "F,C"
-    },
-    {
-     "slot": "IL",
-     "name": "CJ McCollum",
-     "el": "G",
-     "st": "O"
     },
     {
      "slot": "IL",
@@ -184,7 +179,7 @@
     },
     {
      "slot": "G",
-     "name": "Ayo Dosunmu",
+     "name": "Jrue Holiday",
      "el": "G"
     },
     {
@@ -204,18 +199,19 @@
     },
     {
      "slot": "Util",
+     "name": "Ayo Dosunmu",
+     "el": "G"
+    },
+    {
+     "slot": "Util",
      "name": "Jalen Brunson",
      "el": "G"
     },
     {
      "slot": "Util",
-     "name": "Jrue Holiday",
-     "el": "G"
-    },
-    {
-     "slot": "Util",
      "name": "Ryan Rollins",
-     "el": "G"
+     "el": "G",
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -482,7 +478,7 @@
      "slot": "BN",
      "name": "John Collins",
      "el": "F,C",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "IL",
@@ -569,7 +565,7 @@
      "slot": "IL",
      "name": "Darius Garland",
      "el": "G",
-     "st": "Q"
+     "st": "D"
     },
     {
      "slot": "IL",
@@ -598,7 +594,8 @@
     {
      "slot": "F",
      "name": "Jaylen Brown",
-     "el": "G,F"
+     "el": "G,F",
+     "st": "Q"
     },
     {
      "slot": "F",
@@ -917,7 +914,7 @@
     },
     {
      "slot": "C",
-     "name": "Rudy Gobert",
+     "name": "Daniel Gafford",
      "el": "C"
     },
     {
@@ -937,7 +934,7 @@
     },
     {
      "slot": "BN",
-     "name": "Daniel Gafford",
+     "name": "Rudy Gobert",
      "el": "C"
     },
     {
@@ -978,8 +975,8 @@
     },
     "2": {
      "played": 3,
-     "max": 42,
-     "left": 39
+     "max": 27,
+     "left": 24
     }
    },
    "totals": {
@@ -1021,8 +1018,8 @@
    "games": {
     "3": {
      "played": 3,
-     "max": 30,
-     "left": 27
+     "max": 26,
+     "left": 23
     },
     "10": {
      "played": 4,
@@ -1165,8 +1162,8 @@
    "games": {
     "6": {
      "played": 3,
-     "max": 39,
-     "left": 36
+     "max": 36,
+     "left": 33
     },
     "8": {
      "played": 3,
