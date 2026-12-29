@@ -2856,7 +2856,7 @@ function ilBack(x){const f0=x.av.findIndex(w=>w>=.5),say=(prSay.get(x.name)||"")
 // but not while you're looking at the other options or changing something
 let prepLv="";
 function prepLive(){const T=sbTeams();if(!T||!T.every(Boolean)||!LV.games)return;const g=[...new Set(T.flatMap(t=>t.players.filter(p=>p.active&&p.g&&p.g.state!=="pre").map(p=>p.g.id)))];if(g.some(i=>!LV.box[i]))return;
-  const k="1"+g.filter(i=>LV.box[i].final).sort();if(k===prepLv||S.view==="schedule"&&(S.menu||S.prepOpen!=null||pgTouch||PREPC&&PREPC.R&&PREPC.R.plans.some(P=>P.cus)))return;prepLv=k;if(S.view==="schedule")vSchedule()}
+  const k="1"+g.filter(i=>LV.box[i].final).sort();if(k===prepLv||S.view==="schedule"&&(S.menu||S.prepOpen!=null||pgTouch||PREPC&&PREPC.R&&PREPC.R.plans.some(P=>P.cus)))return;prepLv=k;if(S.view==="schedule")vSchedule();else{dirty.add("schedule");flushDirty()}}
 const prepKey=lw=>[lw,prepLv,[...keepSet()].join(),[...prSay].join(),prepHis,D.league.updated,(D.score||{}).updated,(D.injreport||{}).updated,(D.rankings||{}).updated,new Date().getHours()].join("|");
 // the plan you picked, or Best when it is no longer one of them
 const prepPi=R=>Math.max(0,R.plans.findIndex(P=>P.k===S.prepPl));
