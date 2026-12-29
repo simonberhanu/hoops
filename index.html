@@ -3552,6 +3552,9 @@ function vSheet(){$("#ppAct").innerHTML="";if(S.live)vLive();else if(S.race)vRac
 const split=v=>{const m=/^(\d+)-(\d+)$/.exec(v||"");return m?[+m[1],+m[2]]:[0,0]};
 function vPlayer(){
   if(!D||!S.player)return;const name=S.player;S.ppTeam=null;
+  // the player on screen drawn again (a star, fresh data): the page keeps its height until the log is back, or Safari jumps up
+  const body=$("#ppBody"),old=S.glArgs&&S.glArgs.got&&S.glArgs.name===name&&$("#pp").scrollTop>0&&$("#glog .glw"),left=old?old.scrollLeft:0;
+  body.style.minHeight=old?body.offsetHeight+"px":"";
   const RK=["season","m1","w2","w1"],R=RK.map(r=>look(ctx(r).idx,name));const [sz,mo,two,one]=R;const base=sz||mo||two||one;
   const real=base?base.name:name;
   const team=(base||{}).team||"",pos=(base||{}).pos||"",hc=hotcold(real),src=photo(real,team);
@@ -3585,13 +3588,13 @@ ${muCard(real,team)}${trendCard(real)}${noteCard(real)}
 <h3><span>Minutes</span><small id="minSub">last 15 games</small></h3><div id="minChart">${logWait(id)}</div>
 <h3><span>Game log</span><small id="glSub"></small></h3><div id="glog">${logWait(id)}</div>`;
   drawTrends($("#ppBody"));
-  S.glArgs={ab:(pinfo(real,team)||{}).team||espn(team),id,log:[],sz};
+  S.glArgs={name,ab:(pinfo(real,team)||{}).team||espn(team),id,log:[],sz};
   if(!id){$("#minChart").innerHTML=$("#glog").innerHTML='<p class="hint">Game log isn\'t available for this player.</p>';return}
-  gameLog(id).then(log=>pushSettled().then(()=>log)).then(log=>{if(S.player!==name)return;
-    if(!log){$("#minChart").innerHTML=$("#glog").innerHTML='<p class="hint">Couldn\'t load the game log. Check your connection.</p>';return}
+  gameLog(id).then(log=>pushSettled().then(()=>log)).then(log=>{if(S.player!==name){body.style.minHeight="";return}
+    if(!log){body.style.minHeight="";$("#minChart").innerHTML=$("#glog").innerHTML='<p class="hint">Couldn\'t load the game log. Check your connection.</p>';return}
     S.glArgs.log=log;S.glArgs.got=true;
     if(!log.length)$("#minChart").innerHTML='<p class="hint">No games played yet this season.</p>';else drawMinutes(log,sz);
-    drawLog(log,sz);
+    drawLog(log,sz);if(left)$("#glog .glw").scrollLeft=left;body.style.minHeight="";
     const lg=LV.games&&LV.games[S.glArgs.ab];if(!LV.games||Date.now()-LV.at>20000||(lg&&lg.state!=="pre"&&!LV.box[lg.id]))liveTick()});
 }
 function drawMinutes(log,sz){
@@ -3749,7 +3752,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#themeBtn")){const t=theme();setTheme(t==="system"?"light":t==="light"?"dark":"system");return}
   if(e.target.closest("[data-close]")){closePlayer();return}
   const rc=e.target.closest(".rkc[data-r]");if(rc){S.range=rc.dataset.r;save();render();return}
-  if(e.target.closest("#glMore")){S.glAll=!S.glAll;vPlayer();return}
+  if(e.target.closest("#glMore")){S.glAll=!S.glAll;drawLog(S.glArgs.log,S.glArgs.sz);return}
   const ta=e.target.closest("[data-trade]");if(ta){tradeFor(ta.dataset.trade);S.player=null;S.teamPg=null;S.depth=0;history.replaceState(null,"","#trade");closeSheet();showView("trade");return}
   if(e.target.closest("#puntBtn")){S.rcT="builds";S.bdK=null;return}
   const tm=e.target.closest("[data-team]");if(tm){const id=+tm.dataset.team;S.open=S.open===id?null:id;render();return}
