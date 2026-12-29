@@ -1,5 +1,5 @@
 {
- "updated": 1798506575864,
+ "updated": 1798520206812,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -53,8 +53,8 @@
     },
     {
      "slot": "Util",
-     "name": "Donte DiVincenzo",
-     "el": "G,F"
+     "name": "Aday Mara",
+     "el": "C"
     },
     {
      "slot": "BN",
@@ -63,17 +63,17 @@
     },
     {
      "slot": "BN",
-     "name": "Aday Mara",
-     "el": "C"
-    },
-    {
-     "slot": "BN",
      "name": "Walker Kessler",
      "el": "C"
     },
     {
      "slot": "BN",
-     "name": "Alperen \u015eeng\u00fcn",
+     "name": "Dyson Daniels",
+     "el": "G,F"
+    },
+    {
+     "slot": "BN",
+     "name": "Isaiah Hartenstein",
      "el": "F,C"
     },
     {
@@ -277,7 +277,8 @@
     {
      "slot": "F",
      "name": "Derrick Jones Jr.",
-     "el": "F"
+     "el": "F",
+     "st": "Q"
     },
     {
      "slot": "C",
@@ -438,7 +439,7 @@
      "slot": "F",
      "name": "Rui Hachimura",
      "el": "F",
-     "st": "D"
+     "st": "O"
     },
     {
      "slot": "C",
@@ -480,7 +481,8 @@
     {
      "slot": "BN",
      "name": "Joel Embiid",
-     "el": "C"
+     "el": "C",
+     "st": "Q"
     },
     {
      "slot": "IL",
@@ -666,13 +668,13 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Dyson Daniels",
-     "el": "G,F"
+     "name": "James Harden",
+     "el": "G"
     },
     {
      "slot": "G",
-     "name": "James Harden",
-     "el": "G"
+     "name": "Christian Braun",
+     "el": "G,F"
     },
     {
      "slot": "F",
@@ -717,7 +719,7 @@
     },
     {
      "slot": "BN",
-     "name": "Isaiah Hartenstein",
+     "name": "Alperen \u015eeng\u00fcn",
      "el": "F,C"
     },
     {
@@ -1215,6 +1217,12 @@
   ]
  },
  "adds": {
+  "9": [
+   [
+    "2026-12-28",
+    "Christian Braun"
+   ]
+  ],
   "7": [
    [
     "2026-12-28",
@@ -1255,6 +1263,16 @@
   ]
  },
  "picked": {
+  "9": [
+   [
+    "2026-12-28",
+    "Christian Braun"
+   ],
+   [
+    "2026-12-25",
+    "Quentin Grimes"
+   ]
+  ],
   "7": [
    [
     "2026-12-28",
@@ -1353,12 +1371,6 @@
    [
     "2026-12-25",
     "Matisse Thybulle"
-   ]
-  ],
-  "9": [
-   [
-    "2026-12-25",
-    "Quentin Grimes"
    ]
   ],
   "5": [
