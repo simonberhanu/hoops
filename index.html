@@ -3749,7 +3749,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#themeBtn")){const t=theme();setTheme(t==="system"?"light":t==="light"?"dark":"system");return}
   if(e.target.closest("[data-close]")){closePlayer();return}
   const rc=e.target.closest(".rkc[data-r]");if(rc){S.range=rc.dataset.r;save();render();return}
-  if(e.target.closest("#glMore")){S.glAll=!S.glAll;vPlayer();return}
+  if(e.target.closest("#glMore")){S.glAll=!S.glAll;drawLog(S.glArgs.log,S.glArgs.sz);return}
   const ta=e.target.closest("[data-trade]");if(ta){tradeFor(ta.dataset.trade);S.player=null;S.teamPg=null;S.depth=0;history.replaceState(null,"","#trade");closeSheet();showView("trade");return}
   if(e.target.closest("#puntBtn")){S.rcT="builds";S.bdK=null;return}
   const tm=e.target.closest("[data-team]");if(tm){const id=+tm.dataset.team;S.open=S.open===id?null:id;render();return}
