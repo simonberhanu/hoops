@@ -163,6 +163,9 @@ try:
                 ts = re.search(r'F-timestamp[^>]*>\s*(\w{3} \d+), (\d+):\d+ ([ap]m)', row)
                 if not tm or not ts:
                     continue
+                # a commissioner's roster fix isn't a move of that team and doesn't use up an add
+                if "by Commissioner" in row:
+                    continue
                 d = dt.datetime.strptime(f"{ts.group(1)} {today.year}", "%b %d %Y").date()
                 if d > today + dt.timedelta(days=1):
                     d = d.replace(year=today.year - 1)
