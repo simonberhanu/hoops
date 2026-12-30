@@ -1,5 +1,5 @@
 {
- "updated": 1798656037423,
+ "updated": 1798666406055,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -99,7 +99,8 @@
     {
      "slot": "G",
      "name": "Fred VanVleet",
-     "el": "G"
+     "el": "G",
+     "st": "O"
     },
     {
      "slot": "G",
@@ -261,18 +262,19 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Aaron Nesmith",
+     "name": "Cedric Coward",
      "el": "G,F"
     },
     {
      "slot": "G",
-     "name": "Cedric Coward",
+     "name": "Duncan Robinson",
      "el": "G,F"
     },
     {
      "slot": "F",
      "name": "Kevin Durant",
-     "el": "G,F"
+     "el": "G,F",
+     "st": "O"
     },
     {
      "slot": "F",
@@ -301,14 +303,13 @@
     },
     {
      "slot": "BN",
-     "name": "Deni Avdija",
+     "name": "Aaron Nesmith",
      "el": "G,F"
     },
     {
      "slot": "BN",
-     "name": "Derrick Jones Jr.",
-     "el": "F",
-     "st": "Q"
+     "name": "Deni Avdija",
+     "el": "G,F"
     },
     {
      "slot": "BN",
@@ -352,13 +353,13 @@
     },
     {
      "slot": "F",
-     "name": "Giannis Antetokounmpo",
+     "name": "Zion Williamson",
      "el": "F,C"
     },
     {
      "slot": "F",
-     "name": "Toumani Camara",
-     "el": "F"
+     "name": "Collin Murray-Boyles",
+     "el": "F,C"
     },
     {
      "slot": "C",
@@ -382,13 +383,13 @@
     },
     {
      "slot": "BN",
-     "name": "Zion Williamson",
+     "name": "Giannis Antetokounmpo",
      "el": "F,C"
     },
     {
      "slot": "BN",
-     "name": "Collin Murray-Boyles",
-     "el": "F,C"
+     "name": "Toumani Camara",
+     "el": "F"
     },
     {
      "slot": "BN",
@@ -451,7 +452,8 @@
     {
      "slot": "Util",
      "name": "Joel Embiid",
-     "el": "C"
+     "el": "C",
+     "st": "O"
     },
     {
      "slot": "Util",
@@ -597,8 +599,8 @@
     },
     {
      "slot": "F",
-     "name": "Moussa Diabat\u00e9",
-     "el": "F,C"
+     "name": "Jaylen Brown",
+     "el": "G,F"
     },
     {
      "slot": "C",
@@ -622,6 +624,11 @@
     },
     {
      "slot": "BN",
+     "name": "Moussa Diabat\u00e9",
+     "el": "F,C"
+    },
+    {
+     "slot": "BN",
      "name": "Stephon Castle",
      "el": "G,F"
     },
@@ -629,11 +636,6 @@
      "slot": "BN",
      "name": "Grayson Allen",
      "el": "G,F"
-    },
-    {
-     "slot": "BN",
-     "name": "Zach Edey",
-     "el": "C"
     },
     {
      "slot": "BN",
@@ -645,12 +647,6 @@
      "name": "Jalen Smith",
      "el": "F,C",
      "st": "O"
-    },
-    {
-     "slot": "IL",
-     "name": "Jaylen Brown",
-     "el": "G,F",
-     "st": "Q"
     }
    ],
    "record": "42-39-0",
@@ -673,7 +669,8 @@
     {
      "slot": "F",
      "name": "Alperen \u015eeng\u00fcn",
-     "el": "F,C"
+     "el": "F,C",
+     "st": "Q"
     },
     {
      "slot": "F",
@@ -843,7 +840,8 @@
     {
      "slot": "F",
      "name": "LeBron James",
-     "el": "F"
+     "el": "F",
+     "st": "O"
     },
     {
      "slot": "C",
@@ -988,8 +986,8 @@
     },
     "2": {
      "played": 10,
-     "max": 42,
-     "left": 32
+     "max": 39,
+     "left": 29
     }
    },
    "totals": {
@@ -1079,8 +1077,8 @@
    "games": {
     "4": {
      "played": 9,
-     "max": 35,
-     "left": 26
+     "max": 32,
+     "left": 23
     },
     "7": {
      "played": 12,
@@ -1127,13 +1125,13 @@
    "games": {
     "5": {
      "played": 12,
-     "max": 26,
-     "left": 14
+     "max": 29,
+     "left": 17
     },
     "11": {
      "played": 6,
-     "max": 23,
-     "left": 17
+     "max": 21,
+     "left": 15
     }
    },
    "totals": {
@@ -1175,13 +1173,13 @@
    "games": {
     "6": {
      "played": 10,
-     "max": 35,
-     "left": 25
+     "max": 33,
+     "left": 23
     },
     "8": {
      "played": 11,
-     "max": 41,
-     "left": 30
+     "max": 43,
+     "left": 32
     }
    },
    "totals": {
@@ -1473,6 +1471,12 @@
   ]
  },
  "adds": {
+  "4": [
+   [
+    "2026-12-30",
+    "Duncan Robinson"
+   ]
+  ],
   "9": [
    [
     "2026-12-30",
@@ -1543,6 +1547,16 @@
   ]
  },
  "picked": {
+  "4": [
+   [
+    "2026-12-30",
+    "Duncan Robinson"
+   ],
+   [
+    "2026-12-25",
+    "Derrick Jones Jr."
+   ]
+  ],
   "9": [
    [
     "2026-12-30",
@@ -1656,17 +1670,13 @@
     "2026-12-25",
     "Brook Lopez"
    ]
-  ],
-  "4": [
-   [
-    "2026-12-25",
-    "Derrick Jones Jr."
-   ]
   ]
  },
  "wv": {
   "Collin Gillespie": "2026-12-31",
   "Cameron Johnson": "2026-12-31",
+  "Derrick Jones Jr.": "2027-01-01",
+  "Zach Edey": "2027-01-01",
   "Aaron Wiggins": "2026-12-31",
   "Zaccharie Risacher": "2026-12-31",
   "Keaton Wagler": "2027-01-01"
