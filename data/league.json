@@ -1,5 +1,5 @@
 {
- "updated": 1798634639019,
+ "updated": 1798645333372,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -453,7 +453,7 @@
      "el": "C"
     },
     {
-     "slot": "BN",
+     "slot": "Util",
      "name": "Kingston Flemings",
      "el": "G"
     },
@@ -580,7 +580,8 @@
     {
      "slot": "G",
      "name": "Cooper Flagg",
-     "el": "G,F"
+     "el": "G,F",
+     "st": "Q"
     },
     {
      "slot": "G",
@@ -1156,8 +1157,8 @@
    "games": {
     "6": {
      "played": 10,
-     "max": 24,
-     "left": 14
+     "max": 35,
+     "left": 25
     },
     "8": {
      "played": 11,
