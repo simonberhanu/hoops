@@ -1,5 +1,5 @@
 {
- "updated": 1798591358476,
+ "updated": 1798602384876,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -53,14 +53,13 @@
     {
      "slot": "Util",
      "name": "Donovan Clingan",
-     "el": "C",
-     "st": "Q"
+     "el": "C"
     },
     {
      "slot": "BN",
      "name": "Tari Eason",
      "el": "G,F",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -180,8 +179,7 @@
     {
      "slot": "G",
      "name": "Luka Don\u010di\u0107",
-     "el": "G",
-     "st": "Q"
+     "el": "G"
     },
     {
      "slot": "G",
@@ -456,8 +454,7 @@
     {
      "slot": "Util",
      "name": "Joel Embiid",
-     "el": "C",
-     "st": "Q"
+     "el": "C"
     },
     {
      "slot": "BN",
@@ -838,8 +835,7 @@
     {
      "slot": "F",
      "name": "LeBron James",
-     "el": "F",
-     "st": "Q"
+     "el": "F"
     },
     {
      "slot": "C",
