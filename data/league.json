@@ -1,5 +1,5 @@
 {
- "updated": 1798645333372,
+ "updated": 1798656037423,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -166,7 +166,7 @@
      "slot": "IL",
      "name": "Will Riley",
      "el": "F",
-     "st": "Q"
+     "st": "O"
     }
    ],
    "record": "37-44-0",
@@ -180,7 +180,7 @@
      "slot": "G",
      "name": "Kyshawn George",
      "el": "G,F",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "G",
@@ -423,7 +423,8 @@
     {
      "slot": "G",
      "name": "Michael Porter Jr.",
-     "el": "G,F"
+     "el": "G,F",
+     "st": "Q"
     },
     {
      "slot": "F",
@@ -535,7 +536,8 @@
     {
      "slot": "Util",
      "name": "Nic Claxton",
-     "el": "C"
+     "el": "C",
+     "st": "P"
     },
     {
      "slot": "BN",
@@ -670,13 +672,13 @@
     },
     {
      "slot": "F",
-     "name": "Tristan da Silva",
-     "el": "F"
+     "name": "Alperen \u015eeng\u00fcn",
+     "el": "F,C"
     },
     {
      "slot": "F",
-     "name": "Alperen \u015eeng\u00fcn",
-     "el": "F,C"
+     "name": "Mikal Bridges",
+     "el": "F"
     },
     {
      "slot": "C",
@@ -690,17 +692,22 @@
     },
     {
      "slot": "Util",
-     "name": "Darius Acuff Jr.",
-     "el": "G"
-    },
-    {
-     "slot": "Util",
      "name": "Ja'Kobe Walter",
      "el": "G"
     },
     {
+     "slot": "Util",
+     "name": "Khaman Maluach",
+     "el": "C"
+    },
+    {
      "slot": "BN",
-     "name": "Mikal Bridges",
+     "name": "Darius Acuff Jr.",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Tristan da Silva",
      "el": "F"
     },
     {
@@ -748,7 +755,7 @@
      "slot": "F",
      "name": "Saddiq Bey",
      "el": "F",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "F",
@@ -909,18 +916,8 @@
     },
     {
      "slot": "C",
-     "name": "Daniel Gafford",
-     "el": "C"
-    },
-    {
-     "slot": "Util",
-     "name": "LaMelo Ball",
-     "el": "G"
-    },
-    {
-     "slot": "Util",
-     "name": "Dylan Harper",
-     "el": "G,F"
+     "name": "Derik Queen",
+     "el": "F,C"
     },
     {
      "slot": "Util",
@@ -928,14 +925,35 @@
      "el": "G"
     },
     {
+     "slot": "Util",
+     "name": "Jaxson Hayes",
+     "el": "C",
+     "st": "Q"
+    },
+    {
+     "slot": "Util",
+     "name": "Cam Thomas",
+     "el": "G"
+    },
+    {
      "slot": "BN",
-     "name": "Rudy Gobert",
+     "name": "Dylan Harper",
+     "el": "G,F"
+    },
+    {
+     "slot": "BN",
+     "name": "LaMelo Ball",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Daniel Gafford",
      "el": "C"
     },
     {
      "slot": "BN",
-     "name": "Derik Queen",
-     "el": "F,C"
+     "name": "Rudy Gobert",
+     "el": "C"
     },
     {
      "slot": "IL",
@@ -1013,13 +1031,13 @@
    "games": {
     "3": {
      "played": 8,
-     "max": 32,
-     "left": 24
+     "max": 31,
+     "left": 23
     },
     "10": {
      "played": 8,
-     "max": 30,
-     "left": 22
+     "max": 27,
+     "left": 19
     }
    },
    "totals": {
@@ -1210,8 +1228,8 @@
     },
     "12": {
      "played": 8,
-     "max": 29,
-     "left": 21
+     "max": 30,
+     "left": 22
     }
    },
    "totals": {
@@ -1455,6 +1473,26 @@
   ]
  },
  "adds": {
+  "9": [
+   [
+    "2026-12-30",
+    "Khaman Maluach"
+   ],
+   [
+    "2026-12-28",
+    "Christian Braun"
+   ]
+  ],
+  "12": [
+   [
+    "2026-12-30",
+    "Cam Thomas"
+   ],
+   [
+    "2026-12-30",
+    "Jaxson Hayes"
+   ]
+  ],
   "6": [
    [
     "2026-12-30",
@@ -1491,12 +1529,6 @@
     "Kelly Oubre Jr."
    ]
   ],
-  "9": [
-   [
-    "2026-12-28",
-    "Christian Braun"
-   ]
-  ],
   "8": [
    [
     "2026-12-28",
@@ -1511,6 +1543,30 @@
   ]
  },
  "picked": {
+  "9": [
+   [
+    "2026-12-30",
+    "Khaman Maluach"
+   ],
+   [
+    "2026-12-28",
+    "Christian Braun"
+   ],
+   [
+    "2026-12-25",
+    "Quentin Grimes"
+   ]
+  ],
+  "12": [
+   [
+    "2026-12-30",
+    "Cam Thomas"
+   ],
+   [
+    "2026-12-30",
+    "Jaxson Hayes"
+   ]
+  ],
   "6": [
    [
     "2026-12-30",
@@ -1573,16 +1629,6 @@
    [
     "2026-12-25",
     "Matisse Thybulle"
-   ]
-  ],
-  "9": [
-   [
-    "2026-12-28",
-    "Christian Braun"
-   ],
-   [
-    "2026-12-25",
-    "Quentin Grimes"
    ]
   ],
   "8": [
