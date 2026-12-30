@@ -1,5 +1,5 @@
 {
- "updated": 1798613704614,
+ "updated": 1798623972216,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -17,38 +17,29 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Brayden Burries",
-     "el": "G"
-    },
-    {
-     "slot": "G",
      "name": "VJ Edgecombe",
      "el": "G"
     },
     {
+     "slot": "G",
+     "name": "Payton Pritchard",
+     "el": "G"
+    },
+    {
      "slot": "F",
-     "name": "Dyson Daniels",
+     "name": "Josh Hart",
      "el": "G,F"
     },
     {
      "slot": "F",
-     "name": "Morez Johnson Jr.",
-     "el": "F,C"
+     "name": "Tari Eason",
+     "el": "G,F",
+     "st": "Q"
     },
     {
      "slot": "C",
-     "name": "Aday Mara",
-     "el": "C"
-    },
-    {
-     "slot": "Util",
-     "name": "Isaiah Hartenstein",
+     "name": "Morez Johnson Jr.",
      "el": "F,C"
-    },
-    {
-     "slot": "Util",
-     "name": "Walker Kessler",
-     "el": "C"
     },
     {
      "slot": "Util",
@@ -56,25 +47,34 @@
      "el": "C"
     },
     {
-     "slot": "BN",
-     "name": "Tari Eason",
-     "el": "G,F",
-     "st": "O"
-    },
-    {
-     "slot": "BN",
+     "slot": "Util",
      "name": "Day'Ron Sharpe",
      "el": "C"
     },
     {
+     "slot": "Util",
+     "name": "Aday Mara",
+     "el": "C"
+    },
+    {
      "slot": "BN",
-     "name": "Payton Pritchard",
+     "name": "Brayden Burries",
      "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Josh Hart",
+     "name": "Walker Kessler",
+     "el": "C"
+    },
+    {
+     "slot": "BN",
+     "name": "Dyson Daniels",
      "el": "G,F"
+    },
+    {
+     "slot": "BN",
+     "name": "Isaiah Hartenstein",
+     "el": "F,C"
     },
     {
      "slot": "IL",
@@ -98,12 +98,12 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Nickeil Alexander-Walker",
+     "name": "Fred VanVleet",
      "el": "G"
     },
     {
      "slot": "G",
-     "name": "Fred VanVleet",
+     "name": "Dejounte Murray",
      "el": "G"
     },
     {
@@ -113,48 +113,48 @@
     },
     {
      "slot": "F",
-     "name": "Trey Murphy III",
-     "el": "G,F"
+     "name": "Karl-Anthony Towns",
+     "el": "F,C"
     },
     {
      "slot": "C",
-     "name": "Kel'el Ware",
+     "name": "Jakob Poeltl",
      "el": "C"
     },
     {
      "slot": "Util",
-     "name": "Jalen Suggs",
-     "el": "G"
+     "name": "Isaiah Joe",
+     "el": "G,F"
     },
     {
      "slot": "Util",
-     "name": "Mikel Brown Jr.",
-     "el": "G"
+     "name": "Trey Murphy III",
+     "el": "G,F"
     },
     {
      "slot": "Util",
+     "name": "Nickeil Alexander-Walker",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
      "name": "CJ McCollum",
      "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Isaiah Joe",
-     "el": "G,F"
-    },
-    {
-     "slot": "BN",
-     "name": "Jakob Poeltl",
-     "el": "C"
-    },
-    {
-     "slot": "BN",
-     "name": "Dejounte Murray",
+     "name": "Mikel Brown Jr.",
      "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Karl-Anthony Towns",
-     "el": "F,C"
+     "name": "Kel'el Ware",
+     "el": "C"
+    },
+    {
+     "slot": "BN",
+     "name": "Jalen Suggs",
+     "el": "G"
     },
     {
      "slot": "IL",
@@ -178,12 +178,13 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Luka Don\u010di\u0107",
-     "el": "G"
+     "name": "Kyshawn George",
+     "el": "G,F",
+     "st": "Q"
     },
     {
      "slot": "G",
-     "name": "Jrue Holiday",
+     "name": "Jalen Brunson",
      "el": "G"
     },
     {
@@ -193,13 +194,18 @@
     },
     {
      "slot": "F",
-     "name": "Aaron Gordon",
-     "el": "F,C"
+     "name": "Jalen Green",
+     "el": "G,F"
     },
     {
      "slot": "C",
-     "name": "Brook Lopez",
-     "el": "C"
+     "name": "Jaren Jackson Jr.",
+     "el": "F,C"
+    },
+    {
+     "slot": "Util",
+     "name": "Luka Don\u010di\u0107",
+     "el": "G"
     },
     {
      "slot": "Util",
@@ -208,30 +214,24 @@
     },
     {
      "slot": "Util",
-     "name": "Jalen Brunson",
+     "name": "Ryan Rollins",
+     "el": "G",
+     "st": "Q"
+    },
+    {
+     "slot": "BN",
+     "name": "Jrue Holiday",
      "el": "G"
     },
     {
-     "slot": "Util",
-     "name": "Ryan Rollins",
-     "el": "G",
-     "st": "O"
+     "slot": "BN",
+     "name": "Brook Lopez",
+     "el": "C"
     },
     {
      "slot": "BN",
-     "name": "Jalen Green",
-     "el": "G,F"
-    },
-    {
-     "slot": "BN",
-     "name": "Jaren Jackson Jr.",
+     "name": "Aaron Gordon",
      "el": "F,C"
-    },
-    {
-     "slot": "BN",
-     "name": "Kyshawn George",
-     "el": "G,F",
-     "st": "Q"
     },
     {
      "slot": "BN",
@@ -286,11 +286,6 @@
     },
     {
      "slot": "Util",
-     "name": "Deni Avdija",
-     "el": "G,F"
-    },
-    {
-     "slot": "Util",
      "name": "Onyeka Okongwu",
      "el": "C"
     },
@@ -300,15 +295,20 @@
      "el": "G"
     },
     {
+     "slot": "Util",
+     "name": "Lauri Markkanen",
+     "el": "F"
+    },
+    {
+     "slot": "BN",
+     "name": "Deni Avdija",
+     "el": "G,F"
+    },
+    {
      "slot": "BN",
      "name": "Derrick Jones Jr.",
      "el": "F",
      "st": "Q"
-    },
-    {
-     "slot": "BN",
-     "name": "Lauri Markkanen",
-     "el": "F"
     },
     {
      "slot": "BN",
@@ -392,14 +392,14 @@
     },
     {
      "slot": "BN",
+     "name": "Kris Dunn",
+     "el": "G"
+    },
+    {
+     "slot": "IL",
      "name": "Anthony Davis",
      "el": "F,C",
      "st": "O"
-    },
-    {
-     "slot": "BN",
-     "name": "Kris Dunn",
-     "el": "G"
     },
     {
      "slot": "IL",
@@ -417,13 +417,13 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Kingston Flemings",
+     "name": "Daniss Jenkins",
      "el": "G"
     },
     {
      "slot": "G",
-     "name": "Shai Gilgeous-Alexander",
-     "el": "G"
+     "name": "Michael Porter Jr.",
+     "el": "G,F"
     },
     {
      "slot": "F",
@@ -438,13 +438,9 @@
     },
     {
      "slot": "C",
-     "name": "Pascal Siakam",
-     "el": "F,C"
-    },
-    {
-     "slot": "Util",
-     "name": "Keaton Wagler",
-     "el": "G"
+     "name": "John Collins",
+     "el": "F,C",
+     "st": "O"
     },
     {
      "slot": "Util",
@@ -458,13 +454,18 @@
     },
     {
      "slot": "BN",
-     "name": "Daniss Jenkins",
+     "name": "Kingston Flemings",
      "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Michael Porter Jr.",
-     "el": "G,F"
+     "name": "Shai Gilgeous-Alexander",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Pascal Siakam",
+     "el": "F,C"
     },
     {
      "slot": "BN",
@@ -473,9 +474,8 @@
     },
     {
      "slot": "BN",
-     "name": "John Collins",
-     "el": "F,C",
-     "st": "O"
+     "name": "Donte DiVincenzo",
+     "el": "G,F"
     },
     {
      "slot": "IL",
@@ -499,18 +499,13 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Desmond Bane",
-     "el": "G,F"
+     "name": "Brandin Podziemski",
+     "el": "G"
     },
     {
      "slot": "G",
-     "name": "Anthony Black",
-     "el": "G,F"
-    },
-    {
-     "slot": "F",
-     "name": "Domantas Sabonis",
-     "el": "F,C"
+     "name": "Jeremiah Fears",
+     "el": "G"
     },
     {
      "slot": "F",
@@ -518,8 +513,13 @@
      "el": "F"
     },
     {
+     "slot": "F",
+     "name": "Miles Bridges",
+     "el": "F"
+    },
+    {
      "slot": "C",
-     "name": "Victor Wembanyama",
+     "name": "Alex Sarr",
      "el": "C"
     },
     {
@@ -539,23 +539,23 @@
     },
     {
      "slot": "BN",
-     "name": "Alex Sarr",
+     "name": "Desmond Bane",
+     "el": "G,F"
+    },
+    {
+     "slot": "BN",
+     "name": "Anthony Black",
+     "el": "G,F"
+    },
+    {
+     "slot": "BN",
+     "name": "Domantas Sabonis",
+     "el": "F,C"
+    },
+    {
+     "slot": "BN",
+     "name": "Victor Wembanyama",
      "el": "C"
-    },
-    {
-     "slot": "BN",
-     "name": "Brandin Podziemski",
-     "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Jeremiah Fears",
-     "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Miles Bridges",
-     "el": "F"
     },
     {
      "slot": "IL",
@@ -579,18 +579,18 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Stephon Castle",
-     "el": "G,F"
-    },
-    {
-     "slot": "G",
      "name": "Cooper Flagg",
      "el": "G,F"
     },
     {
+     "slot": "G",
+     "name": "Derrick White",
+     "el": "G"
+    },
+    {
      "slot": "F",
-     "name": "Grayson Allen",
-     "el": "G,F"
+     "name": "Paul George",
+     "el": "F"
     },
     {
      "slot": "F",
@@ -599,8 +599,8 @@
     },
     {
      "slot": "C",
-     "name": "Zach Edey",
-     "el": "C"
+     "name": "Paul Reed",
+     "el": "F,C"
     },
     {
      "slot": "Util",
@@ -619,35 +619,35 @@
     },
     {
      "slot": "BN",
+     "name": "Stephon Castle",
+     "el": "G,F"
+    },
+    {
+     "slot": "BN",
+     "name": "Grayson Allen",
+     "el": "G,F"
+    },
+    {
+     "slot": "BN",
+     "name": "Zach Edey",
+     "el": "C"
+    },
+    {
+     "slot": "BN",
      "name": "Donovan Mitchell",
      "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Derrick White",
-     "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Paul George",
-     "el": "F"
-    },
-    {
-     "slot": "BN",
-     "name": "Paul Reed",
-     "el": "F,C"
-    },
-    {
-     "slot": "IL",
-     "name": "Jaylen Brown",
-     "el": "G,F",
-     "st": "O"
     },
     {
      "slot": "IL",
      "name": "Jalen Smith",
      "el": "F,C",
      "st": "O"
+    },
+    {
+     "slot": "IL",
+     "name": "Jaylen Brown",
+     "el": "G,F",
+     "st": "Q"
     }
    ],
    "record": "42-39-0",
@@ -735,13 +735,13 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Matisse Thybulle",
+     "name": "Amen Thompson",
      "el": "G,F"
     },
     {
      "slot": "G",
-     "name": "Amen Thompson",
-     "el": "G,F"
+     "name": "Trae Young",
+     "el": "G"
     },
     {
      "slot": "F",
@@ -751,7 +751,7 @@
     },
     {
      "slot": "F",
-     "name": "Kelly Oubre Jr.",
+     "name": "OG Anunoby",
      "el": "F"
     },
     {
@@ -776,7 +776,12 @@
     },
     {
      "slot": "BN",
-     "name": "OG Anunoby",
+     "name": "Matisse Thybulle",
+     "el": "G,F"
+    },
+    {
+     "slot": "BN",
+     "name": "Kelly Oubre Jr.",
      "el": "F"
     },
     {
@@ -784,11 +789,6 @@
      "name": "Immanuel Quickley",
      "el": "G",
      "st": "Q"
-    },
-    {
-     "slot": "BN",
-     "name": "Trae Young",
-     "el": "G"
     },
     {
      "slot": "BN",
@@ -964,8 +964,8 @@
    "games": {
     "1": {
      "played": 9,
-     "max": 35,
-     "left": 26
+     "max": 38,
+     "left": 29
     },
     "2": {
      "played": 10,
@@ -1012,8 +1012,8 @@
    "games": {
     "3": {
      "played": 8,
-     "max": 29,
-     "left": 21
+     "max": 32,
+     "left": 24
     },
     "10": {
      "played": 8,
@@ -1156,8 +1156,8 @@
    "games": {
     "6": {
      "played": 10,
-     "max": 36,
-     "left": 26
+     "max": 24,
+     "left": 14
     },
     "8": {
      "played": 11,
@@ -1454,6 +1454,16 @@
   ]
  },
  "adds": {
+  "6": [
+   [
+    "2026-12-30",
+    "Donte DiVincenzo"
+   ],
+   [
+    "2026-12-28",
+    "Rui Hachimura"
+   ]
+  ],
   "2": [
    [
     "2026-12-29",
@@ -1492,12 +1502,6 @@
     "Grayson Allen"
    ]
   ],
-  "6": [
-   [
-    "2026-12-28",
-    "Rui Hachimura"
-   ]
-  ],
   "1": [
    [
     "2026-12-28",
@@ -1506,6 +1510,24 @@
   ]
  },
  "picked": {
+  "6": [
+   [
+    "2026-12-30",
+    "Donte DiVincenzo"
+   ],
+   [
+    "2026-12-28",
+    "Rui Hachimura"
+   ],
+   [
+    "2026-12-26",
+    "Keaton Wagler"
+   ],
+   [
+    "2026-12-26",
+    "Keaton Wagler"
+   ]
+  ],
   "2": [
    [
     "2026-12-29",
@@ -1572,20 +1594,6 @@
     "Ryan Kalkbrenner"
    ]
   ],
-  "6": [
-   [
-    "2026-12-28",
-    "Rui Hachimura"
-   ],
-   [
-    "2026-12-26",
-    "Keaton Wagler"
-   ],
-   [
-    "2026-12-26",
-    "Keaton Wagler"
-   ]
-  ],
   "1": [
    [
     "2026-12-28",
@@ -1610,16 +1618,11 @@
   ]
  },
  "wv": {
-  "Kawhi Leonard": "2026-12-30",
-  "Donte DiVincenzo": "2026-12-30",
   "Collin Gillespie": "2026-12-31",
-  "Jaxson Hayes": "2026-12-30",
   "Cameron Johnson": "2026-12-31",
-  "Zaccharie Risacher": "2026-12-31",
   "Aaron Wiggins": "2026-12-31",
-  "Ryan Kalkbrenner": "2026-12-30",
-  "Naji Marshall": "2026-12-30",
-  "Nikola Vu\u010devi\u0107": "2026-12-30"
+  "Zaccharie Risacher": "2026-12-31",
+  "Keaton Wagler": "2027-01-01"
  },
  "po": [
   19,
