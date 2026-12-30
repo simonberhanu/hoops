@@ -3634,6 +3634,8 @@ const logWait=id=>ldw(!(id&&GL[id]&&GL[id].ok));
 function openPlayer(name){S.glAll=false;S.depth++;location.hash="p/"+encodeURIComponent(name)}
 function openTeam(id){S.depth++;location.hash="t/"+id}
 function closePlayer(){S.navDir=-1;if(S.depth>0){S.depth--;history.back()}else location.hash=S.view}
+/* from an open page to Trade check. The page may have been opened from search, which is still there underneath it: close that too */
+function goTrade(){S.player=null;S.teamPg=null;S.depth=0;history.replaceState(null,"","#trade");closeSearch(isMobile());closeSheet();showView("trade")}
 let sheetKey=null;
 function vSheet(){$("#ppAct").innerHTML="";if(S.live)vLive();else if(S.race)vRace();else if(S.grid)vGrid();else if(S.bd)vBuild();else if(S.close)vClose();else if(S.rc!=null)vRecap();else if(S.al!=null)vAlerts();else if(S.player)vPlayer();else if(S.teamPg!=null)vTeam()}
 const split=v=>{const m=/^(\d+)-(\d+)$/.exec(v||"");return m?[+m[1],+m[2]]:[0,0]};
@@ -3805,7 +3807,8 @@ function drawSearch(){const q=$("#q").value;$("#qx").hidden=!q;let h="";
   $("#sres").innerHTML=h}
 let srT=null;
 function openSearch(){const el=$("#srch");clearTimeout(srT);el.classList.remove("closing");el.hidden=false;document.body.classList.add("lock");drawSearch();$("#q").focus({preventScroll:true})}
-function closeSearch(){const el=$("#srch");if(el.hidden)return;$("#q").blur();el.classList.add("closing");document.body.classList.remove("lock");srT=setTimeout(()=>{el.hidden=true;el.classList.remove("closing")},200)}
+/* now: drop it at once instead of fading it out, for when a full-screen page is still covering it */
+function closeSearch(now){const el=$("#srch");if(el.hidden)return;$("#q").blur();document.body.classList.remove("lock");clearTimeout(srT);if(now){el.hidden=true;el.classList.remove("closing");return}el.classList.add("closing");srT=setTimeout(()=>{el.hidden=true;el.classList.remove("closing")},200)}
 
 $("#searchBtn").innerHTML=ph("search",20);$("#srchIsle").innerHTML=ph("search",25);$("#qic").innerHTML=ph("search",18);$("#qx").innerHTML=ph("x",14,"b");
 document.querySelectorAll("[data-refresh]").forEach(b=>b.innerHTML=ph("refresh",19));
@@ -3840,7 +3843,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-close]")){closePlayer();return}
   const rc=e.target.closest(".rkc[data-r]");if(rc){S.range=rc.dataset.r;save();render();return}
   if(e.target.closest("#glMore")){S.glAll=!S.glAll;drawLog(S.glArgs.log,S.glArgs.sz);return}
-  const ta=e.target.closest("[data-trade]");if(ta){tradeFor(ta.dataset.trade);S.player=null;S.teamPg=null;S.depth=0;history.replaceState(null,"","#trade");closeSheet();showView("trade");return}
+  const ta=e.target.closest("[data-trade]");if(ta){tradeFor(ta.dataset.trade);goTrade();return}
   if(e.target.closest("#puntBtn")){S.rcT="builds";S.bdK=null;return}
   const tm=e.target.closest("[data-team]");if(tm){const id=+tm.dataset.team;S.open=S.open===id?null:id;render();return}
   const wkb=e.target.closest("[data-wk]");if(wkb){const d=+wkb.dataset.wk;S.wk+=d;render();pageSlide("#sched,#stream",d);return}
@@ -3854,7 +3857,7 @@ document.addEventListener("click",e=>{
   {const b=e.target.closest("[data-sbcat]");if(b){sbCatTap(b);return}}
   const pl=e.target.closest("[data-pl]");if(pl){openPlayer(pl.dataset.pl);return}
   const tp=e.target.closest("[data-tp]");if(tp){openTeam(+tp.dataset.tp);return}
-  const tw=e.target.closest("[data-trade-team]");if(tw){S.trTeam=+tw.dataset.tradeTeam;S.trFor=null;S.get.clear();S.player=null;S.teamPg=null;S.depth=0;history.replaceState(null,"","#trade");closeSheet();showView("trade");return}
+  const tw=e.target.closest("[data-trade-team]");if(tw){S.trTeam=+tw.dataset.tradeTeam;S.trFor=null;S.get.clear();goTrade();return}
   const tt=e.target.closest("[data-trt]");if(tt){S.trTeam=+tt.dataset.trt;S.get.clear();render();return}
   const f=e.target.closest("[data-hf]");if(f){const k=f.dataset.hf,v=f.dataset.hv;if(k==="need"){S.faNeed=v==="1";S.sort.fa=S.faNeed?{k:"fit",d:-1}:{k:"rank",d:1}}else S.hc[k]=k==="cat"||k==="min"||k==="ok"?+v:v;save();S.anim=true;render();return}
 });
@@ -4574,7 +4577,7 @@ function vRace(){if(!D)return;$("#ppTitle").textContent="Playoff race";
   if(was){for(const k in H){const s=was.querySelector(`[data-k="${k}"]`);if(s&&s.innerHTML!==H[k])s.innerHTML=H[k]}return}
   $("#ppBody").innerHTML=`<div class="rq ra"><h2 class="alh" id="ppName">Playoff race</h2><div class="ra-o"><span><b>${rcPc(m.in)}</b><small>Make playoffs</small></span><span><b>${rcPc(m.title)}</b><small>Win the title</small></span><span><b>${Math.round(m.wins)}</b><small>Category wins, ~${Math.ceil(Z.cut)} gets in</small></span></div>
 <div class="rq-k" role="group" aria-label="Section">${RAT.map(([k,ic,l])=>`<button data-rct="${k}" aria-pressed="false">${ph(ic,17,"f")}<span>${l}</span></button>`).join("")}<i class="rq-u"></i></div><div class="rq-v">${RAT.map(([k])=>`<section class="rq-s" data-k="${k}">${H[k]}</section>`).join("")}</div></div>`;rcSwipe(false)}
-function raceClick(e){const go=()=>{S.trN=0;S.trFor=null;S.race=false;S.depth=0;history.replaceState(null,"","#trade");closeSheet();showView("trade");render()};
+function raceClick(e){const go=()=>{S.trN=0;S.trFor=null;S.race=false;goTrade();render()};
   const c=e.target.closest("[data-racat]");if(c){S.fcats=[+c.dataset.racat];S.idTab="find";S.idOpen=true;S.give.clear();S.get.clear();go();return true}
   const m=e.target.closest("[data-ramv]");if(m){const x=RACE&&RACE.mv&&RACE.mv[+m.dataset.ramv];if(x){S.trTeam=x.x.t.id;S.give=new Set(x.x.give);S.get=new Set(x.x.get);S.trList=false;S.idOpen=false;go()}return true}
   return false}
@@ -4728,7 +4731,7 @@ function bdClick(e){if(!S.bd)return false;
   if(e.target.closest("[data-bduse]")){if(!S.bdBusy){S.bdK=S._bdk;bdUse(bdKey(S.punt)===S._bdk?"":S._bdk)}return true}
   // a tap previews a build; with one already on, the rest of the app moves along with it
   const b=e.target.closest("[data-bdk]");if(b){if(S.bdBusy)return true;S.bdK=b.dataset.bdk;if(S.punt.size)bdUse(S.bdK);else vBuild();return true}
-  const t=e.target.closest("[data-bdt]");if(t){const x=S._bdx[+t.dataset.bdt];if(x){S.trTeam=x.t.id;S.give=new Set([x.g.n]);S.get=new Set([x.h.n]);S.trList=false;S.idOpen=false;S.trN=0;S.trFor=null;S.bd=false;S.depth=0;history.replaceState(null,"","#trade");closeSheet();showView("trade");render()}return true}
+  const t=e.target.closest("[data-bdt]");if(t){const x=S._bdx[+t.dataset.bdt];if(x){S.trTeam=x.t.id;S.give=new Set([x.g.n]);S.get=new Set([x.h.n]);S.trList=false;S.idOpen=false;S.trN=0;S.trFor=null;S.bd=false;goTrade();render()}return true}
   return false}
 const load=f=>fetch(`data/${f}.json`,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
 let loadedAt=0;
