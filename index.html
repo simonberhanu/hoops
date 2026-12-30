@@ -3575,13 +3575,13 @@ function sbWho(t,k,toG,P){const sp=CSPLIT[k],N=new Map(),rows=[],at=n=>{const q=
     if(by>.05)rows.push({name,by,v:n?"~"+Math.round(all):now,s:n?(w?now+" now · ":"")+left:gp+" GP"})}
   return rows.sort((a,b)=>b.by-a.by).slice(0,3)}
 const sbWhoFl=(t,k,{name,c=""})=>{const p=t.players.find(x=>x.name===name);return p&&p.active?flc(flId(p)+"|"+(CSPLIT[k]||[k])[0],c):c?` class="${c}"`:""};
-function sbWhy(k,M,T){if(!M||M.over||!M.gpA&&!M.gpB)return "";const sp=CSPLIT[k],A=M.A.rest[k],B=M.B.rest[k],q=M.cats.find(c=>c.k===k),lo=k==="to",cmp=(a,b)=>a===b?0:(a>b)!==lo?1:-1;
+function sbWhy(k,M){if(!M||M.over||!M.gpA&&!M.gpB)return "";const sp=CSPLIT[k],A=M.A.rest[k],B=M.B.rest[k],q=M.cats.find(c=>c.k===k),lo=k==="to",cmp=(a,b)=>a===b?0:(a>b)!==lo?1:-1;
   const line=(a,l,b,s=0)=>`<div class="cwhy-r"><b${s>0?' class="on"':""}>${a}</b><span>${l}</span><b${s<0?' class="on"':""}>${b}</b></div>`,L=[[sp?fmtC(k,q.pa):Math.round(q.pa),"likely finish",sp?fmtC(k,q.pb):Math.round(q.pb),q.pw]];
   if(sp){const r=x=>x[1]?fmtC(k,x[0]/x[1]):"–",n=x=>"~"+Math.round(x[1]);L.push([r(A),"from here",r(B),A[1]&&B[1]?cmp(r(A),r(B)):0],[n(A),(k==="fgp"?"shots":"free throws")+" left",n(B)])}
-  else{const pg=(x,g)=>g?(x/g).toFixed(1):"–",a=pg(A,M.gpA),b=pg(B,M.gpB),ga=Math.round(M.gpA),gb=Math.round(M.gpB),[ta,tb]=T.map(t=>t.today[k]);L.push([a,"a game from here",b,M.gpA&&M.gpB?cmp(+a,+b):0],[ga,"games left",gb,cmp(ga,gb)]);if(ta||tb)L.push(["+"+ta,"today","+"+tb])}
+  else{const pg=(x,g)=>g?(x/g).toFixed(1):"–",a=pg(A,M.gpA),b=pg(B,M.gpB),ga=Math.round(M.gpA),gb=Math.round(M.gpB);L.push([a,"a game from here",b,M.gpA&&M.gpB?cmp(+a,+b):0],[ga,"games left",gb,cmp(ga,gb)])}
   return `<div class="cwhy">${L.map(x=>line(...x)).join("")}</div>`}
 function sbWhoHTML(k,T,M=matchCalc()){const n=t=>Object.values(t.week).reduce((a,w)=>a+w.gp,0),toG=(T[0].tot.to+T[1].tot.to+(M?M.A.rest.to+M.B.rest.to:0))/(n(T[0])+n(T[1])+(M?M.gpA+M.gpB:0)||1);
-  return `<div class="cwho">${sbWhy(k,M,T)}<div>${T.map((t,i)=>`<div${i?' class="cwho-r"':""}>${sbWho(t,k,toG,M&&(i?M.B:M.A)).map(r=>`<div class="cwho-p" data-pl="${esc(r.name)}" role="button" tabindex="0">${av0(r.name,t.nba[r.name]||(look(ctx0("season").idx,r.name)||{}).team)}<span class="cwho-n"><b>${pn(r.name)}</b><small>${r.s}</small></span><em${sbWhoFl(t,k,r)}>${r.v}</em></div>`).join("")||'<p class="cwho-0">No one yet</p>'}</div>`).join("")}</div></div>`}
+  return `<div class="cwho">${sbWhy(k,M)}<div>${T.map((t,i)=>`<div${i?' class="cwho-r"':""}>${sbWho(t,k,toG,M&&(i?M.B:M.A)).map(r=>`<div class="cwho-p" data-pl="${esc(r.name)}" role="button" tabindex="0">${av0(r.name,t.nba[r.name]||(look(ctx0("season").idx,r.name)||{}).team)}<span class="cwho-n"><b>${pn(r.name)}</b><small>${r.s}</small></span><em${sbWhoFl(t,k,r)}>${r.v}</em></div>`).join("")||'<p class="cwho-0">No one yet</p>'}</div>`).join("")}</div></div>`}
 function sbCatTap(row){const k=row.dataset.sbcat,old=row.nextElementSibling,on=!S.sbCat.has(k),T=sbTeams();if(!T||!T[0]||!T[1])return;
   const has=old&&old.classList.contains("cwho")?old:null,run=(el,a,b)=>el.animate([a,b],{duration:260,easing:IOS,fill:"forwards"});
   row.setAttribute("aria-expanded",on);
@@ -3593,7 +3593,7 @@ function vLive(){const T=sbTeams();$("#ppTitle").textContent="Scoreboard";
   const [A,B]=T,M=matchCalc(),sw=M?oddsSwing(M):[];
   const cats=MU.map(([lab,k],i)=>{const v=t=>k==="fgp"?(t.fga?t.fgm/t.fga:null):k==="ftp"?(t.fta?t.ftm/t.fta:null):t[k];
     const a=v(A.tot),b=v(B.tot),low=k==="to",w=a==null||b==null||a===b?0:((a>b)!==low?1:-1);
-    return {lab,k,a,b,w,off:S.punt.has(i)}});
+    const td=t=>k==="fgp"||k==="ftp"||!t[k]?"":"+"+t[k];return {lab,k,a,b,w,ta:td(A.today),tb:td(B.today),off:S.punt.has(i)}});
   const sc=[0,0,0];cats.forEach(c=>{sc[c.w===1?0:c.w===-1?1:2]++});
   const live=anyLive(),gl=t=>t.players.filter(p=>!/^IL/.test(p.slot)).reduce((a,p)=>a+(p.ab?gamesLeft(p.ab):0),0);
   const side=S.sbSide?B:A,week=S.sbWeek;
@@ -3610,9 +3610,9 @@ function vLive(){const T=sbTeams();$("#ppTitle").textContent="Scoreboard";
 <div class="sc"><div>${sc[0]}<span class="d">–</span>${sc[1]}</div>${sc[2]?`<span class="t">${sc[2]} TIE${sc[2]>1?"S":""}</span>`:""}</div>
 <div class="lvtm r"><div class="logo">${esc(ini(B.name))}</div><div class="n">${esc(B.name)}</div></div></div>
 ${M?`<div class="odds"><div class="bar"><i style="width:${M.over?M.live[0]>M.live[1]?100:M.live[0]<M.live[1]?0:50:Math.round(M.winP*100)}%"></i></div><div class="l"><span><b>${weekTxt(M)}</b>${M.over?" the week":" to win"}</span><span>${M.over?"All games are in":sw.length?`Comes down to <b>${sw.map(c=>c.lab).join(", ")}</b>`:`${Math.round(M.gpA)} game${Math.round(M.gpA)===1?"":"s"} left vs ${Math.round(M.gpB)}`}</span></div></div>`:""}</div>
-<div class="lvh"><h3>Categories</h3><span>${M&&!M.over?"% = your odds":""}</span></div>
-<div class="lvcats">${cats.map(c=>{const q=M&&M.cats.find(x=>x.k===c.k),done=q&&(q.lock||q.over),v=(x,n)=>`<div class="v ${x==="a"?"me":"op"}"><span class="vp"><span${flc(x+"|"+c.k)}>${fmtC(c.k,n)}</span></span></div>`;
-  return `<div class="cr ${c.off?"off":c.w===1?"w":c.w===-1?"l":"t"}${done&&c.w?" sure":""}" data-sbcat="${c.k}" role="button" tabindex="0" aria-expanded="${S.sbCat.has(c.k)}">${v("a",c.a)}<div class="k"${c.k==="to"?' title="Low wins"':""}><span>${c.lab}${c.k==="to"?'<sup class="lo">↓</sup>':""}</span>${lvOdds(q)}</div>${v("b",c.b)}</div>${S.sbCat.has(c.k)?sbWhoHTML(c.k,T,M):""}`}).join("")}</div>
+<div class="lvh"><h3>Categories</h3><span>${[cats.some(c=>c.ta||c.tb)&&"+today",M&&!M.over&&"% your odds"].filter(Boolean).join(" · ")}</span></div>
+<div class="lvcats">${cats.map(c=>{const q=M&&M.cats.find(x=>x.k===c.k),done=q&&(q.lock||q.over),v=(x,n,t)=>{const h=`<span class="vp"><span${flc(x+"|"+c.k)}>${fmtC(c.k,n)}</span></span>`,d=t?`<small>${t}</small>`:"";return `<div class="v ${x==="a"?"me":"op"}">${x==="a"?h+d:d+h}</div>`};
+  return `<div class="cr ${c.off?"off":c.w===1?"w":c.w===-1?"l":"t"}${done&&c.w?" sure":""}" data-sbcat="${c.k}" role="button" tabindex="0" aria-expanded="${S.sbCat.has(c.k)}">${v("a",c.a,c.ta)}<div class="k"${c.k==="to"?' title="Low wins"':""}><span>${c.lab}${c.k==="to"?'<sup class="lo">↓</sup>':""}</span>${lvOdds(q)}</div>${v("b",c.b,c.tb)}</div>${S.sbCat.has(c.k)?sbWhoHTML(c.k,T,M):""}`}).join("")}</div>
 ${gms.length?`<div class="lvh"><h3>Games today</h3><span>${gms.filter(g=>g.state==="in").length} live</span></div><div class="lvgames">${gms.map(chip).join("")}</div>`:""}
 <div class="lvh"><h3>Players</h3><span>${week?"this week":"today"}</span></div>
 <div class="seg lvseg" role="group"><button data-sbs="0" aria-pressed="${!S.sbSide}">${esc(A.name)}</button><button data-sbs="1" aria-pressed="${!!S.sbSide}">${esc(B.name)}</button></div>
