@@ -1,5 +1,5 @@
 {
- "updated": 1798677628077,
+ "updated": 1798688692013,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -34,7 +34,7 @@
      "slot": "F",
      "name": "Tari Eason",
      "el": "G,F",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "C",
@@ -668,8 +668,7 @@
     {
      "slot": "F",
      "name": "Alperen \u015eeng\u00fcn",
-     "el": "F,C",
-     "st": "Q"
+     "el": "F,C"
     },
     {
      "slot": "F",
