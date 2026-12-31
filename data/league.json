@@ -1,5 +1,5 @@
 {
- "updated": 1798666406055,
+ "updated": 1798677628077,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -98,13 +98,12 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Fred VanVleet",
-     "el": "G",
-     "st": "O"
+     "name": "Dejounte Murray",
+     "el": "G"
     },
     {
      "slot": "G",
-     "name": "Dejounte Murray",
+     "name": "Mikel Brown Jr.",
      "el": "G"
     },
     {
@@ -139,12 +138,13 @@
     },
     {
      "slot": "BN",
-     "name": "CJ McCollum",
-     "el": "G"
+     "name": "Fred VanVleet",
+     "el": "G",
+     "st": "O"
     },
     {
      "slot": "BN",
-     "name": "Mikel Brown Jr.",
+     "name": "CJ McCollum",
      "el": "G"
     },
     {
@@ -217,7 +217,7 @@
      "slot": "Util",
      "name": "Ryan Rollins",
      "el": "G",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -425,7 +425,7 @@
      "slot": "G",
      "name": "Michael Porter Jr.",
      "el": "G,F",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "F",
@@ -538,8 +538,7 @@
     {
      "slot": "Util",
      "name": "Nic Claxton",
-     "el": "C",
-     "st": "P"
+     "el": "C"
     },
     {
      "slot": "BN",
@@ -750,13 +749,12 @@
     },
     {
      "slot": "F",
-     "name": "Saddiq Bey",
-     "el": "F",
-     "st": "O"
+     "name": "OG Anunoby",
+     "el": "F"
     },
     {
      "slot": "F",
-     "name": "OG Anunoby",
+     "name": "Yaxel Lendeborg",
      "el": "F"
     },
     {
@@ -776,8 +774,15 @@
     },
     {
      "slot": "Util",
-     "name": "Yaxel Lendeborg",
-     "el": "F"
+     "name": "Immanuel Quickley",
+     "el": "G",
+     "st": "O"
+    },
+    {
+     "slot": "BN",
+     "name": "Saddiq Bey",
+     "el": "F",
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -788,12 +793,6 @@
      "slot": "BN",
      "name": "Kelly Oubre Jr.",
      "el": "F"
-    },
-    {
-     "slot": "BN",
-     "name": "Immanuel Quickley",
-     "el": "G",
-     "st": "Q"
     },
     {
      "slot": "BN",
@@ -924,14 +923,13 @@
     },
     {
      "slot": "Util",
-     "name": "Jaxson Hayes",
-     "el": "C",
-     "st": "Q"
+     "name": "Cam Thomas",
+     "el": "G"
     },
     {
      "slot": "Util",
-     "name": "Cam Thomas",
-     "el": "G"
+     "name": "Jalen Duren",
+     "el": "C"
     },
     {
      "slot": "BN",
@@ -958,12 +956,6 @@
      "name": "Terrence Shannon Jr.",
      "el": "G,F",
      "st": "O"
-    },
-    {
-     "slot": "IL",
-     "name": "Jalen Duren",
-     "el": "C",
-     "st": "O"
     }
    ],
    "record": "35-46-0",
@@ -974,290 +966,44 @@
   {
    "a": 1,
    "b": 2,
-   "score": [
-    8,
-    1
-   ],
-   "games": {
-    "1": {
-     "played": 9,
-     "max": 38,
-     "left": 29
-    },
-    "2": {
-     "played": 10,
-     "max": 39,
-     "left": 29
-    }
-   },
-   "totals": {
-    "1": {
-     "fgma": "56/87",
-     "fgp": ".644",
-     "ftma": "23/28",
-     "ftp": ".821",
-     "tpm": "15",
-     "pts": "150",
-     "reb": "82",
-     "ast": "31",
-     "stl": "15",
-     "blk": "13",
-     "to": "15"
-    },
-    "2": {
-     "fgma": "53/127",
-     "fgp": ".417",
-     "ftma": "18/24",
-     "ftp": ".750",
-     "tpm": "18",
-     "pts": "142",
-     "reb": "39",
-     "ast": "28",
-     "stl": "12",
-     "blk": "6",
-     "to": "20"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   },
   {
    "a": 3,
    "b": 10,
-   "score": [
-    5,
-    4
-   ],
-   "games": {
-    "3": {
-     "played": 8,
-     "max": 31,
-     "left": 23
-    },
-    "10": {
-     "played": 8,
-     "max": 27,
-     "left": 19
-    }
-   },
-   "totals": {
-    "3": {
-     "fgma": "50/107",
-     "fgp": ".467",
-     "ftma": "28/35",
-     "ftp": ".800",
-     "tpm": "16",
-     "pts": "144",
-     "reb": "38",
-     "ast": "26",
-     "stl": "6",
-     "blk": "6",
-     "to": "19"
-    },
-    "10": {
-     "fgma": "46/94",
-     "fgp": ".489",
-     "ftma": "19/27",
-     "ftp": ".704",
-     "tpm": "11",
-     "pts": "122",
-     "reb": "36",
-     "ast": "33",
-     "stl": "13",
-     "blk": "2",
-     "to": "16"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   },
   {
    "a": 4,
    "b": 7,
-   "score": [
-    4,
-    5
-   ],
-   "games": {
-    "4": {
-     "played": 9,
-     "max": 32,
-     "left": 23
-    },
-    "7": {
-     "played": 12,
-     "max": 45,
-     "left": 33
-    }
-   },
-   "totals": {
-    "4": {
-     "fgma": "53/113",
-     "fgp": ".469",
-     "ftma": "27/35",
-     "ftp": ".771",
-     "tpm": "11",
-     "pts": "144",
-     "reb": "57",
-     "ast": "33",
-     "stl": "11",
-     "blk": "3",
-     "to": "13"
-    },
-    "7": {
-     "fgma": "50/143",
-     "fgp": ".350",
-     "ftma": "35/43",
-     "ftp": ".814",
-     "tpm": "10",
-     "pts": "145",
-     "reb": "61",
-     "ast": "43",
-     "stl": "4",
-     "blk": "12",
-     "to": "27"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   },
   {
    "a": 5,
    "b": 11,
-   "score": [
-    6,
-    3
-   ],
-   "games": {
-    "5": {
-     "played": 12,
-     "max": 29,
-     "left": 17
-    },
-    "11": {
-     "played": 6,
-     "max": 21,
-     "left": 15
-    }
-   },
-   "totals": {
-    "5": {
-     "fgma": "46/106",
-     "fgp": ".434",
-     "ftma": "22/32",
-     "ftp": ".688",
-     "tpm": "10",
-     "pts": "124",
-     "reb": "58",
-     "ast": "55",
-     "stl": "14",
-     "blk": "5",
-     "to": "25"
-    },
-    "11": {
-     "fgma": "35/63",
-     "fgp": ".556",
-     "ftma": "14/23",
-     "ftp": ".609",
-     "tpm": "13",
-     "pts": "97",
-     "reb": "26",
-     "ast": "28",
-     "stl": "5",
-     "blk": "0",
-     "to": "12"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   },
   {
    "a": 6,
    "b": 8,
-   "score": [
-    3,
-    6
-   ],
-   "games": {
-    "6": {
-     "played": 10,
-     "max": 33,
-     "left": 23
-    },
-    "8": {
-     "played": 11,
-     "max": 43,
-     "left": 32
-    }
-   },
-   "totals": {
-    "6": {
-     "fgma": "64/124",
-     "fgp": ".516",
-     "ftma": "27/28",
-     "ftp": ".964",
-     "tpm": "18",
-     "pts": "173",
-     "reb": "32",
-     "ast": "32",
-     "stl": "9",
-     "blk": "4",
-     "to": "8"
-    },
-    "8": {
-     "fgma": "72/152",
-     "fgp": ".474",
-     "ftma": "29/35",
-     "ftp": ".829",
-     "tpm": "28",
-     "pts": "201",
-     "reb": "67",
-     "ast": "59",
-     "stl": "16",
-     "blk": "10",
-     "to": "13"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   },
   {
    "a": 9,
    "b": 12,
-   "score": [
-    6,
-    3
-   ],
-   "games": {
-    "9": {
-     "played": 9,
-     "max": 31,
-     "left": 22
-    },
-    "12": {
-     "played": 8,
-     "max": 30,
-     "left": 22
-    }
-   },
-   "totals": {
-    "9": {
-     "fgma": "59/142",
-     "fgp": ".415",
-     "ftma": "33/41",
-     "ftp": ".805",
-     "tpm": "25",
-     "pts": "176",
-     "reb": "48",
-     "ast": "25",
-     "stl": "8",
-     "blk": "6",
-     "to": "24"
-    },
-    "12": {
-     "fgma": "46/90",
-     "fgp": ".511",
-     "ftma": "21/30",
-     "ftp": ".700",
-     "tpm": "10",
-     "pts": "123",
-     "reb": "46",
-     "ast": "42",
-     "stl": "5",
-     "blk": "4",
-     "to": "18"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   }
  ],
  "sched": {
@@ -1551,10 +1297,6 @@
    [
     "2026-12-30",
     "Duncan Robinson"
-   ],
-   [
-    "2026-12-25",
-    "Derrick Jones Jr."
    ]
   ],
   "9": [
@@ -1565,10 +1307,6 @@
    [
     "2026-12-28",
     "Christian Braun"
-   ],
-   [
-    "2026-12-25",
-    "Quentin Grimes"
    ]
   ],
   "12": [
@@ -1629,20 +1367,12 @@
    [
     "2026-12-26",
     "Duncan Robinson"
-   ],
-   [
-    "2026-12-25",
-    "Cameron Johnson"
    ]
   ],
   "10": [
    [
     "2026-12-29",
     "Kelly Oubre Jr."
-   ],
-   [
-    "2026-12-25",
-    "Matisse Thybulle"
    ]
   ],
   "8": [
@@ -1663,12 +1393,6 @@
    [
     "2026-12-26",
     "Morez Johnson Jr."
-   ]
-  ],
-  "3": [
-   [
-    "2026-12-25",
-    "Brook Lopez"
    ]
   ]
  },
