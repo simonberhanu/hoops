@@ -1,5 +1,5 @@
 {
- "updated": 1798710402335,
+ "updated": 1798721086497,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -664,17 +664,17 @@
     },
     {
      "slot": "G",
-     "name": "Norman Powell",
-     "el": "G,F"
-    },
-    {
-     "slot": "F",
-     "name": "Alperen \u015eeng\u00fcn",
-     "el": "F,C"
+     "name": "Darius Acuff Jr.",
+     "el": "G"
     },
     {
      "slot": "F",
      "name": "Mikal Bridges",
+     "el": "F"
+    },
+    {
+     "slot": "F",
+     "name": "Tristan da Silva",
      "el": "F"
     },
     {
@@ -689,27 +689,27 @@
     },
     {
      "slot": "Util",
-     "name": "Ja'Kobe Walter",
-     "el": "G"
-    },
-    {
-     "slot": "Util",
      "name": "Khaman Maluach",
      "el": "C"
     },
     {
+     "slot": "Util",
+     "name": "Christian Braun",
+     "el": "G,F"
+    },
+    {
      "slot": "BN",
-     "name": "Darius Acuff Jr.",
+     "name": "Ja'Kobe Walter",
      "el": "G"
     },
     {
      "slot": "BN",
-     "name": "Tristan da Silva",
-     "el": "F"
+     "name": "Alperen \u015eeng\u00fcn",
+     "el": "F,C"
     },
     {
      "slot": "BN",
-     "name": "Christian Braun",
+     "name": "Norman Powell",
      "el": "G,F"
     },
     {
@@ -745,8 +745,8 @@
     },
     {
      "slot": "G",
-     "name": "Trae Young",
-     "el": "G"
+     "name": "Matisse Thybulle",
+     "el": "G,F"
     },
     {
      "slot": "F",
@@ -755,18 +755,13 @@
     },
     {
      "slot": "F",
-     "name": "Yaxel Lendeborg",
+     "name": "Kelly Oubre Jr.",
      "el": "F"
     },
     {
      "slot": "C",
      "name": "Bam Adebayo",
      "el": "F,C"
-    },
-    {
-     "slot": "Util",
-     "name": "Ace Bailey",
-     "el": "F"
     },
     {
      "slot": "Util",
@@ -780,19 +775,24 @@
      "st": "Q"
     },
     {
-     "slot": "BN",
+     "slot": "Util",
      "name": "Saddiq Bey",
      "el": "F",
      "st": "Q"
     },
     {
      "slot": "BN",
-     "name": "Matisse Thybulle",
-     "el": "G,F"
+     "name": "Ace Bailey",
+     "el": "F"
     },
     {
      "slot": "BN",
-     "name": "Kelly Oubre Jr.",
+     "name": "Trae Young",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Yaxel Lendeborg",
      "el": "F"
     },
     {
@@ -1027,8 +1027,8 @@
     },
     "10": {
      "played": 15,
-     "max": 30,
-     "left": 15
+     "max": 32,
+     "left": 17
     }
    },
    "totals": {
@@ -1214,8 +1214,8 @@
    "games": {
     "9": {
      "played": 14,
-     "max": 31,
-     "left": 17
+     "max": 35,
+     "left": 21
     },
     "12": {
      "played": 13,
