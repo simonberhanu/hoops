@@ -1,5 +1,5 @@
 {
- "updated": 1798742322849,
+ "updated": 1798752604454,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -38,7 +38,8 @@
     {
      "slot": "C",
      "name": "Walker Kessler",
-     "el": "C"
+     "el": "C",
+     "st": "Q"
     },
     {
      "slot": "Util",
@@ -151,7 +152,8 @@
     {
      "slot": "BN",
      "name": "Jakob Poeltl",
-     "el": "C"
+     "el": "C",
+     "st": "Q"
     },
     {
      "slot": "BN",
@@ -181,7 +183,8 @@
     {
      "slot": "G",
      "name": "Jalen Brunson",
-     "el": "G"
+     "el": "G",
+     "st": "Q"
     },
     {
      "slot": "G",
@@ -195,13 +198,13 @@
     },
     {
      "slot": "F",
-     "name": "Aaron Gordon",
-     "el": "F,C"
+     "name": "Keegan Murray",
+     "el": "F"
     },
     {
      "slot": "C",
-     "name": "Brook Lopez",
-     "el": "C"
+     "name": "Aaron Gordon",
+     "el": "F,C"
     },
     {
      "slot": "Util",
@@ -273,14 +276,13 @@
     },
     {
      "slot": "F",
-     "name": "Kevin Durant",
-     "el": "G,F",
-     "st": "P"
+     "name": "Matas Buzelis",
+     "el": "F"
     },
     {
      "slot": "F",
-     "name": "Matas Buzelis",
-     "el": "F"
+     "name": "Quentin Grimes",
+     "el": "G,F"
     },
     {
      "slot": "C",
@@ -304,12 +306,13 @@
     },
     {
      "slot": "BN",
-     "name": "Cedric Coward",
-     "el": "G,F"
+     "name": "Kevin Durant",
+     "el": "G,F",
+     "st": "P"
     },
     {
      "slot": "BN",
-     "name": "Duncan Robinson",
+     "name": "Cedric Coward",
      "el": "G,F"
     },
     {
@@ -344,18 +347,19 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Ja Morant",
-     "el": "G"
-    },
-    {
-     "slot": "G",
      "name": "Devin Vassell",
      "el": "G,F"
     },
     {
+     "slot": "G",
+     "name": "Kris Dunn",
+     "el": "G"
+    },
+    {
      "slot": "F",
      "name": "Zion Williamson",
-     "el": "F,C"
+     "el": "F,C",
+     "st": "O"
     },
     {
      "slot": "F",
@@ -364,13 +368,8 @@
     },
     {
      "slot": "C",
-     "name": "Cameron Boozer",
+     "name": "Giannis Antetokounmpo",
      "el": "F,C"
-    },
-    {
-     "slot": "Util",
-     "name": "Josh Giddey",
-     "el": "G"
     },
     {
      "slot": "Util",
@@ -383,19 +382,29 @@
      "el": "G"
     },
     {
+     "slot": "Util",
+     "name": "Sam Merrill",
+     "el": "G,F"
+    },
+    {
      "slot": "BN",
-     "name": "Giannis Antetokounmpo",
+     "name": "Josh Giddey",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Ja Morant",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Cameron Boozer",
      "el": "F,C"
     },
     {
      "slot": "BN",
      "name": "Toumani Camara",
      "el": "F"
-    },
-    {
-     "slot": "BN",
-     "name": "Kris Dunn",
-     "el": "G"
     },
     {
      "slot": "IL",
@@ -503,13 +512,13 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Jeremiah Fears",
-     "el": "G"
+     "name": "Desmond Bane",
+     "el": "G,F"
     },
     {
      "slot": "G",
-     "name": "Desmond Bane",
-     "el": "G,F"
+     "name": "Darius Garland",
+     "el": "G"
     },
     {
      "slot": "F",
@@ -543,9 +552,8 @@
     },
     {
      "slot": "BN",
-     "name": "Brandin Podziemski",
-     "el": "G",
-     "st": "Q"
+     "name": "Jeremiah Fears",
+     "el": "G"
     },
     {
      "slot": "BN",
@@ -564,9 +572,9 @@
     },
     {
      "slot": "IL",
-     "name": "Darius Garland",
+     "name": "Brandin Podziemski",
      "el": "G",
-     "st": "O"
+     "st": "Q"
     },
     {
      "slot": "IL",
@@ -756,7 +764,8 @@
     {
      "slot": "F",
      "name": "OG Anunoby",
-     "el": "F"
+     "el": "F",
+     "st": "O"
     },
     {
      "slot": "F",
@@ -1223,6 +1232,28 @@
   ]
  },
  "adds": {
+  "4": [
+   [
+    "2026-12-31",
+    "Quentin Grimes"
+   ],
+   [
+    "2026-12-30",
+    "Duncan Robinson"
+   ]
+  ],
+  "5": [
+   [
+    "2026-12-31",
+    "Sam Merrill"
+   ]
+  ],
+  "3": [
+   [
+    "2026-12-31",
+    "Keegan Murray"
+   ]
+  ],
   "1": [
    [
     "2026-12-31",
@@ -1241,12 +1272,6 @@
    [
     "2026-12-28",
     "Grayson Allen"
-   ]
-  ],
-  "4": [
-   [
-    "2026-12-30",
-    "Duncan Robinson"
    ]
   ],
   "9": [
@@ -1307,6 +1332,28 @@
   ]
  },
  "picked": {
+  "4": [
+   [
+    "2026-12-31",
+    "Quentin Grimes"
+   ],
+   [
+    "2026-12-30",
+    "Duncan Robinson"
+   ]
+  ],
+  "5": [
+   [
+    "2026-12-31",
+    "Sam Merrill"
+   ]
+  ],
+  "3": [
+   [
+    "2026-12-31",
+    "Keegan Murray"
+   ]
+  ],
   "1": [
    [
     "2026-12-31",
@@ -1333,12 +1380,6 @@
    [
     "2026-12-26",
     "Ryan Kalkbrenner"
-   ]
-  ],
-  "4": [
-   [
-    "2026-12-30",
-    "Duncan Robinson"
    ]
   ],
   "9": [
@@ -1419,6 +1460,8 @@
   ]
  },
  "wv": {
+  "Duncan Robinson": "2027-01-02",
+  "Brook Lopez": "2027-01-02",
   "Derrick Jones Jr.": "2027-01-01",
   "Zach Edey": "2027-01-01",
   "Morez Johnson Jr.": "2027-01-02",
