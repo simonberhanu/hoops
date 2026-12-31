@@ -1,5 +1,5 @@
 {
- "updated": 1798721086497,
+ "updated": 1798731670625,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -430,13 +430,12 @@
     },
     {
      "slot": "F",
-     "name": "Rui Hachimura",
-     "el": "F",
-     "st": "O"
+     "name": "Zach LaVine",
+     "el": "G,F"
     },
     {
      "slot": "F",
-     "name": "Zach LaVine",
+     "name": "Donte DiVincenzo",
      "el": "G,F"
     },
     {
@@ -461,6 +460,12 @@
     },
     {
      "slot": "BN",
+     "name": "Rui Hachimura",
+     "el": "F",
+     "st": "O"
+    },
+    {
+     "slot": "BN",
      "name": "Daniss Jenkins",
      "el": "G"
     },
@@ -475,11 +480,6 @@
      "name": "Joel Embiid",
      "el": "C",
      "st": "Q"
-    },
-    {
-     "slot": "BN",
-     "name": "Donte DiVincenzo",
-     "el": "G,F"
     },
     {
      "slot": "IL",
@@ -1166,8 +1166,8 @@
    "games": {
     "6": {
      "played": 14,
-     "max": 36,
-     "left": 22
+     "max": 38,
+     "left": 24
     },
     "8": {
      "played": 15,
