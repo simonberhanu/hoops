@@ -612,8 +612,6 @@ button:active,.ib:active,.pill:active,.ach:active,.mg button:active{transform:sc
 .lvgames .gm b{font-size:12.5px;font-weight:700;letter-spacing:.03em}.lvgames .gm.live b{color:var(--hot)}.lvgames .gm span{font-weight:600;white-space:nowrap}
 .lvgames .gm .ld{position:absolute;top:10px;right:9px;width:6px;height:6px}.lvgames .gm.pre b,.lvgames .gm.fin b{color:var(--mute)}
 .lvseg{display:grid;grid-template-columns:1fr 1fr;margin:4px 0}.lvseg button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lvr{display:flex;gap:6px;padding:8px 0 2px}.lvr button{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--mute)}
-.lvr button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .lvlist{margin:0 -16px}
 .lvp{padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer}
 .lvp:active{background:var(--sf)}
@@ -1018,6 +1016,12 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .lvhd button{display:grid;place-items:center;min-height:38px;padding:0;border:0;background:none;font:inherit;font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--mute);cursor:pointer}.lvhd button[aria-pressed=true]{color:var(--acc)}
 .lvhd span{position:relative}.lvhd s{position:absolute;left:100%;margin-left:1px;text-decoration:none;letter-spacing:0}
 .lvc .c.lvby{height:25px;margin:3px 1px;border-radius:7px;background:rgba(var(--accrgb),.13)}.lvc .c.lvby em{font-weight:700}
+.lvhd.off button{color:color-mix(in srgb,var(--mute) 45%,transparent);pointer-events:none}
+/* flip through the week: a strip of days, and one page per day in a sideways scroller.
+   The days dim by color: when the button's opacity changed, Safari left the old day painted as selected */
+.lvd{display:flex;margin:6px -8px 2px}.lvd button{flex:1 1 0;min-width:0;height:56px;padding:0;border:0;background:none;font:inherit;color:var(--mute);text-align:center;transition:none;cursor:pointer}.lvd small{display:block;font-size:12px;font-weight:500}.lvd b{display:grid;place-items:center;min-width:32px;width:fit-content;height:32px;margin:1px auto 0;border-radius:10px;font-size:16.5px;font-weight:700;letter-spacing:-.02em}.lvd b.w{padding:0 5px;font-size:13.5px}
+.lvd [aria-pressed=true]{color:var(--ink)}.lvd [aria-pressed=true] b{background:var(--ink);color:var(--bg)}
+.lvv{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.lvv::-webkit-scrollbar{display:none}.lvv>section{flex:0 0 100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always}.lvv .empty{padding:28px 16px}
 .lvtot{padding:10px 16px 8px;background:var(--sf);border-bottom:1px solid var(--line)}
 .lvtot .t{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--mute)}.lvtot .t b{color:var(--ink);font-weight:700}
 .lvtot .lvc.tot{margin-top:4px}.lvtot .lvc.tot .c em{font-weight:700}
@@ -1247,7 +1251,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 
 .foot{margin-top:12px;font-size:12.5px}
 .rsort{display:inline-flex;align-items:center;gap:3px;border:0;background:none;padding:6px 4px;margin:-6px 0;color:var(--mute);font:inherit}
-.tdx-seg,.lvr{gap:16px}.tdx-seg button,.lvr button,.tdx-seg button[aria-pressed=true],.lvr button[aria-pressed=true]{position:relative;border:0;background:none;padding:0;color:var(--mute);font-weight:600;min-height:36px}.tdx-seg button[aria-pressed=true],.lvr button[aria-pressed=true]{color:var(--ink)}.tdx-seg button[aria-pressed=true]::after,.lvr button[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:2px;border-radius:1px;background:var(--acc)}
+.tdx-seg{gap:16px}.tdx-seg button,.tdx-seg button[aria-pressed=true]{position:relative;border:0;background:none;padding:0;color:var(--mute);font-weight:600;min-height:36px}.tdx-seg button[aria-pressed=true]{color:var(--ink)}.tdx-seg button[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:2px;border-radius:1px;background:var(--acc)}
 .wkb .bx,.cw .bx{height:29px;border-radius:6px;font-size:13px;font-weight:600}.bx.w,.cw .bx.hi{background:rgba(var(--pos),.15);color:rgb(var(--pos))}.bx.l,.cw .bx.lo{background:rgba(var(--neg),.15);color:rgb(var(--neg))}.bx.t,.cw .bx{background:none;color:var(--mute)}.wks,.cwg{margin-top:4px}
 .hc{background:none;padding:2px 8px 2px 0}.g.b2b{border-radius:0}.ttab{margin:0}.ttab summary{min-height:31px}
 .pp .hero .meta,.pp .hero .own{display:inline-flex;vertical-align:middle}.pp .hero .own::before{content:"·";margin:0 6px 0 5px}
@@ -3622,7 +3626,7 @@ function sbTeams(){const sc=D.score;if(!sc||!sc.teams||!D.league)return null;con
     for(const d of days){if(d>=today)continue;for(const r of T.days[d]){if(!ACTIVE(r.slot)||!r.line)continue;addL(tot,r.line);const w=wk(r);w.gp++;addL(w,r.line)}}
     const players=lineup.map(r=>({...r,...liveLine(r.name,r.nba,lineup===T.days[today]?r.line:null),active:ACTIVE(r.slot)}));
     for(const p of players)if(p.active&&p.line){addL(tot,p.line);addL(today0,p.line);const w=wk(p);w.gp++;addL(w,p.line)}
-    return {id,name:T.name,tot,today:today0,players,week,nba}})}
+    return {id,name:T.name,tot,today:today0,players,week,nba,days:T.days}})}
 const toTot=t=>({fgma:`${t.fgm}/${t.fga}`,fgp:t.fga?t.fgm/t.fga:"-",ftma:`${t.ftm}/${t.fta}`,ftp:t.fta?t.ftm/t.fta:"-",tpm:t.tpm,pts:t.pts,reb:t.reb,ast:t.ast,stl:t.stl,blk:t.blk,to:t.to});
 function sbTotals(){const T=sbTeams();if(!T||!T[0]||!T[1])return null;return {[T[0].id]:toTot(T[0].tot),[T[1].id]:toTot(T[1].tot)}}
 /* polling: every 30s while games are live, slower otherwise; only boxes that are on screen */
@@ -3687,47 +3691,79 @@ function liveRedraw(){const sheet=!$("#sheet").hidden;muDraw();
   else if(!sheet&&S.view==="roster"&&$("#muCard"))$("#muCard").innerHTML=muCardHTML();
   else if(!sheet)wtDraw()}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&D&&Date.now()-LV.last>15000)liveTick()});
-function openLive(){S.sbCat.clear();S.depth++;location.hash="live"}
+function openLive(){S.sbCat.clear();if(S.sbDay!=="w")S.sbDay=null;S.depth++;location.hash="live"}
 /* the scoreboard page */
 const fmtC=(k,v)=>v==null?"–":k==="fgp"||k==="ftp"?(+v).toFixed(3).replace(/^0/,""):String(v);
-function sbCellsHTML(l,p,week){if(!l)return "";const id=!week||p.active?flId(p):"";
+function sbCellsHTML(l,p,week){if(!l)return "";const id=!p.past&&(!week||p.active)?flId(p):"";
   const C=[["FG",`${l.fgm}/${l.fga}`,"fgm"],["FT",`${l.ftm}/${l.fta}`,"ftm"],["3PM",l.tpm,"tpm"],["PTS",l.pts,"pts"],["REB",l.reb,"reb"],["AST",l.ast,"ast"],["STL",l.stl,"stl"],["BLK",l.blk,"blk"],["TO",l.to,"to"]];
   const by=S.sbSort&&(CSPLIT[S.sbSort.k]||[S.sbSort.k])[0];
   const HI={tpm:4,pts:20,reb:8,ast:6,stl:3,blk:3},hi=k=>week?"":HI[k]!=null&&+l[k]>=HI[k]?" hi":k==="to"&&+l.to>=5?" lo":"";
   return `<div class="lvc">${C.map(([lab,v,k])=>`<div class="c${hi(k)}${k===by?" lvby":""}"><i>${lab}</i><em${flc(id+"|"+k,String(v).length>4?"sm":"")}>${v}</em></div>`).join("")}</div>`}
 /* one header for the stat columns, a totals row, and today's players grouped by game state */
-const sbHead=()=>`<div class="lvhd" role="group" aria-label="Sort players">${MU.map(([lab,k])=>{const on=S.sbSort&&S.sbSort.k===k;return `<button data-sbsort="${k}" aria-label="Sort by ${lab}${on?S.sbSort.d<0?", high to low":", low to high":""}" aria-pressed="${!!on}"><span>${lab.replace("%","")}${on?`<s>${S.sbSort.d<0?"↓":"↑"}</s>`:""}</span></button>`}).join("")}</div>`;
+const sbHead=()=>MU.map(([lab,k])=>{const on=S.sbSort&&S.sbSort.k===k;return `<button data-sbsort="${k}" aria-label="Sort by ${lab}${on?S.sbSort.d<0?", high to low":", low to high":""}" aria-pressed="${!!on}"><span>${lab.replace("%","")}${on?`<s>${S.sbSort.d<0?"↓":"↑"}</s>`:""}</span></button>`}).join("");
 /* tap a column name: best first, again for worst first, a third time for the lineup order. FG and FT go by percentage, equal ones
    by attempts. Players with nothing to compare come last both ways */
 function sbSorted(ps,week){const s=S.sbSort;if(!s)return ps;const sp=CSPLIT[s.k],at=new Map(ps.map(p=>{const l=week?p.wk:p.line;return [p,!l?[2,0,0]:!sp?[0,+l[s.k]||0,0]:+l[sp[1]]?[0,l[sp[0]]/l[sp[1]],+l[sp[1]]]:[1,0,0]]}));
   return [...ps].sort((x,y)=>{const a=at.get(x),b=at.get(y);return a[0]-b[0]||(a[1]-b[1])*s.d||b[2]-a[2]})}
-/* only the list is drawn again. From further down it starts at the top, with the column names staying where they are */
-function sbSortTap(k){const s=S.sbSort,d=k==="to"?1:-1,T=sbTeams(),el=$("#ppBody .lvlist");S.sbSort=!s||s.k!==k?{k,d}:s.d===d?{k,d:-d}:null;
-  const t=T&&T[S.sbSide?1:0];if(!t||!el)return;const key=document.activeElement&&document.activeElement.dataset.sbsort===k;
-  el.innerHTML=sbList(t,S.sbWeek);const h=el.querySelector(".lvhd"),up=el.getBoundingClientRect().top-h.getBoundingClientRect().top;if(up<0)$("#pp").scrollTop+=up;
-  if(key)el.querySelector(`[data-sbsort=${k}]`).focus({preventScroll:true})}
-function sbTotRow(ps,week){const t={fgm:0,fga:0,ftm:0,fta:0,tpm:0,pts:0,reb:0,ast:0,stl:0,blk:0,to:0};let n=0;
+/* only the lists are drawn again. From further down they start at the top, with the column names staying where they are */
+function sbSortTap(k){const s=S.sbSort,d=k==="to"?1:-1,T=sbTeams(),el=$("#ppBody .lvlist"),h=$("#ppBody .lvhd");S.sbSort=!s||s.k!==k?{k,d}:s.d===d?{k,d:-d}:null;
+  if(!T||!T[0]||!T[1]||!el)return;const key=document.activeElement&&document.activeElement.dataset.sbsort===k;
+  h.innerHTML=sbHead();sbFill(T);const up=el.getBoundingClientRect().top-h.getBoundingClientRect().top;if(up<0)$("#pp").scrollTop+=up;
+  if(key)h.querySelector(`[data-sbsort=${k}]`).focus({preventScroll:true})}
+/* the pages to flip through: the whole week ("w"), then Monday to Sunday. S.sbDay stays null while it follows today */
+const sbKeys=()=>["w",...weekDays(0).map(ymd)],sbKey=()=>S.sbDay&&sbKeys().includes(S.sbDay)?S.sbDay:etDay();
+const sbDayName=(k,o)=>new Date(k+"T12:00:00").toLocaleDateString([],o);
+const sbStrip=()=>{const on=sbKey(),t=etDay();return `<div class="lvd" role="group" aria-label="Day">${sbKeys().map(k=>`<button data-sbd="${k}" aria-pressed="${k===on}" aria-label="${k==="w"?"Full week":(k===t?"Today, ":"")+sbDayName(k,{weekday:"long",month:"long",day:"numeric"})}">${k==="w"?'<small>Full</small><b class="w">Week</b>':`<small>${k===t?"Today":sbDayName(k,{weekday:"short"})}</small><b>${+k.slice(8)}</b>`}</button>`).join("")}</div>`};
+/* fills the pages, each only when it changed: a live update leaves the finished days and a swipe in progress alone */
+function sbFill(T){const v=$("#ppBody .lvv"),t=T[S.sbSide?1:0];sbKeys().forEach((k,i)=>{const el=v.children[i],h=k===etDay()&&LV.busy&&!LV.games?ldw():sbList(t,k);if(el._h!==h)el.innerHTML=el._h=h});
+  // at rest on another page than the chosen one: the day moved on, or the page was opened again
+  const W=v.clientWidth,at=W&&v.scrollLeft/W,i=sbKeys().indexOf(sbKey());if(W&&Math.abs(at-Math.round(at))<.01&&Math.round(at)!==i)v.scrollLeft=i*W;
+  sbBar();sbFit(v)}
+// the day on screen in the strip. The column names fade while it has no numbers to sort yet
+function sbBar(){const k=sbKey(),v=$("#ppBody .lvv");document.querySelectorAll("#ppBody [data-sbd]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sbd===k));
+  $("#ppBody .lvhd").classList.toggle("off",!v.children[sbKeys().indexOf(k)].querySelector(".lvc"))}
+// as tall as the day on screen, and as the taller of two days during a swipe
+function sbFit(v){const W=v.clientWidth;if(!W)return;const x=Math.max(0,Math.min(7,v.scrollLeft/W)),h=f=>v.children[f].offsetHeight;v.style.height=Math.max(h(Math.floor(x+.01)),h(Math.ceil(x-.01)))+"px"}
+// the days are pages in a native sideways scroller. Runs once per visit, and lines up again when the page is resized or turned
+function sbSwipe(v){let W=0,raf=0;
+  const line=()=>{const w=v.clientWidth;if(w===W)return;W=w;if(!w)return;v.scrollLeft=sbKeys().indexOf(sbKey())*W;sbFit(v)};
+  v.addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(!W||!v.isConnected||v.clientWidth!==W)return;sbFit(v);
+    const k=sbKeys()[Math.max(0,Math.min(7,Math.round(v.scrollLeft/W)))];if(k!==sbKey()){S.sbDay=k===etDay()?null:k;sbBar()}})},{passive:true});
+  line();new ResizeObserver(line).observe($("#ppBody .lvhd"))}
+function sbTotRow(ps,k){const week=k==="w",t={fgm:0,fga:0,ftm:0,fta:0,tpm:0,pts:0,reb:0,ast:0,stl:0,blk:0,to:0};let n=0;
   for(const p of ps){const l=week?p.wk:p.line;if(!l)continue;n++;for(const k in t)t[k]+=+l[k]||0}
   const pc=(m,a)=>a?(m/a).toFixed(3).replace(/^0/,""):"–";
-  return `<div class="lvtot"><div class="t"><b>${week?"Starters this week":"Starters today"}</b><span>${n} played</span></div><div class="lvc tot">${[pc(t.fgm,t.fga),pc(t.ftm,t.fta),t.tpm,t.pts,t.reb,t.ast,t.stl,t.blk,t.to].map(v=>`<div class="c"><em>${v}</em></div>`).join("")}</div></div>`}
+  return `<div class="lvtot"><div class="t"><b>Starters ${week?"this week":k===etDay()?"today":"on "+sbDayName(k,{weekday:"long"})}</b><span>${n} played</span></div><div class="lvc tot">${[pc(t.fgm,t.fga),pc(t.ftm,t.fta),t.tpm,t.pts,t.reb,t.ast,t.stl,t.blk,t.to].map(v=>`<div class="c"><em>${v}</em></div>`).join("")}</div></div>`}
 /* the week lists everyone who started a game, also if he sits today or is off the roster by now, so the rows add up to the category totals */
-function sbList(side,week){const ps=side.players.slice();
+function sbList(side,k){const week=k==="w",today=etDay(),past=!week&&k<today;if(!week&&k>today)return sbNext(side,k);
+  const ps=past?sbPast(side,k):side.players.slice();if(!ps.length)return '<p class="empty">No stats for this day.</p>';
   if(week){for(const n in side.week)if(!ps.some(p=>p.name===n))ps.push({name:n,slot:"",off:true,...liveLine(n,side.nba[n]),active:false});for(const p of ps)p.wk=side.week[p.name]||null}
   const inn=p=>p.active||week&&!!p.wk,act=ps.filter(inn).sort((x,y)=>y.active-x.active),bn=ps.filter(p=>!inn(p)).sort((x,y)=>/^IL/.test(x.slot)-/^IL/.test(y.slot));
-  let h=sbHead()+sbTotRow(act,week);
+  let h=act.some(p=>week?p.wk:p.line)?sbTotRow(act,k):"";
   if(week)h+=sbSorted(act,true).map(p=>sbRow(p,true)).join("");
   else{const on=S.sbSort?act.filter(p=>p.line):[];h+=sbSorted(on).map(p=>sbRow(p,false)).join(""); // sorted: one list of everyone with numbers, the rest stays grouped under it
-    const grp=p=>{if(p.dnp)return 3;const c=gStatus(p.g,p.ab).cls;return c==="live"?0:c==="fin"?1:c==="pre"?2:3};
-    const lab=["Playing now","Final","Later today","No game"];
-    for(let gi=0;gi<4;gi++){const xs=act.filter(p=>grp(p)===gi&&!on.includes(p));if(!xs.length)continue;h+=`<div class="lvgrp${gi===0?" on":""}">${gi===0?'<i class="ld"></i>':""}${lab[gi]}<span>${xs.length}</span></div>`+xs.map(p=>sbRow(p,false)).join("")}}
-  if(bn.length)h+=`<button class="lvbench" data-sbbench aria-expanded="${!!S.sbBench}"><span>Bench · ${bn.length}</span><span>${S.sbBench?"Hide":"Show"} ${ph("next",12,"b")}</span></button>`+(S.sbBench?sbSorted(bn,week).map(p=>sbRow(p,week)).join(""):"");
-  return h}
+    const grp=p=>{if(past)return p.line?1:3;if(p.dnp)return 3;const c=gStatus(p.g,p.ab).cls;return c==="live"?0:c==="fin"?1:c==="pre"?2:3};
+    const lab=["Playing now",past?"":"Final","Later today",past?"Didn't play":"No game"];
+    for(let gi=0;gi<4;gi++){const xs=act.filter(p=>grp(p)===gi&&!on.includes(p));if(!xs.length)continue;h+=(lab[gi]?`<div class="lvgrp${gi===0?" on":""}">${gi===0?'<i class="ld"></i>':""}${lab[gi]}<span>${xs.length}</span></div>`:"")+xs.map(p=>sbRow(p,false)).join("")}}
+  return h+sbMore("Bench",sbSorted(bn,week),week)}
+const sbMore=(t,ps,week)=>ps.length?`<button class="lvbench" data-sbbench aria-expanded="${!!S.sbBench}"><span>${t} · ${ps.length}</span><span>${S.sbBench?"Hide":"Show"} ${ph("next",12,"b")}</span></button>`+(S.sbBench?ps.map(p=>sbRow(p,week)).join(""):""):"";
+/* a finished day: that day's lineup and stat lines, with the result of each game. No minutes means he didn't play */
+function sbPast(side,k){return (side.days[k]||[]).map(r=>{const m=/^([WL]),?\s*(\d+)-(\d+)\s*(vs|@)\s*(\S+)/.exec(r.status||""),line=r.line&&parseFloat(r.line.min)>0?r.line:null,vs=m?`<span class="lvgm">${m[4]} ${esc(tm3(m[5]))}</span>`:"";
+  return {...r,...liveLine(r.name,r.nba),g:null,dnp:null,line,past:true,active:ACTIVE(r.slot),
+    st:!m?`<span class="lvst none">${line?"Final":"No game"}</span>`:(line?`<span class="lvst fin">${m[1]} ${m[2]}–${m[3]}</span>`:'<span class="lvst out">DNP</span>')+vs}})}
+/* a day still to come: who has a game, in order of tip-off, then who probably sits it out. Everyone else waits behind the button */
+function sbNext(side,k){const t=D.league.teams.find(x=>x.id===side.id),days=weekDays(0),i=days.findIndex(d=>ymd(d)===k),idx=ctx("season").idx;
+  const ps=(t?t.roster:side.players).map(r=>{const p=look(idx,r.name),L=liveLine(r.name,p?p.team:r.nba||""),raw=games(p?p.team:L.ab,days),g=raw[i],A=p&&g?availW(r.name,p,raw,raw.map(x=>x&&!tipped(x)?x:null)):{w:[],code:null},w=A.w[i]??1,il=/^IL/.test(r.slot);
+    return {name:r.name,slot:il?"IL":r.el||r.pos||r.slot,...L,g:null,dnp:null,line:null,next:true,active:true,at:g?g[3]||g[0]:"",w,
+      st:g?`${w<1&&A.code?`<span class="lvst out">${esc(A.code)}</span>`:""}<span class="lvst pre">${g[3]?esc(tipTxt(g[3])):"Time TBD"}</span><span class="lvgm">${g[2]?"vs":"@"} ${esc(tm3(g[1]))}</span>`:'<span class="lvst none">No game</span>'}});
+  const on=ps.filter(p=>p.at).sort((a,b)=>a.at.localeCompare(b.at)),grp=(l,xs)=>xs.length?`<div class="lvgrp">${l}<span>${xs.length}</span></div>`+xs.map(p=>sbRow(p,false)).join(""):"";
+  return (grp("Playing",on.filter(p=>p.w>=.5))+grp("Likely out",on.filter(p=>p.w<.5))||'<p class="empty">Nobody has a game.</p>')+sbMore("No game",ps.filter(p=>!p.at),false)}
 function sbRow(p,week){const name=p.name,src=p.pi&&p.pi.photo,st=gStatus(p.g,p.ab),w=week?p.wk:null;
-  let status;if(p.dnp)status=`<span class="lvst out">${esc(p.dnp)}</span>`;
+  let status;if(p.st)status=p.st;else if(p.dnp)status=`<span class="lvst out">${esc(p.dnp)}</span>`;
   else if(!p.g&&p.status&&!LV.games)status=`<span class="lvst">${esc(p.status)}</span>`;
   else status=`<span class="lvst ${st.cls}">${st.cls==="live"?'<i class="ld"></i>':""}${esc(st.t)}</span>${st.s?`<span class="lvgm">${esc(st.s)}</span>`:""}`;
   const line=week?w:p.line;
-  const right=week?(w&&w.gp?`<div class="mn"><b>${w.gp}</b><span>GP</span></div>`:'<div class="mn dim">–</div>'):line?`<div class="mn"><b>${esc(String(line.min).replace(/:\d\d$/,""))}</b><span>MIN</span></div>`:'<div class="mn dim">–</div>';
+  const right=week?(w&&w.gp?`<div class="mn"><b>${w.gp}</b><span>GP</span></div>`:'<div class="mn dim">–</div>'):line?`<div class="mn"><b>${esc(String(line.min).replace(/:\d\d$/,""))}</b><span>MIN</span></div>`:p.next?"":'<div class="mn dim">–</div>';
   const live=!week&&st.cls==="live"&&!p.dnp;
   return `<div class="lvp${live?" live":""}${p.active||w?"":" bn"}" data-pl="${esc(name)}"><div class="lvt"><div class="av"><div class="ph${pz(name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(name))}'))">`:esc(ini(name))}</div></div>
 <div class="lvn"><b>${pn(name)}</b><div class="sub">${p.off?"":`<span class="lvslot">${esc(p.slot)}</span>`}${week?`<span class="lvgm">${esc(tm3(p.ab))}${p.off?" · off the roster":""}</span>`:status}</div></div>${right}</div>${sbCellsHTML(line,p,week)}</div>`}
@@ -3769,16 +3805,15 @@ function vLive(){const T=sbTeams();$("#ppTitle").textContent="Scoreboard";
     const td=t=>k==="fgp"||k==="ftp"||!t[k]?"":"+"+t[k];return {lab,k,a,b,w,ta:td(A.today),tb:td(B.today),off:S.punt.has(i)}});
   const sc=[0,0,0];cats.forEach(c=>{sc[c.w===1?0:c.w===-1?1:2]++});
   const live=anyLive(),gl=t=>t.players.filter(p=>!/^IL/.test(p.slot)).reduce((a,p)=>a+(p.ab?gamesLeft(p.ab):0),0);
-  const side=S.sbSide?B:A,week=S.sbWeek;
-  const rows=LV.busy&&!LV.games&&!week?ldw():sbList(side,week);
   const ids=new Set();const gms=[];for(const t of T)for(const p of t.players)if(p.g&&!ids.has(p.g.id)){ids.add(p.g.id);gms.push(p.g)}
   const ord={in:0,pre:1,post:2};gms.sort((x,y)=>(ord[x.state]-ord[y.state])||x.date.localeCompare(y.date));
   const chip=g=>{const[a,b]=g.tm.find(x=>!x.home)?[g.tm.find(x=>!x.home),g.tm.find(x=>x.home)]:g.tm;const st=gStatus(g,a.ab);
     return `<div class="gm ${st.cls}">${st.cls==="live"?'<i class="ld"></i>':""}<b>${esc(st.cls==="fin"?"Final":st.t)}</b><span>${esc(tm3(a.ab))} ${g.state==="pre"?"@":a.score??""} ${g.state==="pre"?"":"· "}${esc(tm3(b.ab))} ${g.state==="pre"?"":b.score??""}</span></div>`};
   const ago=LV.last?Math.max(0,Math.round((Date.now()-LV.last)/1000)):null;
   const days=(D.score.days||[]),di=days.indexOf(etDay());
-  $("#ppBody").innerHTML=`<div class="lv">
-<div class="lvwk"><span>Week ${esc(String(D.score.week||D.league.week||""))}${di>=0?` · Day ${di+1} of 7`:""}</span>${LV.busy?ldr("sm"):live?'<span class="lvlive"><i class="ld"></i>LIVE</span>':`<span>${ago!=null?"updated "+(ago<60?ago+"s":Math.round(ago/60)+"m")+" ago":""}</span>`}</div>
+  // the day pages stay in place from one update to the next, so a swipe or a sideways position is never lost
+  const old=$("#ppBody .lvv");if(!old)$("#ppBody").innerHTML=`<div class="lv"><div class="lvtop"></div><div class="lvlist"><div class="lvhd" role="group" aria-label="Sort players"></div><div class="lvv">${"<section></section>".repeat(8)}</div></div><div class="lvend"></div></div>`;
+  $("#ppBody .lvtop").innerHTML=`<div class="lvwk"><span>Week ${esc(String(D.score.week||D.league.week||""))}${di>=0?` · Day ${di+1} of 7`:""}</span>${LV.busy?ldr("sm"):live?'<span class="lvlive"><i class="ld"></i>LIVE</span>':`<span>${ago!=null?"updated "+(ago<60?ago+"s":Math.round(ago/60)+"m")+" ago":""}</span>`}</div>
 <div class="lvhero"><div class="tms"><div class="lvtm"><div class="logo">${esc(ini(A.name))}</div><div class="n">${esc(A.name)}</div></div>
 <div class="sc"><div>${sc[0]}<span class="d">–</span>${sc[1]}</div>${sc[2]?`<span class="t">${sc[2]} TIE${sc[2]>1?"S":""}</span>`:""}</div>
 <div class="lvtm r"><div class="logo">${esc(ini(B.name))}</div><div class="n">${esc(B.name)}</div></div></div>
@@ -3787,12 +3822,12 @@ ${M?`<div class="odds"><div class="bar"><i style="width:${M.over?M.live[0]>M.liv
 <div class="lvcats">${cats.map(c=>{const q=M&&M.cats.find(x=>x.k===c.k),done=q&&(q.lock||q.over),v=(x,n,t)=>{const h=`<span class="vp"><span${flc(x+"|"+c.k)}>${fmtC(c.k,n)}</span></span>`,d=t?`<small>${t}</small>`:"";return `<div class="v ${x==="a"?"me":"op"}">${x==="a"?h+d:d+h}</div>`};
   return `<div class="cr ${c.off?"off":c.w===1?"w":c.w===-1?"l":"t"}${done&&c.w?" sure":""}" data-sbcat="${c.k}" role="button" tabindex="0" aria-expanded="${S.sbCat.has(c.k)}">${v("a",c.a,c.ta)}<div class="k"${c.k==="to"?' title="Low wins"':""}><span>${c.lab}${c.k==="to"?'<sup class="lo">↓</sup>':""}</span>${lvOdds(q)}</div>${v("b",c.b,c.tb)}</div>${S.sbCat.has(c.k)?sbWhoHTML(c.k,T,M):""}`}).join("")}</div>
 ${gms.length?`<div class="lvh"><h3>Games today</h3><span>${gms.filter(g=>g.state==="in").length} live</span></div><div class="lvgames">${gms.map(chip).join("")}</div>`:""}
-<div class="lvh"><h3>Players</h3><span>${week?"this week":"today"}</span></div>
+<div class="lvh"><h3>Players</h3></div>
 <div class="seg lvseg" role="group"><button data-sbs="0" aria-pressed="${!S.sbSide}">${esc(A.name)}</button><button data-sbs="1" aria-pressed="${!!S.sbSide}">${esc(B.name)}</button></div>
-<div class="lvr"><button data-sbw="0" aria-pressed="${!week}">Today</button><button data-sbw="1" aria-pressed="${!!week}">Week</button></div>
-<div class="lvlist">${rows}</div>
-<p class="hint lvfoot">${live?"Stats refresh every 30 seconds while games are on.":"Live stats appear here once games tip off."} Only starters count.</p>
-<a class="lnk" href="#matchup" data-close-to="matchup">Projection details ${ph("next",14,"b")}</a></div>`}
+${sbStrip()}`;
+  $("#ppBody .lvhd").innerHTML=sbHead();sbFill(T);if(!old)sbSwipe($("#ppBody .lvv"));
+  $("#ppBody .lvend").innerHTML=`<p class="hint lvfoot">${live?"Stats refresh every 30 seconds while games are on.":"Live stats appear here once games tip off."} Only starters count.</p>
+<a class="lnk" href="#matchup" data-close-to="matchup">Projection details ${ph("next",14,"b")}</a>`}
 /* player page */
 const GL={};
 function parseLog(j){if(!j||!j.events)return [];const names=j.names||[],ev=j.events,out=[];
@@ -4025,7 +4060,7 @@ document.addEventListener("click",e=>{
   const pk=e.target.closest("[data-side]");if(pk){const set=pk.dataset.side==="give"?S.give:S.get;const n=pk.dataset.n;S.trList=false;set.has(n)?set.delete(n):set.add(n);render();return}
   if(e.target.closest("[data-live]")){e.preventDefault();openLive();return}
   {const b=e.target.closest("[data-sbs]");if(b){S.sbSide=+b.dataset.sbs;vLive();return}}
-  {const b=e.target.closest("[data-sbw]");if(b){S.sbWeek=+b.dataset.sbw;vLive();return}}
+  {const b=e.target.closest("[data-sbd]");if(b){const v=$("#ppBody .lvv");v.scrollTo({left:sbKeys().indexOf(b.dataset.sbd)*v.clientWidth,behavior:calm()?"auto":"smooth"});return}}
   {const b=e.target.closest("[data-sbsort]");if(b){sbSortTap(b.dataset.sbsort);return}}
   if(e.target.closest("[data-sbbench]")){S.sbBench=!S.sbBench;vLive();return}
   {const b=e.target.closest("[data-sbcat]");if(b){sbCatTap(b);return}}
