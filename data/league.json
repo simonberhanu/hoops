@@ -1,5 +1,5 @@
 {
- "updated": 1798764291063,
+ "updated": 1798775363873,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -102,7 +102,7 @@
      "slot": "G",
      "name": "Dejounte Murray",
      "el": "G",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "G",
@@ -789,8 +789,7 @@
     {
      "slot": "Util",
      "name": "Saddiq Bey",
-     "el": "F",
-     "st": "Q"
+     "el": "F"
     },
     {
      "slot": "BN",
