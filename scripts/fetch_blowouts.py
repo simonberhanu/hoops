@@ -7,7 +7,8 @@ next = {game id: [points the home team is favoured by, 1 = the real line, 0 = wo
 The same pages say who was in foul trouble, which goes to data/fouls.json (only game logs need it, so the app loads it there):
 g     = {game id: [ESPN ids of the players tagged with foul trouble]}
 early = games read before noon the day after. Those are read once more then, in case a tag came late.
-The tag goes by when the fouls came, not how many there were: two in the first quarter or three by halftime, and the coach sat him.
+Against the play-by-play, the tag goes by when the fouls came, not how many there were: two in the first quarter always gets it, a third
+before halftime mostly when it cost him minutes.
 Over this season regulars played 2.8 minutes less than usual in those games, and as much as usual after early fouls without the tag.
 
 A line only exists for a day or so ahead. Before that it is worked out from the lines of the past weeks: one strength per team
