@@ -1,5 +1,5 @@
 {
- "updated": 1798828567782,
+ "updated": 1798838949589,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -115,9 +115,8 @@
     },
     {
      "slot": "F",
-     "name": "Will Riley",
-     "el": "F",
-     "st": "Q"
+     "name": "Naji Marshall",
+     "el": "G,F"
     },
     {
      "slot": "C",
@@ -137,8 +136,9 @@
     },
     {
      "slot": "Util",
-     "name": "Naji Marshall",
-     "el": "G,F"
+     "name": "Dejounte Murray",
+     "el": "G",
+     "st": "Q"
     },
     {
      "slot": "BN",
@@ -162,9 +162,9 @@
     },
     {
      "slot": "IL",
-     "name": "Dejounte Murray",
-     "el": "G",
-     "st": "Q"
+     "name": "Will Riley",
+     "el": "F",
+     "st": "O"
     },
     {
      "slot": "IL",
@@ -382,7 +382,8 @@
     {
      "slot": "BN",
      "name": "Josh Giddey",
-     "el": "G"
+     "el": "G",
+     "st": "Q"
     },
     {
      "slot": "BN",
@@ -503,7 +504,7 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Desmond Bane",
+     "name": "Brice Sensabaugh",
      "el": "G,F"
     },
     {
@@ -514,8 +515,8 @@
     },
     {
      "slot": "F",
-     "name": "Miles Bridges",
-     "el": "F"
+     "name": "Desmond Bane",
+     "el": "G,F"
     },
     {
      "slot": "F",
@@ -540,8 +541,12 @@
     {
      "slot": "Util",
      "name": "Alex Sarr",
-     "el": "C",
-     "st": "Q"
+     "el": "C"
+    },
+    {
+     "slot": "BN",
+     "name": "Miles Bridges",
+     "el": "F"
     },
     {
      "slot": "BN",
@@ -557,11 +562,6 @@
      "slot": "BN",
      "name": "Caleb Wilson",
      "el": "F"
-    },
-    {
-     "slot": "BN",
-     "name": "Nic Claxton",
-     "el": "C"
     },
     {
      "slot": "IL",
@@ -844,7 +844,7 @@
      "slot": "F",
      "name": "Jayson Tatum",
      "el": "F",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "F",
@@ -907,7 +907,7 @@
     },
     {
      "slot": "G",
-     "name": "Buddy Hield",
+     "name": "Dylan Harper",
      "el": "G,F"
     },
     {
@@ -927,11 +927,6 @@
     },
     {
      "slot": "Util",
-     "name": "Andrew Nembhard",
-     "el": "G"
-    },
-    {
-     "slot": "Util",
      "name": "Cam Thomas",
      "el": "G"
     },
@@ -941,20 +936,25 @@
      "el": "C"
     },
     {
+     "slot": "Util",
+     "name": "Daniel Gafford",
+     "el": "C",
+     "st": "D"
+    },
+    {
      "slot": "BN",
-     "name": "Dylan Harper",
+     "name": "Andrew Nembhard",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Buddy Hield",
      "el": "G,F"
     },
     {
      "slot": "BN",
      "name": "LaMelo Ball",
      "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Daniel Gafford",
-     "el": "C",
-     "st": "D"
     },
     {
      "slot": "BN",
@@ -988,8 +988,8 @@
     },
     "2": {
      "played": 23,
-     "max": 43,
-     "left": 20
+     "max": 42,
+     "left": 19
     }
    },
    "totals": {
@@ -1084,8 +1084,8 @@
     },
     "7": {
      "played": 26,
-     "max": 44,
-     "left": 18
+     "max": 45,
+     "left": 19
     }
    },
    "totals": {
@@ -1132,8 +1132,8 @@
     },
     "11": {
      "played": 15,
-     "max": 25,
-     "left": 10
+     "max": 23,
+     "left": 8
     }
    },
    "totals": {
@@ -1473,6 +1473,20 @@
   ]
  },
  "adds": {
+  "7": [
+   [
+    "2027-01-01",
+    "Brice Sensabaugh"
+   ],
+   [
+    "2026-12-29",
+    "Nic Claxton"
+   ],
+   [
+    "2026-12-28",
+    "Cameron Johnson"
+   ]
+  ],
   "2": [
    [
     "2027-01-01",
@@ -1563,7 +1577,19 @@
     "Rui Hachimura"
    ]
   ],
+  "10": [
+   [
+    "2026-12-29",
+    "Kelly Oubre Jr."
+   ]
+  ]
+ },
+ "picked": {
   "7": [
+   [
+    "2027-01-01",
+    "Brice Sensabaugh"
+   ],
    [
     "2026-12-29",
     "Nic Claxton"
@@ -1573,14 +1599,6 @@
     "Cameron Johnson"
    ]
   ],
-  "10": [
-   [
-    "2026-12-29",
-    "Kelly Oubre Jr."
-   ]
-  ]
- },
- "picked": {
   "2": [
    [
     "2027-01-01",
@@ -1675,16 +1693,6 @@
     "Rui Hachimura"
    ]
   ],
-  "7": [
-   [
-    "2026-12-29",
-    "Nic Claxton"
-   ],
-   [
-    "2026-12-28",
-    "Cameron Johnson"
-   ]
-  ],
   "10": [
    [
     "2026-12-29",
@@ -1698,6 +1706,7 @@
   "Sam Merrill": "2027-01-03",
   "Collin Gillespie": "2027-01-03",
   "CJ McCollum": "2027-01-03",
+  "Nic Claxton": "2027-01-03",
   "Morez Johnson Jr.": "2027-01-02"
  },
  "po": [
