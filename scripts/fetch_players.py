@@ -40,7 +40,7 @@ for t in get(f"{API}/teams")["sports"][0]["leagues"][0]["teams"]:
     schedule[t["abbreviation"]] = games
     for a in get(f"{API}/teams/{t['id']}/roster").get("athletes", []):
         players[norm(a["displayName"])] = {"id": a["id"], "name": a["displayName"], "team": t["abbreviation"],
-                                           "photo": (a.get("headshot") or {}).get("href")}
+                                           "photo": (a.get("headshot") or {}).get("href"), "no": a.get("jersey")}
 # fallback key "~lastname|TEAM" for nicknames (Nic / Nicolas, Herb / Herbert)
 seen = {}
 for k, v in list(players.items()):
