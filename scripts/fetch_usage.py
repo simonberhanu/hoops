@@ -2,6 +2,7 @@
 free throws or a turnover while on the floor) by ESPN id, for the season, past month, past 2 weeks
 and past week, plus data/usage_games.json with his usage in each game and who started it (for game logs).
 The same box scores give his fouls per game over each range ("pf" in data/usage.json).
+"fill" in data/usage.json is who steps in when a regular sits: the teammates who should gain the most minutes and usage.
 
 Usage % = 100 * (FGA + 0.44*FTA + TO) * (team minutes / 5) / (minutes * (team FGA + 0.44*team FTA + team TO)).
 For a range, the sums run over the games he played. Box scores come from ESPN's public API and are
@@ -165,6 +166,93 @@ for tid, mates in splits.items():
             out[pid] = [v for L in (wo, w) for v in (len(L), round(avg(L, 0), 1), round(avg(L, 1), 1))] + [sum(x[2] for x in L) for L in (wo, w)]
     if out:
         inj.append({"id": tid, "n": e.get("n"), "t": e.get("t"), "st": e.get("st"), "ret": e.get("ret"), "since": e.get("d"), "m": out})
+# who steps in when a regular sits, worked out for every regular (not only the injured ones, as the injury report is
+# refreshed more often than this file). The formula was fitted on the 1,001 games a regular missed through Dec 31 2026:
+# a teammate gains more the closer his position, the fewer minutes he has now, the fewer bench players share that
+# position, and the more he gained in earlier games without him. Teammates with 3+ games both with and without him
+# show what really happened; the rest show the estimate.
+# fill[player] = {"m": [[teammate, minutes gained, games without him (0 = estimate)]], "u": [[teammate, usage gained, games]]}
+FM = {"near": [[-1.69, -1.26, 1.64], [-0.59, -1.03, 1.19], [1.44, 0.86, 0.89]],  # same / next / other position x 0-12, 12-22, 22+ min
+      "past": 0.75, "sub": 0.59, "new": [4.44, 5.38], "alone": 2.25, "alone_new": 1.09}
+FU = [-0.49, 0.83, 0.23, 0.08, 1.05, 0.44]
+
+def usual(box_rows, pid):
+    """(minutes, usage, share started, share played, games) over these games. Games he sat out count as zero minutes
+    only for a fringe player: a regular who didn't play was hurt."""
+    b = [g[pid] for g in box_rows if pid in g]
+    if not b:
+        return None
+    mins = sum(x[0] for x in b)
+    n = len(box_rows) if mins / len(b) < 14 else len(b)
+    return mins / n, sum(x[0] * x[1] for x in b) / mins, sum(x[2] for x in b) / n, len(b) / len(box_rows), len(b)
+
+def step_in(tid, G):
+    """G = his team's games, oldest first: {player: (minutes, usage, started)}."""
+    first = next((i for i, g in enumerate(G) if tid in g), None)
+    G = G[first:] if first is not None else []
+    mine = [g[tid] for g in G if tid in g][-10:]
+    if len(mine) < 3:
+        return None
+    mn = avg(mine, 0); usg = sum(x[0] * x[1] for x in mine) / sum(x[0] for x in mine); starts = avg(mine, 2)
+    if mn < 18:
+        return None
+    k, c = mn / 36, []
+    for pid in {p for g in G[-8:] for p in g} - {tid}:
+        if team_of.get(pid) != team_of.get(tid):
+            continue
+        since = G[next(i for i, g in enumerate(G) if pid in g):]
+        w, wo = [g for g in since if tid in g], [g for g in since if tid not in g]
+        now = usual(w[-10:], pid) if w else None
+        if not now or now[4] < 3 or (now[3] < 0.3 and sum(pid in g for g in G[-4:]) < 2):
+            continue
+        pa, pb = pos_of.get(pid), pos_of.get(tid)
+        c.append({"id": pid, "now": now, "gap": min(2, abs(ORDER.index(pa) - ORDER.index(pb))) if pa and pb else 2,
+                  "was": usual(wo[-10:], pid) if wo else None, "nwo": len(wo[-10:]),
+                  "w": [g[pid] for g in w if pid in g], "wo": [g[pid] for g in wo if pid in g]})
+    M, U = [], []
+    for x in c:
+        b, gap, was = x["now"], x["gap"], x["was"]
+        n = (x["nwo"] if was[0] < 14 else was[4]) if was else 0
+        past, new = was[0] - b[0] if was else 0, 3 / (n + 3)
+        dm = k * FM["near"][gap][0 if b[0] < 12 else 1 if b[0] < 22 else 2] + FM["past"] * (1 - new) * past
+        if gap == 0:
+            dm += k * FM["sub"] * (1 - starts)
+        if b[0] < 22 and gap < 2:
+            dm += k * new * FM["new"][gap]
+        if b[0] < 22 and gap == 0:
+            rivals = sum(1 for q in c if q is not x and q["gap"] == 0 and q["now"][0] < 26)
+            dm += k * (FM["alone"] + FM["alone_new"] * new) / (1 + rivals)
+        load_, nu = usg / 20 * k, was[4] if was else 0
+        du = (FU[0] + load_ * (FU[1] + FU[2] * (b[1] - 20) / 10 + FU[3] * (gap == 0) + FU[5] * b[2])
+              + FU[4] * nu / (nu + 6) * (was[1] - b[1] if was else 0))
+        seen = len(x["wo"]) if len(x["wo"]) >= 3 and len(x["w"]) >= 3 else 0
+        known = out_splits.get(tid, {}).get(x["id"])  # the same numbers as on his teammate's page
+        rm, ru = (known[1] - known[4], known[2] - known[5]) if known and seen else \
+                 (avg(x["wo"], 0) - avg(x["w"], 0), avg(x["wo"], 1) - avg(x["w"], 1)) if seen else (dm, du)
+        role_min = (was[0] if was else 0) if seen else b[0] + dm
+        if dm >= 2 and rm >= 2.5 and role_min >= 10:  # not someone who still barely plays
+            M.append(((dm + past / 2) / 1.5 if n >= 3 else dm, [int(x["id"]), round(rm), seen]))
+        if usg >= 15 and du >= 1.5 and ru >= 1.5 and b[0] + dm >= 18:  # shots only move to someone who plays a lot
+            U.append((du, [int(x["id"]), round(ru), seen]))
+    top = lambda L, n: [r for _, r in sorted(L, key=lambda r: (-r[0], r[1]))[:n]]
+    return {"m": top(M, 5), "u": top(U, 4)} if M or U else None
+
+out_splits = {e["id"]: e["m"] for e in inj}
+rows_of = {t: [] for t in team_games}
+for t in team_games:
+    for eid in sorted((x for x in team_games[t] if x in cache), key=lambda x: cache[x][0]):
+        lines = cache[eid][1]
+        votes = [r[4] for pid, r in lines.items() if team_of.get(pid) == t]
+        if votes:
+            side = max(set(votes), key=votes.count)
+            rows_of[t].append({pid: (r[0], games[eid].get(pid, 0), r[5] if len(r) > 5 else 0) for pid, r in lines.items() if r[4] == side})
+fill = {}
+for t, G in rows_of.items():
+    for tid in {p for g in G for p in g}:
+        if team_of.get(tid) == t:
+            x = step_in(tid, G)
+            if x:
+                fill[tid] = x
 # starting role: starts in the last week vs before, or a switch in his last two games
 role, runs = {}, {}
 for pid in acc:
@@ -253,6 +341,6 @@ for pid, r in role.items():  # [starts, games, starts before, games before, who 
 # who started each game (for the GS column in game logs)
 starts = {eid: [int(pid) for pid, r in lines.items() if len(r) > 5 and r[5]] for eid, (_, lines) in cache.items()}
 json.dump(cache, open(CACHE, "w"), separators=(",", ":"))
-json.dump({"updated": int(time.time() * 1000), "p": usage, "pf": pf, "inj": inj, "role": role}, open(f"{OUT}/usage.json", "w"), separators=(",", ":"))
+json.dump({"updated": int(time.time() * 1000), "p": usage, "pf": pf, "inj": inj, "role": role, "fill": fill}, open(f"{OUT}/usage.json", "w"), separators=(",", ":"))
 json.dump({"updated": int(time.time() * 1000), "g": games, "s": starts}, open(f"{OUT}/usage_games.json", "w"), separators=(",", ":"))
 print(new, "new box scores,", len(cache), "games,", len(usage), "players")
