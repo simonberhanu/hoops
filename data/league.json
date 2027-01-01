@@ -1,5 +1,5 @@
 {
- "updated": 1798807419478,
+ "updated": 1798818118143,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -182,39 +182,34 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Jalen Brunson",
-     "el": "G"
+     "name": "Ryan Rollins",
+     "el": "G",
+     "st": "Q"
     },
     {
      "slot": "G",
-     "name": "Luka Don\u010di\u0107",
-     "el": "G"
-    },
-    {
-     "slot": "F",
-     "name": "Jalen Green",
+     "name": "RJ Barrett",
      "el": "G,F"
     },
     {
      "slot": "F",
-     "name": "Keegan Murray",
-     "el": "F"
+     "name": "Jaren Jackson Jr.",
+     "el": "F,C"
     },
     {
-     "slot": "C",
+     "slot": "F",
      "name": "Aaron Gordon",
      "el": "F,C"
     },
     {
      "slot": "Util",
-     "name": "Ayo Dosunmu",
+     "name": "Luka Don\u010di\u0107",
      "el": "G"
     },
     {
      "slot": "Util",
-     "name": "Ryan Rollins",
-     "el": "G",
-     "st": "Q"
+     "name": "Ayo Dosunmu",
+     "el": "G"
     },
     {
      "slot": "Util",
@@ -224,19 +219,24 @@
     },
     {
      "slot": "BN",
+     "name": "Jalen Brunson",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Keegan Murray",
+     "el": "F"
+    },
+    {
+     "slot": "BN",
+     "name": "Jalen Green",
+     "el": "G,F"
+    },
+    {
+     "slot": "BN",
      "name": "Kyshawn George",
      "el": "G,F",
      "st": "O"
-    },
-    {
-     "slot": "BN",
-     "name": "Jaren Jackson Jr.",
-     "el": "F,C"
-    },
-    {
-     "slot": "BN",
-     "name": "RJ Barrett",
-     "el": "G,F"
     },
     {
      "slot": "BN",
