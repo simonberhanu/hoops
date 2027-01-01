@@ -1557,6 +1557,22 @@ p .pn{font:inherit;letter-spacing:inherit;text-transform:none}
 /* tight columns: smaller, and a double name may break after its hyphen */
 .sched .pn{font-size:.92em}.cl-p{gap:7px}.cl-p small{line-height:1.1}.cl-p .pn{white-space:normal}
 @media (max-width:899px){.sched th:first-child,.sched td:first-child{width:33%}}
+/* the week's games (Jan 1): yours or every team's. A back-to-back is one band across both days */
+#schedSort .seg{flex:none;padding:2px}#schedSort .seg button{min-height:34px;padding:0 11px}#schedSort .tb{gap:2px}#schedSort .tb .pill{padding:0 5px}
+.sched td.b1,.sched td.b2{position:relative}.sched td.b1::before,.sched td.b2::before{content:"";position:absolute;top:5px;bottom:5px;background:rgba(var(--accrgb),.22)}
+.sched td.b1::before{left:1px;right:0;border-radius:9px 0 0 9px}.sched td.b2::before{left:0;right:1px;border-radius:0 9px 9px 0}.sched .g{z-index:1}
+.sched .wg-t{display:flex;align-items:center;gap:8px}.sched .wg-t img{display:block;flex:none;width:24px;height:24px;border-radius:0;background:none;object-fit:contain}.sched .wg-t b{font-size:14.5px;font-weight:600}
+.sched:has(.wg){overflow:visible}.sched .wg th{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:0;box-shadow:0 1px 0 var(--line),0 -3px 0 var(--bg)}@media (max-width:899px){.sched .wg th:first-child,.sched .wg td:first-child{width:25%}}
+.wg tr[data-wkteam]{cursor:pointer}.wg tr[data-wkteam]:active td{background:var(--sf)}.sched .wg .open td:first-child{font-weight:600;font-size:13px}.sched .wg-h td{padding:16px 12px 6px;font-size:13px;color:var(--mute);text-align:left}.wg-h b{font-weight:700;color:var(--vio)}
+.sk.busy{pointer-events:none;animation:prbusy .2s .18s forwards}.sk-h{align-items:center}.sk-h>div{min-width:0}.sk-h small{display:block;margin-top:1px}.sk-h .pill{flex:none;gap:8px;padding:0;font-size:13.5px;font-weight:600}.sk-h .pill[aria-pressed=true]{color:var(--ink)}
+.pill .sw1{position:relative;min-width:0;width:38px;height:23px;border-radius:12px;background:color-mix(in srgb,var(--ink) 16%,transparent);transition:background-color .2s}.sw1::after{content:"";position:absolute;left:2.5px;top:2.5px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .25s var(--ease)}[aria-pressed=true]>.sw1{background:var(--acc)}[aria-pressed=true]>.sw1::after{transform:translateX(15px)}
+.srow .nm{display:flex;align-items:baseline;gap:7px}.srow .nm small{font-size:12px;font-weight:600;color:var(--mute)}
+.sk-d{display:flex;gap:10px;margin-top:3px;font-size:12px;line-height:19px;font-weight:600;color:var(--mute);white-space:nowrap}.sk-d span{opacity:.5}.sk-d small{margin-right:4px;font-size:11px;font-weight:600;color:var(--mute)}.sk-d .on{opacity:1;color:var(--ink)}
+.sk-d.n4{gap:7px;font-size:11px}.sk-d.n4 small{margin-right:2px;font-size:10px}.sk-d.n4 .b1,.sk-d.n4 .b2{padding:0 5px}.sk-d.n4 .b2{margin-left:-7px;padding-left:0}
+@media (max-width:365px){#schedSort .tb .pill span{display:none}}
+.sk-d .b1,.sk-d .b2{padding:0 7px;background:rgba(var(--accrgb),.22)}.sk-d .b1{border-radius:6px 0 0 6px}.sk-d .b2{margin-left:-10px;padding-left:0;border-radius:0 6px 6px 0}
+.sk-o{text-align:right;font-variant-numeric:tabular-nums}.sk-o b{display:block;font-size:16px;line-height:1.2;font-weight:700}.sk-o b.up{color:var(--good)}.sk-o small{font-size:12.5px;font-weight:600;color:var(--mute)}.sg-f.srow>.who{min-width:0}
+.wg-o{margin:2px 0 4px;font-size:13px;line-height:1.45;color:var(--ink)}.wg-o i{font-style:normal;color:var(--mute)}
 /* schedule grid: one box that scrolls both ways, with the weeks and the team names staying in view */
 .pp:has(.sg){display:flex;flex-direction:column;padding-bottom:0;overflow:hidden}.pp:has(.sg) .pph{flex:none}.pp:has(.sg) .pph .t{opacity:1;transform:none}.pp:has(.sg) #ppBody{flex:1;min-height:0}
 #ppAct .seg button{flex:none;min-height:34px}.sg .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}a.pill{text-decoration:none}
@@ -2815,30 +2831,50 @@ function vSchedule(){
   const roster=rosterOf(myTeam()),c=ctx("season"),ss=S.sort.sched;
   const sv=x=>ss.k==="games"?x.n:pval(ss.k,x.r.name,x.r.slot);
   const items=roster.map(r=>{const p=look(c.idx,r.name);const team=(p||{}).team||"";const g=games(team,days);return {r,p,team,g,...schedAv(r,p,g)}}).sort((a,b)=>{const il=/^IL/.test(a.r.slot)-/^IL/.test(b.r.slot);if(il)return il;const x=sv(a),y=sv(b);if(x==null)return 1;if(y==null)return -1;return (typeof x==="string"?x.localeCompare(y):x-y)*ss.d});
-  $("#schedSort").innerHTML=withTools(gridOn()?`<a class="pill" href="#grid">${ph("cal",15)}<span>Season</span></a>`:"",()=>sortBar("sched",["games","rank","name"],{...PSORT,games:["Games",-1]},`<b class="hst">Games</b>`));
-  const head=`<tr><th></th>${days.map(d=>`<th class="${ymd(d)===today?"today":""}">${d.toLocaleDateString([], {weekday:"short"}).slice(0,2)}<br>${d.getDate()}</th>`).join("")}<th>G</th></tr>`;
-  const prevDay=d=>{const x=new Date(d);x.setDate(x.getDate()-1);return ymd(x)};
-  const body=items.map(x=>{const n=x.n;const sched=SCHED[espn(x.team)];
-    return `<tr class="${/^IL/.test(x.r.slot)?"il":""}"><td><div class="p" data-pl="${esc(x.r.name)}">${pn(x.r.name)}</div></td>${x.g.map((g,i)=>{if(!g)return "<td></td>";const w=x.w[i],out=w<.5,q=!out&&w<1&&x.code&&/^[QD]$/.test(x.code)?x.code:"";
-      return `<td><span class="g${ymd(days[i])<today?" past":""}${out?" gx":sched&&sched.get(prevDay(days[i]))?" b2b":""}" title="${g[2]?"vs":"@"} ${esc(tm3(g[1]))}${out?" · out":q?" · "+YFULL[q].toLowerCase():""}">${g[2]?"":"@"}${esc(tm3(g[1]))}${q?`<i class="gq">${q}</i>`:""}</span></td>`}).join("")}<td class="tot">${n}</td></tr>`}).join("");
+  const all=!!S.wkAll;
+  $("#schedSort").innerHTML=`<div class="seg" role="group" aria-label="Games">${[["","My players"],["1","All teams"]].map(([v,l])=>`<button data-wkt="${v}" aria-pressed="${!!v===all}">${l}</button>`).join("")}</div><span class="tb">${gridOn()?`<a class="pill" href="#grid">${ph("cal",15)}<span>Season</span></a>`:""}${all?"":sortBar("sched",["games","rank","name"],{...PSORT,games:["Games",-1]}).replace(/^.*?<span class="tb">|<\/span>$/g,"")}</span>`;syncSegs($("#schedSort"));
+  const live=ymd(days[0])<=today&&today<=ymd(days[6]),head=`<tr><th></th>${days.map(d=>`<th class="${ymd(d)===today?"today":""}">${d.toLocaleDateString([], {weekday:"short"}).slice(0,2)}<br>${d.getDate()}</th>`).join("")}<th>${all&&live?"Left":"G"}</th></tr>`;
   // open spots: the same lineup fill week prep uses (positions, injuries, players due back from IL)
   const me=myTeam(),pool=me?prepPool(me,days):[],LS=lineupSlots(),nS=Object.values(LS).reduce((a,b)=>a+b,0);
   const open=days.map((d,i)=>ymd(d)<today?0:Math.max(0,nS-startDay(pool.filter(x=>x.av[i]>=.5),LS).length));
   const foot=`<tr class="open"><td>Open spots</td>${open.map((n,i)=>`<td>${ymd(days[i])<today?"":n?`<span class="os">${n}</span>`:"0"}</td>`).join("")}<td class="tot">${open.reduce((a,b)=>a+b,0)}</td></tr>`;
-  $("#sched").innerHTML=`<table><thead>${head}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table>`;
+  // one day of one team: the opponent, in a band across both days of a back-to-back: until the second night is over for your players (they may rest it),
+  // and while both games are left for every team
+  const cell=(g,i,raw,o={})=>{const pair=j=>raw[j]&&raw[j+1]&&(all?!tipped(raw[j]):ymd(days[j+1])>=today),past=g&&(ymd(days[i])<today||all&&tipped(g));
+    return `<td${pair(i)?' class="b1"':i&&pair(i-1)?' class="b2"':""}>${g?`<span class="g${past?" past":""}${o.out?" gx":""}" title="${g[2]?"vs":"@"} ${esc(tm3(g[1]))}${o.t||""}">${g[2]?"":"@"}${esc(tm3(g[1]))}${o.q?`<i class="gq">${o.q}</i>`:""}</span>`:""}</td>`};
+  if(all){const T=Object.keys(D.schedule).map(t=>{const g=games(t,days),left=g.filter(x=>x&&!tipped(x)).length;return {t,g,left:live?left:g.filter(Boolean).length,b:g.findIndex((x,i)=>x&&g[i+1]&&!tipped(x))}}).sort((a,b)=>b.left-a.left||(tm3(a.t)<tm3(b.t)?-1:1));
+    const row=x=>`<tr data-wkteam="${esc(x.t)}" role="button" tabindex="0" aria-label="${esc(tm3(x.t))}, ${x.left} game${x.left===1?"":"s"}${live?" left":""}"><td><div class="p wg-t">${gridLogo(x.t)}<b>${esc(tm3(x.t))}</b></div></td>${x.g.map((g,i)=>cell(g,i,x.g)).join("")}<td class="tot">${x.left}</td></tr>`;
+    const grp=(l,on)=>{const r=T.filter(x=>x.b===on);return r.length?`<tr class="wg-h"><td colspan="9">${l}</td></tr>${r.map(row).join("")}`:""},any=T.some(x=>x.b>=0);
+    $("#sched").innerHTML=`<table class="wg"><thead>${head}</thead><tbody>${foot}${days.slice(0,6).map((d,i)=>grp(`<b>${PD3[i]} + ${PD3[i+1]}</b> back-to-back`,i)).join("")}${grp(any?`No back-to-back${live?" left":""}`:"All teams",-1)}</tbody></table>`}
+  else{const body=items.map(x=>`<tr class="${/^IL/.test(x.r.slot)?"il":""}"><td><div class="p" data-pl="${esc(x.r.name)}">${pn(x.r.name)}</div></td>${x.g.map((g,i)=>{const w=x.w[i],out=g&&w<.5,q=g&&!out&&w<1&&x.code&&/^[QD]$/.test(x.code)?x.code:"";
+      return cell(g,i,x.g,{out,q,t:out?" · out":q?" · "+YFULL[q].toLowerCase():""})}).join("")}<td class="tot">${x.n}</td></tr>`).join("");
+    $("#sched").innerHTML=`<table><thead>${head}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table>`}
   $("#prep").innerHTML=prepHTML(lw,days,open);
-  // streaming planner
-  const totOpen=open.reduce((a,b)=>a+b,0);
-  if(!totOpen){$("#stream").innerHTML=`<div class="sh"><b>Streamers</b><small>No open spots left this week</small></div>`;return}
-  const taken=rostered(),cand=c.list.filter(p=>!taken.has(norm(p.name))&&!/^INJ/.test(p.inj||"")&&p.rank<=250);
-  const st=cand.map(p=>{const g=games(p.team,days),aw=availW(p.name,p,g,g.map(x=>x&&!tipped(x)?x:null)).w;const wv=wvDay(p.name),use=g.map((x,i)=>x&&aw[i]>=.5&&open[i]>0&&ymd(days[i])>=wv?1:0);const u=use.reduce((a,b)=>a+b,0);return {p,use,u,score:u*(p.value+1.5)}}).filter(x=>x.u>0).sort((a,b)=>b.score-a.score).slice(0,8);
-  const plan=!!$("#prep").firstChild,kp=keepSet(),dc=dropCands(roster,14).find(x=>!kp.has(x.r.name)),spare=openSpots(),all=S.strAll||st.length<5;
-  const dn=["Mo","Tu","We","Th","Fr","Sa","Su"];
-  $("#stream").innerHTML=`<div class="sh"><b>Streamers</b><small>Free agents on your open days</small></div>
-${plan?"":spare?`<div class="al"><span class="ai up">${ph("players",16)}</span><span class="at"><b>${spare} open roster spot${spare>1?"s":""}</b>, so the ${spare>1?`next ${spare} adds need`:"next add needs"} no drop</span></div>`:dc?`<button class="al" data-pl="${esc(dc.r.name)}"><span class="ai drop">${ph("x",16,"b")}</span><span class="at">Make room by dropping <b>${pn(dc.r.name)}</b> #${dc.p.rank}</span>${ph("next",14,"b")}</button>`:""}
-<div class="list">${(all?st:st.slice(0,3)).map(x=>{const src=photo(x.p.name,x.p.team);return `<div class="srow" data-pl="${esc(x.p.name)}" role="button" tabindex="0"><div class="av"><div class="ph${pz(x.p.name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(x.p.name))}'))">`:esc(ini(x.p.name))}</div></div><div class="who"><div class="nm"><b>${pn(x.p.name)}</b></div><div class="days">${x.use.map((u,i)=>`<span class="${u?"on":""}">${dn[i]}</span>`).join("")}</div></div><div class="badge${x.p.rank<=25?" top":""}"><s>#</s><b>${x.p.rank}</b></div></div>`}).join("")}</div>${all?"":`<button class="tmore" data-strall>Show ${st.length-3} more</button>`}`;
+  $("#stream").innerHTML=strHTML(lw,days,open);
 }
-
+/* ---------- streamers (Jan 1): free agents by your odds to win the week with each one in the plan. His games show as days, a back-to-back as one band ---------- */
+let STRH=null;
+const strDays=(x,use)=>{const b=b2bDay(x);return `<div class="sk-d${x.gs.filter((g,i)=>g&&x.av[i]>=.5).length>3?" n4":""}">${x.gs.map((g,i)=>g&&x.av[i]>=.5?`<span class="${use&&!use[i]?"":"on"}${i===b?" b1":b>=0&&i===b+1?" b2":""}"><small>${PDN[i]}</small>${g[2]?"":"@"}${esc(tm3(g[1]))}</span>`:"").join("")}</div>`};
+const strRow=(o,cls="srow")=>`<div class="${cls}" data-pl="${esc(o.x.name)}" role="button" tabindex="0">${av0(o.x.name,o.x.p.team)}<div class="who"><div class="nm">${pn(o.x.name)}<small>${esc(tm3(o.x.p.team))}</small></div>${strDays(o.x,o.use)}</div><div class="sk-o">${o.win!=null?`<b${o.plan?' class="up"':""}>${oddsTxt(o.win)}</b>`:""}<small>#${o.x.p.rank}</small></div></div>`;
+function strHTML(lw,days,open){if(days.every(d=>ymd(d)<etDay()))return "";
+  const R=D.league&&lw!=null?prepCached(lw):null,hd=s=>`<div class="sh sk-h"><div><b>Streamers</b><small>${s}</small></div><button class="pill" data-strb aria-pressed="${!!S.strB}"><span>Back-to-backs</span><i class="sw1"></i></button></div>`;
+  if(R===undefined)return STRH&&STRH.lw===lw?STRH.h.replace('class="sk"','class="sk busy"'):`<div class="sk">${hd("Your odds with each one added")}${ldw(true,"Finding streamers")}</div>`;
+  let st,sub="Your odds with each one added";
+  if(R&&R.left){st=R.str;if(S.strB){sub="Your odds, playing both nights";st=st.filter(o=>b2bOf(o.x)).map(o=>R.odd(o.x.name,1)).filter(Boolean).sort((a,b)=>b.win-a.win)}}
+  // no adds left, or no matchup to measure against: the best players for your open days
+  else{sub=R?"No adds left this week":"Free agents on your open days";const taken=rostered(),t0=etDay();
+    st=ctx0("season").list.filter(p=>!taken.has(norm(p.name))&&!/^INJ/.test(p.inj||"")&&p.rank<=250).map(p=>{const x=prepEntry(p.name,blendP(p.name)||p,null,days),wv=wvDay(p.name);if(wv>t0)x.av=x.av.map((v,i)=>ymd(days[i])<wv?0:v);
+      const use=x.gs.map((g,i)=>g&&x.av[i]>=.5&&open[i]>0?1:0);return {x,use,v:use.reduce((a,u,i)=>a+u*x.nb[i],0)*(x.p.value+1.5)}}).filter(o=>o.use.some(Boolean)).sort((a,b)=>b.v-a.v).slice(0,24)}
+  if(S.strB&&!(R&&R.left))st=st.filter(o=>b2bOf(o.x));
+  const few=S.strAll?st.slice(0,20):st.slice(0,4),more=Math.min(20,st.length)-few.length;
+  const h=`<div class="sk">${hd(sub)}${few.length?`<div class="list">${few.map(o=>strRow(o)).join("")}</div>`:`<p class="empty">${S.strB?"No free agent with a back-to-back helps your week.":"Nobody free would raise your odds this week."}</p>`}${more>0?`<button class="tmore" data-strall>Show ${more} more</button>`:""}</div>`;
+  STRH={lw,h};return h}
+/* one NBA team in the week shown: its games, who is missing, and who you could add */
+function wkTeam(m){const days=weekDays(S.wk),lw=leagueWeek(S.wk),t=m.k,raw=games(t,days),today=etDay(),R=lw!=null&&prepCached(lw)||null,taken=rostered(),c=ctx0("season"),of=p=>espn(p.team)===t;
+  const b=raw.findIndex((g,i)=>g&&raw[i+1]&&!tipped(g)),out=c.list.filter(p=>of(p)&&p.rank<=200).map(p=>{const e=irEntry(p.name,p.team),A=e||/^INJ/.test(p.inj||"")?availW(p.name,p,raw,raw.map(g=>g&&!tipped(g)?g:null)):null,i=A?raw.findIndex(g=>g&&!tipped(g)):-1;return A&&i>=0&&A.w[i]<.5?p:null}).filter(Boolean);
+  const fa=c.list.filter(p=>of(p)&&!taken.has(norm(p.name))&&!/^INJ/.test(p.inj||"")&&p.rank<=350).map(p=>{const o=R&&R.left?b>=0&&R.odd(p.name,1)||R.odd(p.name):null;if(o)return o;const x=prepEntry(p.name,blendP(p.name)||p,null,days),w=wvDay(p.name);if(w>today)x.av=x.av.map((v,i)=>ymd(days[i])<w?0:v);return x.av.some(v=>v>=.5)?{x}:null}).filter(Boolean).sort((a,b)=>(b.win||0)-(a.win||0)||a.x.p.rank-b.x.p.rank).slice(0,4);
+  return `<div class="mh"><b>${esc(tm3(t))}</b><small>${b>=0?`Back-to-back ${PD3[b]} + ${PD3[b+1]}`:lw!=null?"Week "+lw:""}</small></div><div class="sg-d">${days.map((d,i)=>{const g=raw[i];return `<span class="${g&&tipped(g)||ymd(d)<today?"past":""}${g?" on":""}"><small>${d.toLocaleDateString([],{weekday:"short"})} ${d.getDate()}</small><b>${g?(g[2]?"":"@")+esc(tm3(g[1])):"–"}</b></span>`}).join("")}</div>
+${out.length?`<p class="wg-o"><i>Out or doubtful</i> ${out.map(p=>pn(p.name)).join(", ")}</p>`:""}${fa.length?`<div class="ms">Free agents</div>${fa.map(o=>strRow(o,"srow sg-f")).join("")}`:""}`}
 
 /* ---------- matchup prep for an upcoming week (Dec 21): perfect lineups, a streaming plan within the weekly add limit, who decides each category ---------- */
 const PREP_ADDS=4,PREP_DROPS=3,PREP_BEAM=4,PREP_MIN=.01,PREP_SHOW=5,PCNT=["pts","tpm","reb","ast","stl","blk","to"],PDN=["Mo","Tu","We","Th","Fr","Sa","Su"],PD3=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
@@ -2867,6 +2903,9 @@ const dropStd=(roster,fresh,any)=>dropCands(roster,14,any).filter(d=>d.p.rank>12
 function prepClick(e){const pc=e.target.closest("[data-prcat]");if(pc&&!e.target.closest("[data-pl]")){pc.setAttribute("aria-expanded",pc.classList.toggle("open"));return true}
   const redo=()=>{S.prepOpen=null;vSchedule();if(S.menu&&S.menu.type==="prep")renderMenu()};
   if(e.target.closest("[data-strall]")){S.strAll=true;vSchedule();return true}
+  if(e.target.closest("[data-strb]")){S.strB=!S.strB;vSchedule();return true}
+  const wt=e.target.closest("[data-wkt]");if(wt){S.wkAll=!!wt.dataset.wkt;vSchedule();return true}
+  const tm=e.target.closest("[data-wkteam]");if(tm){openMenu({type:"wkt",k:tm.dataset.wkteam});return true}
   if(e.target.closest("[data-prhurt]")){S.prepHurt=!S.prepHurt;vSchedule();return true}
   if(e.target.closest("[data-prset]")){openMenu({type:"prep"});return true}
   const t=e.target.closest("[data-prpl]");if(t){S.prepPl=t.dataset.prpl;redo();return true}
@@ -2880,7 +2919,7 @@ function prepClick(e){const pc=e.target.closest("[data-prcat]");if(pc&&!e.target
   const b=e.target.closest("[data-pdrop]");if(!b)return false;const n=b.dataset.pdrop,R=PREPC&&PREPC.R;if(!R)return true;const std=R.std.includes(n),can=!keepSet().has(n)&&(std||okSet().has(n)),sh=!!S.menu;toggleDrop(n,can,std);redo();if(!sh)toast(can?`Keeping ${shortName(n)}`:`${shortName(n)} can be dropped`);return true}
 const LOCK=`<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>`;
 // per-game projection: 70% last month, 30% season (season alone when he's barely played lately). The season odds pass a smaller share, see RMIX
-const PBL=["pts","tpm","reb","ast","stl","blk","to","fga","fta"];
+const PBL=["min","pts","tpm","reb","ast","stl","blk","to","fga","fta"];
 function blendP(name,f=.7){const s=look(ctx0("season").idx,name);if(!s)return null;const m=look(ctx0("m1").idx,name);if(!m||!(m.g>=3))return s;
   const p={...s};PBL.forEach(k=>p[k]=f*(m[k]||0)+(1-f)*(s[k]||0));const mk=(pc,a)=>f*(m[pc]||0)*(m[a]||0)+(1-f)*(s[pc]||0)*(s[a]||0);
   p.fgp=p.fga?mk("fgp","fga")/p.fga:s.fgp;p.ftp=p.fta?mk("ftp","fta")/p.fta:s.ftp;p.value=f*(m.value||0)+(1-f)*(s.value||0);return p}
@@ -2903,15 +2942,19 @@ function availW(name,p,raw,gs){const e=irEntry(name,p.team),w=gs.map(g=>g?1:0),f
       if(e.ret)gs.forEach((g,i)=>{if(g&&g[0]<e.ret)w[i]=0});else if(first>=0)w[first]=0;
       // back from a long injury: sits the second night of back-to-backs
       if(code==="INJ"&&e.ret)gs.forEach((g,i)=>{if(!g||g[0]<e.ret)return;const prev=new Date(g[0]+"T12:00:00");prev.setDate(prev.getDate()-1);if(i>0?raw[i-1]:games(p.team,[prev])[0])w[i]=0})}
-    else if(/doubt/i.test(st)){code="D";if(first>=0)w[first]=PQ.D}
+    else if(e.des==="P")return {w,code};
+    else if(/doubt/i.test(st)||e.des==="D"){code="D";if(first>=0)w[first]=PQ.D}
     else if(/question/i.test(st)||e.fs==="GTD"){code="Q";if(first>=0)w[first]=PQ.Q}
     const b=e.b2b||[];if(b.length>=2&&(e.why==="mgmt"||e.why==="rest")){const r=b.filter(x=>x[2]).length/b.length;
       gs.forEach((g,i)=>{if(!g||!w[i])return;const prev=new Date(g[0]+"T12:00:00");prev.setDate(prev.getDate()-1);
         if(i>0?raw[i-1]:games(p.team,[prev])[0]){if(r<w[i]){w[i]=r;code=code||"B2B"}}});return {w,code}}}
   const r=restOdds(name,p.team);if(r)gs.forEach((g,i)=>{if(!g||!w[i]||r.miss===ymd(dayBefore(g[0])))return;if((i>0?raw[i-1]:games(p.team,[dayBefore(g[0])])[0])&&1-r.q<w[i]){w[i]=1-r.q;if(r.q>=REST.min)code=code||"B2B";else lt=r.q}});
   return {w,code,lt}}
+/* the second night of a back-to-back, from this season's box scores: players who normally get up to 20 minutes play about 13% more
+   (the regulars ahead of them rest), fading to no change at 28, and everyone does about 4% less per minute. nb = that, per day */
+const nightF=min=>.96*Math.max(1,Math.min(1.13,1.13-((min||0)-20)*.01625));
 function prepEntry(name,p,el,days){const raw=games(p.team,days),gs=raw.map(g=>g&&!tipped(g)?g:null),A=availW(name,p,raw,gs);
-  return {name,p,el:elOf(el,p.pos),gs,av:A.w,code:A.code,lt:A.lt||0,lost:gs.reduce((a,g,i)=>a+(g?1-A.w[i]:0),0),from:0,to:6}}
+  return {name,p,el:elOf(el,p.pos),gs,nb:gs.map((g,i)=>g&&(i>0?raw[i-1]:games(p.team,[dayBefore(g[0])])[0])?nightF(p.min):1),av:A.w,code:A.code,lt:A.lt||0,lost:gs.reduce((a,g,i)=>a+(g?1-A.w[i]:0),0),from:0,to:6}}
 // healthy players, plus injured-list players who are due back this week (from their return date, or their next game once nobody lists them as hurt)
 function prepPool(t,days){const c=ctx("season").idx,end=ymd(days[6]);return t.roster.filter(r=>{if(!/^IL/.test(r.slot))return true;const p=look(c,r.name),e=p&&irEntry(r.name,p.team);if(p&&!e&&/^[PQD]?$/.test(r.st||"")&&!/^INJ/.test(p.inj||""))return true;return !!(e&&e.ret&&e.fs!=="OFS"&&e.ret<=end)})
   .map(r=>{const p=blendP(r.name);if(!p)return null;const x={...prepEntry(r.name,p,r.el,days),il:/^IL/.test(r.slot)};
@@ -2932,7 +2975,7 @@ function startDay(list,L){const slots=Object.entries(L).flatMap(([k,n])=>Array(n
 const weekNew=()=>{const P={out:{},vr:{},rest:{},gp:0,lv:0,fgm:0,fga:0,ftm:0,fta:0,open:[],on:[],st:new Map()};PCNT.forEach(k=>P.out[k]=0);return P};
 // now (this week's odds): today as it really stands, from clSide: the spots already locked, and the part of live games still to play
 function weekProj(list,days,base,now){const L=lineupSlots(),n=Object.values(L).reduce((a,b)=>a+b,0),today=etDay(),P=weekNew();
-  days.forEach((d,i)=>{const t=now&&ymd(d)===today,on=startDay(list.filter(x=>x.av[i]>=.5&&i>=x.from&&i<=x.to&&!(t&&now.lk.has(norm(x.name)))),t?now.L:L);P.on.push(on);P.open.push(ymd(d)<today?0:n-on.length);on.forEach(x=>P.st.set(x,(P.st.get(x)||0)+x.av[i]))});
+  days.forEach((d,i)=>{const t=now&&ymd(d)===today,on=startDay(list.filter(x=>x.av[i]>=.5&&i>=x.from&&i<=x.to&&!(t&&now.lk.has(norm(x.name)))),t?now.L:L);P.on.push(on);P.open.push(ymd(d)<today?0:n-on.length);on.forEach(x=>P.st.set(x,(P.st.get(x)||0)+x.av[i]*x.nb[i]))});
   if(now)now.live.forEach(o=>{P.st.set(o.x,(P.st.get(o.x)||0)+o.g);P.lv+=o.g});
   return weekSum(P,base)}
 /* add up the games each player starts */
@@ -2996,7 +3039,7 @@ function prepSide({t,pool,tot,now:td,vs,left,fas,days,keep,ok:okd,stay,rest=[],f
   // once and found again by the sum of its players' random numbers (.h) in `seen`
   const LU=lineupSlots(),SUMS=["gp","fgm","fga","ftm","fta"],ti=td?days.findIndex(d=>ymd(d)===etDay()):-1,fast=list=>{const P=weekNew();
     for(let i=0;i<7;i++){let k=0;const at=x=>x.av[i]>=.5&&i>=x.from&&i<=x.to&&!(i===ti&&td.lk.has(norm(x.name)));for(const x of list)if(at(x))k+=x.h;if(!k)continue;let d=seen[i].get(k);
-      if(!d){d=weekNew();startDay(list.filter(at),i===ti?td.L:LU).forEach(x=>d.st.set(x,x.av[i]));weekAdd(d);seen[i].set(k,d)}
+      if(!d){d=weekNew();startDay(list.filter(at),i===ti?td.L:LU).forEach(x=>d.st.set(x,x.av[i]*x.nb[i]));weekAdd(d);seen[i].set(k,d)}
       for(const q of SUMS)P[q]+=d[q];for(const q of PCNT)P.out[q]+=d.out[q]}
     if(td)td.live.forEach(o=>P.st.set(o.x,(P.st.get(o.x)||0)+o.g));
     return res(list,weekSum(P,tot))};
@@ -3022,7 +3065,7 @@ function prepSide({t,pool,tot,now:td,vs,left,fas,days,keep,ok:okd,stay,rest=[],f
   const now=build(base);
   // more players on IL than it holds, on any day?
   const over=rest.length>0&&days.some((d,i)=>t.roster.filter(r=>/^IL/.test(r.slot)&&!(stay&&stay.has(r.name))&&!base.some(m=>m.add.name===r.name&&m.f<=i)).length+rest.filter(r=>i>=r.i&&i<r.j).length>D.league.il);
-  const shortBy=sc=>fas.map(x=>({x,e:sc(fast([...now.list,x]))})).sort((a,b)=>b.e-a.e).slice(0,24).map(o=>o.x);
+  const shortBy=(sc,n=24)=>fas.map(x=>({x,e:sc(fast([...now.list,x]))})).sort((a,b)=>b.e-a.e).slice(0,n).map(o=>o.x);
   // when two drops leave the odds about even (within eps), the lower-ranked player over the season goes first
   const srk=n=>(look(c.idx,n)||{}).rank||999;
   // the ways to fit one more add in: an open spot, a drop, an earlier streamer's spot, a spot that a player off IL needs later,
@@ -3065,7 +3108,7 @@ function prepSide({t,pool,tot,now:td,vs,left,fas,days,keep,ok:okd,stay,rest=[],f
       const by=(a,b)=>b.win-a.win;return memo[i]=[...D_.sort(by).slice(0,2),...A_.sort(by).slice(0,3),...(m.k==="add"?[{k:"skip",win:build(skip(mv,i)).win,mv:skip(mv,i)}]:[])]};
     return {cur:end,mv,plan,n:adds(mv).length,win:end.win,rec:prepRec(end.cs),gp:end.A.gp,opts,pick:(i,j)=>pack(opts(i)[j].mv)}};
   const short0=shortBy(ODDS);
-  return {now,over,backs,spare,std:std.map(nm),near:short0,rest,stuck:!rest.length&&open(base)>=spare&&drops.every(d=>base.some(m=>nm(m.drop)===d.name)),fast,est,pack,search,skip,swapAdd,trim,ODDS,WIN,GAMES}}
+  return {now,over,backs,spare,std:std.map(nm),near:short0,rest,stuck:!rest.length&&open(base)>=spare&&drops.every(d=>base.some(m=>nm(m.drop)===d.name)),fast,est,pack,search,skip,swapAdd,trim,more,build,ok,shortBy,ODDS,WIN,GAMES}}
 // the adds your opponent has left can hurt you: the moves that help them most against `mine`, your projected week, and what's left of
 // those moves when you take one of the players first (they take the next best one instead)
 function* prepReply(o,mine,ban){const Z=prepSide({...o,vs:()=>mine,fas:o.fas.filter(x=>!ban.has(x.name))}),P=yield* Z.search(Z.WIN,.01),mem=new Map(),adds=P.plan.filter(m=>m.k==="add").map(m=>m.add.name);
@@ -3121,13 +3164,33 @@ function* prepCalc0(lw,days){const me=myTeam(),opp=weekOpp(lw);if(!me||!opp)retu
   // their answer to that plan, if it isn't the one they answered before
   if(count){const h=yield* prepReply(O,P1.cur.A,new Set(adds(P1)));if((h?h.adds.join():"")!==(his?his.adds.join():"")){his=h;Q=prepSide({...M,vs:h?h.A:()=>B0});[PO,PW,P2,PG,PB]=[PO,PW,P2,PG,PB].map(P=>Q.pack(P.mv));P1=top([PO,PW,Q.pack(Q.trim(P2.mv)),PG,PB])}}
   let P3=yield* Q.search(Q.WIN,.01,new Set(adds(P1)));if(top([P1,P3])===P3)[P1,P3]=[P3,P1];
+  // Streamers: your odds with each free agent in the best plan, next to or instead of one of its adds, on his best day. Two games
+  // in two days free the spot for the next add, so this is where a back-to-back pays off. use = the days he starts.
+  // both = only plans where he starts both nights of his back-to-back
+  const around=function*(P1){const memo=new Map(),by=new Map(fas.map(x=>[x.name,x])),P0m=P1.mv,P0a=P0m.map((m,i)=>m.k==="add"?i:-1).filter(i=>i>=0),less=P0a.map(i=>Q.skip(P0m,i)),w0=less.length?Math.max(...less.map(mv=>Q.est(mv).win)):Q.now.win;
+    const odd=(n,both)=>{const key=n+(both?"|2":"");if(memo.has(key))return memo.get(key);const x=by.get(n),L=[],d2=x&&both?b2bDay(x):-1;let b=null;if(x&&left){const mine=P0m.some(m=>m.add.name===n);if(mine)b={win:P1.win,mv:P0m,plan:1};
+      if(!mine||d2>=0)for(const mv of P0a.length<left?[...less,P0m]:less)x.av.forEach((w,f)=>{if(w>=.5&&(d2<0||f<=d2)&&!mv.some(m=>m.add.name===n))for(const nx of Q.more(mv,x,f)){if(!Q.ok(nx))continue;const e=Q.est(nx).win;L.push({win:e,mv:nx})}});
+      if(!b&&L.length){L.sort((a,q)=>q.win-a.win);if(L[0].win>=w0+.005)b=L[0]}
+      const days=o=>{const E=Q.build(o.mv),y=E.list.find(z=>z.fa&&z.name===n);return E.A.on.map(on=>on.includes(y)?1:0)},sum=u=>u.reduce((a,v)=>a+v,0);
+      if(d2>=0&&b&&!(u=>u[d2]&&u[d2+1])(days(b))){const pl=b.plan;if(pl)L.sort((a,q)=>q.win-a.win);b=null;for(const o of L.slice(0,40)){if(o.win<w0+.005)break;const u=days(o);if(u[d2]&&u[d2+1]){b={...o,plan:pl,use:u};break}}}
+      if(b&&b.use)b={x,...b,f:b.mv.find(m=>m.add.name===n).f};
+      else if(b){let use=days(b);if(!b.plan)for(const o of L.slice(1,8)){if(o.win<b.win-.005)break;const u=days(o);if(sum(u)>sum(use)){use=u;b=o}}b={x,mv:b.mv,win:b.win,plan:b.plan,f:b.mv.find(m=>m.add.name===n).f,use}}}
+    memo.set(key,b);return b};
+    const str=[];if(left){const all=Q.shortBy(Q.WIN,999),near=new Set([...all.slice(0,24),...all.filter(b2bOf).slice(0,14)].map(x=>x.name));for(const m of P0m)if(m.k==="add")near.add(m.add.name);for(const n of near){const o=odd(n);if(o)str.push(o);yield}str.sort((a,b)=>!!b.plan-!!a.plan||(a.plan?a.f-b.f:b.win-a.win))}
+    return {str,odd}};
+  let St=yield* around(P1);
+  // one of them makes a better plan than the search found: then that is the best plan
+  for(let k=0;k<2;k++){const o=St.str.filter(o=>!o.plan).sort((a,b)=>b.win-a.win)[0];if(!o||o.win<P1.win+.005+.01*Math.max(0,o.mv.filter(m=>m.k==="add").length-P1.n))break;P1=Q.pack(o.mv);St=yield* around(P1)}
+  const {str,odd}=St;
   const sig=P=>P.plan.filter(m=>m.k==="add").map(m=>m.f+m.add.name).sort().join("|"),now=Q.now;
   const plans=[{k:"odds",lab:"Best",...P1},{k:"games",lab:"Games",...P2},{k:"guard",lab:"Guards",...PG},{k:"big",lab:"Bigs",...PB},{k:"alt",lab:"Other",...P3}].filter((P,i,a)=>(P.n||!i&&P.plan.length)&&(P.k!=="games"||P.gp>P1.gp+.4)&&Math.round(P.win*100)<=Math.round(P1.win*100)&&a.findIndex(q=>sig(q)===sig(P))===i).slice(0,4);
   // what to stream for: how much your odds rise when only that category gets what the best three free agents for it would add.
   // Long shots are left out, and categories that matter less than a third as much as the first one
   const with1=fas.map(x=>Q.fast([...now.list,x]).cs),aim=now.cs.map((q,j)=>{const best=with1.map(cs=>cs[j].p==null?0:cs[j].p-q.p).sort((a,b)=>b-a).slice(0,3),up=best.reduce((a,b)=>a+b,0)/3;
     return {lab:q.lab,i:j,gain:q.p==null||q.p<=.1||S.punt.has(j)?0:prepWin(now.cs.map((z,k)=>k===j?{...z,p:Math.min(1,z.p+up)}:z))-now.win}}).sort((a,b)=>b.gain-a.gain).filter((o,i,l)=>o.gain>=.01&&o.gain>=l[0].gain/3).slice(0,4);
-  return {me,opp,live,B0,now,plans,mine,theirs,backs:Q.backs,rest:Q.rest,cut:M.cut||[],sits,spare:Q.spare,std:Q.std,stuck:Q.stuck,keep,win0:now.win,rec0:prepRec(now.cs),left,used:made(me).length,maxA,aim,hisLeft,his,count}}
+  return {me,opp,live,B0,now,plans,str,odd,mine,theirs,backs:Q.backs,rest:Q.rest,cut:M.cut||[],sits,spare:Q.spare,std:Q.std,stuck:Q.stuck,keep,win0:now.win,rec0:prepRec(now.cs),left,used:made(me).length,maxA,aim,hisLeft,his,count}}
+// two games on back-to-back days that he can still play, as the day of the first one (-1 = none)
+const b2bDay=x=>x.av.findIndex((w,i)=>w>=.5&&x.gs[i]&&x.gs[i+1]&&x.av[i+1]>=.5),b2bOf=x=>b2bDay(x)>=0;
 // who decides a category: top producers on each side (for FG%/FT%, the biggest help or drag on the team's percentage)
 const PLG={fgp:.47,ftp:.78};
 function prepWho(P,k){const rows=[];for(const [x,g] of P.st){const p=x.p;
@@ -3137,7 +3200,7 @@ function prepWho(P,k){const rows=[];for(const [x,g] of P.st){const p=x.p;
 function prepChip(r,k){const pc=k==="fgp"||k==="ftp",cls=pc?(r.imp>=0?" up":" dn"):"";
   return `<span class="pr-who${r.x.fa?" add":""}${cls}" title="${esc(r.x.name)}">${r.x.fa?"<i>+</i>":""}<em>${pn(r.x.name)}</em><b>${pc?(r.v*100).toFixed(0)+"%":Math.round(r.v)}</b></span>`}
 function prepHTML(lw,days,open){if(!D.league||lw==null||days.every(d=>ymd(d)<etDay()))return "";
-  const R=prepCached(lw);if(R===undefined){setTimeout(()=>{if(leagueWeek(S.wk)!==lw)return;prepCalc(lw,days,()=>{const el=$("#prep");if(el&&leagueWeek(S.wk)===lw)el.innerHTML=prepHTML(lw,days,open);if(S.menu&&S.menu.type==="prep")renderMenu()})},60);
+  const R=prepCached(lw);if(R===undefined){setTimeout(()=>{if(leagueWeek(S.wk)!==lw)return;prepCalc(lw,days,()=>{const el=$("#prep");if(el&&leagueWeek(S.wk)===lw){el.innerHTML=prepHTML(lw,days,open);$("#stream").innerHTML=strHTML(lw,days,open)}if(S.menu&&/^(prep|wkt)$/.test(S.menu.type))renderMenu()})},60);
     // while a new plan is worked out, the last one stays in place, dimmed, so the page doesn't jump
     if(PREPH&&PREPH.lw===lw)return PREPH.h.replace('class="pr"','class="pr busy"');return `<div class="pr pr-wait"><small>Matchup prep · Week ${lw}</small>${ldw(true,"Building streaming plans")}</div>`}if(!R)return "";
   const P0=R.plans[prepPi(R)],PL=P0&&(P0.cus||P0)||{cur:R.now,plan:[],n:0,win:R.win0,rec:R.rec0,gp:R.now.A.gp};
@@ -3155,7 +3218,7 @@ function prepHTML(lw,days,open){if(!D.league||lw==null||days.every(d=>ymd(d)<etD
   const mvRow=(m,i)=>{const o=PL.opts(i),w0=i?R.plan[i-1].win:R.win0,up=Math.round(m.win*100)>Math.round(w0*100),ev=o.filter(x=>x.even).length,open=S.prepOpen===i,on=m.use.map((u,j)=>u?PD3[j]:"").filter(Boolean).join(", ");
     const opt=(x,j)=>`<button class="pr-op" data-prsw="${i}|${j}">${x.x?prAv(x.x):`<span class="pr-sk">${ph("x",12,"b")}</span>`}<b>${x.x?pn(x.x.name):x.k==="drop"?"Nobody, use the open spot":"Skip, save the add"}</b><small class="${x.win>PL.win+.005?"up":""}">${x.even&&Math.round(x.win*100)===Math.round(PL.win*100)?"Even · ":""}${pctTxt(x.win)}</small></button>`;
     const grp=(k,l)=>{const h=o.map((x,j)=>x.k===k?opt(x,j):"").join("");return h?`<div class="pr-og">${l?`<span>${l}</span>`:""}${h}</div>`:""};
-    return `<div class="pr-m${open?" open":""}"><div class="pr-mr" data-propen="${i}"><span class="pr-dd">${i&&R.plan[i-1].f===m.f?"":`<small>${dayNm(m.f)}</small><b>${days[m.f].getDate()}</b>`}</span><span class="pr-pp" data-pl="${esc(m.add.name)}">${prAv(m.add)}</span><div class="pr-mx"><b data-pl="${esc(m.add.name)}">${pn(m.add.name)}</b><small>${m.k==="back"?"off IL"+(m.drop?", ":""):""}${m.drop?`for ${pn(m.drop.name)}`:m.via?(m.k==="back"?", ":"")+pn(m.via.name)+" to IL":m.k==="back"?"":"open spot"}${m.add.wv?" · waiver claim":""}</small></div><button class="pr-ob${ev?" ev":""}" aria-expanded="${open}" aria-label="${m.k==="add"?pctTxt(m.win)+" to win. ":""}Details and other options${ev?`, ${ev} within 2%`:""}">${m.k==="add"?`<span${up?' class="up"':""}>${pctTxt(m.win)}</span>`:""}${ph("next",11,"b")}</button></div>
+    return `<div class="pr-m${open?" open":""}"><div class="pr-mr" data-propen="${i}"><span class="pr-dd">${i&&R.plan[i-1].f===m.f?"":`<small>${dayNm(m.f)}</small><b>${days[m.f].getDate()}</b>`}</span><span class="pr-pp" data-pl="${esc(m.add.name)}">${prAv(m.add)}</span><div class="pr-mx"><b data-pl="${esc(m.add.name)}">${pn(m.add.name)}</b><small>${m.k==="back"?"off IL"+(m.drop?", ":""):""}${m.drop?`for ${pn(m.drop.name)}`:m.via?(m.k==="back"?", ":"")+pn(m.via.name)+" to IL":m.k==="back"?"":"open spot"}${m.k==="add"&&m.use.some((u,j)=>u&&m.use[j+1])?" · back-to-back":""}${m.add.wv?" · waiver claim":""}</small></div><button class="pr-ob${ev?" ev":""}" aria-expanded="${open}" aria-label="${m.k==="add"?pctTxt(m.win)+" to win. ":""}Details and other options${ev?`, ${ev} within 2%`:""}">${m.k==="add"?`<span${up?' class="up"':""}>${pctTxt(m.win)}</span>`:""}${ph("next",11,"b")}</button></div>
 ${open?`<div class="pr-os"><p class="pr-od">${on?`Plays ${on}`:"Bench"}${m.k==="add"&&lift(m)?" · "+lift(m):""}${m.add.wv?`. On waivers until ${new Date(m.add.wv+"T12:00").toLocaleDateString([],{weekday:"short"})}, so put in a claim`:""}</p>${grp("drop",m.drop?`Drop instead of ${pn(m.drop.name)}`:"Or drop")}${grp("add",`Add instead of ${pn(m.add.name)}`)}${grp("skip","")}${!m.drop||m.drop.fa?"":`<button class="pr-op pr-nv" data-pdrop="${esc(m.drop.name)}"><span class="pr-sk">${LOCK}</span><b>Never drop ${pn(m.drop.name)}</b></button>`}</div>`:""}</div>`};
   // who misses games this week, on each side: injury code and games lost, or the day he's back
   const d0=ymd(days[0]),d6=ymd(days[6]);
@@ -3944,7 +4007,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{if((e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))||(e.key==="k"&&(e.metaKey||e.ctrlKey))){e.preventDefault();openSearch();return}
   if(e.key==="Escape"&&!$("#srch").hidden&&!(S.player||S.teamPg!=null)){closeSearch();return}if(e.key==="Escape"&&S.menu){closeMenu();return}if(e.key==="Escape"&&(S.player||S.teamPg!=null||S.al!=null||S.rc!=null||S.race||S.close||S.bd||S.grid)){closePlayer();return}
-  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".row[data-pl],.t2[data-pl],.cwho-p[data-pl]")){e.preventDefault();openPlayer(e.target.dataset.pl)}
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("[data-wkteam]")){e.preventDefault();e.target.click()}else if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".row[data-pl],.t2[data-pl],.cwho-p[data-pl],.srow[data-pl]")){e.preventDefault();openPlayer(e.target.dataset.pl)}
   else if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("[data-sbcat]")){e.preventDefault();sbCatTap(e.target)}});
 $("#pp").addEventListener("scroll",()=>{const el=$("#pp"),y=el.scrollTop;el.classList.toggle("scrolled",y>90);
   // the floating matchup shrinks and grows here the way it does with the tab bar
@@ -4279,7 +4342,7 @@ document.addEventListener("click",e=>{if(xclick(e))e.stopPropagation()},true);
 document.addEventListener("focusout",e=>{if(e.target.id==="noteTx")saveNote(e.target.dataset.note,e.target.value)});
 document.addEventListener("input",e=>{if(e.target.id==="noteTx"){e.target.style.height="auto";e.target.style.height=e.target.scrollHeight+"px"}});
 const setMenu=()=>`<div class="mset acr"><span>${ph((THEMES.find(t=>t[0]===theme())||THEMES[2])[2],20)}<b>Theme</b></span><div class="seg icons" role="group" aria-label="Theme">${THEMES.map(([k,l,p])=>`<button data-t="${k}" aria-label="${l} theme" aria-pressed="${k===theme()}">${ph(p,16)}</button>`).join("")}</div><button class="ib" data-refresh aria-label="Refresh and reset" title="Refresh data and reset">${ph("refresh",19)}</button></div>`;
-const XMENU={sg:gridGames,prep:prepSheet,acct:m=>acctMenu(m)+(signedIn()?"":setMenu()),qoffer:qaHTML,tpick:pickHTML,tno:noGiveHTML,tstat:m=>{const t=ME.trades.find(x=>x.id===m.id);if(!t)return"";return `<div class="mh"><b>Trade status</b><small>${t.give.map(pn).join(" + ")} ⇄ ${t.get.map(pn).join(" + ")}</small></div>${Object.entries(ST_LAB).map(([k,l])=>`<button class="mi" data-tsv="${k}" data-tid="${t.id}" aria-pressed="${t.status===k}"><span>${l}</span>${t.status===k?"<b>✓</b>":""}</button>`).join("")}<button class="mi" data-tre="${t.id}" data-go><span>Open in trade check</span><b>›</b></button><button class="mi del" data-tsv="delete" data-tid="${t.id}"><span>${ph("trash",16)} Delete</span></button>`}};
+const XMENU={sg:gridGames,wkt:wkTeam,prep:prepSheet,acct:m=>acctMenu(m)+(signedIn()?"":setMenu()),qoffer:qaHTML,tpick:pickHTML,tno:noGiveHTML,tstat:m=>{const t=ME.trades.find(x=>x.id===m.id);if(!t)return"";return `<div class="mh"><b>Trade status</b><small>${t.give.map(pn).join(" + ")} ⇄ ${t.get.map(pn).join(" + ")}</small></div>${Object.entries(ST_LAB).map(([k,l])=>`<button class="mi" data-tsv="${k}" data-tid="${t.id}" aria-pressed="${t.status===k}"><span>${l}</span>${t.status===k?"<b>✓</b>":""}</button>`).join("")}<button class="mi" data-tre="${t.id}" data-go><span>Open in trade check</span><b>›</b></button><button class="mi del" data-tsv="delete" data-tid="${t.id}"><span>${ph("trash",16)} Delete</span></button>`}};
 (()=>{const hb0=$(".top .hbtns");if(hb0&&!$("#bellBtn")){const b=document.createElement("a");b.className="ib bell";b.id="bellBtn";b.href="#alerts";b.setAttribute("aria-label","Alerts");hb0.appendChild(b)}
   const sr0=$(".side .sideRow");if(sr0&&!$("#bellSide")){const b=document.createElement("a");b.className="ib bell";b.id="bellSide";b.href="#alerts";b.setAttribute("aria-label","Alerts");sr0.appendChild(b)}
   const nb0=$("#bellBtn");if(nb0&&!$("#newsBtn")){const b=document.createElement("a");b.className="ib";b.id="newsBtn";b.href="#recap";b.setAttribute("aria-label","Daily recap");b.innerHTML=ph("news",20);nb0.before(b)}
@@ -4869,14 +4932,14 @@ const CL_GAIN=.05,CL_ADD=.1,CL_NEAR=.02,CL_MAX=6,CL_FA=16;
 const clWk=()=>{const L=D&&D.league,sc=D&&D.score;return !!L&&!!sc&&sc.week===L.week};
 const clOn=()=>{if(!clWk())return false;const w=(D.league.weeks||{})[D.league.week];return etDay()===(w?w[1]:ymd(weekDays(0)[6]))};
 /* one team today: open spots, untipped players, and what's left for the ones already playing */
-function clSide(t,SB,day,L0,pool=prepPool(t,weekDays(0))){const L={...L0},by=new Map(pool.map(x=>[norm(x.name),x])),lk=new Set(),live=[],set=new Set();
+function clSide(t,SB,day,L0,pool=prepPool(t,weekDays(0))){const di=weekDays(0).findIndex(d=>ymd(d)===ymd(day)),L={...L0},by=new Map(pool.map(x=>[norm(x.name),x])),lk=new Set(),live=[],set=new Set();
   for(const p of SB.players){if(!p.active)continue;const G=games(p.ab,[day])[0],x=by.get(norm(p.name)),late=!!G&&tipped(G),tip=p.g?p.g.state!=="pre"||late:late; // his spot locks at the listed time, a few minutes before the feed says so
     if(!tip){if(x)set.add(x);continue}
     if(L[p.slot])L[p.slot]--;lk.add(norm(p.name));if(!x||p.dnp&&!(p.dnp==="DNP"&&p.g&&p.g.state==="in"))continue; // "DNP" mid-game can just mean he hasn't come in yet
    
     const mins=/^(\d+):(\d+)/.exec((p.g||{}).clock||""),q=(p.g||{}).period||1,rem=mins?+mins[1]+mins[2]/60:0;
     const f=p.g?p.g.state==="in"?(rem+12*Math.max(0,4-q))/48:p.g.state==="pre"?1:0:G[3]?Math.max(0,1-(Date.now()-Date.parse(G[3]))/9e6):0;
-    const av=p.line?1:availW(x.name,x.p,[G],[G]).w[0];if(f>0&&av>=.5)live.push({x,g:Math.min(1,f)*av,st:p.g?gStatus(p.g,p.ab).t.replace(/^(Q\d|OT) .*/,"$1"):"Live"})}
+    const av=p.line?1:availW(x.name,x.p,[G],[G]).w[0];if(f>0&&av>=.5)live.push({x,g:Math.min(1,f)*av*x.nb[di],st:p.g?gStatus(p.g,p.ab).t.replace(/^(Q\d|OT) .*/,"$1"):"Live"})}
   return {L,live,set,lk,locked:lk.size,all:pool,pool:pool.filter(x=>!lk.has(norm(x.name)))}}
 // the same for the odds: null when there is no live data for that team, or the week shown has no today in it
 function clNow(t,SB,days,l){const d=days.find(d=>ymd(d)===etDay());return SB&&d?clSide(t,SB,d,lineupSlots(),l):null}
@@ -4886,8 +4949,8 @@ function clCalc(){const days=weekDays(0),i=days.findIndex(d=>ymd(d)===etDay()),d
   const L0={...lineupSlots()};for(const id of [me.id,opp.id])for(const d of Object.values(D.score.teams[id].days)){const c={};d.forEach(r=>{if(!/^(BN|IL)/.test(r.slot))c[r.slot]=(c[r.slot]||0)+1});for(const k in c)L0[k]=Math.max(L0[k]||0,c[k])}
   const A0=clSide(me,T[0],day,L0),B0=clSide(opp,T[1],day,L0),L=A0.L,n=Object.values(L).reduce((a,b)=>a+b,0),mine=A0.pool.filter(x=>!x.il);
   // before the last day, both teams also play the rest of the week with their best lineups
-  const rest=S=>{const m=new Map();if(!end)for(let j=i+1;j<7;j++)startDay(S.all.filter(x=>x.av[j]>=.5),L0).forEach(x=>m.set(x,(m.get(x)||0)+x.av[j]));return m},rA=rest(A0),rB=rest(B0);
-  const proj=(l,live,b,r)=>{const P=weekNew(),put=(x,g)=>P.st.set(x,(P.st.get(x)||0)+g);r.forEach((g,x)=>put(x,g));live.forEach(o=>put(o.x,o.g));l.forEach(x=>put(x,x.av[i]));return weekSum(P,b)};
+  const rest=S=>{const m=new Map();if(!end)for(let j=i+1;j<7;j++)startDay(S.all.filter(x=>x.av[j]>=.5),L0).forEach(x=>m.set(x,(m.get(x)||0)+x.av[j]*x.nb[j]));return m},rA=rest(A0),rB=rest(B0);
+  const proj=(l,live,b,r)=>{const P=weekNew(),put=(x,g)=>P.st.set(x,(P.st.get(x)||0)+g);r.forEach((g,x)=>put(x,g));live.forEach(o=>put(o.x,o.g));l.forEach(x=>put(x,x.av[i]*x.nb[i]));return weekSum(P,b)};
   const theirs=startDay(B0.pool.filter(on),B0.L),B=proj(theirs,B0.live,bB,rB);
   const fits=l=>l.length<=n&&startDay(l,L).length===l.length;
   const run=l=>{const A=proj(l,A0.live,bA,rA),cs=prepOdds(A,B);return {l,A,cs,w:cs.reduce((a,c)=>a+(c.p||0),0)}};
