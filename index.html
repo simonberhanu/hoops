@@ -1506,12 +1506,16 @@ body:not(.lgwk) #rangeCtl #lgWks,body.lgwk #rangeCtl #range,body.lgwk #rangeCtl 
 :root[data-theme=dark] .pc{--t1:color-mix(in oklab,var(--tc) 62%,#1E1842);--t2:color-mix(in oklab,var(--tc) 34%,#15122A);--t3:var(--bg);--tr:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pc{--t1:color-mix(in oklab,var(--tc) 62%,#1E1842);--t2:color-mix(in oklab,var(--tc) 34%,#15122A);--t3:var(--bg);--tr:none}}
 .pcs{position:fixed;inset:0;z-index:30}.pcs[hidden]{display:none}.pcs>.scrim{background:rgba(0,0,0,.45)}
-.pcx{position:absolute;inset:0 0 0 auto;width:600px;overflow:hidden auto;overscroll-behavior:contain;background:var(--bg);border-left:1px solid var(--line);animation:inr .28s cubic-bezier(.2,.8,.2,1)}
+.pcx{position:absolute;inset:0 0 0 auto;width:600px;overflow:hidden;background:var(--bg);border-left:1px solid var(--line);animation:inr .28s cubic-bezier(.2,.8,.2,1)}
 .pcgap{display:none}
-.pp.pc{position:relative;inset:auto;width:auto;min-height:100%;overflow:visible;border:0;box-shadow:none;animation:none}
+.pp.pc{position:relative;inset:auto;width:auto;height:100%;padding:0;overflow:hidden;overflow:clip;overscroll-behavior:auto;border:0;box-shadow:none;animation:none;background:linear-gradient(var(--t1) 50%,var(--bg) 50%)}
+.pcs[data-closing]{pointer-events:none} /* on its way out: the page behind takes the next touch */
+/* reading the card is a scroller of its own. It must not snap: Safari brakes early in anything that does */
+.pcr{height:100%;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#pcBody{min-height:100%;background:var(--bg);padding:0 28px calc(40px + env(safe-area-inset-bottom))}
 .pcs.closing .pcx{animation:outR .22s cubic-bezier(.4,0,1,1) forwards}.pcs.closing .scrim{animation:fadeout .24s forwards}
 .pc .glh{top:calc(var(--pph) - 1px)}
-.pc .pph{min-height:var(--pph);margin:0 -28px calc(-1*var(--pph));padding:5px 16px 2px;gap:0;background:none;border:0;color:#fff}
+.pc .pph{position:absolute;inset:0 0 auto;min-height:var(--pph);margin:0;padding:5px 16px 2px;gap:0;background:none;border:0;color:#fff}
 .pc .pph::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--t1);opacity:0;transition:opacity .18s}.pc.stuck .pph::before{opacity:1}
 .pc .pph .x,#pcAct>*,#pcAct .star.on{width:44px;height:44px;border:0;background:none;color:#fff}#pcAct{display:flex;flex:none}#pcAct>*{display:grid;place-items:center}
 .pk{position:relative;container-type:inline-size;overflow:hidden;margin:0 -28px 18px;padding-top:50px;color:#fff;background:linear-gradient(180deg,var(--t1),var(--t2) 62%,var(--t3))}
@@ -1529,11 +1533,13 @@ body:not(.lgwk) #rangeCtl #lgWks,body.lgwk #rangeCtl #range,body.lgwk #rangeCtl 
 .pk .rkc{padding:9px 0 11px}
 @media (max-width:899px){
   .pcs>.scrim{background:rgba(4,3,10,.6);animation:none;touch-action:none}
-  .pcx{inset:calc(env(safe-area-inset-top) + 10px) 0 0;width:auto;border:0;background:none;border-radius:18px 18px 0 0;animation:none;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .pcx::-webkit-scrollbar{display:none}
+  .pcx{inset:calc(env(safe-area-inset-top) + 10px) 0 0;width:auto;border:0;background:none;border-radius:18px 18px 0 0;animation:none;overflow:hidden auto;overscroll-behavior:none;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .pcx::-webkit-scrollbar,.pcr::-webkit-scrollbar{display:none}
+  @supports not (-webkit-touch-callout:none){.pcs[data-closing] .pcx{overflow:hidden}} /* an iPhone keeps gliding the way you flicked; others may head back up, so stop them there */
+  .pcr{overscroll-behavior:auto;scrollbar-width:none}#pcBody{padding-left:16px;padding-right:16px}
   .pcgap{display:block;height:100%;scroll-snap-align:start}
   .pp.pc{border-radius:18px 18px 0 0;box-shadow:0 70vh 0 var(--bg);scroll-snap-align:start;scroll-snap-stop:always}
-  .pc .pph{margin:0 -16px calc(-1*var(--pph));padding:7px 6px 0}
+  .pc .pph{padding:7px 6px 0}
   .pc .pph::after{content:"";position:absolute;left:50%;top:6px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(255,255,255,.5)}
   .pk{margin:0 -16px 16px;border-radius:18px 18px 0 0}.pk-b,.pk .rks{padding-left:16px;padding-right:16px}
 }
@@ -1696,7 +1702,7 @@ p .pn{font:inherit;letter-spacing:inherit;text-transform:none}
   .mub.mini{left:calc(79px + env(safe-area-inset-left));right:calc(79px + env(safe-area-inset-right));height:50px}
   .mub:active{scale:.975}
   .pushing .mub{-webkit-backdrop-filter:none;backdrop-filter:none;background:radial-gradient(90px 60px at 14px 100%,rgba(var(--hotrgb),.15),rgba(var(--hotrgb),0)),linear-gradient(var(--glass),var(--glass)),rgba(var(--bgrgb),.94)}
-  body.muon .pages>.view{padding-bottom:166px}body.muon .pp{padding-bottom:calc(92px + env(safe-area-inset-bottom))}body.muon .srch .sres{padding-bottom:96px}
+  body.muon .pages>.view{padding-bottom:166px}body.muon .pp:not(.pc),body.muon #pcBody{padding-bottom:calc(92px + env(safe-area-inset-bottom))}body.muon .srch .sres{padding-bottom:96px}
   body.muon .bfade{height:176px;transform:none;transition:transform .5s cubic-bezier(.32,.72,0,1)}body.muon:has(.mub.mini) .bfade{transform:translateY(64px)}
   body.muon #toast{bottom:calc(140px + env(safe-area-inset-bottom))}body.muon:has(.mub.low,.mub.mini) #toast{bottom:88px}
   /* the same soft fade the tab bar has, on pages that cover the tab bar */
@@ -1709,7 +1715,7 @@ p .pn{font:inherit;letter-spacing:inherit;text-transform:none}
 @media (min-width:900px){
   .mub{--up:0px;bottom:22px;left:calc(50vw + 108px);right:auto;width:480px;margin-left:-240px}.mub-f{width:480px}.mub-m{display:none}
   .mub.low{left:calc(100vw - 300px)}
-  body.muon .main{padding-bottom:112px}body.muon .pp{padding-bottom:112px}body.muon #toast{bottom:96px}
+  body.muon .main{padding-bottom:112px}body.muon .pp:not(.pc),body.muon #pcBody{padding-bottom:112px}body.muon #toast{bottom:96px}
 }
 /* watchlist page */
 .pp:has(.wlp) .pph .t{opacity:1;transform:none}.pph .t small{margin-left:7px;font-size:13px;font-weight:600;color:var(--mute)}
@@ -1918,7 +1924,7 @@ p .pn{font:inherit;letter-spacing:inherit;text-transform:none}
   <div class="pcx" id="pcx"><div class="pcgap" data-pcx></div>
   <article class="pp pc" id="pc" role="dialog" aria-modal="true" aria-labelledby="pcName">
     <header class="pph"><button class="x" id="pcBack" data-close></button><span class="t" id="pcTitle"></span><span id="pcAct"></span></header>
-    <div id="pcBody"></div>
+    <div class="pcr" id="pcr"><div id="pcBody"></div></div>
   </article>
   </div>
 </div>
@@ -2127,9 +2133,9 @@ function pagerInit(){const pg=pagesEl();
   if(document.fonts)document.fonts.ready.then(headerMetrics);headerMetrics()}
 function route(){if(!D)return;const h=decodeURIComponent(location.hash.slice(1)); // still loading: boot() comes back here with the data
   // a player's card goes over whatever is open and leaves it as it is. pd: how many cards in a row led here
-  if(h.startsWith("p/")){const was=S.pd||0,n=(history.state||{}).pd||was+1;history.replaceState({...history.state,pd:n},"");S.pd=n;S.player=h.slice(2);if(!shown)showView(S.view);openCard(n<was?-1:1);return}
+  if(h.startsWith("p/")){const was=S.pd||0,n=(history.state||{}).pd||was+1;history.replaceState({...history.state,pd:n},"");S.pd=n;S.player=h.slice(2);if(!shown)showView(S.view);cdOff=false;openCard(n<was?-1:1);return}
   // anything else: get it ready under the card, then put the card away
-  S.player=null;S.pd=0;routeTo(h);closeCard()}
+  S.player=null;S.pd=0;routeTo(h);closeCard();cdOff=false}
 function routeTo(h){
   if(h==="live"){S.live=true;S.rc=null;S.grid=false;S.bd=false;S.wp=false;S.race=false;S.close=false;S.teamPg=null;if(!shown)showView(S.view);openSheet();liveTick();return}
   S.live=false;S.al=null;S.grid=false;S.rc=null;S.race=false;S.close=false;S.bd=false;S.wp=false;
@@ -3501,7 +3507,9 @@ const isMobile=()=>matchMedia("(max-width:899px)").matches;
 const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 const cdOn=()=>{const c=$("#pcs");return !c.hidden&&!c.dataset.closing}; // a player's card is open
 const over=()=>!$("#sheet").hidden||!$("#pcs").hidden;
-const still=()=>calm()||isMobile()&&cdOn(); // the card covers the page: change it at once, the card's own motion shows it
+let cdOff=false; // just flicked away, and the address hasn't caught up yet
+const cdOver=()=>cdOn()||cdOff;
+const still=()=>calm()||isMobile()&&cdOver(); // the card covers the page: change it at once, the card's own motion shows it
 const PAR=.28; /* how far the page underneath shifts left when a page is pushed */
 let pushed=false,swipe=null,shAnims=[];
 function under(){return [document.querySelector(".app"),$("#tabbar"),$("#srchIsle")]}
@@ -3515,7 +3523,7 @@ function openSheet(){
   if(isMobile()){const ppx=$("#ppx");if(!was)delete sh.dataset.touched;if(!was||sh.dataset.swiped){const park=()=>{if(!sh.dataset.touched&&ppx.scrollLeft<ppx.clientWidth-1)ppx.scrollLeft=ppx.clientWidth};ppx.scrollLeft=ppx.clientWidth;requestAnimationFrame(park);setTimeout(park,450);if(sh.dataset.swiped&&!still())setUnder(-ppx.clientWidth*PAR,1)}delete sh.dataset.swiped}
   const key=S.live?"live":S.race?"race":S.grid?"grid":S.bd?"builds":S.wp?"watch":S.close?"closer":S.rc!=null?"recap":S.al!=null?"a"+S.al:"t"+S.teamPg;const fresh=!was||key!==sheetKey;
   if(fresh){pp.scrollTop=0;pp.classList.remove("scrolled")}
-  sheetKey=key;if(fresh||!cdOn())vSheet(); // back from a player: this page was under the card the whole time
+  sheetKey=key;if(fresh||!cdOver())vSheet(); // back from a player: this page was under the card the whole time
   if(fresh)muPpMini=false;muPlace();
   const dir=S.navDir||1;S.navDir=1;
   if(!fresh)return;
@@ -3560,20 +3568,20 @@ function closeSheet(){
   ppx.addEventListener("touchend",end,{passive:true});ppx.addEventListener("touchcancel",end,{passive:true})})();
 
 /* ---------- a player's card (Jan 1): comes up from the bottom over whatever is open, and goes away by dragging it down ----------
-   On a phone the card and an empty slot above it sit in one native vertical scroller that snaps between the two. So the phone itself
-   follows the finger: reading the card, and pulling it down once you're back at its top, are the same scroll, nothing to hand over.
-   All that runs here is the dimming, and closing once the card has come to rest in the empty slot. On a computer it's a side panel. */
+   Two scrollers, one in the other, and the phone moves both. Inside (#pcr) you read the card: an ordinary page with its full glide.
+   Outside (#pcx) the card and an empty slot above it snap between open and gone; it only takes over when the finger pulls down from the
+   card's top, or by its header. Let go on the way down and the card is gone from that moment (cdFling). On a computer it's a side panel. */
 let cdAnims=[],cdKey=null,cdH=0;
-const cdTop=()=>$("#pcx .pcgap").offsetHeight; // the scroll position with the card fully open
-const cdY=()=>Math.max(0,$("#pcx").scrollTop-cdTop()); // how far it has been read
+const cdTop=()=>$("#pcx .pcgap").offsetHeight; // where the outer one rests with the card open
+const cdY=()=>$("#pcr").scrollTop; // how far the card has been read
 const cdSettled=()=>Promise.all(cdAnims.filter(a=>a.playState==="running").map(a=>a.finished.catch(()=>{})));
 function cdStop(){const l=cdAnims;cdAnims=[];l.forEach(a=>{try{a.cancel()}catch(e){}});document.body.classList.remove("pushing")}
 function openCard(dir){const cs=$("#pcs"),cx=$("#pcx"),was=cdOn(),fresh=!was||cdKey!==S.player;
-  if(cs.dataset.closing){cdStop();delete cs.dataset.closing;cs.classList.remove("closing")}
+  if(cs.dataset.closing){cdStop();cs.hidden=true;cs.offsetHeight;delete cs.dataset.closing;cs.classList.remove("closing")} // hiding it also stops a flick still running
   cs.hidden=false;document.body.classList.add("lock");delete cs.dataset.leaving;if(!was||fresh)delete cs.dataset.touched;
   const b=$("#pcBack"),nest=S.pd>1;b.innerHTML=ph(nest?"back":"x",nest?20:19,"b");b.setAttribute("aria-label",nest?"Back":"Close");
   const park=()=>{if(!cs.dataset.touched&&cdOn()&&Math.abs(cx.scrollTop-cdTop())>1)cx.scrollTop=cdTop()};
-  if(fresh){cdH=cdTop();cx.scrollTop=cdH;$("#pc").classList.remove("scrolled","stuck")}
+  if(fresh){cdH=cdTop();cx.scrollTop=cdH;$("#pcr").scrollTop=0;$("#pc").classList.remove("scrolled","stuck")}
   cdKey=S.player;vPlayer();if(!fresh)return;
   park();requestAnimationFrame(park);setTimeout(park,500);muPpMini=false;muPlace();
   if(!was){if(isMobile()&&!calm()){cdStop();document.body.classList.add("pushing");
@@ -3581,30 +3589,40 @@ function openCard(dir){const cs=$("#pcs"),cx=$("#pcx"),was=cdOn(),fresh=!was||cd
       cdAnims[0].onfinish=cdStop}
     setTimeout(()=>{if(cdOn())b.focus({preventScroll:true})},60)}
   else if(!calm())$("#pcBody").animate([{opacity:0,transform:`translateX(${dir*28}px)`},{opacity:1,transform:"none"}],{duration:280,easing:IOS})}
-function closeCard(){const cs=$("#pcs"),cx=$("#pcx"),sc=cs.querySelector(".scrim");if(cs.hidden||cs.dataset.closing)return;
-  const done=()=>{cdStop();cs.hidden=true;cs.classList.remove("closing");delete cs.dataset.closing;delete cs.dataset.swiped;delete cs.dataset.leaving;sc.style.opacity="";cdKey=null;muPpMini=false;if($("#sheet").hidden&&$("#srch").hidden)document.body.classList.remove("lock");muPlace()};
-  if(cs.dataset.swiped||calm()){done();return}
+function closeCard(v){const cs=$("#pcs"),cx=$("#pcx"),sc=cs.querySelector(".scrim"),fling=v!=null;if(cs.hidden||cs.dataset.closing)return;
+  const done=()=>{cdStop();cs.hidden=true;cs.classList.remove("closing");delete cs.dataset.closing;delete cs.dataset.leaving;sc.style.opacity="";cdKey=null;muPpMini=false;if($("#sheet").hidden&&$("#srch").hidden)document.body.classList.remove("lock");muPlace()};
+  if(calm()&&!fling){done();return}
   cs.dataset.closing=1;muPpMini=false;muPlace();
   if(!isMobile()){cs.classList.add("closing");setTimeout(()=>{if(cs.dataset.closing)done()},230);return}
-  cdStop();document.body.classList.add("pushing");const o={duration:320,easing:IOS,fill:"forwards"};
-  cdAnims=[cx.animate([{transform:"translateY(0)"},{transform:"translateY(100%)"}],o),sc.animate([{opacity:sc.style.opacity||1},{opacity:0}],o)];cdAnims[0].onfinish=done}
+  // flicked: leave at the finger's speed and pick up from there
+  cdStop();if(!fling)document.body.classList.add("pushing");const T=fling?240:280,H=cx.clientHeight||innerHeight,
+    o=calm()?{duration:120,fill:"forwards"}:{duration:T,easing:fling?`cubic-bezier(.35,${Math.max(.02,Math.min(.35,v*T/H*.35)).toFixed(3)},.75,.8)`:IOS,fill:"forwards"};
+  cdAnims=[cx.animate(calm()?[{opacity:1},{opacity:0}]:[{transform:"translateY(0)"},{transform:"translateY(100%)"}],o),sc.animate([{opacity:sc.style.opacity||1},{opacity:0}],{duration:o.duration,easing:"ease-out",fill:"forwards"})];cdAnims[0].onfinish=done}
 /* put the whole card away, also when one player's card led to another */
-function dropCard(){const cs=$("#pcs");if(cs.dataset.leaving||!cdOn())return;cs.dataset.leaving=1;const n=S.pd||1;if(S.depth>=n){S.depth-=n;history.go(-n)}else location.hash=S.view}
-(()=>{const cs=$("#pcs"),cx=$("#pcx"),sc=cs.querySelector(".scrim");let touch=false,t=0,raf=0;
-  const settle=()=>{if(touch||!isMobile()||!cdOn()||!cs.dataset.touched)return;if(cx.scrollTop<2){delete cs.dataset.touched;cs.dataset.swiped=1;dropCard()}};
-  const paint=()=>{raf=0;if(!cdOn())return;const H=cdTop(),y=cx.scrollTop,pc=$("#pc"),r=y-H;
-    pc.classList.toggle("stuck",r>4);pc.classList.toggle("scrolled",r>84);
-    if(LV.on&&isMobile()){const dy=y-(cx._ly??y),max=cx.scrollHeight-cx.clientHeight;cx._ly=y;if(y<=max){const m=r<40?false:dy>3?true:dy<-6?false:muPpMini;if(m!==muPpMini){muPpMini=m;muPlace()}}}
-    if(!H||!cs.dataset.touched||cdAnims.length)return;const q=Math.max(0,Math.min(1,y/H));sc.style.opacity=q;if($("#sheet").hidden&&$("#srch").hidden)muDrag(q)};
-  cx.addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(paint);clearTimeout(t);t=setTimeout(settle,120)},{passive:true});
-  if("onscrollend" in window)cx.addEventListener("scrollend",()=>{clearTimeout(t);settle()});
-  cx.addEventListener("touchstart",()=>{touch=true;cs.dataset.touched=1;if(!cs.dataset.closing&&cdAnims.length)cdStop();
-    // a swipe that starts further down the card only brings you back to its top: nothing to snap to in the empty slot until you're there
-    $("#pcx .pcgap").style.scrollSnapAlign=cdY()>24?"none":""},{passive:true});
-  const end=e=>{if(e.touches&&e.touches.length)return;touch=false;clearTimeout(t);t=setTimeout(settle,150)};
+function dropCard(){const cs=$("#pcs");if(cs.dataset.leaving||!cdOn())return;cs.dataset.leaving=1;cdBack()}
+function cdBack(){const n=S.pd||1;if(S.depth>=n){S.depth-=n;history.go(-n)}else location.hash=S.view}
+/* let go of it on the way down (v = the finger's speed, px per ms): gone now, not once it has come to rest */
+function cdFling(v){const cs=$("#pcs");if(!isMobile()||!cdOn()||cs.dataset.leaving)return;delete cs.dataset.touched;cs.dataset.leaving=1;cdOff=true;closeCard(Math.max(0,v));
+  cdAnims[0].ready.then(cdBack,cdBack)} // drawing the page behind waits until the card is moving
+(()=>{const cs=$("#pcs"),cx=$("#pcx"),cr=$("#pcr"),sc=cs.querySelector(".scrim");let touch=false,t=0,raf=0,rafR=0,log=[],up=0,upAt=0;
+  const speed=()=>{const n=performance.now(),i=log.findIndex(x=>n-x[0]<90);if(i<0)return 0; // over the last 90 ms, down is positive
+    const a=log[Math.max(0,i-1)],t0=Math.max(a[0],log[i][0]-50);return n>t0?(a[1]-log[log.length-1][1])/(n-t0):0};
+  const settle=()=>{if(!touch&&cs.dataset.touched&&cdTop()&&cx.scrollTop<2)cdFling(0)};
+  const paint=()=>{raf=0;const H=cdTop();if(!cdOn()||!H||!cs.dataset.touched||cdAnims.length)return;
+    const q=Math.max(0,Math.min(1,cx.scrollTop/H));sc.style.opacity=q;if($("#sheet").hidden&&$("#srch").hidden)muDrag(q)};
+  cx.addEventListener("scroll",()=>{if(!cdOn())return;const y=cx.scrollTop,H=cdTop(),n=performance.now();log.push([n,y]);if(log.length>12)log.shift();
+    // the phone is already taking it down by itself
+    if(!touch&&cs.dataset.touched&&H===cdH&&H-y>12&&y<up-24&&n-upAt<900){cdFling(speed());return}
+    if(!raf)raf=requestAnimationFrame(paint);clearTimeout(t);t=setTimeout(settle,120)},{passive:true});
+  cx.addEventListener("touchstart",()=>{touch=true;cs.dataset.touched=1;log=[[performance.now(),cx.scrollTop]];if(!cs.dataset.closing&&cdAnims.length)cdStop()},{passive:true});
+  const end=e=>{if(e.touches&&e.touches.length)return;touch=false;const H=cdTop(),y=cx.scrollTop,d=H-y,v=speed();up=y;upAt=performance.now();clearTimeout(t);
+    if(H&&(d>12&&v>.25||d>H/2&&v>-.1))cdFling(v);else t=setTimeout(settle,150)};
   cx.addEventListener("touchend",end,{passive:true});cx.addEventListener("touchcancel",end,{passive:true});
-  // the phone turned: keep the same place on the card
-  if(window.ResizeObserver)new ResizeObserver(()=>{if(!cdOn())return;const H=cdTop();if(H!==cdH){const y=cx.scrollTop-cdH;cdH=H;cx.scrollTop=H+Math.max(0,y)}}).observe(cx)})();
+  const read=()=>{rafR=0;if(!cdOn())return;const y=cr.scrollTop,pc=$("#pc");pc.classList.toggle("stuck",y>4);pc.classList.toggle("scrolled",y>84);
+    if(LV.on&&isMobile()){const dy=y-(cr._ly??y),max=cr.scrollHeight-cr.clientHeight;cr._ly=y;if(y<=max){const m=y<40?false:dy>3?true:dy<-6?false:muPpMini;if(m!==muPpMini){muPpMini=m;muPlace()}}}};
+  cr.addEventListener("scroll",()=>{if(!rafR)rafR=requestAnimationFrame(read)},{passive:true});
+  // the phone turned
+  if(window.ResizeObserver)new ResizeObserver(()=>{if(!cdOn())return;const H=cdTop();if(H!==cdH){cdH=H;cx.scrollTop=H}}).observe(cx)})();
 
 /* bottom sheets: iOS spring in, drag down to dismiss */
 let mnT=null,mdrag=null;
