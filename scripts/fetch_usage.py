@@ -1,6 +1,7 @@
 """Build data/usage.json: each player's usage rate (share of his team's plays he ends with a shot,
 free throws or a turnover while on the floor) by ESPN id, for the season, past month, past 2 weeks
 and past week, plus data/usage_games.json with his usage in each game and who started it (for game logs).
+The same box scores give his fouls per game over each range ("pf" in data/usage.json).
 
 Usage % = 100 * (FGA + 0.44*FTA + TO) * (team minutes / 5) / (minutes * (team FGA + 0.44*team FTA + team TO)).
 For a range, the sums run over the games he played. Box scores come from ESPN's public API and are
@@ -31,12 +32,12 @@ def num(v, k):
         return 0
 
 def box(eid):
-    """{player id: [minutes, FGA, FTA, TO, side, started]} for everyone who played."""
+    """{player id: [minutes, FGA, FTA, TO, side, started, fouls]} for everyone who played."""
     out = {}
     for side, team in enumerate(get(API + eid).get("boxscore", {}).get("players", [])):
         for grp in team.get("statistics", []):
             keys = grp.get("keys", [])
-            if not all(k in keys for k in K):
+            if not all(k in keys for k in [*K, "fouls"]):
                 continue
             for a in grp.get("athletes", []):
                 st = a.get("stats") or []
@@ -44,7 +45,7 @@ def box(eid):
                     continue
                 row = [num(st[keys.index(k)], k) for k in K]
                 if row[0] > 0:
-                    out[a["athlete"]["id"]] = row + [side, 1 if a.get("starter") else 0]
+                    out[a["athlete"]["id"]] = row + [side, 1 if a.get("starter") else 0, num(st[keys.index("fouls")], "fouls")]
     return out
 
 def poss(r):
@@ -55,7 +56,7 @@ done = {g[4]: g[0] for games in sched.values() for g in games if g[5]}
 cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
 new = 0
 for eid in sorted(done, key=done.get):
-    if eid in cache and all(len(r) >= 6 for r in cache[eid][1].values()):
+    if eid in cache and all(len(r) >= 7 for r in cache[eid][1].values()):
         continue
     try:
         cache[eid] = [done[eid], box(eid)]
@@ -65,7 +66,7 @@ for eid in sorted(done, key=done.get):
     time.sleep(0.05)
 
 today = datetime.datetime.now(ZoneInfo("America/New_York")).date()
-acc, games = {}, {}
+acc, games, fouls = {}, {}, {}
 for eid, (day, lines) in cache.items():
     ago = (today - datetime.date.fromisoformat(day)).days
     team = {}
@@ -82,8 +83,12 @@ for eid, (day, lines) in cache.items():
         for k, n in RANGES.items():
             if ago <= n:
                 v = a[k]; v[0] += poss(r); v[1] += r[0]; v[2] += tm; v[3] += tp
+                if len(r) > 6:
+                    f = fouls.setdefault(pid, {}).setdefault(k, [0, 0])
+                    f[0] += r[6]; f[1] += 1
     games[eid] = g
 usage = {pid: {k: round(100 * v[0] * (v[2] / 5) / (v[1] * v[3]), 1) for k, v in a.items() if v[1] and v[3]} for pid, a in acc.items()}
+pf = {pid: {k: round(n / g, 1) for k, (n, g) in a.items()} for pid, a in fouls.items()}
 
 # why minutes or usage moved: games with vs without each injured teammate, and starting-role changes
 def usg_of(lines, pid):
@@ -248,6 +253,6 @@ for pid, r in role.items():  # [starts, games, starts before, games before, who 
 # who started each game (for the GS column in game logs)
 starts = {eid: [int(pid) for pid, r in lines.items() if len(r) > 5 and r[5]] for eid, (_, lines) in cache.items()}
 json.dump(cache, open(CACHE, "w"), separators=(",", ":"))
-json.dump({"updated": int(time.time() * 1000), "p": usage, "inj": inj, "role": role}, open(f"{OUT}/usage.json", "w"), separators=(",", ":"))
+json.dump({"updated": int(time.time() * 1000), "p": usage, "pf": pf, "inj": inj, "role": role}, open(f"{OUT}/usage.json", "w"), separators=(",", ":"))
 json.dump({"updated": int(time.time() * 1000), "g": games, "s": starts}, open(f"{OUT}/usage_games.json", "w"), separators=(",", ":"))
 print(new, "new box scores,", len(cache), "games,", len(usage), "players")
