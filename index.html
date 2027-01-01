@@ -1649,7 +1649,7 @@ p .pn{font:inherit;letter-spacing:inherit;text-transform:none}
 .wlc>b{font-size:15px;font-weight:700;letter-spacing:-.01em}.wlc>small{font-size:13px;font-weight:600;color:var(--mute)}
 .wlu{flex:1;min-width:0;height:26px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 11px;overflow:hidden}
 .wlu>i{display:flex;align-items:center;gap:5px;height:26px;font-style:normal;font-size:13px;font-weight:600;color:var(--good);font-variant-numeric:tabular-nums}
-.wlu .av{width:26px;height:26px}.wlu .ph{font-size:10px}.wlc>svg{flex:none;color:var(--mute)}
+.wlu .dn{color:var(--bad)}.wlu .eq{color:var(--mute)}.wlu .av{width:26px;height:26px}.wlu .ph{font-size:10px}.wlc>svg{flex:none;color:var(--mute)}
 @media (hover:hover){.wlc:hover>b{color:var(--acc)}}
 .pp:has(.wlp) .pph .t{opacity:1;transform:none}.pph .t small{margin-left:7px;font-size:13px;font-weight:600;color:var(--mute)}
 .wlp .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -4199,10 +4199,11 @@ function seasonCard(){const h=HX(),t=myTeam();if(!h||!h.weeks||!t)return"";const
   return `<div class="xcard"><div class="xch"><b>Season so far</b><span class="tsub">${esc(t.record||"")}${t.place?" · "+ord(t.place):""}</span></div>
 <div class="wks" style="--n:${Math.min(ws.length,10)}">${ws.slice(-10).map(w=>{const live=!w[5];if(live&&w[1]==null){const M=matchCalc();w=M?[w[0],M.live[0],M.live[1],M.live[2]||0,w[4],w[5],w[6]]:[w[0],0,0,0,w[4]]}const cls=w[1]>w[2]?"w":w[1]<w[2]?"l":"t";return `<div class="wkb${live?" live":""}" title="Week ${w[0]} vs ${esc(opp(w[4]))}: ${w[1]}-${w[2]}-${w[3]}${live?" (in progress)":""}"><div class="bx ${cls}">${w[1]}-${w[2]}${w[3]?"-"+w[3]:""}</div><small>W${w[0]}${live?" · live":""}</small></div>`}).join("")}</div>
 ${n?`<div class="xch" style="margin-top:12px"><b class="s">Categories won</b><span class="tsub">${n} week${n>1?"s":""}</span></div><div class="cwg">${CATK.map((c,i)=>{const r=won[i]/n,cls=r>=.6?"hi":r<=.3?"lo":"";return `<div class="cw"><div class="bx ${cls}">${won[i]}/${n}</div><small>${c}</small></div>`}).join("")}</div>`:""}</div>`}
-/* one line, however long the list gets: how many, and who climbed the most (the same numbers as in the list) */
+/* one line, however long the list gets: how many, and three of them: the biggest climbers, then whoever is steady or falling
+   (the same numbers as in the list). Players already on my team come last */
 function watchCard(){if(!signedIn()||!ME.watch.size)return"";const L=[...ME.watch.keys()],me=myTeam(),mine=new Set(rosterOf(me).map(r=>norm(r.name)));
-  const up=L.filter(n=>!mine.has(norm(n))).map(n=>({n,d:spots(n)})).filter(x=>x.d>0).sort((a,b)=>b.d-a.d).slice(0,3);
-  return `<a class="wlc" href="#watch" aria-label="Watchlist, ${L.length} player${L.length>1?"s":""}${up.length?". Climbing most: "+up.map(x=>esc(shortName(x.n))+" up "+x.d).join(", "):""}"><b>Watchlist</b><small>${L.length}</small><span class="wlu" aria-hidden="true">${up.map(({n,d})=>`<i>${av0(n,(look(ctx("season").idx,n)||{}).team)}▲${d}</i>`).join("")}</span>${ph("next",13,"b")}</a>`}
+  const top=L.map(n=>({n,d:spots(n),m:mine.has(norm(n))})).sort((a,b)=>a.m-b.m||b.d-a.d).slice(0,3);
+  return `<a class="wlc" href="#watch" aria-label="Watchlist, ${L.length} player${L.length>1?"s":""}. ${top.map(x=>esc(shortName(x.n))+(x.d?` ${x.d>0?"up":"down"} ${Math.abs(x.d)}`:"")).join(", ")}"><b>Watchlist</b><small>${L.length}</small><span class="wlu" aria-hidden="true">${top.map(({n,d})=>`<i${d>0?"":` class="${d?"dn":"eq"}"`}>${av0(n,(look(ctx("season").idx,n)||{}).team)}${d?(d>0?"▲":"▼")+Math.abs(d):"–"}</i>`).join("")}</span>${ph("next",13,"b")}</a>`}
 /* the whole list: who you could add today, then who you'd have to trade for. A player you take off stays, dimmed, until you leave the page, so a slip is one tap to undo */
 function vWatch(){if(!D)return;const n=ME.watch.size,body=$("#ppBody"),h2='<h2 class="vh" id="ppName">Watchlist</h2>';$("#ppTitle").innerHTML=`Watchlist${n?`<small>${n}</small>`:""}`;
   if(!signedIn()){body.innerHTML=`<div class="wlp">${h2}<button class="xrow" data-signin="watch"><span>Sign in to see your watchlist</span><b>Sign in</b></button></div>`;return}
