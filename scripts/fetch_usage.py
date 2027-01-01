@@ -8,6 +8,7 @@ Usage % = 100 * (FGA + 0.44*FTA + TO) * (team minutes / 5) / (minutes * (team FG
 For a range, the sums run over the games he played. Box scores come from ESPN's public API and are
 cached in data/boxu.json, so each game is fetched once."""
 import datetime, json, os, sys, time, urllib.request
+from itertools import permutations
 from zoneinfo import ZoneInfo
 
 from names import norm
@@ -171,7 +172,8 @@ for tid, mates in splits.items():
 # a teammate gains more the closer his position, the fewer minutes he has now, the fewer bench players share that
 # position, and the more he gained in earlier games without him. Teammates with 3+ games both with and without him
 # show what really happened; the rest show the estimate.
-# fill[player] = {"m": [[teammate, minutes gained, games without him (0 = estimate)]], "u": [[teammate, usage gained, games]]}
+# fill[player] = {"m": [[teammate, minutes gained, games without him (0 = estimate)]], "u": [[teammate, usage gained, games]],
+#                 "s": [[who starts in his place, chance in %]], 100 = he started the last game in that spot}
 FM = {"near": [[-1.69, -1.26, 1.64], [-0.59, -1.03, 1.19], [1.44, 0.86, 0.89]],  # same / next / other position x 0-12, 12-22, 22+ min
       "past": 0.75, "sub": 0.59, "new": [4.44, 5.38], "alone": 2.25, "alone_new": 1.09}
 FU = [-0.49, 0.83, 0.23, 0.08, 1.05, 0.44]
@@ -185,6 +187,54 @@ def usual(box_rows, pid):
     mins = sum(x[0] for x in b)
     n = len(box_rows) if mins / len(b) < 14 else len(b)
     return mins / n, sum(x[0] * x[1] for x in b) / mins, sum(x[2] for x in b) / n, len(b) / len(box_rows), len(b)
+
+def gap(a, b):
+    return min(3, abs(ORDER.index(pos_of[a]) - ORDER.index(pos_of[b]))) if pos_of.get(a) and pos_of.get(b) else 2
+
+def five(g):
+    return {p for p, x in g.items() if x[2]}
+
+def spots(G):
+    """{starter who missed the last game: who has his spot now}. Follows the team's five starting spots from game to
+    game. Everyone keeps his own spot or gets it back, and a stand-in moves over when the man he covered for returns,
+    so one man fills one spot."""
+    had = [{} for _ in range(5)]  # spot -> {player: games he started in it}
+    now, last = [None] * 5, {}
+    for g in G:
+        st = sorted(five(g))
+        if len(st) != 5:
+            continue
+        if not last:
+            now = st
+        else:
+            owner = [max(h, key=h.get) for h in had]
+            total = {p: sum(h.get(p, 0) for h in had) for p in st}
+            cost = [{p: 0.7 * gap(owner[i], p) - (3 * had[i].get(p, 0) / total[p] if total[p] else 0) - (now[i] == p) for p in st} for i in range(5)]
+            now = min(permutations(st), key=lambda o: sum(cost[i][p] for i, p in enumerate(o)))
+        for i, p in enumerate(now):
+            had[i][p] = had[i].get(p, 0) + 1
+            last[p] = i
+    return {p: now[i] for p, i in last.items() if p not in G[-1]}
+
+def starts_for(tid, G):
+    """Who starts in a starter's place. He missed the last game: whoever had his spot in it. Otherwise the likeliest
+    men off the bench, weighted by a model fitted on 232 such nights (it was right 79% of the time it said 75% or more)."""
+    share = lambda L, p: sum(1 for g in L if p in g and g[p][2]) / len(L) if L else 0
+    w, wo = [g for g in G if tid in g], [g for g in G if tid not in g]
+    if tid not in G[-1]:
+        return [[int(spot_now[tid]), 100]] if tid in spot_now else []
+    c = {}
+    for pid in {p for g in G[-8:] for p in g} - five(G[-1]) - {tid}:
+        season = share([g for g in G if pid in g], pid)
+        if team_of.get(pid) != team_of.get(tid) or (pid not in G[-1] and season >= 0.5):
+            continue  # a regular starter who was out himself goes back to his own spot
+        b = [g[pid] for g in G[-10:] if pid in g]
+        k, d, past = avg(b, 0) / 36, gap(tid, pid), wo[-6:]
+        c[pid] = (3.04 * k + 0.78 * k * k + {0: 1.15, 1: 0.54, 2: 0, 3: -1.19}[d] + 0.96 * share(G[-10:], pid) - 0.2 * season
+                  + 1.44 * sum(1 for g in past if pid in g and g[pid][2]) / (sum(pid in g for g in past) + 1.5)
+                  + 0.28 * bool(wo and pid in wo[-1] and wo[-1][pid][2]) + 0.71 * (pid in G[-1]) - 1.37 * share(w[-10:], pid))
+    e = {p: 2.718 ** v for p, v in c.items()}
+    return [[int(p), round(100 * v / sum(e.values()))] for p, v in sorted(e.items(), key=lambda x: (-x[1], x[0]))[:4]]
 
 def step_in(tid, G):
     """G = his team's games, oldest first: {player: (minutes, usage, started)}."""
@@ -235,7 +285,8 @@ def step_in(tid, G):
         if usg >= 15 and du >= 1.5 and ru >= 1.5 and b[0] + dm >= 18:  # shots only move to someone who plays a lot
             U.append((du, [int(x["id"]), round(ru), seen]))
     top = lambda L, n: [r for _, r in sorted(L, key=lambda r: (-r[0], r[1]))[:n]]
-    return {"m": top(M, 5), "u": top(U, 4)} if M or U else None
+    lead = starts_for(tid, G) if starts >= 0.5 else []
+    return {"m": top(M, 5), "u": top(U, 4), **({"s": lead} if lead else {})} if M or U or lead else None
 
 out_splits = {e["id"]: e["m"] for e in inj}
 rows_of = {t: [] for t in team_games}
@@ -246,13 +297,6 @@ for t in team_games:
         if votes:
             side = max(set(votes), key=votes.count)
             rows_of[t].append({pid: (r[0], games[eid].get(pid, 0), r[5] if len(r) > 5 else 0) for pid, r in lines.items() if r[4] == side})
-fill = {}
-for t, G in rows_of.items():
-    for tid in {p for g in G for p in g}:
-        if team_of.get(tid) == t:
-            x = step_in(tid, G)
-            if x:
-                fill[tid] = x
 # starting role: starts in the last week vs before, or a switch in his last two games
 role, runs = {}, {}
 for pid in acc:
@@ -338,6 +382,17 @@ for pid, r in role.items():
                 break
 for pid, r in role.items():  # [starts, games, starts before, games before, who or None, straight games in this role]
     r += [None] * (5 - len(r)) + [runs[pid]]
+fill = {}
+named = {r[4]["id"]: pid for pid, r in role.items() if r[4] and r[4]["why"] == "out"}  # his "Starting for X" card says so too
+for t, G in rows_of.items():
+    spot_now = spots(G) if G else {}
+    sure = {x: p for x, p in named.items() if team_of.get(x) == t and p in five(G[-1]) and x not in G[-1]} if G else {}
+    spot_now = {**{x: p for x, p in spot_now.items() if team_of.get(p) == t}, **sure}
+    for tid in {p for g in G for p in g}:
+        if team_of.get(tid) == t:
+            x = step_in(tid, G)
+            if x:
+                fill[tid] = x
 # who started each game (for the GS column in game logs)
 starts = {eid: [int(pid) for pid, r in lines.items() if len(r) > 5 and r[5]] for eid, (_, lines) in cache.items()}
 json.dump(cache, open(CACHE, "w"), separators=(",", ":"))

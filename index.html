@@ -1091,7 +1091,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .ij2g .o i{background:rgba(var(--neg),.18);color:var(--bad)}.ij2g .r i{background:rgba(var(--pos),.2);color:var(--good)}.ij2g .q i{background:none;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 40%,transparent)}
 .ij2g small{font-size:12.5px;font-weight:600;color:var(--mute)}
 .ij2s{margin-top:14px;padding-top:13px;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
-.ij2h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:var(--mute)}.ij2h b{font-weight:600}.ij2h small{font-size:12.5px}
+.ij2h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:var(--mute)}.ij2h b{font-weight:600}.ij2h button{padding:10px 0;margin:-10px 0;border:0;background:none;font:inherit;font-weight:700;color:var(--ink)}.ij2h small{flex:none;font-size:12.5px}
 .ij2p{display:grid;grid-template-columns:repeat(2,minmax(max-content,1fr));gap:12px;margin-top:10px}
 .ij2p button{display:flex;align-items:center;gap:9px;min-width:0;margin:-4px 0;padding:4px 0;border:0;background:none;color:inherit;font:inherit;text-align:left}
 .ij2p button>span:last-child{min-width:0}.ij2p .mu-av,.ij2p .av{width:36px;height:36px}.ij2p .pn{display:block;font-size:15.5px}
@@ -3534,13 +3534,18 @@ function irCall(name,F){const me=myTeam(),L=D.league||{};if(!me)return null;cons
   const hold=me1.aft*Math.max(0,me1.v-sv),stream=me1.miss*1.15*Math.max(0,sv-base);
   if(keepSet().has(r.name))return ["Hold","On your keep list"];
   return hold>=stream?["Hold","Worth a bench spot"]:["Drop","Streaming his spot is better"]}
-/* who steps in: the teammate who should gain the most minutes, and the one who should gain the most usage (else the next one
-   for minutes). Worked out in scripts/fetch_usage.py; teammates who are out themselves are skipped. Two at most, one number each */
+/* who steps in: who starts in his place (if he's a starter), the teammate who should gain the most minutes, and the one who
+   should gain the most usage (else the next one for minutes). Worked out in scripts/fetch_usage.py; teammates who are out themselves are skipped. Two at most, one number each */
 function stepIn(name,team,I){const F=(D.usage||{}).fill,f=F&&F[espnId(name,team||I.e.t)];if(!f)return "";
   const ok=([id,,n],u)=>{const p=idPl(id);if(!p||p.team!==espn(team||I.e.t))return null;const J=irInfo(p.name,p.team);return J&&/^(O|INJ|OFS|D)$/.test(J.yc)?null:{id,p,n,u,c:J&&J.yc==="Q"?"Q":""}};
   const M=f.m.map(r=>({...ok(r),v:r[1]})).filter(x=>x.p),U=f.u.map(r=>({...ok(r,1),v:r[1]})).filter(x=>x.p);
-  const a=M[0]||U[0];if(!a)return "";const b=U.find(x=>x.id!==a.id)||M.find(x=>x.id!==a.id),L=[a,b].filter(Boolean).sort((x,y)=>x.u===y.u?y.v-x.v:0),n=Math.min(...L.map(x=>x.n));
-  return `<div class="ij2s"><div class="ij2h"><b>${I.out||/^(O|INJ|OFS)$/.test(I.yc)?"While he's out":"If he sits"}</b><small>${n?`${n} games without him`:"estimate"}</small></div><div class="ij2p">${L.map(x=>`<button data-pl="${esc(x.p.name)}" aria-label="${esc(`${x.p.name}, ${x.v} ${x.u?"points of usage":"minutes"} more`)}"><span class="mu-av">${muFace(x.id,x.p.name,x.c)}</span><span>${pn(x.p.name)}<small><em>+${x.v}${x.u?"%":""}</em> ${x.u?"usage":"min"}${D.league&&!ownerOf(x.p.name)?" · FA":""}</small></span></button>`).join("")}</div></div>`}
+  const a=M[0]||U[0],b=a&&(U.find(x=>x.id!==a.id)||M.find(x=>x.id!==a.id)),L=[a,b].filter(Boolean).sort((x,y)=>x.u===y.u?y.v-x.v:0),n=Math.min(...L.map(x=>x.n));
+  // a starter: who has his spot (100 = started the last game in it), or the likeliest man who isn't out himself
+  const out=I.out||/^(O|INJ|OFS)$/.test(I.yc);let s=null,left=100;
+  for(const [id,pc] of f.s||[]){const x=ok([id]);if(!x){left-=pc;continue}if(pc>=40*left/100)s={p:x.p,is:pc===100};break}
+  if(!s&&!L.length)return "";
+  const head=s?`${out?"":"If he sits, "}<button data-pl="${esc(s.p.name)}">${esc(shortName(s.p.name))}</button> ${out&&s.is?"is starting":"likely starts"}`:out?"While he's out":"If he sits";
+  return `<div class="ij2s"><div class="ij2h"><b>${head}</b>${L.length?`<small>${n?`${n} games without him`:out&&s&&s.is?"est. gains":"estimate"}</small>`:""}</div>${L.length?`<div class="ij2p">${L.map(x=>`<button data-pl="${esc(x.p.name)}" aria-label="${esc(`${x.p.name}, ${x.v} ${x.u?"points of usage":"minutes"} more`)}"><span class="mu-av">${muFace(x.id,x.p.name,x.c)}</span><span>${pn(x.p.name)}<small><em>+${x.v}${x.u?"%":""}</em> ${x.u?"usage":"min"}${D.league&&!ownerOf(x.p.name)?" · FA":""}</small></span></button>`).join("")}</div>`:""}</div>`}
 // the injury card: what it is, his status, the expected return, then the next games (or hold/drop for a long absence)
 function irCard(name,team){const I=irInfo(name,team);if(!I||I.yc==="P")return "";const {e}=I,today=etDay();
   const F=I.ofs||I.far?irFantasy(I,name,team):null,long=!!F&&(I.ofs||F.miss>=5),why=e.why||"inj",rest=why!=="inj";
