@@ -330,6 +330,7 @@ body.lock{overflow:hidden}
 .pph .x{flex:none;width:44px;height:44px;border:0;background:var(--sf);border-radius:50%;display:grid;place-items:center}
 .pph .t{flex:1;font-weight:700;font-size:15.5px;opacity:0;transform:translateY(4px);transition:.2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pp.scrolled .pph{border-color:var(--line)}
+#ppBody,#pcBody{isolation:isolate} /* nothing on a page, like the O on a photo, may show over its header */
 .pp.scrolled .pph .t{opacity:1;transform:none}
 .hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:6px 0 18px}
 .hero .av{width:88px;height:88px}
