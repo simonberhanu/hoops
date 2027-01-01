@@ -5221,7 +5221,7 @@ function holdItems(n){const me=D.league?myTeam():null,own=ownerOf(n),at=own&&own
 /* the part of the row that can be seen: inside whatever scrolls it, below the header, above the floating buttons */
 function holdBox(el){const box=el.closest(".pr-mr,tr")||el,r=box.getBoundingClientRect(),q={l:r.left,t:r.top,r:r.right,b:r.bottom},wide=r.width>innerWidth*.6,pad=wide?0:6;q.l-=pad;q.r+=pad;q.t-=pad;q.b+=pad;
   for(let p=box.parentElement;p&&p!==document.body;p=p.parentElement){const c=getComputedStyle(p);if(c.overflowX==="visible"&&c.overflowY==="visible")continue;const a=p.getBoundingClientRect();q.l=Math.max(q.l,a.left);q.r=Math.min(q.r,a.right);q.t=Math.max(q.t,a.top);q.b=Math.min(q.b,a.bottom)}
-  const view=box.closest(".view"),hd=view?$("#chrome"):box.closest("#pp")?$("#pp .pph"):null;if(hd){const a=hd.getBoundingClientRect();if(a.top<q.t&&a.bottom>q.t)q.t=a.bottom}
+  const view=box.closest(".view"),pg=box.closest(".pp"),hd=view?$("#chrome"):pg&&pg.querySelector(".pph");if(hd){const a=hd.getBoundingClientRect();if(a.top<q.t&&a.bottom>q.t)q.t=a.bottom}
   if(isMobile()&&!box.closest("#menu,#srch"))for(const f of [view&&$("#tabbar"),view&&$("#srchIsle"),LV.on&&$("#mub")]){if(!f)continue;const a=f.getBoundingClientRect();if(a.height&&a.top<q.b&&a.bottom>q.t)q.b=Math.max(q.t+24,a.top-6)}
   q.l=Math.max(q.l,6);q.r=Math.min(q.r,innerWidth-6);return q}
 function holdOpen(el,x,y,key){const n=el.dataset.pl||el.dataset.spl||el.dataset.pdrop;if(!D||!n)return false;const I=holdItems(n);if(!I.h)return false;holdClose(true);
