@@ -1,5 +1,5 @@
 {
- "updated": 1798818118143,
+ "updated": 1798828567782,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -50,12 +50,12 @@
     },
     {
      "slot": "Util",
-     "name": "Collin Gillespie",
+     "name": "Payton Pritchard",
      "el": "G"
     },
     {
      "slot": "Util",
-     "name": "Payton Pritchard",
+     "name": "Kevin Porter Jr.",
      "el": "G"
     },
     {
@@ -137,6 +137,11 @@
     },
     {
      "slot": "Util",
+     "name": "Naji Marshall",
+     "el": "G,F"
+    },
+    {
+     "slot": "BN",
      "name": "Mikel Brown Jr.",
      "el": "G"
     },
@@ -144,11 +149,6 @@
      "slot": "BN",
      "name": "Karl-Anthony Towns",
      "el": "F,C"
-    },
-    {
-     "slot": "BN",
-     "name": "CJ McCollum",
-     "el": "G"
     },
     {
      "slot": "BN",
@@ -380,11 +380,6 @@
      "el": "G"
     },
     {
-     "slot": "Util",
-     "name": "Sam Merrill",
-     "el": "G,F"
-    },
-    {
      "slot": "BN",
      "name": "Josh Giddey",
      "el": "G"
@@ -407,8 +402,7 @@
     {
      "slot": "IL",
      "name": "Anthony Davis",
-     "el": "F,C",
-     "st": "Q"
+     "el": "F,C"
     },
     {
      "slot": "IL",
@@ -515,7 +509,8 @@
     {
      "slot": "G",
      "name": "Darius Garland",
-     "el": "G"
+     "el": "G",
+     "st": "O"
     },
     {
      "slot": "F",
@@ -591,11 +586,12 @@
     {
      "slot": "G",
      "name": "Stephon Castle",
-     "el": "G,F"
+     "el": "G,F",
+     "st": "O"
     },
     {
      "slot": "G",
-     "name": "Donovan Mitchell",
+     "name": "Derrick White",
      "el": "G"
     },
     {
@@ -605,12 +601,12 @@
     },
     {
      "slot": "F",
-     "name": "Grayson Allen",
-     "el": "G,F"
+     "name": "Paul George",
+     "el": "F"
     },
     {
      "slot": "C",
-     "name": "Moussa Diabat\u00e9",
+     "name": "Paul Reed",
      "el": "F,C"
     },
     {
@@ -630,23 +626,23 @@
     },
     {
      "slot": "BN",
+     "name": "Donovan Mitchell",
+     "el": "G"
+    },
+    {
+     "slot": "BN",
+     "name": "Grayson Allen",
+     "el": "G,F"
+    },
+    {
+     "slot": "BN",
+     "name": "Moussa Diabat\u00e9",
+     "el": "F,C"
+    },
+    {
+     "slot": "BN",
      "name": "Cam Spencer",
      "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Derrick White",
-     "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Paul George",
-     "el": "F"
-    },
-    {
-     "slot": "BN",
-     "name": "Paul Reed",
-     "el": "F,C"
     },
     {
      "slot": "IL",
@@ -987,13 +983,13 @@
    "games": {
     "1": {
      "played": 21,
-     "max": 36,
-     "left": 15
+     "max": 38,
+     "left": 17
     },
     "2": {
      "played": 23,
-     "max": 42,
-     "left": 19
+     "max": 43,
+     "left": 20
     }
    },
    "totals": {
@@ -1088,8 +1084,8 @@
     },
     "7": {
      "played": 26,
-     "max": 46,
-     "left": 20
+     "max": 44,
+     "left": 18
     }
    },
    "totals": {
@@ -1131,8 +1127,8 @@
    "games": {
     "5": {
      "played": 21,
-     "max": 34,
-     "left": 13
+     "max": 32,
+     "left": 11
     },
     "11": {
      "played": 15,
@@ -1184,8 +1180,8 @@
     },
     "8": {
      "played": 22,
-     "max": 37,
-     "left": 15
+     "max": 42,
+     "left": 20
     }
    },
    "totals": {
@@ -1477,6 +1473,34 @@
   ]
  },
  "adds": {
+  "2": [
+   [
+    "2027-01-01",
+    "Naji Marshall"
+   ],
+   [
+    "2026-12-29",
+    "Will Riley"
+   ],
+   [
+    "2026-12-28",
+    "Collin Gillespie"
+   ]
+  ],
+  "1": [
+   [
+    "2027-01-01",
+    "Kevin Porter Jr."
+   ],
+   [
+    "2026-12-31",
+    "Collin Gillespie"
+   ],
+   [
+    "2026-12-28",
+    "Payton Pritchard"
+   ]
+  ],
   "4": [
    [
     "2026-12-31",
@@ -1497,16 +1521,6 @@
    [
     "2026-12-31",
     "Keegan Murray"
-   ]
-  ],
-  "1": [
-   [
-    "2026-12-31",
-    "Collin Gillespie"
-   ],
-   [
-    "2026-12-28",
-    "Payton Pritchard"
    ]
   ],
   "8": [
@@ -1547,16 +1561,6 @@
    [
     "2026-12-28",
     "Rui Hachimura"
-   ]
-  ],
-  "2": [
-   [
-    "2026-12-29",
-    "Will Riley"
-   ],
-   [
-    "2026-12-28",
-    "Collin Gillespie"
    ]
   ],
   "7": [
@@ -1577,6 +1581,38 @@
   ]
  },
  "picked": {
+  "2": [
+   [
+    "2027-01-01",
+    "Naji Marshall"
+   ],
+   [
+    "2026-12-29",
+    "Will Riley"
+   ],
+   [
+    "2026-12-28",
+    "Collin Gillespie"
+   ],
+   [
+    "2026-12-27",
+    "CJ McCollum"
+   ]
+  ],
+  "1": [
+   [
+    "2027-01-01",
+    "Kevin Porter Jr."
+   ],
+   [
+    "2026-12-31",
+    "Collin Gillespie"
+   ],
+   [
+    "2026-12-28",
+    "Payton Pritchard"
+   ]
+  ],
   "4": [
    [
     "2026-12-31",
@@ -1597,16 +1633,6 @@
    [
     "2026-12-31",
     "Keegan Murray"
-   ]
-  ],
-  "1": [
-   [
-    "2026-12-31",
-    "Collin Gillespie"
-   ],
-   [
-    "2026-12-28",
-    "Payton Pritchard"
    ]
   ],
   "8": [
@@ -1647,20 +1673,6 @@
    [
     "2026-12-28",
     "Rui Hachimura"
-   ]
-  ],
-  "2": [
-   [
-    "2026-12-29",
-    "Will Riley"
-   ],
-   [
-    "2026-12-28",
-    "Collin Gillespie"
-   ],
-   [
-    "2026-12-27",
-    "CJ McCollum"
    ]
   ],
   "7": [
@@ -1683,6 +1695,9 @@
  "wv": {
   "Duncan Robinson": "2027-01-02",
   "Brook Lopez": "2027-01-02",
+  "Sam Merrill": "2027-01-03",
+  "Collin Gillespie": "2027-01-03",
+  "CJ McCollum": "2027-01-03",
   "Morez Johnson Jr.": "2027-01-02"
  },
  "po": [
