@@ -771,7 +771,7 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .st{border:0;font:inherit;font-weight:700;font-size:12.5px;padding:3px 10px;border-radius:99px;background:var(--sf);color:var(--ink);min-height:26px}
 .st.accepted{background:var(--good);color:#fff}.st.declined{background:var(--bad);color:#fff}.st.withdrawn{opacity:.6}
 .mi.del{color:var(--bad);border-bottom:0}.mi.del span{display:flex;gap:6px;align-items:center}
-#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:.25s var(--ease);z-index:99}
+#toast{position:fixed;left:50%;width:max-content;max-width:calc(100vw - 32px);bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:.25s var(--ease);z-index:99}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .acf{display:grid;gap:10px;padding:6px 0 4px}.acf input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
 .aerr{color:var(--bad);font-size:14.5px;margin:0}
@@ -1691,6 +1691,22 @@ p .pn{font:inherit;letter-spacing:inherit;text-transform:none}
   .pp .t2:not(.lg) .t2n{display:block;padding:0 0 0 12px}.pp .t2:not(.lg) .t2n b{display:block;font-size:16px}.pp .t2:not(.lg) .t2m{display:block;overflow:hidden;text-overflow:ellipsis}
   .pp .rdh:not(.wkt){grid-template-columns:auto minmax(0,1fr);padding-top:8px}.pp .t2:not(.lg) .t2c,.pp .rdh:not(.wkt) .t2c{grid-column:1/-1;margin:0 -6px}.pp .rdh:not(.wkt) .t2c>*{min-height:28px}
 }
+/* touch and hold (Jan 1): the held player stays lit, the rest dims, and his options open next to him */
+@media (pointer:coarse){html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}img,a{-webkit-user-drag:none}}
+.hold{position:fixed;inset:0;z-index:95;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hold-d{position:absolute;inset:0;background:rgba(18,16,31,.42)}
+.hold-m{position:absolute;width:min(246px,calc(100vw - 24px));padding:5px 0;border-radius:20px;background:var(--chip);color:var(--ink);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent),0 18px 50px rgba(8,6,20,.38);overflow:hidden;outline:none}
+.hm-i{display:flex;align-items:center;gap:13px;width:100%;min-height:48px;padding:0 17px;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:600;text-align:left;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:none}
+.hm-i>svg{flex:none;color:var(--mute)}.hm-i>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hm-i small{flex:none;font-size:13px;font-weight:600;color:var(--mute)}
+.hm-i[aria-checked=true]>svg{color:var(--acc)}
+.hm-i:active,.hm-i.on{transform:none;opacity:1;background:color-mix(in srgb,var(--ink) 9%,transparent)}@media (hover:hover){.hm-i:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}}.hm-i:focus-visible{outline:2px solid var(--acc);outline-offset:-3px;border-radius:14px}
+.hm-l{height:1px;margin:5px 17px;background:color-mix(in srgb,var(--ink) 11%,transparent)}
+.hold.bye{pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.hold-d{animation:fade .2s}.hold-m{animation:holdIn .28s cubic-bezier(.32,.72,0,1)}.hold.bye{opacity:0;transition:opacity .16s}}
+@keyframes holdIn{from{opacity:0;transform:scale(.82)}60%{opacity:1}to{opacity:1;transform:none}}
+.hci.can,:root[data-theme=dark] .hci.can{color:var(--acc)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hci.can{color:var(--acc)}}
+.pr-lk button.mk[aria-pressed=true]{background:rgba(var(--accrgb),.34)}.pr-lk button.mk[aria-pressed=true] svg{color:var(--acc)}
+.pr-alt{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:600;text-align:left;cursor:pointer;touch-action:manipulation}.pr-alt span{flex:1;min-width:0;color:var(--mute)}.pr-alt b{font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums}.pr-alt b.up{color:var(--good)}.pr-alt svg{color:var(--mute)}
 </style>
 </head>
 <body>
@@ -1796,6 +1812,7 @@ PH.news={r:'<path d="M88,112a8,8,0,0,1,8-8h80a8,8,0,0,1,0,16H96A8,8,0,0,1,88,112
 PH.refresh={r:'<path d="M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z"/>'};
 Object.assign(PH,{"star":{"r":"<path d=\"M239.18,97.26A16.38,16.38,0,0,0,224.92,86l-59-4.76L143.14,26.15a16.36,16.36,0,0,0-30.27,0L90.11,81.23,31.08,86a16.46,16.46,0,0,0-9.37,28.86l45,38.83L53,211.75a16.38,16.38,0,0,0,24.5,17.82L128,198.49l50.53,31.08A16.4,16.4,0,0,0,203,211.75l-13.76-58.07,45-38.83A16.43,16.43,0,0,0,239.18,97.26Zm-15.34,5.47-48.7,42a8,8,0,0,0-2.56,7.91l14.88,62.8a.37.37,0,0,1-.17.48c-.18.14-.23.11-.38,0l-54.72-33.65a8,8,0,0,0-8.38,0L69.09,215.94c-.15.09-.19.12-.38,0a.37.37,0,0,1-.17-.48l14.88-62.8a8,8,0,0,0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16A8,8,0,0,0,103,91.86l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153,91.86a8,8,0,0,0,6.75,4.92l63.92,5.16c.15,0,.24,0,.33.29S224,102.63,223.84,102.73Z\"/>","f":"<path d=\"M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z\"/>","b":"<path d=\"M243,96a20.33,20.33,0,0,0-17.74-14l-56.59-4.57L146.83,24.62a20.36,20.36,0,0,0-37.66,0L87.35,77.44,30.76,82A20.45,20.45,0,0,0,19.1,117.88l43.18,37.24-13.2,55.7A20.37,20.37,0,0,0,79.57,233L128,203.19,176.43,233a20.39,20.39,0,0,0,30.49-22.15l-13.2-55.7,43.18-37.24A20.43,20.43,0,0,0,243,96ZM172.53,141.7a12,12,0,0,0-3.84,11.86L181.58,208l-47.29-29.08a12,12,0,0,0-12.58,0L74.42,208l12.89-54.4a12,12,0,0,0-3.84-11.86L41.2,105.24l55.4-4.47a12,12,0,0,0,10.13-7.38L128,41.89l21.27,51.5a12,12,0,0,0,10.13,7.38l55.4,4.47Z\"/>"},"note":{"r":"<path d=\"M229.66,58.34l-32-32a8,8,0,0,0-11.32,0l-96,96A8,8,0,0,0,88,128v32a8,8,0,0,0,8,8h32a8,8,0,0,0,5.66-2.34l96-96A8,8,0,0,0,229.66,58.34ZM124.69,152H104V131.31l64-64L188.69,88ZM200,76.69,179.31,56,192,43.31,212.69,64ZM224,128v80a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32h80a8,8,0,0,1,0,16H48V208H208V128a8,8,0,0,1,16,0Z\"/>","f":"<path d=\"M224,128v80a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32h80a8,8,0,0,1,0,16H48V208H208V128a8,8,0,0,1,16,0Zm5.66-58.34-96,96A8,8,0,0,1,128,168H96a8,8,0,0,1-8-8V128a8,8,0,0,1,2.34-5.66l96-96a8,8,0,0,1,11.32,0l32,32A8,8,0,0,1,229.66,69.66Zm-17-5.66L192,43.31,179.31,56,200,76.69Z\"/>","b":"<path d=\"M232.49,55.51l-32-32a12,12,0,0,0-17,0l-96,96A12,12,0,0,0,84,128v32a12,12,0,0,0,12,12h32a12,12,0,0,0,8.49-3.51l96-96A12,12,0,0,0,232.49,55.51ZM192,49l15,15L196,75,181,60Zm-69,99H108V133l56-56,15,15Zm105-7.43V208a20,20,0,0,1-20,20H48a20,20,0,0,1-20-20V48A20,20,0,0,1,48,28h67.43a12,12,0,0,1,0,24H52V204H204V140.57a12,12,0,0,1,24,0Z\"/>"},"bell":{"r":"<path d=\"M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z\"/>","f":"<path d=\"M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216Z\"/>","b":"<path d=\"M225.29,165.93C216.61,151,212,129.57,212,104a84,84,0,0,0-168,0c0,25.58-4.59,47-13.27,61.93A20.08,20.08,0,0,0,30.66,186,19.77,19.77,0,0,0,48,196H84.18a44,44,0,0,0,87.64,0H208a19.77,19.77,0,0,0,17.31-10A20.08,20.08,0,0,0,225.29,165.93ZM128,212a20,20,0,0,1-19.6-16h39.2A20,20,0,0,1,128,212ZM54.66,172C63.51,154,68,131.14,68,104a60,60,0,0,1,120,0c0,27.13,4.48,50,13.33,68Z\"/>"},"user":{"r":"<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z\"/>","f":"<path d=\"M172,120a44,44,0,1,1-44-44A44.05,44.05,0,0,1,172,120Zm60,8A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88.09,88.09,0,0,0-91.47-87.93C77.43,41.89,39.87,81.12,40,128.25a87.65,87.65,0,0,0,22.24,58.16A79.71,79.71,0,0,1,84,165.1a4,4,0,0,1,4.83.32,59.83,59.83,0,0,0,78.28,0,4,4,0,0,1,4.83-.32,79.71,79.71,0,0,1,21.79,21.31A87.62,87.62,0,0,0,216,128Z\"/>","b":"<path d=\"M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20ZM79.57,196.57a60,60,0,0,1,96.86,0,83.72,83.72,0,0,1-96.86,0ZM100,120a28,28,0,1,1,28,28A28,28,0,0,1,100,120ZM194,179.94a83.48,83.48,0,0,0-29-23.42,52,52,0,1,0-74,0,83.48,83.48,0,0,0-29,23.42,84,84,0,1,1,131.9,0Z\"/>"},"send":{"r":"<path d=\"M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z\"/>","f":"<path d=\"M231.4,44.34s0,.1,0,.15l-58.2,191.94a15.88,15.88,0,0,1-14,11.51q-.69.06-1.38.06a15.86,15.86,0,0,1-14.42-9.15L107,164.15a4,4,0,0,1,.77-4.58l57.92-57.92a8,8,0,0,0-11.31-11.31L96.43,148.26a4,4,0,0,1-4.58.77L17.08,112.64a16,16,0,0,1,2.49-29.8l191.94-58.2.15,0A16,16,0,0,1,231.4,44.34Z\"/>","b":"<path d=\"M230.14,25.86a20,20,0,0,0-19.57-5.11l-.22.07L18.44,79a20,20,0,0,0-3.06,37.25L99,157l40.71,83.65a19.81,19.81,0,0,0,18,11.38c.57,0,1.15,0,1.73-.07A19.82,19.82,0,0,0,177,237.56L235.18,45.65a1.42,1.42,0,0,0,.07-.22A20,20,0,0,0,230.14,25.86ZM156.91,221.07l-34.37-70.64,46-45.95a12,12,0,0,0-17-17l-46,46L34.93,99.09,210,46Z\"/>"},"inbox":{"r":"<path d=\"M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,16V152h-28.7A15.86,15.86,0,0,0,168,156.69L148.69,176H107.31L88,156.69A15.86,15.86,0,0,0,76.69,152H48V48Zm0,160H48V168H76.69L96,187.31A15.86,15.86,0,0,0,107.31,192h41.38A15.86,15.86,0,0,0,160,187.31L179.31,168H208v40ZM90.34,125.66a8,8,0,0,1,11.32-11.32L120,132.69V72a8,8,0,0,1,16,0v60.69l18.34-18.35a8,8,0,0,1,11.32,11.32l-32,32a8,8,0,0,1-11.32,0Z\"/>","f":"<path d=\"M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM90.34,114.34a8,8,0,0,1,11.32,0L120,132.69V72a8,8,0,0,1,16,0v60.69l18.34-18.35a8,8,0,0,1,11.32,11.32l-32,32a8,8,0,0,1-11.32,0l-32-32A8,8,0,0,1,90.34,114.34ZM208,208H48V168H76.69L96,187.32A15.89,15.89,0,0,0,107.31,192h41.38A15.86,15.86,0,0,0,160,187.31L179.31,168H208v40Z\"/>","b":"<path d=\"M208,28H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28Zm-4,24v92H179.31a19.86,19.86,0,0,0-14.14,5.86L147,168H109L90.83,149.86A19.86,19.86,0,0,0,76.69,144H52V52ZM52,204V168H75l18.14,18.14A19.86,19.86,0,0,0,107.31,192h41.38a19.86,19.86,0,0,0,14.14-5.86L181,168h23v36Zm35.51-87.51a12,12,0,0,1,17-17L116,111V76a12,12,0,0,1,24,0v35l11.51-11.52a12,12,0,0,1,17,17l-32,32a12,12,0,0,1-17,0Z\"/>"},"bookmark":{"r":"<path d=\"M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z\"/>","f":"<path d=\"M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Z\"/>","b":"<path d=\"M184,28H72A20,20,0,0,0,52,48V224a12,12,0,0,0,18.36,10.18l57.63-36,57.65,36A12,12,0,0,0,204,224V48A20,20,0,0,0,184,28Zm-4,174.35-45.65-28.53a12,12,0,0,0-12.72,0L76,202.35V52H180Z\"/>"},"tup":{"r":"<path d=\"M240,56v64a8,8,0,0,1-16,0V75.31l-82.34,82.35a8,8,0,0,1-11.32,0L96,123.31,29.66,189.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0L136,140.69,212.69,64H168a8,8,0,0,1,0-16h64A8,8,0,0,1,240,56Z\"/>","f":"<path d=\"M240,56v64a8,8,0,0,1-13.66,5.66L200,99.31l-58.34,58.35a8,8,0,0,1-11.32,0L96,123.31,29.66,189.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0L136,140.69,188.69,88,162.34,61.66A8,8,0,0,1,168,48h64A8,8,0,0,1,240,56Z\"/>","b":"<path d=\"M244,56v64a12,12,0,0,1-24,0V85l-75.51,75.52a12,12,0,0,1-17,0L96,129,32.49,192.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0L136,135l67-67H168a12,12,0,0,1,0-24h64A12,12,0,0,1,244,56Z\"/>"},"tdn":{"r":"<path d=\"M240,128v64a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h44.69L136,107.31l-34.34,34.35a8,8,0,0,1-11.32,0l-72-72A8,8,0,0,1,29.66,58.34L96,124.69l34.34-34.35a8,8,0,0,1,11.32,0L224,172.69V128a8,8,0,0,1,16,0Z\"/>","f":"<path d=\"M240,128v64a8,8,0,0,1-8,8H168a8,8,0,0,1-5.66-13.66L188.69,160,136,107.31l-34.34,34.35a8,8,0,0,1-11.32,0l-72-72A8,8,0,0,1,29.66,58.34L96,124.69l34.34-34.35a8,8,0,0,1,11.32,0L200,148.69l26.34-26.35A8,8,0,0,1,240,128Z\"/>","b":"<path d=\"M244,128v64a12,12,0,0,1-12,12H168a12,12,0,0,1,0-24h35l-67-67-31.51,31.52a12,12,0,0,1-17,0l-72-72a12,12,0,0,1,17-17L96,119l31.51-31.52a12,12,0,0,1,17,0L220,163V128a12,12,0,0,1,24,0Z\"/>"},"aid":{"r":"<path d=\"M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,200H40V72H216V200Zm-56-64a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V144H104a8,8,0,0,1,0-16h16V112a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,136Z\"/>","f":"<path d=\"M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56Zm-64,88H136v16a8,8,0,0,1-16,0V144H104a8,8,0,0,1,0-16h16V112a8,8,0,0,1,16,0v16h16a8,8,0,0,1,0,16Zm8-88H96V48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8Z\"/>","b":"<path d=\"M216,52H180V44a28,28,0,0,0-28-28H104A28,28,0,0,0,76,44v8H40A20,20,0,0,0,20,72V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V72A20,20,0,0,0,216,52ZM100,44a4,4,0,0,1,4-4h48a4,4,0,0,1,4,4v8H100ZM212,196H44V76H212Zm-48-60a12,12,0,0,1-12,12H140v12a12,12,0,0,1-24,0V148H104a12,12,0,0,1,0-24h12V112a12,12,0,0,1,24,0v12h12A12,12,0,0,1,164,136Z\"/>"},"timer":{"r":"<path d=\"M128,40a96,96,0,1,0,96,96A96.11,96.11,0,0,0,128,40Zm0,176a80,80,0,1,1,80-80A80.09,80.09,0,0,1,128,216ZM173.66,90.34a8,8,0,0,1,0,11.32l-40,40a8,8,0,0,1-11.32-11.32l40-40A8,8,0,0,1,173.66,90.34ZM96,16a8,8,0,0,1,8-8h48a8,8,0,0,1,0,16H104A8,8,0,0,1,96,16Z\"/>","f":"<path d=\"M128,40a96,96,0,1,0,96,96A96.11,96.11,0,0,0,128,40Zm45.66,61.66-40,40a8,8,0,0,1-11.32-11.32l40-40a8,8,0,0,1,11.32,11.32ZM96,16a8,8,0,0,1,8-8h48a8,8,0,0,1,0,16H104A8,8,0,0,1,96,16Z\"/>","b":"<path d=\"M128,44a96,96,0,1,0,96,96A96.11,96.11,0,0,0,128,44Zm0,168a72,72,0,1,1,72-72A72.08,72.08,0,0,1,128,212ZM164.49,99.51a12,12,0,0,1,0,17l-28,28a12,12,0,0,1-17-17l28-28A12,12,0,0,1,164.49,99.51ZM92,16A12,12,0,0,1,104,4h48a12,12,0,0,1,0,24H104A12,12,0,0,1,92,16Z\"/>"},"signout":{"r":"<path d=\"M120,216a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H56V208h56A8,8,0,0,1,120,216Zm109.66-93.66-40-40a8,8,0,0,0-11.32,11.32L204.69,120H112a8,8,0,0,0,0,16h92.69l-26.35,26.34a8,8,0,0,0,11.32,11.32l40-40A8,8,0,0,0,229.66,122.34Z\"/>","f":"<path d=\"M120,216a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H56V208h56A8,8,0,0,1,120,216Zm109.66-93.66-40-40A8,8,0,0,0,176,88v32H112a8,8,0,0,0,0,16h64v32a8,8,0,0,0,13.66,5.66l40-40A8,8,0,0,0,229.66,122.34Z\"/>","b":"<path d=\"M124,216a12,12,0,0,1-12,12H48a12,12,0,0,1-12-12V40A12,12,0,0,1,48,28h64a12,12,0,0,1,0,24H60V204h52A12,12,0,0,1,124,216Zm108.49-96.49-40-40a12,12,0,0,0-17,17L195,116H112a12,12,0,0,0,0,24h83l-19.52,19.51a12,12,0,0,0,17,17l40-40A12,12,0,0,0,232.49,119.51Z\"/>"},"cloud":{"r":"<path d=\"M160,40A88.09,88.09,0,0,0,81.29,88.67,64,64,0,1,0,72,216h88a88,88,0,0,0,0-176Zm0,160H72a48,48,0,0,1,0-96c1.1,0,2.2,0,3.29.11A88,88,0,0,0,72,128a8,8,0,0,0,16,0,72,72,0,1,1,72,72Zm37.66-93.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L144,148.69l42.34-42.35A8,8,0,0,1,197.66,106.34Z\"/>","f":"<path d=\"M247.93,124.52C246.11,77.54,207.07,40,160.06,40A88.1,88.1,0,0,0,81.29,88.67h0A87.48,87.48,0,0,0,72,127.73,8.18,8.18,0,0,1,64.57,136,8,8,0,0,1,56,128a103.66,103.66,0,0,1,5.34-32.92,4,4,0,0,0-4.75-5.18A64.09,64.09,0,0,0,8,152c0,35.19,29.75,64,65,64H160A88.09,88.09,0,0,0,247.93,124.52Zm-50.27-6.86-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L144,148.69l42.34-42.35a8,8,0,0,1,11.32,11.32Z\"/>","b":"<path d=\"M160,36A92.09,92.09,0,0,0,79,84.36,68,68,0,1,0,72,220h88a92,92,0,0,0,0-184Zm0,160H72a44,44,0,0,1-1.82-88A91.86,91.86,0,0,0,68,128a12,12,0,0,0,24,0,68,68,0,1,1,68,68Zm40.49-92.49a12,12,0,0,1,0,17l-48,48a12,12,0,0,1-17,0l-24-24a12,12,0,1,1,17-17L144,143l39.51-39.52A12,12,0,0,1,200.49,103.51Z\"/>"},"trash":{"r":"<path d=\"M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z\"/>","f":"<path d=\"M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM112,168a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm0-120H96V40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8Z\"/>","b":"<path d=\"M216,48H180V36A28,28,0,0,0,152,8H104A28,28,0,0,0,76,36V48H40a12,12,0,0,0,0,24h4V208a20,20,0,0,0,20,20H192a20,20,0,0,0,20-20V72h4a12,12,0,0,0,0-24ZM100,36a4,4,0,0,1,4-4h48a4,4,0,0,1,4,4V48H100Zm88,168H68V72H188ZM116,104v64a12,12,0,0,1-24,0V104a12,12,0,0,1,24,0Zm48,0v64a12,12,0,0,1-24,0V104a12,12,0,0,1,24,0Z\"/>"}});
 
+Object.assign(PH,{"undrop":{"r":"<path d=\"M256,136a8,8,0,0,1-8,8H200a8,8,0,0,1,0-16h48A8,8,0,0,1,256,136Zm-57.87,58.85a8,8,0,0,1-12.26,10.3C165.75,181.19,138.09,168,108,168s-57.75,13.19-77.87,37.15a8,8,0,0,1-12.25-10.3c14.94-17.78,33.52-30.41,54.17-37.17a68,68,0,1,1,71.9,0C164.6,164.44,183.18,177.07,198.13,194.85ZM108,152a52,52,0,1,0-52-52A52.06,52.06,0,0,0,108,152Z\"/>","f":"<path d=\"M198.13,194.85A8,8,0,0,1,192,208H24a8,8,0,0,1-6.12-13.15c14.94-17.78,33.52-30.41,54.17-37.17a68,68,0,1,1,71.9,0C164.6,164.44,183.18,177.07,198.13,194.85ZM248,128H200a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16Z\"/>","b":"<path d=\"M256,136a12,12,0,0,1-12,12H204a12,12,0,0,1,0-24h40A12,12,0,0,1,256,136Zm-54.81,56.28a12,12,0,1,1-18.38,15.44C169.12,191.42,145,172,108,172c-28.89,0-55.46,12.68-74.81,35.72a12,12,0,0,1-18.38-15.44A124.08,124.08,0,0,1,63.5,156.53a72,72,0,1,1,89,0A124,124,0,0,1,201.19,192.28ZM108,148a48,48,0,1,0-48-48A48.05,48.05,0,0,0,108,148Z\"/>"},"lock":{"r":"<path d=\"M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z\"/>","f":"<path d=\"M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96Z\"/>","b":"<path d=\"M208,76H180V56A52,52,0,0,0,76,56V76H48A20,20,0,0,0,28,96V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V96A20,20,0,0,0,208,76ZM100,56a28,28,0,0,1,56,0V76H100ZM204,204H52V100H204Z\"/>"},"no":{"r":"<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm88,104a87.56,87.56,0,0,1-20.41,56.28L71.72,60.4A88,88,0,0,1,216,128ZM40,128A87.56,87.56,0,0,1,60.41,71.72L184.28,195.6A88,88,0,0,1,40,128Z\"/>","f":"<path d=\"M200,128a71.69,71.69,0,0,1-15.78,44.91L83.09,71.78A71.95,71.95,0,0,1,200,128ZM56,128a71.95,71.95,0,0,0,116.91,56.22L71.78,83.09A71.69,71.69,0,0,0,56,128Zm180,0A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-20,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z\"/>","b":"<path d=\"M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm84,108a83.6,83.6,0,0,1-16.75,50.28L77.72,60.75A84,84,0,0,1,212,128ZM44,128A83.6,83.6,0,0,1,60.75,77.72L178.28,195.25A84,84,0,0,1,44,128Z\"/>"}});
 const ph=(n,s=20,w='r')=>`<svg width="${s}" height="${s}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${PH[n][w]}</svg>`;
 const CATS=["FG%","FT%","3PM","PTS","REB","AST","STL","BLK","TO"];
 /* data files list category values as PTS,3PM,REB,AST,STL,BLK,FG%,FT%,TO; the app shows them in standard fantasy order */
@@ -2100,7 +2117,7 @@ const hcIcon=hc=>hc?`<i class="hci ${hc}" role="img" aria-label="${hc==="hot"?"H
 const mvSmall=(d,t)=>d?`<small class="${d>0?"up":"dn"}" title="${d>0?"Up":"Down"} ${Math.abs(d)} ${t}">${d>0?"▲":"▼"}${Math.abs(d)}</small>`:"";
 function rowLine(o){return `<div class="t2${o.cls?" "+o.cls:""}" data-pl="${esc(o.name)}" role="button" tabindex="0" aria-label="${esc(o.name)}${o.p?", rank "+o.p.rank:""}"><span class="t2k">${o.p?o.p.rank:"–"}${o.mv||""}</span>
 ${av0(o.name,o.team)}
-<div class="t2n"><b>${pn(o.name)}${hcIcon(hotcold(o.name))}</b><span class="t2m">${o.sub||""}</span></div>
+<div class="t2n"><b>${pn(o.name)}${hcIcon(hotcold(o.name))}${dropIcon(o.name)}</b><span class="t2m">${o.sub||""}</span></div>
 <div class="t2c">${cells(o.p?o.p.cats:null,1.6,o.p,.3)}</div>${o.act||""}</div>`}
 /* the header above those rows: a title, a count and the category names (tap one to sort) */
 function rowHead(title,note,list,cls){const s=list&&S.sort[list],b=(k,x)=>list?`<button data-sk="${list}" data-sv="${k}" aria-label="Sort by ${x}" aria-pressed="${s.k===k}">${x}</button>`:`<span>${x}</span>`;
@@ -2919,7 +2936,7 @@ function strHTML(lw,days,open){if(days.every(d=>ymd(d)<etDay()))return "";
   const R=D.league&&lw!=null?prepCached(lw):null,hd=s=>`<div class="sh sk-h"><div><b>Streamers</b><small>${s}</small></div><button class="pill" data-strb aria-pressed="${!!S.strB}"><span>Back-to-backs</span><i class="sw1"></i></button></div>`;
   if(R===undefined)return STRH&&STRH.lw===lw?STRH.h.replace('class="sk"','class="sk busy"'):`<div class="sk">${hd("Your odds with each one added")}${ldw(true,"Finding streamers")}</div>`;
   let st,sub="Your odds with each one added";
-  if(R&&R.left){st=R.str;if(S.strB){sub="Your odds, playing both nights";st=st.filter(o=>b2bOf(o.x)).map(o=>R.odd(o.x.name,1)).filter(Boolean).sort((a,b)=>b.win-a.win)}}
+  if(R&&R.left){st=R.str;if(R.marks.length&&!R.spare)sub=R.marks.length===1?`Your odds, dropping ${shortName(R.marks[0])} first`:"Your odds, dropping your marked players first";if(S.strB){sub="Your odds, playing both nights";st=st.filter(o=>b2bOf(o.x)).map(o=>R.odd(o.x.name,1)).filter(Boolean).sort((a,b)=>b.win-a.win)}}
   // no adds left, or no matchup to measure against: the best players for your open days
   else{sub=R?"No adds left this week":"Free agents on your open days";const taken=rostered(),t0=etDay();
     st=ctx0("season").list.filter(p=>!taken.has(norm(p.name))&&!/^INJ/.test(p.inj||"")&&p.rank<=250).map(p=>{const x=prepEntry(p.name,blendP(p.name)||p,null,days),wv=wvDay(p.name);if(wv>t0)x.av=x.av.map((v,i)=>ymd(days[i])<wv?0:v);
@@ -2947,14 +2964,22 @@ function weekOpp(lw){const me=myTeam();if(!me||!D.league)return null;let pr=null
 // lineup spots per day, from your roster's active slots (every team in the league uses the same lineup)
 function lineupSlots(){const c={};rosterOf(myTeam()).forEach(x=>{if(!/^(BN|IL)/.test(x.slot))c[x.slot]=(c[x.slot]||0)+1});return Object.keys(c).length?c:{G:2,F:2,C:1,Util:3}}
 // players you never want dropped (saved on this device); Dejounte Murray per your ask. Only players outside the top 120 are ever dropped for a stream.
-function keepSet(){try{const v=JSON.parse(localStorage.getItem("hoops-keep")||"null");return new Set(Array.isArray(v)?v:["Dejounte Murray"])}catch(e){return new Set()}}
-// players you'd drop although the plan wouldn't pick them on its own: ranked too high, hot or hurt (saved on this device)
+// Marking someone droppable comes first: it lifts his lock, and the lock is back once the mark is gone
+function keepRaw(){try{const v=JSON.parse(localStorage.getItem("hoops-keep")||"null");return new Set(Array.isArray(v)?v:["Dejounte Murray"])}catch(e){return new Set()}}
+function keepSet(){const k=keepRaw();for(const n of okSet())k.delete(n);return k}
+// players you marked droppable (saved on this device): hold a player, or tap him in Adjust. They can go whatever their rank, and go before anyone else
 function okSet(){try{const v=JSON.parse(localStorage.getItem("hoops-drop")||"null");return new Set(Array.isArray(v)?v:[])}catch(e){return new Set()}}
-// can = whether he can be dropped now, std = whether the plan would drop him on its own. The keep list also keeps him out of trades,
-// so he only goes on it when nothing less protects him
-const wasKept=new Set();
-function toggleDrop(n,can,std){const k=keepSet(),o=okSet();if(can){o.delete(n);if(std||wasKept.has(n))k.add(n)}else{if(k.delete(n))wasKept.add(n);if(!std)o.add(n)}
-  try{localStorage.setItem("hoops-keep",JSON.stringify([...k]));localStorage.setItem("hoops-drop",JSON.stringify([...o]))}catch(e){}}
+function saveDrops(k,o){const me=myTeam(),on=me?new Set(me.roster.map(r=>r.name)):null;
+  try{localStorage.setItem("hoops-keep",JSON.stringify([...k]));localStorage.setItem("hoops-drop",JSON.stringify([...o].filter(n=>!on||on.has(n))))}catch(e){}}
+// a tap in Adjust. can = whether he can be dropped now, std = whether the plan would drop him on its own. The keep list also keeps him
+// out of trades, so he only goes on it when nothing less protects him
+function toggleDrop(n,can,std){const k=keepRaw(),o=okSet();if(can){o.delete(n);if(std)k.add(n)}else if(std&&k.has(n))k.delete(n);else o.add(n);saveDrops(k,o)}
+// the same two lists from the hold menu: one of them, or neither
+function setDrop(n,to){const k=keepRaw(),o=okSet();if(to==="drop")o.add(n);else if(to==="keep"){k.add(n);o.delete(n)}else if(o.has(n))o.delete(n);else k.delete(n);saveDrops(k,o)}
+let DRC=["",new Set()];
+const droppable=n=>{let r="";try{r=localStorage.getItem("hoops-drop")||""}catch(e){}if(r!==DRC[0])DRC=[r,new Set([...okSet()].map(norm))];
+  if(!DRC[1].has(norm(n)))return false;const own=D.league&&ownerOf(n),me=own&&myTeam();return !!me&&own.id===me.id};
+const dropIcon=n=>droppable(n)?`<i class="hci can" role="img" aria-label="Droppable" title="Droppable">${ph("undrop",14,"f")}</i>`:"";
 // the day a dropped player clears waivers: nobody can add him before that day, and he takes a claim
 const wvDay=n=>{const w=(D.league&&D.league.wv)||{};if(!w[n]){const k=norm(n);n=Object.keys(w).find(x=>norm(x)===k)}return n?w[n]:""};
 // who the plan drops on its own: weak players outside the top 120, not hot (unless any), and this week's adds
@@ -3089,7 +3114,8 @@ function prepCalc(lw,days,done){const key=prepKey(lw);if(PREPJ&&PREPJ.key===key)
 // team's projected week, left = adds left, keep = players it never drops, fresh = this week's adds (they can be streamed out again),
 // now = the spots already locked today and the live games (clSide), any = hot players can be dropped too: your plan won't suggest it, but your opponent might still do it
 // rest = your players who are likely to sit: {x, i: the day he can go to IL, j: his next game (7 = not this week)}. fill = weak players off IL, who can be dropped again
-function prepSide({t,pool,tot,now:td,vs,left,fas,days,keep,ok:okd,stay,rest=[],fill=new Set(),fresh,seen,any}){
+// okd = the players you marked droppable: nobody else goes before all of them have, unless free
+function prepSide({t,pool,tot,now:td,vs,left,fas,days,keep,ok:okd,stay,rest=[],fill=new Set(),fresh,seen,any,free}){
   const c=ctx0("season"),rs=new Map(rest.map(r=>[r.x.name,r])),act=pool.filter(x=>!x.il).map(x=>rs.has(x.name)?{...x,to:rs.get(x.name).i-1}:x);
   // open spots, each from the day it opens
   const spots=[...Array(Math.max(0,rosterCap()-actN(t))).fill(0).map(f=>({f})),...rest.map(r=>({f:r.i,x:r.x}))].sort((a,b)=>a.f-b.f),spare=spots.length;
@@ -3106,7 +3132,7 @@ function prepSide({t,pool,tot,now:td,vs,left,fas,days,keep,ok:okd,stay,rest=[],f
   const ODDS=r=>r.win+.04*r.cats+.015*r.A.gp,WIN=r=>r.win+.02*r.cats,GAMES=r=>r.A.gp+.3*r.win;
   // who can go: the players you said you'd drop, then this week's adds, then the weakest ones
   const std=dropStd(t.roster,fresh,any).map(n=>act.find(x=>x.name===n)).filter(x=>x&&!x.code),yes=okd?act.filter(x=>okd.has(x.name)).sort((a,b)=>a.p.value-b.p.value):[];
-  const drops=[...yes,...std.filter(x=>!yes.includes(x)).sort((a,b)=>fresh.has(norm(b.name))-fresh.has(norm(a.name)))].filter(x=>!keep.has(x.name)&&!rs.has(x.name)).slice(0,Math.max(PREP_DROPS,Math.min(5,yes.length)));
+  const drops=[...yes,...std.filter(x=>!yes.includes(x)).sort((a,b)=>fresh.has(norm(b.name))-fresh.has(norm(a.name)))].filter(x=>!keep.has(x.name)&&!rs.has(x.name)).slice(0,Math.max(PREP_DROPS,Math.min(5,yes.length))),marks=drops.filter(x=>yes.includes(x)).map(x=>x.name),mark=free?[]:marks;
   // a move: {k:"add" or "back" (off IL), f: day, add: who comes in, drop: who goes, or null for an open spot}
   const nm=x=>x?x.name:null,isDrop=x=>drops.some(d=>d.name===x.name),opens=mv=>mv.filter(m=>!m.drop).sort((a,b)=>a.f-b.f),open=mv=>opens(mv).length,strm=m=>m.k==="add"||fill.has(m.add.name);
   const build=(mv,how=run)=>{const last=new Map(mv.filter(m=>m.drop).map(m=>[m.drop.name,m.f-1])),to=n=>last.has(n)?last.get(n):6;
@@ -3114,8 +3140,12 @@ function prepSide({t,pool,tot,now:td,vs,left,fas,days,keep,ok:okd,stay,rest=[],f
   // someone who only rests a second night loses his tag after it, and a healthy player on IL blocks every add until he's back in the lineup
   const shut=new Set(rest.filter(r=>r.x.code==="B2B").flatMap(r=>[...Array(r.j-r.i-1)].map((_,k)=>r.i+1+k)));
   // every open spot is used once, nobody goes twice, and a streamer has to be here before he goes
-  const ok=mv=>{const gone=new Set(),op=opens(mv);if(op.length>spare||op.some((m,i)=>m.f<spots[i].f)||mv.some(m=>m.k==="add"&&shut.has(m.f)))return false;return mv.every(m=>{if(!m.drop)return true;if(gone.has(m.drop.name))return false;gone.add(m.drop.name);const a=mv.find(q=>q.add.name===m.drop.name);return a?strm(a)&&a.f<m.f:isDrop(m.drop)})};
-  const sorted=mv=>mv.slice().sort((a,b)=>a.f-b.f||(a.k==="back"?0:1)-(b.k==="back"?0:1)||!!a.drop-!!b.drop);
+  const fits=mv=>{const gone=new Set(),op=opens(mv);if(op.length>spare||op.some((m,i)=>m.f<spots[i].f)||mv.some(m=>m.k==="add"&&shut.has(m.f)))return false;return mv.every(m=>{if(!m.drop)return true;if(gone.has(m.drop.name))return false;gone.add(m.drop.name);const a=mv.find(q=>q.add.name===m.drop.name);return a?strm(a)&&a.f<m.f:isDrop(m.drop)})};
+  // the players you marked go first: someone else only on or after the day the last of them goes
+  const own=m=>m.drop&&isDrop(m.drop),marked=m=>mark.includes(m.drop.name),first=mv=>{if(!mark.length)return true;const day=new Map(mv.filter(own).map(m=>[m.drop.name,m.f]));return mv.every(m=>!own(m)||marked(m)||mark.every(n=>day.get(n)<=m.f))},ok=mv=>fits(mv)&&first(mv);
+  // the same moves, with the drops handed out again so that the marked players go first
+  const mend=mv=>{const i=mv.map((m,i)=>i).filter(i=>own(mv[i])).sort((a,b)=>mv[a].f-mv[b].f),d=i.map(i=>mv[i].drop),has=new Set(d.map(x=>x.name)),l=[...d.filter(x=>mark.includes(x.name)),...drops.filter(x=>mark.includes(x.name)&&!has.has(x.name)),...d.filter(x=>!mark.includes(x.name))],to=new Map(i.map((j,k)=>[j,l[k]]));return mv.map((m,j)=>to.has(j)?{...m,drop:to.get(j)}:m)};
+  const sorted=mv=>mv.slice().sort((a,b)=>a.f-b.f||(a.k==="back"?0:1)-(b.k==="back"?0:1)||!!a.drop-!!b.drop||(own(b)&&marked(b)?1:0)-(own(a)&&marked(a)?1:0));
   // players due back take an open spot first come first served, else the spot whose player is missed least. No one to drop: he stays on IL
   const backs=pool.filter(x=>x.il).map(ilBack).filter(b=>b.f>=0).sort((a,b)=>a.f-b.f);
   let base=[];for(const b of [...backs,...rest.filter(r=>r.j<7).map(r=>({x:r.x,f:r.j,rest:1}))].sort((a,b)=>a.f-b.f||!!a.rest-!!b.rest)){if(b.out)continue;if(stay&&stay.has(b.x.name)){b.stay=1;continue}let bv=null;
@@ -3133,12 +3163,12 @@ function prepSide({t,pool,tot,now:td,vs,left,fas,days,keep,ok:okd,stay,rest=[],f
     if(open(mv)<spare)L.push([...mv,{...N,drop:null}]);for(const d of left)L.push([...mv,{...N,drop:d}]);
     for(const z of mv)if(strm(z)&&z.f<f&&!gone.has(z.add.name))L.push([...mv,{...N,drop:z.add}]);
     mv.forEach((m,i)=>{if(m.k==="back"&&m.f>f)for(const d of [s,...left]){const nx=mv.map((q,j)=>j===i?{...q,drop:d}:q).concat({...N,drop:m.drop});if(ok(nx))L.push(nx)}
-      if(m.k==="add")for(let g=f+1;g<7;g++)if(m.add.av[g]>=.5){const nx=mv.map((q,j)=>j===i?{...q,f:g,drop:s}:q).concat({...N,drop:m.drop});if(ok(nx))L.push(nx)}});return rest.length?L.filter(ok):L};
+      if(m.k==="add")for(let g=f+1;g<7;g++)if(m.add.av[g]>=.5){const nx=mv.map((q,j)=>j===i?{...q,f:g,drop:s}:q).concat({...N,drop:m.drop});if(ok(nx))L.push(nx)}});return rest.length||mark.length?L.filter(ok):L};
   const swapAdd=(mv,i,s)=>mv.map((q,k)=>k===i?{...q,add:s}:nm(q.drop)===mv[i].add.name?{...q,drop:s}:q);
-  const skip=(mv,i)=>mv.filter((q,k)=>k!==i).map(q=>nm(q.drop)===mv[i].add.name?{...q,drop:mv[i].drop}:q);
+  const skip=(mv,i)=>{const l=mv.filter((q,k)=>k!==i).map(q=>nm(q.drop)===mv[i].add.name?{...q,drop:mv[i].drop}:q);return first(l)||!first(mv)?l:mend(l)};
   // the same move through another spot. If another move uses that spot, the two trade places
-  const swapDrop=(mv,i)=>{const m=mv[i];return [null,...drops,...mv.filter(q=>strm(q)&&q.f<m.f).map(q=>q.add)].filter(d=>nm(d)!==nm(m.drop)).map(d=>{
-    const j=d||open(mv)>=spare?mv.findIndex((q,k)=>k!==i&&nm(q.drop)===nm(d)):-1;return {d,j,mv:mv.map((q,k)=>k===i?{...q,drop:d}:k===j?{...q,drop:m.drop}:q)}}).filter(o=>ok(o.mv))};
+  const swapDrop=(mv,i,can=ok)=>{const m=mv[i];return [null,...drops,...mv.filter(q=>strm(q)&&q.f<m.f).map(q=>q.add)].filter(d=>nm(d)!==nm(m.drop)).map(d=>{
+    const j=d||open(mv)>=spare?mv.findIndex((q,k)=>k!==i&&nm(q.drop)===nm(d)):-1;return {d,j,mv:mv.map((q,k)=>k===i?{...q,drop:d}:k===j?{...q,drop:m.drop}:q)}}).filter(o=>can(o.mv))};
   const adds=mv=>mv.map((m,i)=>i).filter(i=>mv[i].k==="add");
   // an add that doesn't move the odds is worth more in hand, in case someone gets hurt
   const trim=mv=>{const w=est(mv).win,i=adds(mv).map(i=>[i,w-est(skip(mv,i)).win]).filter(o=>o[1]<PREP_MIN).sort((a,b)=>a[1]-b[1])[0];return i?trim(skip(mv,i[0])):mv};
@@ -3162,12 +3192,12 @@ function prepSide({t,pool,tot,now:td,vs,left,fas,days,keep,ok:okd,stay,rest=[],f
     const plan=mv.map((m,i)=>{const y=end.list.find(x=>x.name===m.add.name),o={...m,via:via.get(m),win:p.win,use:end.A.on.map(on=>on.includes(y)?1:0)};
       if(m.k==="add"){o.gain=st[i].cs.map((x,j)=>(x.p||0)-(p.cs[j].p||0));p=st[i];o.win=p.win}return o});
     const opts=i=>{if(memo[i])return memo[i];const m=mv[i],inP=new Set(mv.flatMap(x=>[x.add.name,nm(x.drop)])),D_=[],A_=[],put=(l,k,x,nx)=>{const win=est(nx).win;if(win>=end.win-.06)l.push({k,x,win,even:win>=end.win-.02,mv:nx})};
-      for(const o of swapDrop(mv,i))if(!(o.j>=0&&o.j<i&&mv[o.j].f===m.f))put(D_,"drop",o.d,o.mv); // same-day pair: offered on the first move
+      for(const o of swapDrop(mv,i,fits))if(!(o.j>=0&&o.j<i&&mv[o.j].f===m.f))put(D_,"drop",o.d,o.mv); // same-day pair: offered on the first move
       if(m.k==="add")for(const s of short0)if(!inP.has(s.name)&&s.av[m.f]>=.5)put(A_,"add",s,swapAdd(mv,i,s));
       const by=(a,b)=>b.win-a.win;return memo[i]=[...D_.sort(by).slice(0,2),...A_.sort(by).slice(0,3),...(m.k==="add"?[{k:"skip",win:build(skip(mv,i)).win,mv:skip(mv,i)}]:[])]};
     return {cur:end,mv,plan,n:adds(mv).length,win:end.win,rec:prepRec(end.cs),gp:end.A.gp,opts,pick:(i,j)=>pack(opts(i)[j].mv)}};
   const short0=shortBy(ODDS);
-  return {now,over,backs,spare,std:std.map(nm),near:short0,rest,stuck:!rest.length&&open(base)>=spare&&drops.every(d=>base.some(m=>nm(m.drop)===d.name)),fast,est,pack,search,skip,swapAdd,trim,more,build,ok,shortBy,ODDS,WIN,GAMES}}
+  return {now,over,backs,spare,std:std.map(nm),marks,near:short0,rest,stuck:!rest.length&&open(base)>=spare&&drops.every(d=>base.some(m=>nm(m.drop)===d.name)),fast,est,pack,search,skip,swapAdd,trim,more,build,ok,shortBy,ODDS,WIN,GAMES}}
 // the adds your opponent has left can hurt you: the moves that help them most against `mine`, your projected week, and what's left of
 // those moves when you take one of the players first (they take the next best one instead)
 function* prepReply(o,mine,ban){const Z=prepSide({...o,vs:()=>mine,fas:o.fas.filter(x=>!ban.has(x.name))}),P=yield* Z.search(Z.WIN,.01),mem=new Map(),adds=P.plan.filter(m=>m.k==="add").map(m=>m.add.name);
@@ -3194,25 +3224,26 @@ function* prepCalc0(lw,days){const me=myTeam(),opp=weekOpp(lw);if(!me||!opp)retu
   const live=lw===D.league.week,SB=live&&D.score?sbTotals():null,TS=SB&&sbTeams(),now0=(t,l)=>clNow(t,TS&&TS.find(x=>x.id===t.id),days,l),tot=t=>live?(SB&&SB[t.id]?baseOf(SB[t.id]):liveBase(t.id)):null,bB=tot(opp);
   // the weekly add limit, less the adds already made this week (live week). A team that's locked out can't add anyone
   const maxA=D.league.maxadds||PREP_ADDS,made=t=>live?((D.league.adds||{})[t.id]||[]):[],leftOf=t=>Math.max(0,maxA-made(t).length),left=leftOf(me),hisLeft=noTrade().has(opp.id)?0:leftOf(opp);
-  const mine=prepPool(me,days),theirs=prepPool(opp,days),taken=rostered(),keep=keepSet(),sits=prepSits(me,mine);
+  const mine=prepPool(me,days),theirs=prepPool(opp,days),taken=rostered(),keep=keepSet(),okd=okSet(),sits=prepSits(me,mine);
   const fas=ctx0("season").list.filter(p=>!taken.has(norm(p.name))&&!/^INJ/.test(p.inj||"")&&p.rank<=300&&p.g>=5).map(p=>{const x={...prepEntry(p.name,blendP(p.name)||p,null,days),fa:1},w=wvDay(p.name);if(w>etDay()){x.wv=w;x.av=x.av.map((v,i)=>ymd(days[i])<w?0:v)}return x}).filter(x=>(!x.code||x.code==="B2B")&&x.av.some(w=>w>=.5));
   [...mine,...theirs,...fas].forEach(x=>{x.h=1+Math.floor(Math.random()*2**46)});
-  const args=(t,pool,l,kp)=>({t,pool,tot:tot(t),now:now0(t,pool),left:l,fas,days,keep:kp,fresh:new Set(made(t).map(a=>norm(a[1]))),seen:days.map(()=>new Map())}),M={...args(me,mine,left,keep),ok:okSet()},O={...args(opp,theirs,hisLeft,new Set()),any:1};
+  const args=(t,pool,l,kp)=>({t,pool,tot:tot(t),now:now0(t,pool),left:l,fas,days,keep:kp,fresh:new Set(made(t).map(a=>norm(a[1]))),seen:days.map(()=>new Map())}),M={...args(me,mine,left,keep),ok:okd},O={...args(opp,theirs,hisLeft,new Set()),any:1};
   const B0=weekProj(prepRoom(opp,days),days,bB,now0(opp)),adds=P=>P.plan.filter(m=>m.k==="add").map(m=>m.add.name),count=prepHis&&hisLeft>0;
   // first your best plan against the team they have now, then their best answer to it, then your plans against that
   let Q=prepSide({...M,vs:()=>B0}),his=null;
   // someone weak due back from IL, who needs a drop: leave him out when your odds are better without him (unless you said he's back)
-  const rk=n=>(look(ctx0("season").idx,n)||{rank:999}).rank,weakIL=me.roster.filter(r=>/^IL/.test(r.slot)&&!keep.has(r.name)&&rk(r.name)>120&&!Q.backs.some(b=>b.x.name===r.name&&b.said&&!b.out)).map(r=>r.name).sort((a,b)=>rk(b)-rk(a));
+  const rk=n=>(look(ctx0("season").idx,n)||{rank:999}).rank,weakIL=me.roster.filter(r=>/^IL/.test(r.slot)&&!keep.has(r.name)&&(rk(r.name)>120||okd.has(r.name))&&!Q.backs.some(b=>b.x.name===r.name&&b.said&&!b.out)).map(r=>r.name).sort((a,b)=>okd.has(b)-okd.has(a)||rk(b)-rk(a));
   const weak=Q.backs.filter(b=>!b.out&&b.drop&&weakIL.includes(b.x.name)).map(b=>b.x.name),sit=sits.filter(r=>r.sit),room=(D.league.il||0)-me.roster.filter(r=>/^IL/.test(r.slot)).length;
-  const ways=weak.length?[{stay:weak}]:[];
+  // (or about even, when it would take someone good you marked droppable)
+  const ways=weak.length?[{stay:weak,shy:Q.backs.some(b=>weak.includes(b.x.name)&&!Q.std.includes(b.drop.name))}]:[];
   // someone who's likely to sit: on IL he opens a spot until his next game. If IL is full, a weak player there makes room, dropped or back in the lineup that day
-  const low=me.roster.filter(r=>/^IL/.test(r.slot)&&!keep.has(r.name)&&rk(r.name)>120).map(r=>r.name),fill=new Set(low),ret=Q.backs.filter(b=>!b.out&&!weakIL.includes(b.x.name)).length;
+  const low=me.roster.filter(r=>/^IL/.test(r.slot)&&!keep.has(r.name)&&(rk(r.name)>120||okd.has(r.name))).map(r=>r.name),fill=new Set(low),ret=Q.backs.filter(b=>!b.out&&!weakIL.includes(b.x.name)).length;
   const cap=Math.max(0,room+weakIL.length+ret),sets=!left&&!ret||!cap?[]:sit.length>cap&&cap===1?sit.slice(0,3).map(r=>[r]):sit.length?[sit.slice(0,cap)]:[];
   for(const rest of sets){const cut=weakIL.slice(0,Math.max(0,rest.length-room-ret));
     ways.push({rest,fill,stay:[...new Set([...weak,...cut])],cut});if(cut.length)ways.push({rest,fill,stay:[]});
     // whoever comes off IL keeps the spot, and the one who sat stays there
     if(ret)ways.push({rest:rest.map(r=>({...r,j:7})),fill,stay:weak})}
-  if(ways.length){const must=Q.backs.some(b=>b.full&&b.said);let a=yield* Q.search(Q.WIN,.01),first=must;for(const w of ways){const N={...M,stay:new Set(w.stay),rest:w.rest,fill:w.fill,cut:w.cut},Z=prepSide({...N,vs:()=>B0});if(Z.over||must&&Z.backs.some(b=>b.full&&b.said))continue;const z=yield* Z.search(Z.WIN,.01);if(first||z.win>a.win+.01){first=false;a=z;Q=Z;Object.assign(M,N)}}}
+  if(ways.length){const must=Q.backs.some(b=>b.full&&b.said);let a=yield* Q.search(Q.WIN,.01),first=must;for(const w of ways){const N={...M,stay:new Set(w.stay),rest:w.rest,fill:w.fill,cut:w.cut},Z=prepSide({...N,vs:()=>B0});if(Z.over||must&&Z.backs.some(b=>b.full&&b.said))continue;const z=yield* Z.search(Z.WIN,.01);if(first||z.win>a.win+(w.shy?-.01:.01)){first=false;a=z;Q=Z;Object.assign(M,N)}}}
   if(count){const P=yield* Q.search(Q.WIN,.01);his=yield* prepReply(O,P.cur.A,new Set(adds(P)));if(his)Q=prepSide({...M,vs:his.A})}
   // category leans: guard stats (3PM, STL, AST, FT%) or big stats (REB, BLK, FG%)
   const lean=ix=>r=>Q.ODDS(r)+.25*ix.reduce((a,i)=>a+(r.cs[i].p||0),0);
@@ -3241,13 +3272,16 @@ function* prepCalc0(lw,days){const me=myTeam(),opp=weekOpp(lw);if(!me||!opp)retu
   // one of them makes a better plan than the search found: then that is the best plan
   for(let k=0;k<2;k++){const o=St.str.filter(o=>!o.plan).sort((a,b)=>b.win-a.win)[0];if(!o||o.win<P1.win+.005+.01*Math.max(0,o.mv.filter(m=>m.k==="add").length-P1.n))break;P1=Q.pack(o.mv);St=yield* around(P1)}
   const {str,odd}=St;
+  // the best plan if the players you marked didn't have to go first: shown next to yours when it's clearly better
+  let F=null;if(left&&Q.marks.length){const vs=h=>({...M,vs:h?h.A:()=>B0,free:1});let z=yield* prepSide(vs(his)).search(Q.WIN,.01),h=his;
+    if(z.win>P1.win+.01&&z.plan.some(m=>m.drop&&!m.drop.fa&&!Q.marks.includes(m.drop.name))){if(count){h=yield* prepReply(O,z.cur.A,new Set(adds(z)));z=prepSide(vs(h)).pack(z.mv)}if(z.win>P1.win+.01)F={k:"free",lab:"Any drop",his:h,...z}}}
   const sig=P=>P.plan.filter(m=>m.k==="add").map(m=>m.f+m.add.name).sort().join("|"),now=Q.now;
-  const plans=[{k:"odds",lab:"Best",...P1},{k:"games",lab:"Games",...P2},{k:"guard",lab:"Guards",...PG},{k:"big",lab:"Bigs",...PB},{k:"alt",lab:"Other",...P3}].filter((P,i,a)=>(P.n||!i&&P.plan.length)&&(P.k!=="games"||P.gp>P1.gp+.4)&&Math.round(P.win*100)<=Math.round(P1.win*100)&&a.findIndex(q=>sig(q)===sig(P))===i).slice(0,4);
+  const plans=[{k:"odds",lab:"Best",...P1},{k:"games",lab:"Games",...P2},{k:"guard",lab:"Guards",...PG},{k:"big",lab:"Bigs",...PB},{k:"alt",lab:"Other",...P3}].filter((P,i,a)=>(P.n||!i&&P.plan.length)&&(P.k!=="games"||P.gp>P1.gp+.4)&&Math.round(P.win*100)<=Math.round(P1.win*100)&&a.findIndex(q=>sig(q)===sig(P))===i).slice(0,F?3:4).concat(F||[]);
   // what to stream for: how much your odds rise when only that category gets what the best three free agents for it would add.
   // Long shots are left out, and categories that matter less than a third as much as the first one
   const with1=fas.map(x=>Q.fast([...now.list,x]).cs),aim=now.cs.map((q,j)=>{const best=with1.map(cs=>cs[j].p==null?0:cs[j].p-q.p).sort((a,b)=>b-a).slice(0,3),up=best.reduce((a,b)=>a+b,0)/3;
     return {lab:q.lab,i:j,gain:q.p==null||q.p<=.1||S.punt.has(j)?0:prepWin(now.cs.map((z,k)=>k===j?{...z,p:Math.min(1,z.p+up)}:z))-now.win}}).sort((a,b)=>b.gain-a.gain).filter((o,i,l)=>o.gain>=.01&&o.gain>=l[0].gain/3).slice(0,4);
-  return {me,opp,live,B0,now,plans,str,odd,mine,theirs,backs:Q.backs,rest:Q.rest,cut:M.cut||[],sits,spare:Q.spare,std:Q.std,stuck:Q.stuck,keep,win0:now.win,rec0:prepRec(now.cs),left,used:made(me).length,maxA,aim,hisLeft,his,count}}
+  return {me,opp,live,B0,now,plans,str,odd,mine,theirs,backs:Q.backs,rest:Q.rest,cut:M.cut||[],sits,spare:Q.spare,std:Q.std,marks:Q.marks,stuck:Q.stuck,keep,win0:now.win,rec0:prepRec(now.cs),left,used:made(me).length,maxA,aim,hisLeft,his,count}}
 // two games on back-to-back days that he can still play, as the day of the first one (-1 = none)
 const b2bDay=x=>x.av.findIndex((w,i)=>w>=.5&&x.gs[i]&&x.gs[i+1]&&x.av[i+1]>=.5),b2bOf=x=>b2bDay(x)>=0;
 // who decides a category: top producers on each side (for FG%/FT%, the biggest help or drag on the team's percentage)
@@ -3263,7 +3297,7 @@ function prepHTML(lw,days,open){if(!D.league||lw==null||days.every(d=>ymd(d)<etD
     // while a new plan is worked out, the last one stays in place, dimmed, so the page doesn't jump
     if(PREPH&&PREPH.lw===lw)return PREPH.h.replace('class="pr"','class="pr busy"');return `<div class="pr pr-wait"><small>Matchup prep · Week ${lw}</small>${ldw(true,"Building streaming plans")}</div>`}if(!R)return "";
   const P0=R.plans[prepPi(R)],PL=P0&&(P0.cus||P0)||{cur:R.now,plan:[],n:0,win:R.win0,rec:R.rec0,gp:R.now.A.gp};
-  Object.assign(R,{cur:PL.cur,plan:PL.plan,win:PL.win,rec:PL.rec,B:R.his?R.his.A(PL.cur.list):R.B0});
+  Object.assign(R,{cur:PL.cur,plan:PL.plan,win:PL.win,rec:PL.rec,B:P0&&"his" in P0?P0.his?P0.his.A(PL.cur.list):R.B0:R.his?R.his.A(PL.cur.list):R.B0});
   const f=(v,k)=>v==null?"–":(k==="fgp"||k==="ftp")?v.toFixed(3).replace(/^0/,""):Math.round(v);
   const tag=(p,i)=>S.punt.has(i)?["off","Punted"]:p==null?["off","–"]:p>=.75?["safe","Lock"]:p<=.25?["lost","Let go"]:["sw","Target"];
   const A=R.cur.A,cs=R.cur.cs;
@@ -3288,18 +3322,21 @@ ${open?`<div class="pr-os"><p class="pr-od">${on?`Plays ${on}`:"Bench"}${m.k==="
     return `<span class="pr-ijc" data-pl="${esc(x.name)}">${prAv(x)}<em>${pn(x.name)}</em><b class="${!x.code||x.code==="B2B"?"mg":""}">${x.code||"B2B"}</b><small>${t}</small></span>`};
   const hm=hurt(R.mine),ho=hurt(R.theirs),hn=hm.length+ho.length;
   // what the plan assumes, in a few words. A tap opens the sheet where you change it
-  const outs=R.backs.filter(b=>b.out||b.full||b.stay).map(b=>`${shortName(b.x.name)} ${b.out?"out":b.stay?"left out":"stays on IL"}`),ok=okSet(),nd=R.me.roster.filter(r=>!/^IL/.test(r.slot)&&!R.keep.has(r.name)&&(ok.has(r.name)||R.std.includes(r.name))).length;
-  const say=[P0&&P0.k!=="odds"?P0.lab:"",...outs,R.count?`their ${R.hisLeft} add${R.hisLeft>1?"s":""}`:R.hisLeft?"their adds ignored":"",nd?nd+" droppable":""].filter(Boolean).join(" · ");
+  const outs=R.backs.filter(b=>b.out||b.full||b.stay).map(b=>`${shortName(b.x.name)} ${b.out?"out":b.stay?"left out":"stays on IL"}`),ok=okSet(),nd=R.me.roster.filter(r=>!/^IL/.test(r.slot)&&!R.keep.has(r.name)&&(ok.has(r.name)||R.std.includes(r.name))).length,mk=R.marks,F=R.plans.find(P=>P.k==="free"),
+    // what following your marks costs: the better plan without them, one tap away
+    went=P=>P.plan.filter(m=>m.drop&&!m.drop.fa).map(m=>m.drop.name),saved=F?went(R.plans[0]).filter(n=>mk.includes(n)&&!went(F).includes(n)):[],nms=l=>[...new Set(l)].map(shortName).join(" and "),
+    alt=F&&(P0===F?mk.length===1?"Dropping "+shortName(mk[0]):"Dropping your marked players first":saved.length?"Keeping "+nms(saved):"Dropping "+nms(went(F).filter(n=>!mk.includes(n)))+" instead");
+  const say=[P0&&P0.k!=="odds"?P0.lab:"",mk.length>1?mk.length+" go first":mk.length?shortName(mk[0])+" goes first":"",...outs,R.count?`their ${R.hisLeft} add${R.hisLeft>1?"s":""}`:R.hisLeft?"their adds ignored":"",!mk.length&&nd?nd+" droppable":""].filter(Boolean).join(" · ");
   // the categories where one more add raises your odds the most, best first
   const aim=R.aim.map(a=>`<i>${a.lab}</i>`),ttl=R.left&&aim.length?"Stream for "+(aim.length>1?aim.slice(0,-1).join(", ")+", then ":"")+aim[aim.length-1]:"Streaming plan";
-  const none=PL.n?"":P0&&P0.cus?"No adds in this scenario.":!R.left?"No adds left this week.":R.stuck?"No spot to stream with.":"No add beats your roster this week.";
+  const none=PL.n?"":P0&&P0.cus?"No adds in this scenario.":!R.left?"No adds left this week.":R.stuck?"No spot to stream with.":mk.length&&!R.spare?mk.length===1?`Nobody worth dropping ${shortName(mk[0])} for this week.`:"Nobody worth dropping your marked players for this week.":"No add beats your roster this week.";
   const fix=none&&R.stuck&&R.left?R.backs.filter(b=>b.drop).map(b=>`<button data-prback="${esc(b.x.name)}">If ${shortName(b.x.name)} isn't back</button>`).join("")+'<button data-prset>Choose who to drop</button>':"";
   // a player on IL who has been cleared blocks every add until he's activated or dropped
   const via=[...new Set(PL.plan.filter(m=>m.via).map(m=>m.via.name))].map(n=>R.rest.find(q=>q.x.name===n)),cut=via.length?R.cut:[],ilNote=via.map(q=>`Once ${shortName(q.x.name)} is listed out or questionable${q.i===q.g?" "+PD3[q.g]:""}, ${cut.length?`drop ${cut.map(shortName).join(" and ")} to make room for him on IL.`:"move him to IL."}`).join(" ");
   const blk=R.backs.filter(b=>b.stay&&!cut.includes(b.x.name)&&PL.plan.some(m=>m.k==="add"&&m.f>=b.f)).map(b=>shortName(b.x.name)),note=blk.length?`<p class="pr-none">Once ${blk.join(" and ")} ${blk.length>1?"are":"is"} cleared, drop ${blk.length>1?"them":"him"} to be able to add.</p>`:"",ilHow=ilNote?`<p class="pr-none">${ilNote}</p>`:"";
   const W=Math.round(R.win*100),h=`<div class="pr"><div class="pr-hd"><div><b>vs ${esc(R.opp.name)}</b><small>${Math.round(A.gp)} vs ${Math.round(R.B.gp)} games${hn?` · <button data-prhurt aria-expanded="${!!S.prepHurt}">${hn} may sit${ph("next",10,"b")}</button>`:""}</small></div><div class="pr-sc"><b class="${W>50?"up":W<50?"dn":""}">${pctTxt(R.win)}</b><small>to win · ${R.rec[0]}-${R.rec[1]}</small></div></div>
 ${hn&&S.prepHurt?`<div class="pr-ij"><span class="pr-ijm">${hm.map(chip).join("")}</span><span class="pr-ijo">${ho.map(chip).join("")}</span></div>`:""}
-<div class="pr-pl"><div class="pr-plh"><b>${ttl}</b>${P0&&P0.cus?`<button class="lnk" data-prreset>Reset</button>`:R.left?`<span>${R.left} add${R.left>1?"s":""} left</span>`:""}</div>${R.plan.map((m,i)=>m.rest&&!m.drop?"":mvRow(m,i)).join("")}${ilHow}${note}${none?`<p class="pr-none">${none}</p>${fix?`<div class="pr-fix">${fix}</div>`:""}`:""}<button class="pr-set" data-prset>${ph("filter",16)}<span>Adjust</span><small>${esc(say)}</small>${ph("next",11,"b")}</button></div>
+<div class="pr-pl"><div class="pr-plh"><b>${ttl}</b>${P0&&P0.cus?`<button class="lnk" data-prreset>Reset</button>`:R.left?`<span>${R.left} add${R.left>1?"s":""} left</span>`:""}</div>${R.plan.map((m,i)=>m.rest&&!m.drop?"":mvRow(m,i)).join("")}${ilHow}${note}${alt&&!(P0&&P0.cus)?`<button class="pr-alt" data-prpl="${P0===F?"odds":"free"}"><span>${esc(alt)}</span><b${P0===F?"":' class="up"'}>${pctTxt((P0===F?R.plans[0]:F).win)}</b>${ph("next",11,"b")}</button>`:""}${none?`<p class="pr-none">${none}</p>${fix?`<div class="pr-fix">${fix}</div>`:""}`:""}<button class="pr-set" data-prset>${ph("filter",16)}<span>Adjust</span><small>${esc(say)}</small>${ph("next",11,"b")}</button></div>
 <div class="pr-t"><div class="pr-r h"><span class="ya">You</span><span class="yc"></span><span class="yo">Them</span><span class="ybar"></span><span class="ypc">Odds</span><span class="ytg"></span></div>${rows}</div></div>`;
   PREPH={lw,h};return h}
 const prAv=x=>{const src=photo(x.name,x.p.team);return `<span class="av pr-av"><span class="ph${pz(x.name)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(x.name))}'))">`:esc(ini(x.name))}</span></span>`};
@@ -3312,8 +3349,8 @@ function prepSheet(){const R=PREPC&&PREPC.R;if(!R)return "";const busy=prepCache
   const sits=R.sits.map(q=>{const b=restOdds(q.x.name,q.x.p.team),B=!irEntry(q.x.name,q.x.p.team)&&b,ps=sitSay(q),on=ps?ps==="sits":q.said?!q.sit:q.sit;return `<div class="pr-sw">${prAv(q.x)}<div class="ml"><b>${pn(q.x.name)}</b><p>${ps?on?`Sits ${PD3[q.g]}`:`Plays ${PD3[q.g]}`:B?`${PD3[q.g]}, ${Math.round(q.q*100)}% to sit. Sat ${B.sat} of ${B.n} second nights`:`${PD3[q.g]}, ${Math.round(q.q*100)}% to sit`}</p></div>${sw(on,`data-prsit="${esc(q.x.name)}"`,"Sits "+PD3[q.g])}</div>`}).join("");
   const h=R.his&&R.count?R.his.mv(PL.cur.list):[],his=R.hisLeft?`<div class="pr-sw"><div class="ml"><b>Count their ${R.hisLeft} add${R.hisLeft>1?"s":""}</b><p>${!prepHis?"Your odds assume they add nobody":busy||!R.count?"The adds that hurt you most":h.length?`Worst case: ${h.map(m=>`${shortName(m.add.name)} ${PD3[m.f]}`).join(", ")}. ${pctTxt(prepWin(prepOdds(PL.cur.A,R.B0)))} if they add nobody`:"No add would hurt you much"}</p></div>${sw(prepHis,"data-prhis","Count their adds")}</div>`:"";
   // everyone on your active roster, lowest ranked first. Lit = the plan can drop him
-  const ok=okSet(),lk=R.me.roster.filter(r=>!/^IL/.test(r.slot)).map(r=>({n:r.name,k:(look(idx,r.name)||{}).rank,on:!keep.has(r.name)&&(ok.has(r.name)||R.std.includes(r.name))})).sort((a,b)=>(b.k||999)-(a.k||999)),few=lk.filter((x,i)=>S.prepAll||i<PREP_SHOW||x.on);
-  const dr=few.map(x=>`<button aria-pressed="${x.on}" data-pdrop="${esc(x.n)}">${x.on?ph("check",13,"b"):LOCK}${pn(x.n)}${x.k?`<small>#${x.k}</small>`:""}</button>`).join("")+(few.length<lk.length?`<button data-pmore aria-label="Show everyone">+${lk.length-few.length}</button>`:"");
+  const ok=okSet(),lk=R.me.roster.filter(r=>!/^IL/.test(r.slot)).map(r=>({n:r.name,k:(look(idx,r.name)||{}).rank,mk:ok.has(r.name),on:!keep.has(r.name)&&(ok.has(r.name)||R.std.includes(r.name))})).sort((a,b)=>b.mk-a.mk||(b.k||999)-(a.k||999)),few=lk.filter((x,i)=>S.prepAll||i<PREP_SHOW||x.on);
+  const dr=few.map(x=>`<button aria-pressed="${x.on}" data-pdrop="${esc(x.n)}"${x.mk?' class="mk"':""}>${x.mk?ph("undrop",15,"f"):x.on?ph("check",13,"b"):LOCK}${pn(x.n)}${x.k?`<small>#${x.k}</small>`:""}</button>`).join("")+(few.length<lk.length?`<button data-pmore aria-label="Show everyone">+${lk.length-few.length}</button>`:"");
   return `<div class="mh"><b>Adjust plan</b><small>${busy?ldr("sm","Working out the plan"):pctTxt(PL.win)+" to win"}</small></div>${plans}${sec("Sits this week",sits)}${sec("Back from IL",backs)}${sec(esc(R.opp.name),his)}${sec("Tap who you'd drop",`<div class="pr-lk">${dr}</div>`)}<button class="btn done" data-mclose>Done</button>`}
 /* ---------- matchup ---------- */
 function vMatchup(){
@@ -5091,7 +5128,7 @@ function clCalc(){const days=weekDays(0),i=days.findIndex(d=>ymd(d)===etDay()),d
   const c=ctx0("season"),taken=rostered(),keep=keepSet(),fresh=new Set(adds.map(a=>norm(a[1])));
   const fas=!end||!left||!n?[]:c.list.filter(p=>!taken.has(norm(p.name))&&!/^INJ/.test(p.inj||"")&&p.rank<=300&&p.g>=5&&wvDay(p.name)<=ymd(day)&&games(p.team,[day])[0]).map(p=>({...prepEntry(p.name,blendP(p.name)||p,null,days),fa:1})).filter(x=>!x.code&&on(x)).map(x=>({x,w:run([...start,x]).w})).sort((a,b)=>b.w-a.w).slice(0,CL_FA).map(o=>o.x);
   // who makes room for a pickup: the lowest-ranked player who isn't starting. Nobody whose game has started, he may be locked
-  const okd=okSet(),rk=n=>(look(c.idx,n)||{}).rank||999,drops=[...new Set([...okd,...dropStd(me.roster,fresh)])].filter(n=>!keep.has(n)).sort((a,b)=>rk(b)-rk(a)).map(n=>mine.find(x=>x.name===n)).filter(x=>{if(!x||x.code&&!okd.has(x.name))return false;const g=games(x.p.team,[day])[0];return !g||!tipped(g)});
+  const okd=okSet(),rk=n=>(look(c.idx,n)||{}).rank||999,drops=[...new Set([...okd,...dropStd(me.roster,fresh)])].filter(n=>!keep.has(n)).sort((a,b)=>okd.has(b)-okd.has(a)||rk(b)-rk(a)).map(n=>mine.find(x=>x.name===n)).filter(x=>{if(!x||x.code&&!okd.has(x.name))return false;const g=games(x.p.team,[day])[0];return !g||!tipped(g)});
   let cur=base,used=0;const moves=[];
   for(let k=0;k<CL_MAX&&n;k++){let best=null;
     const tr=(o,x)=>{const l=cur.l.filter(y=>y!==o);if(x)l.push(x);const free=moves.filter(m=>m.k==="add"&&!m.drop).length<spare,drop=x&&x.fa&&!free?drops.find(d=>!l.includes(d)&&!moves.some(m=>m.drop===d||m.x===d||m.o===d&&d!==o)):null;if(x&&x.fa&&!drop&&!free)return;
@@ -5160,6 +5197,75 @@ function clClick(e){if(e.target.closest("[data-pl]"))return false;
   const m=e.target.closest("[data-clm]");if(m){const k=m.dataset.clm;CLOFF.has(k)?CLOFF.delete(k):CLOFF.add(k);vClose();const c=$("#muCard");if(c)c.innerHTML=muCardHTML();return true}
   const c=e.target.closest("[data-clc]");if(c){const h=+c.dataset.clc;S.clOpen=S.clOpen===h?null:h;vClose();return true}
   return false}
+/* ---------- touch and hold (Jan 1): hold a player in any list for what you can do with him. On a computer, right-click ----------
+   Every listener here is passive, so a tap, a scroll or a swipe never waits for it. Moving a finger more than a little, or
+   lifting it, calls the hold off. Once the menu is open the same finger can slide onto an option and let go, like on iOS. */
+const HOLD={ms:500,slop:9,t:0,x:0,y:0,el:null,tg:null,on:false,eat:false,ptr:"",over:null,frz:null,back:null};
+const HSEL="[data-pl],[data-spl],[data-pdrop]";
+function holdItems(n){const me=D.league?myTeam():null,own=ownerOf(n),at=own&&own.roster&&own.roster.find(r=>norm(r.name)===norm(n)),mine=!!(own&&me&&own.id===me.id),rk=["season","m1","w2","w1"].map(r=>look(ctx(r).idx,n)).find(Boolean),real=at?at.name:rk?rk.name:n;
+  const it=(act,ic,l,on,x="")=>`<button class="hm-i" data-hm="${act}" ${on==null?'role="menuitem"':`role="menuitemcheckbox" aria-checked="${!!on}"`} tabindex="-1">${ph(ic,21,on?"f":"r")}<span>${esc(l)}</span>${x}${on?ph("check",15,"b"):""}</button>`,line='<div class="hm-l" role="separator"></div>';
+  const wn=rk?rk.name:real,watch=signedIn()?it("watch","star",isWatched(wn)?"Watching":"Watch",isWatched(wn)):"";let h="";
+  if(mine){const d=okSet().has(real);h=it("drop","undrop","Droppable",d)+it("keep","lock","Never drop",!d&&keepRaw().has(real))+line+it("trade","trade","Trade")+it("nogive","no","Don’t trade",noGive().has(norm(real)))}
+  else if(own)h=it("trade","trade","Trade")+watch+(own.id>0&&(S.player||S.teamPg!==own.id)?it("team","team",own.name):"");
+  else{const u=outLink("player",real),w=wvDay(real),late=w&&w>etDay()?`<small>Clears ${new Date(w+"T12:00").toLocaleDateString([],{weekday:"short"})}</small>`:"",tm=rk&&D.schedule&&D.schedule[espn(rk.team)]?espn(rk.team):"";
+    h=(u?`<a class="hm-i" role="menuitem" tabindex="-1" data-hm="go" href="${esc(u)}" target="_blank" rel="noopener">${ph("players",21)}<span>${late?"Claim":"Add"}</span>${late}${icon('<path d="M7 17 17 7M9 7h8v8"/>',16)}</a>`:"")+watch+(tm&&!(S.menu&&S.menu.type==="wkt")?it("wkt","cal",tm3(tm)+" games this week"):"")}
+  return {h,real,wn,own,tm:rk?espn(rk.team):""}}
+/* the part of the row that can be seen: inside whatever scrolls it, below the header, above the floating buttons */
+function holdBox(el){const box=el.closest(".pr-mr,tr")||el,r=box.getBoundingClientRect(),q={l:r.left,t:r.top,r:r.right,b:r.bottom},wide=r.width>innerWidth*.6,pad=wide?0:6;q.l-=pad;q.r+=pad;q.t-=pad;q.b+=pad;
+  for(let p=box.parentElement;p&&p!==document.body;p=p.parentElement){const c=getComputedStyle(p);if(c.overflowX==="visible"&&c.overflowY==="visible")continue;const a=p.getBoundingClientRect();q.l=Math.max(q.l,a.left);q.r=Math.min(q.r,a.right);q.t=Math.max(q.t,a.top);q.b=Math.min(q.b,a.bottom)}
+  const view=box.closest(".view"),hd=view?$("#chrome"):box.closest("#pp")?$("#pp .pph"):null;if(hd){const a=hd.getBoundingClientRect();if(a.top<q.t&&a.bottom>q.t)q.t=a.bottom}
+  if(isMobile()&&!box.closest("#menu,#srch"))for(const f of [view&&$("#tabbar"),view&&$("#srchIsle"),LV.on&&$("#mub")]){if(!f)continue;const a=f.getBoundingClientRect();if(a.height&&a.top<q.b&&a.bottom>q.t)q.b=Math.max(q.t+24,a.top-6)}
+  q.l=Math.max(q.l,6);q.r=Math.min(q.r,innerWidth-6);return q}
+function holdOpen(el,x,y,key){const n=el.dataset.pl||el.dataset.spl||el.dataset.pdrop;if(!D||!n)return false;const I=holdItems(n);if(!I.h)return false;holdClose(true);
+  const q=holdBox(el),m=document.createElement("div"),W=innerWidth,H=(window.visualViewport||{}).height||innerHeight,r=Math.min(14,(q.b-q.t)/2),f=v=>v.toFixed(1);m.className="hold";m.id="hold";
+  const hole=`M${f(q.l+r)} ${f(q.t)}H${f(q.r-r)}A${r} ${r} 0 0 1 ${f(q.r)} ${f(q.t+r)}V${f(q.b-r)}A${r} ${r} 0 0 1 ${f(q.r-r)} ${f(q.b)}H${f(q.l+r)}A${r} ${r} 0 0 1 ${f(q.l)} ${f(q.b-r)}V${f(q.t+r)}A${r} ${r} 0 0 1 ${f(q.l+r)} ${f(q.t)}Z`;
+  m.innerHTML=`<div class="hold-d" style='clip-path:path(evenodd,"M0 0H${W+400}V${innerHeight+400}H0Z${hole}")'></div><div class="hold-m" role="menu" tabindex="-1" aria-label="${esc(I.real)}">${I.h}</div>`;
+  document.body.appendChild(m);const b=m.lastChild,w=b.offsetWidth,h=b.offsetHeight,top=isMobile()?54:12,low=H-h-(isMobile()?24:12),L=Math.max(12,Math.min(W-w-12,x-w/2));
+  const T=q.b+9<=low?q.b+9:q.t-9-h>=top?q.t-9-h:Math.max(top,low),up=T+h/2<(q.t+q.b)/2;
+  b.style.left=L+"px";b.style.top=T+"px";b.style.transformOrigin=`${Math.round(x-L)}px ${up?"100%":"0"}`;
+  HOLD.back=document.activeElement;if(HOLD.ptr!=="touch")(key?b.querySelector(".hm-i"):b).focus({preventScroll:true});
+  m.addEventListener("click",e=>{e.stopPropagation();const a=e.target.closest("[data-hm]");if(a)holdDo(a.dataset.hm,I);else if(!e.target.closest(".hold-m"))holdClose()});
+  m.addEventListener("contextmenu",e=>{e.preventDefault();e.stopPropagation();if(!e.target.closest(".hold-m"))holdClose()});
+  return true}
+function holdClose(now){const m=$("#hold");if(!m)return;m.removeAttribute("id");HOLD.over=null;if(now||calm())m.remove();else{m.classList.add("bye");setTimeout(()=>m.remove(),170)}
+  const b=HOLD.back;HOLD.back=null;if(!now&&HOLD.ptr!=="touch"&&b&&b.isConnected&&b.focus)b.focus({preventScroll:true})}
+function holdDo(act,I){const n=I.real,s=shortName(n);holdClose();
+  if(act==="go")return; // the link does the rest
+  if(act==="drop"||act==="keep"){const on=act==="drop"?!okSet().has(n):okSet().has(n)||!keepRaw().has(n);setDrop(n,on?act:"");S.prepOpen=null;render();
+    toast(act==="drop"?on?`${s} goes first when you stream`:`${s} is off your drop list`:on?`${s} is never dropped`:`${s} can be dropped again`);return}
+  if(act==="nogive"){const on=!noGive().has(norm(n));toggleNoGive(n);render();toast(on?`${s} stays out of trades`:`${s} can be traded`);return}
+  if(act==="watch"){toast(isWatched(I.wn)?`${s} is off your watchlist`:`Watching ${s}`);toggleWatch(I.wn);return}
+  if(S.menu)closeMenu();
+  if(act==="trade"){tradeFor(n);goTrade();return}
+  if(act==="wkt"){if(!$("#srch").hidden)closeSearch();openMenu({type:"wkt",k:I.tm});return}
+  if(act==="team")openTeam(I.own.id)}
+/* the page under the finger stops scrolling while the finger slides over the menu */
+function holdFreeze(){if(HOLD.frz)return;HOLD.frz=[];for(let p=HOLD.el;p&&p!==document.body;p=p.parentElement){const c=getComputedStyle(p);if(/auto|scroll/.test(c.overflowX+c.overflowY)&&(p.scrollWidth>p.clientWidth||p.scrollHeight>p.clientHeight)){HOLD.frz.push([p,p.style.overflow]);p.style.overflow="hidden"}}}
+function holdFire(){const el=HOLD.el;if(!el||!el.isConnected||SCRUB.on||performance.now()-pgLast<200){HOLD.el=null;return}
+  if(!holdOpen(el,HOLD.x,HOLD.y)){HOLD.el=null;return}
+  HOLD.on=HOLD.eat=SCRUB.on=true;mdrag=null;
+  // a list drawn again under the finger takes the touch with it, so listen on the spot itself too
+  const g=HOLD.tg,end=e=>{if(!g.isConnected){pgTouch=false;holdUp(e)}};g.addEventListener("touchend",end,{passive:true,once:true});g.addEventListener("touchcancel",end,{passive:true,once:true});if(navigator.vibrate)try{navigator.vibrate(10)}catch(e){}}
+addEventListener("pointerdown",e=>{HOLD.ptr=e.pointerType;HOLD.eat=false},{passive:true,capture:true});
+addEventListener("touchstart",e=>{HOLD.ptr="touch";HOLD.eat=false;clearTimeout(HOLD.t);if(e.touches.length>1){if(!HOLD.on)HOLD.el=null;return}if(HOLD.on)holdUp(e);HOLD.el=null;if($("#hold"))return;
+  const t=e.touches[0],el=e.target.closest&&e.target.closest(HSEL);if(!el)return;HOLD.el=el;HOLD.tg=e.target;HOLD.x=t.clientX;HOLD.y=t.clientY;HOLD.t=setTimeout(holdFire,HOLD.ms)},{passive:true,capture:true});
+addEventListener("touchmove",e=>{if(!HOLD.el)return;const t=e.touches[0],d=Math.hypot(t.clientX-HOLD.x,t.clientY-HOLD.y);
+  if(!HOLD.on){if(d>HOLD.slop){clearTimeout(HOLD.t);HOLD.el=null}return}
+  if(d<4&&!HOLD.frz)return;holdFreeze();const a=document.elementFromPoint(t.clientX,t.clientY),o=d>HOLD.slop&&a?a.closest("#hold .hm-i"):null;
+  if(o!==HOLD.over){if(HOLD.over)HOLD.over.classList.remove("on");if(o)o.classList.add("on");HOLD.over=o}},{passive:true,capture:true});
+function holdUp(e){clearTimeout(HOLD.t);const o=HOLD.over;HOLD.over=HOLD.el=null;if(!HOLD.on||e.type!=="touchstart"&&e.touches.length)return;HOLD.on=false;
+  if(HOLD.frz){HOLD.frz.forEach(([p,v])=>p.style.overflow=v);HOLD.frz=null}scrubEnd();
+  if(o){o.classList.remove("on");if(e.type==="touchend"){HOLD.eat=false;o.click();HOLD.eat=true}}}
+for(const k of ["touchend","touchcancel"])addEventListener(k,holdUp,{passive:true,capture:true});
+addEventListener("scroll",e=>{if(HOLD.el&&!HOLD.on&&e.target.contains&&e.target.contains(HOLD.el)){clearTimeout(HOLD.t);HOLD.el=null}},{passive:true,capture:true});
+/* lifting the finger after a hold isn't a tap on the player */
+addEventListener("click",e=>{if(!HOLD.eat)return;HOLD.eat=false;e.preventDefault();e.stopImmediatePropagation()},true);
+addEventListener("contextmenu",e=>{const t=e.target;if(!t.closest||t.closest("input,textarea,#hold"))return;if(HOLD.ptr==="touch"){e.preventDefault();return}
+  const el=t.closest(HSEL);if(!el||e.shiftKey)return;const key=e.button!==2,r=el.getBoundingClientRect();if(holdOpen(el,key?r.left+60:e.clientX,key?r.bottom:e.clientY,key))e.preventDefault()},true);
+addEventListener("keydown",e=>{const m=$("#hold");if(!m)return;const L=[...m.querySelectorAll(".hm-i")],i=L.indexOf(document.activeElement);
+  if(e.key==="Escape"||e.key==="Tab"){e.preventDefault();holdClose()}else if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();L[e.key==="ArrowDown"?(i+1)%L.length:(i<1?L.length:i)-1].focus()}else if(e.key!=="Enter"&&e.key!==" ")return;e.stopImmediatePropagation()},true);
+addEventListener("hashchange",()=>holdClose(true));addEventListener("resize",()=>holdClose(true));
+document.addEventListener("dragstart",e=>{if(HOLD.ptr==="touch")e.preventDefault()});
 pagerInit();
 VIEWS.forEach(([k])=>pullInit(pageEl(k),()=>[pageEl(k)]));pullInit($("#pp"),()=>[...$("#pp").children]);
 drawNav();boot();
