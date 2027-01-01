@@ -1499,7 +1499,11 @@ body:not(.lgwk) #rangeCtl #lgWks,body.lgwk #rangeCtl #range,body.lgwk #rangeCtl 
   .ptr.off span{transform:scale(.3);opacity:0}
   @supports not (-webkit-touch-callout:none){.pages>.view,.ppx>.pp{overscroll-behavior-y:none}}
 }
-/* ---------- player card (Jan 1): up from the bottom, drag down to put it away; team color, pattern and number on top ---------- */
+/* ---------- player card (Jan 1): up from the bottom, drag down to put it away; team color and number on top ---------- */
+/* --t1, --t2: his team's color blended into the app's indigo; --t3: where it ends. Dark melts into the page, light stops at the ranks */
+.pc{--t1:color-mix(in oklab,var(--tc) 74%,#5A45C0);--t2:color-mix(in oklab,var(--tc) 62%,#4A38A8);--t3:var(--t2);--tr:var(--bg)}
+:root[data-theme=dark] .pc{--t1:color-mix(in oklab,var(--tc) 62%,#1E1842);--t2:color-mix(in oklab,var(--tc) 34%,#15122A);--t3:var(--bg);--tr:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pc{--t1:color-mix(in oklab,var(--tc) 62%,#1E1842);--t2:color-mix(in oklab,var(--tc) 34%,#15122A);--t3:var(--bg);--tr:none}}
 .pcs{position:fixed;inset:0;z-index:30}.pcs[hidden]{display:none}.pcs>.scrim{background:rgba(0,0,0,.45)}
 .pcx{position:absolute;inset:0 0 0 auto;width:600px;overflow:hidden auto;overscroll-behavior:contain;background:var(--bg);border-left:1px solid var(--line);animation:inr .28s cubic-bezier(.2,.8,.2,1)}
 .pcgap{display:none}
@@ -1507,12 +1511,10 @@ body:not(.lgwk) #rangeCtl #lgWks,body.lgwk #rangeCtl #range,body.lgwk #rangeCtl 
 .pcs.closing .pcx{animation:outR .22s cubic-bezier(.4,0,1,1) forwards}.pcs.closing .scrim{animation:fadeout .24s forwards}
 .pc .glh{top:calc(var(--pph) - 1px)}
 .pc .pph{min-height:var(--pph);margin:0 -28px calc(-1*var(--pph));padding:5px 16px 2px;gap:0;background:none;border:0;color:#fff}
-.pc .pph::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tc);opacity:0;transition:opacity .18s}.pc.stuck .pph::before{opacity:1}
+.pc .pph::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--t1);opacity:0;transition:opacity .18s}.pc.stuck .pph::before{opacity:1}
 .pc .pph .x,#pcAct>*,#pcAct .star.on{width:44px;height:44px;border:0;background:none;color:#fff}#pcAct{display:flex;flex:none}#pcAct>*{display:grid;place-items:center}
-.pk{position:relative;container-type:inline-size;overflow:hidden;margin:0 -28px 18px;padding-top:50px;color:#fff;background:linear-gradient(180deg,var(--tc),color-mix(in srgb,var(--tc) 68%,#000))}
-.pk .mo{position:absolute;inset:0;width:100%;height:100%;opacity:.34;-webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.22) 22%,#000 78%);mask-image:linear-gradient(100deg,rgba(0,0,0,.22) 22%,#000 78%)}
-.pk .mo-c{inset:auto;right:-314px;top:-290px;width:800px;height:800px;-webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.2) 14%,#000 50%);mask-image:linear-gradient(100deg,rgba(0,0,0,.2) 14%,#000 50%)}
-.pk-no{position:absolute;right:122px;top:22px;font:700 140px/1 "Fira Sans Extra Condensed","Arial Narrow",system-ui,sans-serif;letter-spacing:-.02em;color:#fff;opacity:.15}
+.pk{position:relative;container-type:inline-size;overflow:hidden;margin:0 -28px 18px;padding-top:50px;color:#fff;background:linear-gradient(180deg,var(--t1),var(--t2) 62%,var(--t3))}
+.pk-no{position:absolute;right:122px;top:22px;font:700 140px/1 "Fira Sans Extra Condensed","Arial Narrow",system-ui,sans-serif;letter-spacing:-.02em;color:#fff;opacity:.1}
 .pk-b{position:relative;display:flex;align-items:flex-end;min-height:137px;padding:0 28px 13px}
 .pk-im{position:absolute;right:-6px;bottom:0;height:128px;width:auto;pointer-events:none}
 .pk-t{position:relative;min-width:0;width:calc(100% - 138px)}
@@ -1522,8 +1524,8 @@ body:not(.lgwk) #rangeCtl #lgWks,body.lgwk #rangeCtl #range,body.lgwk #rangeCtl 
 .pk-o{display:flex;align-items:center;gap:9px;min-height:20px;margin-top:2px;font-size:14px;white-space:nowrap}.pk-o .own{color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis}
 .pk-o .inj{flex:none;padding:2px 7px;border-radius:6px;background:#fff;color:#B3101C;font-size:12px}.pk-o .inj .ir{color:inherit}
 .pk-o .gobt{position:relative;height:28px;padding:0 11px;border-radius:9px;background:#fff;color:#14101F;font-size:13.5px}.pk-o .gobt::after{content:"";position:absolute;inset:-9px -6px}
-.pk .rks{position:relative;gap:0;padding:0 28px;border:0;background:rgba(0,0,0,.26)}
-.pk .rkc{padding:9px 0 11px}.pk .rkc small,.pk .rkc .badge s{color:rgba(255,255,255,.8)}.pk .rkc[aria-pressed=true] small:first-child{color:#fff}.pk .rkc .badge,.pk .rkc .badge.top{color:#fff}.pk .rkc[aria-pressed=true]::after{background:#fff}
+.pk .rks{position:relative;gap:0;padding:0 28px;border-bottom:1px solid var(--line);background:var(--tr);color:var(--ink)}
+.pk .rkc{padding:9px 0 11px}
 @media (max-width:899px){
   .pcs>.scrim{background:rgba(4,3,10,.6);animation:none;touch-action:none}
   .pcx{inset:calc(env(safe-area-inset-top) + 10px) 0 0;width:auto;border:0;background:none;border-radius:18px 18px 0 0;animation:none;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -4045,54 +4047,14 @@ function goTrade(){S.player=null;S.pd=0;S.teamPg=null;S.depth=0;history.replaceS
 let sheetKey=null;
 function vSheet(){$("#ppAct").innerHTML="";if(S.live)vLive();else if(S.race)vRace();else if(S.grid)vGrid();else if(S.bd)vBuild();else if(S.wp)vWatch();else if(S.close)vClose();else if(S.rc!=null)vRecap();else if(S.al!=null)vAlerts();else if(S.teamPg!=null)vTeam()}
 const split=v=>{const m=/^(\d+)-(\d+)$/.exec(v||"");return m?[+m[1],+m[2]]:[0,0]};
-/* ---------- the top of a player's card: his team's color, a pattern of its own for every team, and his number ----------
-   team: [color, line color, tile width, tile height, path, filled?]. Tiles join without a seam; the lines stay thin and even */
-const mStar=(x,y,r)=>"M"+[...Array(10)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.42:r;return (x+q*Math.cos(a)).toFixed(1)+" "+(y+q*Math.sin(a)).toFixed(1)}).join("L")+"Z";
-const mRing=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
-const mPetal=(x,y,r)=>[...Array(5)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI*2/5,f=(t,q)=>(x+q*Math.cos(t)).toFixed(1)+" "+(y+q*Math.sin(t)).toFixed(1);return `M${x} ${y}C${f(a-.55,r*.9)} ${f(a-.38,r*1.25)} ${f(a,r*.95)}C${f(a+.38,r*1.25)} ${f(a+.55,r*.9)} ${x} ${y}`}).join("");
-const mQuad=(f,w,h)=>f(0,0)+f(w,0)+f(0,h)+f(w,h);
-const MOTIF={
-ATL:["#B80F2A","#FFC94D",28,32,"M0 0Q0 10 14 16Q28 10 28 0M14 0V16M-14 16Q-14 26 0 32Q14 26 14 16Q14 26 28 32Q42 26 42 16M0 16V32M28 16V32"], // feathers
-BOS:["#00733A","#E9F5EC",48,48,"M0 0H48M0 8H24M0 16H24M0 24H48M24 32H48M24 40H48M0 0V48M24 0V48M32 0V24M40 0V24M8 24V48M16 24V48"], // the parquet floor
-BKN:["#202024","#FFFFFF",32,16,"M0 16L16 0M0 8L8 0M8 16L16 8M16 0L32 16M16 8L24 16M24 0L32 8"], // their herringbone floor
-CHA:["#007488","#8FE3EE",24.25,42,"M12.12 0V7L0 14V28L12.12 35V42M12.12 7L24.25 14V28L12.12 35"], // honeycomb
-CHI:["#BE0F38","#000000",11,11,"M5.5 0V11"], // pinstripes
-CLE:["#7A0033","#F5BE4B",24,24,mQuad((x,y)=>mRing(x,y,12),24,24)+mRing(12,12,12)], // chain mail
-DAL:["#0053A8","#C9D6DF",44,44,"M22 0L28 16L44 22L28 28L22 44L16 28L0 22L16 16Z"], // a star quilt
-DEN:["#12294D","#FEC524",48,48,"M0 24L16 4L22 11L28 5L48 24M11 10.5L16 14L19 11M-24 48L-8 28L-2 35L4 29L24 48L40 28L46 35L52 29L72 48M35 34.5L40 38L43 35"], // mountains
-DET:["#1B3FA3","#D5DBE3",32,48,"M3 9a5 5 0 0 1 10 0V15a5 5 0 0 1-10 0ZM3 10H13M8 20V24M19 33a5 5 0 0 1 10 0V39a5 5 0 0 1-10 0ZM19 34H29M24 44V48"], // pistons
-GS:["#1D428A","#FFC72C",56,30,"M0 3Q28 41 56 3M0 29H56M0 3V29M8 12.6V29M16 18.5V29M24 21.6V29M32 21.6V29M40 18.5V29M48 12.6V29"], // the bridge
-HOU:["#B30D2C","#E8ECEF",48,48,mQuad((x,y)=>mRing(x,y,15)+mRing(x,y,8),48,48)+mRing(24,24,15)+mRing(24,24,8)], // orbits
-IND:["#0B2D5F","#FDBB30",26,26,"M0 0H13V13H0ZM13 13H26V26H13Z",1], // the checkered flag
-LAC:["#1B2C6E","#8FC1F0",36,14,"M0 7Q9 0 18 7T36 7"], // waves
-LAL:["#552583","#FDB927","rings"], // ripples on a lake
-MEM:["#35517F","#B9CDEE",26,24,"M0 23L13 3L26 23ZM8 18.5L13 11L18 18.5Z"], // triangles from the jersey trim
-MIA:["#8E002B","#FFB13B",18,48,"M9 0Q17 12 9 24T9 48"], // heat waves
-MIL:["#0A4A25","#EEE1C6",36,24,"M0 0H36M0 12H36M9 0V12M27 12V24"], // cream city bricks
-MIN:["#17406F","#8FD14F",30,44,"M15 2L22 11H18.5L25 20H5L11.5 11H8ZM15 20V23M0 24L7 33H3.5L10 42H-10L-3.5 33H-7ZM30 24L37 33H33.5L40 42H20L26.5 33H23ZM0 42V45M30 42V45"], // pines
-NO:["#102A4E","#D0AE6C",24,40,"M12 0L24 20L12 40L0 20ZM12 10L18 20L12 30L6 20Z"], // harlequin
-NY:["#0B5CA5","#FF9A3D",40,40,[19,13,7].map(r=>`M${20-r} 20A${r} ${r} 0 0 1 ${20+r} 20M${-r} 40A${r} ${r} 0 0 1 ${r} 40M${40-r} 40A${r} ${r} 0 0 1 ${40+r} 40`).join("")], // art deco fans
-OKC:["#0070B4","#FFC857",30,44,"M17 2L7 14H13.5L11 22L21 10H14.5ZM2 24L-8 36H-1.5L-4 44L6 32H-.5ZM32 24L22 36H28.5L26 44L36 32H29.5Z"], // lightning
-ORL:["#0061AE","#DCE4EA",36,36,mStar(9,9,6)+mStar(27,27,6)], // stars
-PHI:["#144399","#FF6F86",48,32,"M0 0H48M0 16H48"+mStar(12,8,4.6)+mStar(36,24,4.6)], // stars and stripes
-PHX:["#311885","#FF8A3D","rays"], // the sun
-POR:["#242124","#F0484C",40,40,"M-20 40L20 0M-14 40L26 0M-8 40L32 0M-2 40L38 0M4 40L44 0M20 40L60 0M26 40L66 0M32 40L72 0M38 40L78 0M-36 40L4 0"], // the five stripes
-SAC:["#5A2D81","#CFC3DF",34,40,"M5 16V5L11 10L17 2L23 10L29 5V16ZM-12 36V25L-6 30L0 22L6 30L12 25V36ZM22 36V25L28 30L34 22L40 30L46 25V36Z"], // crowns
-SA:["#26282C","#D3DBE1",48,48,mQuad((x,y)=>`M${x-16} ${y}H${x-16}V${y-4}H${x-10}V${y-10}H${x-4}V${y-16}H${x+4}V${y-10}H${x+10}V${y-4}H${x+16}V${y+4}H${x+10}V${y+10}H${x+4}V${y+16}H${x-4}V${y+10}H${x-10}V${y+4}H${x-16}ZM${x-4} ${y-4}H${x+4}V${y+4}H${x-4}Z`,48,48)+"M8 24V20H14V14H20V8H28V14H34V20H40V28H34V34H28V40H20V34H14V28H8ZM20 20H28V28H20Z"], // southwest weave
-TOR:["#B40F2E","#17090C",18,26,"M9 0L14 7L4 19L9 26"], // the jagged pinstripes of 1995
-UTAH:["#4E1A86","#8FB8EC",44,40,"M4 40V22a18 18 0 0 1 36 0V40M11 40V22a11 11 0 0 1 22 0V40M18 40V22a4 4 0 0 1 8 0V40M0 40H44"], // arches
-WSH:["#0F2F62","#FF6E80",44,44,mPetal(11,11,9)+mPetal(33,33,9)]}; // cherry blossoms
-function motif(ab){const m=MOTIF[ab];if(!m)return"";const [,ln,w,h,d,fill]=m,line=`fill="none" stroke="${ln}" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"`;
-  // the lake and the sun start behind his head
-  if(w==="rings")return `<svg class="mo mo-c" viewBox="-400 -400 800 800" aria-hidden="true"><g ${line}>${[...Array(26)].map((_,i)=>`<circle r="${14+i*15}"/>`).join("")}</g></svg>`;
-  if(w==="rays")return `<svg class="mo mo-c" viewBox="-400 -400 800 800" aria-hidden="true"><path fill="${ln}" opacity=".38" d="${[...Array(22)].map((_,i)=>{const f=t=>(560*Math.cos(t)).toFixed(1)+" "+(560*Math.sin(t)).toFixed(1);return `M0 0L${f(i*Math.PI/11)}L${f((i+.5)*Math.PI/11)}Z`}).join("")}"/></svg>`;
-  return `<svg class="mo" aria-hidden="true"><defs><pattern id="mo-${ab}" width="${w}" height="${h}" patternUnits="userSpaceOnUse"><path d="${d}" ${fill?`fill="${ln}" opacity=".5"`:line}/></pattern></defs><rect width="100%" height="100%" fill="url(#mo-${ab})"/></svg>`}
+/* ---------- the top of a player's card: his team's color and his number. CSS (.pc) blends the color into the app's own indigo ---------- */
+const TEAMC={ATL:"#B80F2A",BOS:"#00733A",BKN:"#202024",CHA:"#007488",CHI:"#BE0F38",CLE:"#7A0033",DAL:"#0053A8",DEN:"#12294D",DET:"#1B3FA3",GS:"#1D428A",HOU:"#B30D2C",IND:"#0B2D5F",LAC:"#1B2C6E",LAL:"#552583",MEM:"#35517F",MIA:"#8E002B",MIL:"#0A4A25",MIN:"#17406F",NO:"#102A4E",NY:"#0B5CA5",OKC:"#0070B4",ORL:"#0061AE",PHI:"#144399",PHX:"#311885",POR:"#242124",SAC:"#5A2D81",SA:"#26282C",TOR:"#B40F2E",UTAH:"#4E1A86",WSH:"#0F2F62"};
 /* first name over last name, smaller when the longer of the two wouldn't fit beside his photo */
 function cardName(name,hc){const i=name.indexOf(" "),a=i<0?"":name.slice(0,i),b=i<0?name:name.slice(i+1),n=Math.max(a.length,b.length);
   return `<h2 id="pcName" style="--n:${Math.max(n,9)}"><span class="pn">${a?`<span>${esc(a)}</span> `:""}<span>${esc(b)}${hcIcon(hc)}</span></span></h2>`}
-function cardTop(name,team,body,strip){const ab=espn(team),m=MOTIF[ab],no=(pinfo(name,team)||{}).no;
-  $("#pc").style.setProperty("--tc",m?m[0]:"#4B3F86");
-  return `<div class="pk">${motif(ab)}${no?`<b class="pk-no" aria-hidden="true">${esc(no)}</b>`:""}<div class="pk-b">${body||`<div class="pk-t">${cardName(name)}</div>`}</div>${strip||""}</div>`}
+function cardTop(name,team,body,strip){const no=(pinfo(name,team)||{}).no;
+  $("#pc").style.setProperty("--tc",TEAMC[espn(team)]||"#4B3F86");
+  return `<div class="pk">${no?`<b class="pk-no" aria-hidden="true">${esc(no)}</b>`:""}<div class="pk-b">${body||`<div class="pk-t">${cardName(name)}</div>`}</div>${strip||""}</div>`}
 function vPlayer(){
   if(!D||!S.player)return;const name=S.player;
   // the player on screen drawn again (a star, fresh data): the page keeps its height until the log is back, or Safari jumps up
