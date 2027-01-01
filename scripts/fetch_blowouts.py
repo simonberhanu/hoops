@@ -4,6 +4,13 @@ tag  = {game id: 1 blowout, 0 not}, as tagged on the box score pages next to the
 line = {game id: points the home team was favoured by}, for finished games.
 next = {game id: [points the home team is favoured by, 1 = the real line, 0 = worked out]} for the next two weeks.
 
+The same pages say who was in foul trouble, which goes to data/fouls.json (only game logs need it, so the app loads it there):
+g     = {game id: [ESPN ids of the players tagged with foul trouble]}
+early = games read before noon the day after. Those are read once more then, in case a tag came late.
+Against the play-by-play, the tag goes by when the fouls came, not how many there were: two in the first quarter always gets it, a third
+before halftime mostly when it cost him minutes.
+Over this season regulars played 2.8 minutes less than usual in those games, and as much as usual after early fouls without the tag.
+
 A line only exists for a day or so ahead. Before that it is worked out from the lines of the past weeks: one strength per team
 plus home court, recent games counting more (half as much after 20 days), so a team missing its stars drops within a few games.
 Over this season that lands about 3 points from the real line."""
@@ -11,10 +18,12 @@ import datetime, html, json, os, re, sys, time, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 
 from fetch_ranks import URL, fields, opener
+from names import norm
 
 API = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "data"
 FILE = f"{OUT}/blowouts.json"
+FOULS = f"{OUT}/fouls.json"
 CODES = {"NYK": "NY", "SAS": "SA", "GSW": "GS", "NOR": "NO", "WAS": "WSH", "UTA": "UTAH", "PHO": "PHX"}
 AHEAD, HALF, MAXDAYS = 14, 20, 12  # MAXDAYS = box score pages per run, so a long gap is filled over a few runs
 D = datetime.date.fromisoformat
@@ -28,28 +37,40 @@ def line_of(odds):
     s = next((o.get("spread") for o in odds or [] if o and o.get("spread") is not None), None)
     return None if s is None else -float(s) + 0.0
 
-def tags(days, games):
-    """{game id: 1 or 0} for finished games on those days, one page per day."""
+def read_day(h, day, games, ids):
+    """One day's box score page: {game id: 1 blowout, 0 not} and {game id: [ids of players in foul trouble]}, finished games only."""
+    blow, foul = {}, {}
+    # each box score: <a name='AWYHOMA'> and a title with the final score, plus the tag when it was one. Then the two teams' players
+    parts = re.split(r"<a name='([A-Z]{6})\w*'>", h)
+    for code, box in zip(parts[1::2], parts[2::2]):
+        m = re.search(r"<h3>(.*?)</h3>", box, re.S)
+        away, home = (CODES.get(c, c) for c in (code[:3], code[3:]))
+        g = games.get((day, away, home))
+        score = [int(x) for x in re.findall(r">\s*(\d{2,3})\b", m.group(1))] if m else []
+        if not g or sorted(score) != sorted(g[1]):  # the same final score, so it's surely this game
+            continue
+        blow[g[0]] = int("blowout" in m.group(1).lower())
+        names = [html.unescape(n) for n in re.findall(r">([^<>]+)</a>[^<]*<small[^>]*title='foul trouble'", box)]
+        foul[g[0]] = sorted({ids[norm(n)] for n in names if norm(n) in ids})
+    return blow, foul
+
+def tags(days, games, ids):
+    """read_day() over those days, one page per day."""
     page_url = urllib.parse.urljoin(URL, "boxscores.aspx")
     def page(data=None):
         with opener.open(page_url, urllib.parse.urlencode(data).encode() if data else None, timeout=60) as r:
             return r.read().decode("utf-8", "replace")
-    h, out = page(), {}
+    h, blow, foul = page(), {}, {}
     cal = re.search(r"__doPostBack\('([^']*Calendar[^']*)','\d+'\)", h).group(1)
     for day in days:
         f = fields(h)
         # the calendar counts days since 2000
         f["__EVENTTARGET"], f["__EVENTARGUMENT"] = html.unescape(cal), str((D(day) - datetime.date(2000, 1, 1)).days)
         h = page(f)
-        # each box score: <a name='AWYHOMA'> and a title with the final score, plus the tag when it was one
-        for code, title in re.findall(r"<a name='([A-Z]{6})\w*'>.*?<h3>(.*?)</h3>", h, re.S):
-            away, home = (CODES.get(c, c) for c in (code[:3], code[3:]))
-            g = games.get((day, away, home))
-            score = [int(x) for x in re.findall(r">\s*(\d{2,3})\b", title)]
-            if g and sorted(score) == sorted(g[1]):  # the same final score, so it's surely this game
-                out[g[0]] = int("blowout" in title.lower())
+        b, f = read_day(h, day, games, ids)
+        blow.update(b); foul.update(f)
         time.sleep(0.3)
-    return out
+    return blow, foul
 
 def strengths(past, today):
     """One number per team and home court, from [day, away, home, line] (weighted least squares)."""
@@ -75,7 +96,10 @@ def main():
     sched = json.load(open(f"{OUT}/schedule.json"))
     old = json.load(open(FILE)) if os.path.exists(FILE) else {}
     tag, line, was = old.get("tag", {}), old.get("line", {}), old.get("next", {})
-    today = datetime.datetime.now(ZoneInfo("America/New_York")).date()
+    now = datetime.datetime.now(ZoneInfo("America/New_York"))
+    today, settled = now.date(), str((now - datetime.timedelta(hours=36)).date())  # settled = the last day with no late tags to come
+    fouls = json.load(open(FOULS)) if os.path.exists(FOULS) else {}
+    foul, early = fouls.get("g", {}), set(fouls.get("early", []))
     done, todo = {}, []
     for home, games in sched.items():
         for day, away, at_home, _, eid, res in games:
@@ -101,13 +125,20 @@ def main():
             print("no line", eid, e)
 
     # a game or two never show up there: those are given up on after 10 days, unless much of the season is missing
-    todo_tags = [g[0] for e, g in done.items() if e not in tag]
+    todo_tags = [g[0] for e, g in done.items() if e not in tag or e not in foul or (e in early and g[0] <= settled)]
     missing = sorted({d for d in todo_tags if (today - D(d)).days <= 10 or len(todo_tags) > 20}, reverse=True)[:MAXDAYS]
     if missing and URL:
         try:
-            got = tags(missing, {(d, a, h): (e, s) for e, (d, a, h, s) in done.items()})
+            players = json.load(open(f"{OUT}/players.json"))
+            ids = {norm(v["name"]): int(v["id"]) for v in players.values() if isinstance(v, dict) and v.get("id")}
+            got, got_fouls = tags(missing, {(d, a, h): (e, s) for e, (d, a, h, s) in done.items()}, ids)
             tag.update(got)
-            print(len(got), "games checked on", len(missing), "days,", sum(got.values()), "blowouts")
+            foul.update(got_fouls)
+            early = {e for e in early - set(got) if e in done} | {e for e in got if done[e][0] > settled}
+            with open(FOULS, "w") as f:
+                json.dump({"updated": int(time.time() * 1000), "early": sorted(early), "g": foul}, f, separators=(",", ":"))
+            print(len(got), "games checked on", len(missing), "days,", sum(got.values()), "blowouts,",
+                  sum(map(len, got_fouls.values())), "players in foul trouble")
         except Exception as e:  # the app goes by the final margin until the tag is known
             print("tags not read:", e)
 
