@@ -1338,7 +1338,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .cwho-n{flex:1}.cwho-n b,.cwho-n small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}.cwho-n b{font-size:14.5px;font-weight:600}.cwho-n small{font-size:12px;color:var(--mute)}
 .cwho-p em{flex:none;font-style:normal;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}.cwho-0{margin:0;padding:11px 2px;font-size:13px;color:var(--mute)}.cwho-r .cwho-0{text-align:right}
 @media (max-width:899px){
-  h2:not(.hero h2):not(.thero h2):not(.alh),.view .ph1,.view>.sub,.wk{display:none}
+  h2:not(.hero h2):not(.thero h2):not(.pk h2):not(.alh),.view .ph1,.view>.sub,.wk{display:none}
   .chrome{padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(8px + env(safe-area-inset-right));padding-bottom:0}
   .chrome>.top{padding:5px 0 0;min-height:49px;gap:4px}.chrome #rangeCtl{margin:0 0 4px}
   .pages>.view{padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(14px + env(safe-area-inset-right));padding-bottom:104px}
@@ -1499,6 +1499,43 @@ body:not(.lgwk) #rangeCtl #lgWks,body.lgwk #rangeCtl #range,body.lgwk #rangeCtl 
   .ptr.off span{transform:scale(.3);opacity:0}
   @supports not (-webkit-touch-callout:none){.pages>.view,.ppx>.pp{overscroll-behavior-y:none}}
 }
+/* ---------- player card (Jan 1): up from the bottom, drag down to put it away; team color, pattern and number on top ---------- */
+.pcs{position:fixed;inset:0;z-index:30}.pcs[hidden]{display:none}.pcs>.scrim{background:rgba(0,0,0,.45)}
+.pcx{position:absolute;inset:0 0 0 auto;width:600px;overflow:hidden auto;overscroll-behavior:contain;background:var(--bg);border-left:1px solid var(--line);animation:inr .28s cubic-bezier(.2,.8,.2,1)}
+.pcgap{display:none}
+.pp.pc{position:relative;inset:auto;width:auto;min-height:100%;overflow:visible;border:0;box-shadow:none;animation:none}
+.pcs.closing .pcx{animation:outR .22s cubic-bezier(.4,0,1,1) forwards}.pcs.closing .scrim{animation:fadeout .24s forwards}
+.pc .glh{top:calc(var(--pph) - 1px)}
+.pc .pph{min-height:var(--pph);margin:0 -28px calc(-1*var(--pph));padding:5px 16px 2px;gap:0;background:none;border:0;color:#fff}
+.pc .pph::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tc);opacity:0;transition:opacity .18s}.pc.stuck .pph::before{opacity:1}
+.pc .pph .x,#pcAct>*,#pcAct .star.on{width:44px;height:44px;border:0;background:none;color:#fff}#pcAct{display:flex;flex:none}#pcAct>*{display:grid;place-items:center}
+.pk{position:relative;container-type:inline-size;overflow:hidden;margin:0 -28px 18px;padding-top:50px;color:#fff;background:linear-gradient(180deg,var(--tc),color-mix(in srgb,var(--tc) 68%,#000))}
+.pk .mo{position:absolute;inset:0;width:100%;height:100%;opacity:.34;-webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.22) 22%,#000 78%);mask-image:linear-gradient(100deg,rgba(0,0,0,.22) 22%,#000 78%)}
+.pk .mo-c{inset:auto;right:-314px;top:-290px;width:800px;height:800px;-webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.2) 14%,#000 50%);mask-image:linear-gradient(100deg,rgba(0,0,0,.2) 14%,#000 50%)}
+.pk-no{position:absolute;right:122px;top:22px;font:700 140px/1 "Fira Sans Extra Condensed","Arial Narrow",system-ui,sans-serif;letter-spacing:-.02em;color:#fff;opacity:.15}
+.pk-b{position:relative;display:flex;align-items:flex-end;min-height:137px;padding:0 28px 13px}
+.pk-im{position:absolute;right:-6px;bottom:0;height:128px;width:auto;pointer-events:none}
+.pk-t{position:relative;min-width:0;width:calc(100% - 138px)}
+.pk h2{margin:0;font-size:min(32px,calc((100cqw - 166px)/var(--n)/.475));line-height:1}.pk h2 .pn>span{display:block;white-space:nowrap}
+.pk h2 .hci{width:20px;height:20px;margin-left:8px;vertical-align:-1px;color:#fff!important}
+.pk .meta{margin-top:7px;font-size:14px;font-weight:500;color:rgba(255,255,255,.88);white-space:nowrap}
+.pk-o{display:flex;align-items:center;gap:9px;min-height:20px;margin-top:2px;font-size:14px;white-space:nowrap}.pk-o .own{color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.pk-o .inj{flex:none;padding:2px 7px;border-radius:6px;background:#fff;color:#B3101C;font-size:12px}.pk-o .inj .ir{color:inherit}
+.pk-o .gobt{position:relative;height:28px;padding:0 11px;border-radius:9px;background:#fff;color:#14101F;font-size:13.5px}.pk-o .gobt::after{content:"";position:absolute;inset:-9px -6px}
+.pk .rks{position:relative;gap:0;padding:0 28px;border:0;background:rgba(0,0,0,.26)}
+.pk .rkc{padding:9px 0 11px}.pk .rkc small,.pk .rkc .badge s{color:rgba(255,255,255,.8)}.pk .rkc[aria-pressed=true] small:first-child{color:#fff}.pk .rkc .badge,.pk .rkc .badge.top{color:#fff}.pk .rkc[aria-pressed=true]::after{background:#fff}
+@media (max-width:899px){
+  .pcs>.scrim{background:rgba(4,3,10,.6);animation:none;touch-action:none}
+  .pcx{inset:calc(env(safe-area-inset-top) + 10px) 0 0;width:auto;border:0;background:none;border-radius:18px 18px 0 0;animation:none;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .pcx::-webkit-scrollbar{display:none}
+  .pcgap{display:block;height:100%;scroll-snap-align:start}
+  .pp.pc{border-radius:18px 18px 0 0;box-shadow:0 70vh 0 var(--bg);scroll-snap-align:start;scroll-snap-stop:always}
+  .pc .pph{margin:0 -16px calc(-1*var(--pph));padding:7px 6px 0}
+  .pc .pph::after{content:"";position:absolute;left:50%;top:6px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(255,255,255,.5)}
+  .pk{margin:0 -16px 16px;border-radius:18px 18px 0 0}.pk-b,.pk .rks{padding-left:16px;padding-right:16px}
+}
+/* a narrow window on a computer: a mouse wheel at the top shouldn't throw the card away, so no slot to scroll into */
+@media (max-width:899px) and (pointer:fine){.pcgap{display:none}.pcx{scroll-snap-type:none}.pc .pph::after{content:none}}
 /* sunday closer */
 .cl-card{display:flex;align-items:center;gap:11px;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:linear-gradient(100deg,color-mix(in srgb,var(--acc) 20%,transparent),color-mix(in srgb,var(--acc) 6%,transparent));color:var(--ink);text-decoration:none}:root[data-theme=light] .cl-card{background:var(--sf)}@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .cl-card{background:var(--sf)}}@media (prefers-reduced-motion:reduce){.cl-b i{transition:none}}.cl-card>svg{flex:none;color:var(--mute)}
 .cl-ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc)}
@@ -1788,6 +1825,15 @@ p .pn{font:inherit;letter-spacing:inherit;text-transform:none}
   </article>
   </div>
 </div>
+<div class="pcs" id="pcs" hidden>
+  <div class="scrim" data-pcx></div>
+  <div class="pcx" id="pcx"><div class="pcgap" data-pcx></div>
+  <article class="pp pc" id="pc" role="dialog" aria-modal="true" aria-labelledby="pcName">
+    <header class="pph"><button class="x" id="pcBack" data-close></button><span class="t" id="pcTitle"></span><span id="pcAct"></span></header>
+    <div id="pcBody"></div>
+  </article>
+  </div>
+</div>
 <a class="mub off" id="mub" href="#live" data-live></a><div class="mub-b" aria-hidden="true"></div>
 <script>
 {
@@ -1923,7 +1969,7 @@ function showView(v){
     drawNav();VIEWS.forEach(([k])=>{pageEl(k).hidden=k!==v});
     render();dirty.delete(v);pageEl(v).appendChild($("#foot"));
     if(shown!==v)window.scrollTo(0,scrollMem[v]||0);
-    if(prev&&prev!==v&&!calm())pageEl(v).animate([{opacity:0},{opacity:1}],{duration:160});
+    if(prev&&prev!==v&&!still())pageEl(v).animate([{opacity:0},{opacity:1}],{duration:160});
     shown=v;wtLive();return}
   $("#rangeCtl").style.display="";
   const W=pageW();
@@ -1934,7 +1980,7 @@ function showView(v){
     const swap=v!==tabK;tabK=v;drawNav();setTabUI(v);markCur(v);
     pageEl(v).appendChild($("#foot"));
     if(ov){stopOv();if(swap)scrollToTab(v,false);
-      if(calm())ov.hidden=true;
+      if(still())ov.hidden=true;
       else{ovAnims=[ov.animate([{transform:"translateX(0)"},{transform:`translateX(${W}px)`}],{duration:380,easing:IOS,fill:"forwards"}),
           pageEl(v).animate([{transform:`translateX(${-W*PAR}px)`},{transform:"translateX(0)"}],{duration:380,easing:IOS})];
         ovAnims[0].onfinish=()=>{stopOv();if(!isTab(S.view))return;ov.hidden=true}}}
@@ -1946,7 +1992,7 @@ function showView(v){
     if(prev!==v)el.scrollTop=0;
     render();drawNav();setTabUI(tabK);markCur(tabK);el.appendChild($("#foot"));
     if(!prev)scrollToTab(tabK,false);
-    else if(prev!==v&&!calm()){
+    else if(prev!==v&&!still()){
       ovAnims=[el.animate([{transform:`translateX(${W}px)`},{transform:"translateX(0)"}],{duration:420,easing:IOS}),
         pageEl(tabK).animate([{transform:"translateX(0)"},{transform:`translateX(${-W*PAR}px)`}],{duration:420,easing:IOS})];
       ovAnims[0].onfinish=stopOv}
@@ -1989,18 +2035,23 @@ function pagerInit(){const pg=pagesEl();
   matchMedia("(max-width:899px)").addEventListener("change",()=>{if(!D)return;const v=S.view;shown=null;VIEWS.forEach(([k])=>pageEl(k).style.transform="");showView(v)});
   if(document.fonts)document.fonts.ready.then(headerMetrics);headerMetrics()}
 function route(){if(!D)return;const h=decodeURIComponent(location.hash.slice(1)); // still loading: boot() comes back here with the data
-  if(h==="live"){S.live=true;S.rc=null;S.grid=false;S.bd=false;S.wp=false;S.race=false;S.close=false;S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();liveTick();return}
+  // a player's card goes over whatever is open and leaves it as it is. pd: how many cards in a row led here
+  if(h.startsWith("p/")){const was=S.pd||0,n=(history.state||{}).pd||was+1;history.replaceState({...history.state,pd:n},"");S.pd=n;S.player=h.slice(2);if(!shown)showView(S.view);openCard(n<was?-1:1);return}
+  // anything else: get it ready under the card, then put the card away
+  S.player=null;S.pd=0;routeTo(h);closeCard()}
+function routeTo(h){
+  if(h==="live"){S.live=true;S.rc=null;S.grid=false;S.bd=false;S.wp=false;S.race=false;S.close=false;S.teamPg=null;if(!shown)showView(S.view);openSheet();liveTick();return}
   S.live=false;S.al=null;S.grid=false;S.rc=null;S.race=false;S.close=false;S.bd=false;S.wp=false;
-  if(h==="closer"){S.close=true;S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();liveTick();return}
-  if(h==="news"){history.replaceState(null,"","#roster");S.player=null;S.teamPg=null;closeSheet();showView("roster");const R=rcDays()[0];if(R&&!$("#ann"))annOpen(R);return}
-  if(h==="race"){S.race=true;S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();return}
-  if(h==="grid"){S.grid=true;S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();return}
-  if(h==="watch"){S.wp=true;S.wl=[...ME.watch.keys()];S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();return}
-  if(h==="builds"){S.bd=true;S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();return}
-  if(h==="recap"){S.rc=S.rcDay||"last";S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();return}
-  if(h==="alerts"||/^a\/\d+$/.test(h)){S.al=h==="alerts"?"list":+h.slice(2);S.player=null;S.teamPg=null;if(!shown)showView(S.view);alertsLoad(true);openSheet();return}
-  if(h.startsWith("p/")||h.startsWith("t/")){if(h[0]==="p"){S.player=h.slice(2);S.teamPg=null}else{S.teamPg=+h.slice(2);S.player=null}if(!shown)showView(S.view);openSheet();return}
-  S.player=null;S.teamPg=null;S.depth=0;closeSheet();closeMenu();
+  if(h==="closer"){S.close=true;S.teamPg=null;if(!shown)showView(S.view);openSheet();liveTick();return}
+  if(h==="news"){history.replaceState(null,"","#roster");S.teamPg=null;closeSheet();showView("roster");const R=rcDays()[0];if(R&&!$("#ann"))annOpen(R);return}
+  if(h==="race"){S.race=true;S.teamPg=null;if(!shown)showView(S.view);openSheet();return}
+  if(h==="grid"){S.grid=true;S.teamPg=null;if(!shown)showView(S.view);openSheet();return}
+  if(h==="watch"){S.wp=true;S.wl=[...ME.watch.keys()];S.teamPg=null;if(!shown)showView(S.view);openSheet();return}
+  if(h==="builds"){S.bd=true;S.teamPg=null;if(!shown)showView(S.view);openSheet();return}
+  if(h==="recap"){S.rc=S.rcDay||"last";S.teamPg=null;if(!shown)showView(S.view);openSheet();return}
+  if(h==="alerts"||/^a\/\d+$/.test(h)){S.al=h==="alerts"?"list":+h.slice(2);S.teamPg=null;if(!shown)showView(S.view);alertsLoad(true);openSheet();return}
+  if(h.startsWith("t/")){S.teamPg=+h.slice(2);if(!shown)showView(S.view);openSheet();return}
+  S.teamPg=null;S.depth=0;closeSheet();closeMenu();
   if(h==="free-agents"){S.pmode="avail";showView("players");return}if(h==="hot"||h==="top"){S.pmode=h;showView("players");return}
   showView(VIEWS.some(v=>v[0]===h)?h:"roster")}
 window.addEventListener("hashchange",route);
@@ -2544,7 +2595,8 @@ function render(){
   bdBtn();
   ({roster:vRoster,players:vPlayers,league:vLeague,schedule:vSchedule,matchup:vMatchup,trade:vTrade})[S.view]();
   VIEWS.forEach(([k])=>{if(k!==S.view)dirty.add(k)});dirty.delete(S.view);flushDirty();
-  if((S.player||S.teamPg!=null||S.al!=null||S.rc!=null||S.race||S.close||S.bd||S.grid||S.wp)&&!$("#sheet").hidden)vSheet();
+  if((S.teamPg!=null||S.al!=null||S.rc!=null||S.race||S.close||S.bd||S.grid||S.wp)&&!$("#sheet").hidden)vSheet();
+  if(cdOn())vPlayer();
   drawHead(S.view);
   if(S.menu)renderMenu();
   syncSegs();
@@ -2763,7 +2815,7 @@ function muDraw(){const M=muOn()?matchCalc():null,el=$("#mub"),was=!!LV.on,on=!!
   muPlace()}
 /* where it sits: gone, at the bottom of a page that covers the tab bar (low), or small while you scroll down (mini) */
 let muPpMini=false;
-function muPlace(){const el=$("#mub"),sh=$("#sheet"),sheet=!sh.hidden&&!sh.dataset.closing,low=sheet||!$("#srch").hidden&&!$("#srch").classList.contains("closing"),off=!LV.on||sheet&&S.live,was=el.classList.contains("off");
+function muPlace(){const el=$("#mub"),sh=$("#sheet"),card=cdOn(),sheet=card||!sh.hidden&&!sh.dataset.closing,low=sheet||!$("#srch").hidden&&!$("#srch").classList.contains("closing"),off=!LV.on||sheet&&S.live&&!card,was=el.classList.contains("off");
   if(was&&!off){el.style.transition="none";el.classList.toggle("low",low);el.classList.toggle("mini",low?muPpMini:$("#tabbar").classList.contains("mini"));el.offsetWidth;el.style.transition="";
     el.classList.add("pop");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("pop"),640)}
   el.classList.remove("drag");el.style.transform="";el.classList.toggle("off",off);if(off){el.classList.remove("pop");return}
@@ -3331,6 +3383,9 @@ function vMatchup(){
 const IOS="cubic-bezier(.32,.72,0,1)";
 const isMobile=()=>matchMedia("(max-width:899px)").matches;
 const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cdOn=()=>{const c=$("#pcs");return !c.hidden&&!c.dataset.closing}; // a player's card is open
+const over=()=>!$("#sheet").hidden||!$("#pcs").hidden;
+const still=()=>calm()||isMobile()&&cdOn(); // the card covers the page: change it at once, the card's own motion shows it
 const PAR=.28; /* how far the page underneath shifts left when a page is pushed */
 let pushed=false,swipe=null,shAnims=[];
 function under(){return [document.querySelector(".app"),$("#tabbar"),$("#srchIsle")]}
@@ -3341,14 +3396,15 @@ function openSheet(){
   const sh=$("#sheet"),pp=$("#pp");const was=!sh.hidden&&!sh.dataset.closing;
   if(sh.dataset.closing){stopSheetAnims();delete sh.dataset.closing}
   sh.hidden=false;document.body.classList.add("lock");
-  if(isMobile()){const ppx=$("#ppx");if(!was)delete sh.dataset.touched;if(!was||sh.dataset.swiped){const park=()=>{if(!sh.dataset.touched&&ppx.scrollLeft<ppx.clientWidth-1)ppx.scrollLeft=ppx.clientWidth};ppx.scrollLeft=ppx.clientWidth;requestAnimationFrame(park);setTimeout(park,450);if(sh.dataset.swiped&&!calm())setUnder(-ppx.clientWidth*PAR,1)}delete sh.dataset.swiped}
-  const key=S.live?"live":S.race?"race":S.grid?"grid":S.bd?"builds":S.wp?"watch":S.close?"closer":S.rc!=null?"recap":S.al!=null?"a"+S.al:S.player?"p"+S.player:"t"+S.teamPg;const fresh=!was||key!==sheetKey;
-  if(fresh){if(was&&sheetKey==="watch")S.wlY=pp.scrollTop;pp.scrollTop=0;pp.classList.remove("scrolled")}
-  sheetKey=key;vSheet();if(fresh&&was&&key==="watch"&&S.navDir<0)pp.scrollTop=S.wlY||0; // back from a player: where you were in the list
+  if(isMobile()){const ppx=$("#ppx");if(!was)delete sh.dataset.touched;if(!was||sh.dataset.swiped){const park=()=>{if(!sh.dataset.touched&&ppx.scrollLeft<ppx.clientWidth-1)ppx.scrollLeft=ppx.clientWidth};ppx.scrollLeft=ppx.clientWidth;requestAnimationFrame(park);setTimeout(park,450);if(sh.dataset.swiped&&!still())setUnder(-ppx.clientWidth*PAR,1)}delete sh.dataset.swiped}
+  const key=S.live?"live":S.race?"race":S.grid?"grid":S.bd?"builds":S.wp?"watch":S.close?"closer":S.rc!=null?"recap":S.al!=null?"a"+S.al:"t"+S.teamPg;const fresh=!was||key!==sheetKey;
+  if(fresh){pp.scrollTop=0;pp.classList.remove("scrolled")}
+  sheetKey=key;if(fresh||!cdOn())vSheet(); // back from a player: this page was under the card the whole time
   if(fresh)muPpMini=false;muPlace();
   const dir=S.navDir||1;S.navDir=1;
   if(!fresh)return;
-  if(isMobile()&&!calm()){
+  if(isMobile()&&still()){if(!was){stopSheetAnims();pushed=true;if(!calm())setUnder(-innerWidth*PAR,1)}}
+  else if(isMobile()){
     const W=innerWidth;
     if(!was){stopSheetAnims();const mv=isMobile()?$("#ppx"):pp;mv.style.transform="";pushed=true;document.body.classList.add("pushing");
       shAnims=[mv.animate([{transform:`translateX(${W}px)`},{transform:"translateX(0)"}],{duration:420,easing:IOS}),
@@ -3357,13 +3413,13 @@ function openSheet(){
       setUnder(-W*PAR,1);shAnims[0].onfinish=()=>document.body.classList.remove("pushing")}
     else $("#ppBody").animate([{transform:`translateX(${dir*W*.6}px)`,opacity:.3},{transform:"translateX(0)",opacity:1}],{duration:380,easing:IOS});
   }else if(was)$("#ppBody").animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:220,easing:IOS});
-  if(!was)setTimeout(()=>$("#pp .x").focus({preventScroll:true}),60)}
+  if(!was&&!cdOn())setTimeout(()=>$("#pp .x").focus({preventScroll:true}),60)}
 function closeSheet(){
   const sh=$("#sheet"),pp=$("#pp");if(sh.hidden||sh.dataset.closing)return;
-  document.body.classList.remove("lock");
-  const mv=isMobile()?$("#ppx"):pp;const done=()=>{stopSheetAnims();sh.hidden=true;delete sh.dataset.closing;muPlace();mv.style.transform="";pp.style.transform="";setUnder(0,"");pushed=false;document.body.classList.remove("pushing")};
+  if($("#pcs").hidden)document.body.classList.remove("lock");
+  const mv=isMobile()?$("#ppx"):pp;const done=()=>{stopSheetAnims();sh.hidden=true;delete sh.dataset.closing;muPlace();mv.style.transform="";pp.style.transform="";setUnder(0,"");pushed=false;if(!cdAnims.length)document.body.classList.remove("pushing")};
   if(sh.dataset.swiped){delete sh.dataset.swiped;done();return}
-  if(isMobile()&&!calm()&&pushed){
+  if(isMobile()&&!still()&&pushed){
     sh.dataset.closing=1;muPlace();const W=innerWidth;const cur=0;document.body.classList.add("pushing");
     const ms=Math.max(180,320*(1-cur/W));
     stopSheetAnims();
@@ -3371,7 +3427,7 @@ function closeSheet(){
       ...under().map(el=>el.animate([{transform:`translateX(${-W*PAR*(1-cur/W)}px)`},{transform:"translateX(0)"}],{duration:ms,easing:IOS,fill:"forwards"})),
       $("#sheet .scrim").animate([{opacity:1-cur/W},{opacity:0}],{duration:ms,easing:IOS,fill:"forwards"})];
     shAnims[0].onfinish=done;swipe=null}
-  else if(!isMobile()&&!calm()){sh.dataset.closing=1;muPlace();sh.classList.add("closing");setTimeout(()=>{sh.classList.remove("closing");done()},230)}
+  else if(!isMobile()&&!still()){sh.dataset.closing=1;muPlace();sh.classList.add("closing");setTimeout(()=>{sh.classList.remove("closing");done()},230)}
   else done()}
 /* swipe back out of a pushed page: the page sits in a native horizontal scroller next to an empty slot, so the phone itself
    tracks the finger, carries the flick and snaps; we only move the page underneath along with it and close once it settles in the empty slot */
@@ -3386,6 +3442,53 @@ function closeSheet(){
   ppx.addEventListener("touchstart",()=>{touch=true;sh.dataset.touched=1;if(!sh.dataset.closing&&shAnims.some(a=>a.playState==="running"))stopSheetAnims()},{passive:true});
   const end=e=>{if(e.touches&&e.touches.length)return;touch=false;clearTimeout(t);t=setTimeout(settle,150)};
   ppx.addEventListener("touchend",end,{passive:true});ppx.addEventListener("touchcancel",end,{passive:true})})();
+
+/* ---------- a player's card (Jan 1): comes up from the bottom over whatever is open, and goes away by dragging it down ----------
+   On a phone the card and an empty slot above it sit in one native vertical scroller that snaps between the two. So the phone itself
+   follows the finger: reading the card, and pulling it down once you're back at its top, are the same scroll, nothing to hand over.
+   All that runs here is the dimming, and closing once the card has come to rest in the empty slot. On a computer it's a side panel. */
+let cdAnims=[],cdKey=null,cdH=0;
+const cdTop=()=>$("#pcx .pcgap").offsetHeight; // the scroll position with the card fully open
+const cdY=()=>Math.max(0,$("#pcx").scrollTop-cdTop()); // how far it has been read
+const cdSettled=()=>Promise.all(cdAnims.filter(a=>a.playState==="running").map(a=>a.finished.catch(()=>{})));
+function cdStop(){const l=cdAnims;cdAnims=[];l.forEach(a=>{try{a.cancel()}catch(e){}});document.body.classList.remove("pushing")}
+function openCard(dir){const cs=$("#pcs"),cx=$("#pcx"),was=cdOn(),fresh=!was||cdKey!==S.player;
+  if(cs.dataset.closing){cdStop();delete cs.dataset.closing;cs.classList.remove("closing")}
+  cs.hidden=false;document.body.classList.add("lock");delete cs.dataset.leaving;if(!was||fresh)delete cs.dataset.touched;
+  const b=$("#pcBack"),nest=S.pd>1;b.innerHTML=ph(nest?"back":"x",nest?20:19,"b");b.setAttribute("aria-label",nest?"Back":"Close");
+  const park=()=>{if(!cs.dataset.touched&&cdOn()&&Math.abs(cx.scrollTop-cdTop())>1)cx.scrollTop=cdTop()};
+  if(fresh){cdH=cdTop();cx.scrollTop=cdH;$("#pc").classList.remove("scrolled","stuck")}
+  cdKey=S.player;vPlayer();if(!fresh)return;
+  park();requestAnimationFrame(park);setTimeout(park,500);muPpMini=false;muPlace();
+  if(!was){if(isMobile()&&!calm()){cdStop();document.body.classList.add("pushing");
+      cdAnims=[cx.animate([{transform:"translateY(100%)"},{transform:"translateY(0)"}],{duration:460,easing:IOS}),cs.querySelector(".scrim").animate([{opacity:0},{opacity:1}],{duration:320,easing:"ease-out"})];
+      cdAnims[0].onfinish=cdStop}
+    setTimeout(()=>{if(cdOn())b.focus({preventScroll:true})},60)}
+  else if(!calm())$("#pcBody").animate([{opacity:0,transform:`translateX(${dir*28}px)`},{opacity:1,transform:"none"}],{duration:280,easing:IOS})}
+function closeCard(){const cs=$("#pcs"),cx=$("#pcx"),sc=cs.querySelector(".scrim");if(cs.hidden||cs.dataset.closing)return;
+  const done=()=>{cdStop();cs.hidden=true;cs.classList.remove("closing");delete cs.dataset.closing;delete cs.dataset.swiped;delete cs.dataset.leaving;sc.style.opacity="";cdKey=null;muPpMini=false;if($("#sheet").hidden&&$("#srch").hidden)document.body.classList.remove("lock");muPlace()};
+  if(cs.dataset.swiped||calm()){done();return}
+  cs.dataset.closing=1;muPpMini=false;muPlace();
+  if(!isMobile()){cs.classList.add("closing");setTimeout(()=>{if(cs.dataset.closing)done()},230);return}
+  cdStop();document.body.classList.add("pushing");const o={duration:320,easing:IOS,fill:"forwards"};
+  cdAnims=[cx.animate([{transform:"translateY(0)"},{transform:"translateY(100%)"}],o),sc.animate([{opacity:sc.style.opacity||1},{opacity:0}],o)];cdAnims[0].onfinish=done}
+/* put the whole card away, also when one player's card led to another */
+function dropCard(){const cs=$("#pcs");if(cs.dataset.leaving||!cdOn())return;cs.dataset.leaving=1;const n=S.pd||1;if(S.depth>=n){S.depth-=n;history.go(-n)}else location.hash=S.view}
+(()=>{const cs=$("#pcs"),cx=$("#pcx"),sc=cs.querySelector(".scrim");let touch=false,t=0,raf=0;
+  const settle=()=>{if(touch||!isMobile()||!cdOn()||!cs.dataset.touched)return;if(cx.scrollTop<2){delete cs.dataset.touched;cs.dataset.swiped=1;dropCard()}};
+  const paint=()=>{raf=0;if(!cdOn())return;const H=cdTop(),y=cx.scrollTop,pc=$("#pc"),r=y-H;
+    pc.classList.toggle("stuck",r>4);pc.classList.toggle("scrolled",r>84);
+    if(LV.on&&isMobile()){const dy=y-(cx._ly??y),max=cx.scrollHeight-cx.clientHeight;cx._ly=y;if(y<=max){const m=r<40?false:dy>3?true:dy<-6?false:muPpMini;if(m!==muPpMini){muPpMini=m;muPlace()}}}
+    if(!H||!cs.dataset.touched||cdAnims.length)return;const q=Math.max(0,Math.min(1,y/H));sc.style.opacity=q;if($("#sheet").hidden&&$("#srch").hidden)muDrag(q)};
+  cx.addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(paint);clearTimeout(t);t=setTimeout(settle,120)},{passive:true});
+  if("onscrollend" in window)cx.addEventListener("scrollend",()=>{clearTimeout(t);settle()});
+  cx.addEventListener("touchstart",()=>{touch=true;cs.dataset.touched=1;if(!cs.dataset.closing&&cdAnims.length)cdStop();
+    // a swipe that starts further down the card only brings you back to its top: nothing to snap to in the empty slot until you're there
+    $("#pcx .pcgap").style.scrollSnapAlign=cdY()>24?"none":""},{passive:true});
+  const end=e=>{if(e.touches&&e.touches.length)return;touch=false;clearTimeout(t);t=setTimeout(settle,150)};
+  cx.addEventListener("touchend",end,{passive:true});cx.addEventListener("touchcancel",end,{passive:true});
+  // the phone turned: keep the same place on the card
+  if(window.ResizeObserver)new ResizeObserver(()=>{if(!cdOn())return;const H=cdTop();if(H!==cdH){const y=cx.scrollTop-cdH;cdH=H;cx.scrollTop=H+Math.max(0,y)}}).observe(cx)})();
 
 /* bottom sheets: iOS spring in, drag down to dismiss */
 let mnT=null,mdrag=null;
@@ -3684,8 +3787,8 @@ function sbTotals(){const T=sbTeams();if(!T||!T[0]||!T[1])return null;return {[T
 /* polling: every 30s while games are live, slower otherwise; only boxes that are on screen */
 function liveWanted(){const out=new Set();const sheet=!$("#sheet").hidden;
   if(muOn())for(const t of sbTeams())if(t)for(const p of t.players)if(p.active&&p.g&&p.g.state!=="pre")out.add(p.g); // the floating bar shows on every page
+  if(cdOn()&&S.glArgs&&LV.games){const g=LV.games[S.glArgs.ab];if(g&&g.state!=="pre")out.add(g)}
   if(sheet&&(S.live||S.close)){const T=sbTeams();if(T)for(const t of T)if(t)for(const p of t.players)if(p.g&&p.g.state!=="pre")out.add(p.g)}
-  else if(sheet&&S.player&&S.glArgs&&LV.games){const g=LV.games[S.glArgs.ab];if(g&&g.state!=="pre")out.add(g)}
   else if(!sheet&&(S.view==="roster"||S.view==="schedule")){const T=sbTeams();if(T)for(const t of T)if(t)for(const p of t.players)if(p.active&&p.g&&p.g.state!=="pre")out.add(p.g)}
   else if(!sheet&&S.view==="league"&&S.lgm==="tot"&&!wtPast())wtGames().forEach(g=>out.add(g));
   return [...out]}
@@ -3709,7 +3812,7 @@ async function lgTick(){if(Date.now()-lgAt<115e3)return;lgAt=Date.now();
     D.score=sc;if(newer(lg,D.league)){if(who(lg)!==who(D.league))lgNew=true;D.league=lg;SIDX=null}
     LV.cats=null}catch(e){}} // a player who left takes his stats along: that's no stat change, so nothing flashes
 // the tabs show rosters as well: redraw them once nothing is open on top and nobody is touching or typing
-function lgDraw(){if(!lgNew||!$("#sheet").hidden||S.menu||pgTouch||S.view==="schedule"&&S.prepOpen!=null||/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||""))return false;
+function lgDraw(){if(!lgNew||over()||S.menu||pgTouch||S.view==="schedule"&&S.prepOpen!=null||/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||""))return false;
   lgNew=false;const y=window.scrollY;render();window.scrollTo(0,y);return true}
 /* what changed since the last look. Every number flashes for its own side: green when it got better, red when it got worse */
 const FLMS=2000,flId=p=>p.pi&&p.pi.id||p.name;
@@ -3737,9 +3840,9 @@ function liveMarks(){const T=sbTeams(),at=Date.now(),day=etDay()+"|"+((D.score||
   LV.cats={c:M.cats,left}}
 function liveRedraw(){const sheet=!$("#sheet").hidden;muDraw();
   if(!LV.busy&&$("#muCard .ldr"))$("#muCard").innerHTML=muCardHTML();
+  if(cdOn()&&S.glArgs&&S.glArgs.got&&$("#glog"))drawLog(S.glArgs.log,S.glArgs.sz);
   if(sheet&&S.live)vLive();
   else if(sheet&&S.close)vClose();
-  else if(sheet&&S.player&&S.glArgs&&S.glArgs.got&&$("#glog"))drawLog(S.glArgs.log,S.glArgs.sz);
   else if(!sheet&&S.view==="roster"&&$("#muCard"))$("#muCard").innerHTML=muCardHTML();
   else if(!sheet)wtDraw()}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&D&&Date.now()-LV.last>15000)liveTick()});
@@ -3892,24 +3995,72 @@ function parseLog(j){if(!j||!j.events)return [];const names=j.names||[],ev=j.eve
 function gameLog(id){if(!GL[id])GL[id]=fetch(`https://site.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/${id}/gamelog`).then(r=>r.ok?r.json():null).then(parseLog).catch(()=>{delete GL[id];return null}).then(v=>{if(v&&GL[id])GL[id].ok=true;return v});return GL[id]}
 /* the space for a game log: no ball when it's already here and only waits for the page to finish sliding in */
 const logWait=id=>ldw(!(id&&GL[id]&&GL[id].ok));
-function openPlayer(name){S.glAll=false;S.depth++;location.hash="p/"+encodeURIComponent(name)}
+function openPlayer(name){if(cdOn()&&S.player===name)return;S.glAll=false;S.depth++;location.hash="p/"+encodeURIComponent(name)}
 function openTeam(id){S.depth++;location.hash="t/"+id}
-function closePlayer(){S.navDir=-1;if(S.depth>0){S.depth--;history.back()}else location.hash=S.view}
+function closePlayer(){const cs=$("#pcs");if(cdOn()){if(cs.dataset.leaving)return;cs.dataset.leaving=1}S.navDir=-1;if(S.depth>0){S.depth--;history.back()}else location.hash=S.view}
 /* from an open page to Trade check. The page may have been opened from search, which is still there underneath it: close that too */
-function goTrade(){S.player=null;S.teamPg=null;S.depth=0;history.replaceState(null,"","#trade");closeSearch(isMobile());closeSheet();showView("trade")}
+function goTrade(){S.player=null;S.pd=0;S.teamPg=null;S.depth=0;history.replaceState(null,"","#trade");closeSearch(isMobile());closeSheet();showView("trade");closeCard()}
 let sheetKey=null;
-function vSheet(){$("#ppAct").innerHTML="";if(S.live)vLive();else if(S.race)vRace();else if(S.grid)vGrid();else if(S.bd)vBuild();else if(S.wp)vWatch();else if(S.close)vClose();else if(S.rc!=null)vRecap();else if(S.al!=null)vAlerts();else if(S.player)vPlayer();else if(S.teamPg!=null)vTeam()}
+function vSheet(){$("#ppAct").innerHTML="";if(S.live)vLive();else if(S.race)vRace();else if(S.grid)vGrid();else if(S.bd)vBuild();else if(S.wp)vWatch();else if(S.close)vClose();else if(S.rc!=null)vRecap();else if(S.al!=null)vAlerts();else if(S.teamPg!=null)vTeam()}
 const split=v=>{const m=/^(\d+)-(\d+)$/.exec(v||"");return m?[+m[1],+m[2]]:[0,0]};
+/* ---------- the top of a player's card: his team's color, a pattern of its own for every team, and his number ----------
+   team: [color, line color, tile width, tile height, path, filled?]. Tiles join without a seam; the lines stay thin and even */
+const mStar=(x,y,r)=>"M"+[...Array(10)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.42:r;return (x+q*Math.cos(a)).toFixed(1)+" "+(y+q*Math.sin(a)).toFixed(1)}).join("L")+"Z";
+const mRing=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
+const mPetal=(x,y,r)=>[...Array(5)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI*2/5,f=(t,q)=>(x+q*Math.cos(t)).toFixed(1)+" "+(y+q*Math.sin(t)).toFixed(1);return `M${x} ${y}C${f(a-.55,r*.9)} ${f(a-.38,r*1.25)} ${f(a,r*.95)}C${f(a+.38,r*1.25)} ${f(a+.55,r*.9)} ${x} ${y}`}).join("");
+const mQuad=(f,w,h)=>f(0,0)+f(w,0)+f(0,h)+f(w,h);
+const MOTIF={
+ATL:["#B80F2A","#FFC94D",28,32,"M0 0Q0 10 14 16Q28 10 28 0M14 0V16M-14 16Q-14 26 0 32Q14 26 14 16Q14 26 28 32Q42 26 42 16M0 16V32M28 16V32"], // feathers
+BOS:["#00733A","#E9F5EC",48,48,"M0 0H48M0 8H24M0 16H24M0 24H48M24 32H48M24 40H48M0 0V48M24 0V48M32 0V24M40 0V24M8 24V48M16 24V48"], // the parquet floor
+BKN:["#202024","#FFFFFF",32,16,"M0 16L16 0M0 8L8 0M8 16L16 8M16 0L32 16M16 8L24 16M24 0L32 8"], // their herringbone floor
+CHA:["#007488","#8FE3EE",24.25,42,"M12.12 0V7L0 14V28L12.12 35V42M12.12 7L24.25 14V28L12.12 35"], // honeycomb
+CHI:["#BE0F38","#000000",11,11,"M5.5 0V11"], // pinstripes
+CLE:["#7A0033","#F5BE4B",24,24,mQuad((x,y)=>mRing(x,y,12),24,24)+mRing(12,12,12)], // chain mail
+DAL:["#0053A8","#C9D6DF",44,44,"M22 0L28 16L44 22L28 28L22 44L16 28L0 22L16 16Z"], // a star quilt
+DEN:["#12294D","#FEC524",48,48,"M0 24L16 4L22 11L28 5L48 24M11 10.5L16 14L19 11M-24 48L-8 28L-2 35L4 29L24 48L40 28L46 35L52 29L72 48M35 34.5L40 38L43 35"], // mountains
+DET:["#1B3FA3","#D5DBE3",32,48,"M3 9a5 5 0 0 1 10 0V15a5 5 0 0 1-10 0ZM3 10H13M8 20V24M19 33a5 5 0 0 1 10 0V39a5 5 0 0 1-10 0ZM19 34H29M24 44V48"], // pistons
+GS:["#1D428A","#FFC72C",56,30,"M0 3Q28 41 56 3M0 29H56M0 3V29M8 12.6V29M16 18.5V29M24 21.6V29M32 21.6V29M40 18.5V29M48 12.6V29"], // the bridge
+HOU:["#B30D2C","#E8ECEF",48,48,mQuad((x,y)=>mRing(x,y,15)+mRing(x,y,8),48,48)+mRing(24,24,15)+mRing(24,24,8)], // orbits
+IND:["#0B2D5F","#FDBB30",26,26,"M0 0H13V13H0ZM13 13H26V26H13Z",1], // the checkered flag
+LAC:["#1B2C6E","#8FC1F0",36,14,"M0 7Q9 0 18 7T36 7"], // waves
+LAL:["#552583","#FDB927","rings"], // ripples on a lake
+MEM:["#35517F","#B9CDEE",26,24,"M0 23L13 3L26 23ZM8 18.5L13 11L18 18.5Z"], // triangles from the jersey trim
+MIA:["#8E002B","#FFB13B",18,48,"M9 0Q17 12 9 24T9 48"], // heat waves
+MIL:["#0A4A25","#EEE1C6",36,24,"M0 0H36M0 12H36M9 0V12M27 12V24"], // cream city bricks
+MIN:["#17406F","#8FD14F",30,44,"M15 2L22 11H18.5L25 20H5L11.5 11H8ZM15 20V23M0 24L7 33H3.5L10 42H-10L-3.5 33H-7ZM30 24L37 33H33.5L40 42H20L26.5 33H23ZM0 42V45M30 42V45"], // pines
+NO:["#102A4E","#D0AE6C",24,40,"M12 0L24 20L12 40L0 20ZM12 10L18 20L12 30L6 20Z"], // harlequin
+NY:["#0B5CA5","#FF9A3D",40,40,[19,13,7].map(r=>`M${20-r} 20A${r} ${r} 0 0 1 ${20+r} 20M${-r} 40A${r} ${r} 0 0 1 ${r} 40M${40-r} 40A${r} ${r} 0 0 1 ${40+r} 40`).join("")], // art deco fans
+OKC:["#0070B4","#FFC857",30,44,"M17 2L7 14H13.5L11 22L21 10H14.5ZM2 24L-8 36H-1.5L-4 44L6 32H-.5ZM32 24L22 36H28.5L26 44L36 32H29.5Z"], // lightning
+ORL:["#0061AE","#DCE4EA",36,36,mStar(9,9,6)+mStar(27,27,6)], // stars
+PHI:["#144399","#FF6F86",48,32,"M0 0H48M0 16H48"+mStar(12,8,4.6)+mStar(36,24,4.6)], // stars and stripes
+PHX:["#311885","#FF8A3D","rays"], // the sun
+POR:["#242124","#F0484C",40,40,"M-20 40L20 0M-14 40L26 0M-8 40L32 0M-2 40L38 0M4 40L44 0M20 40L60 0M26 40L66 0M32 40L72 0M38 40L78 0M-36 40L4 0"], // the five stripes
+SAC:["#5A2D81","#CFC3DF",34,40,"M5 16V5L11 10L17 2L23 10L29 5V16ZM-12 36V25L-6 30L0 22L6 30L12 25V36ZM22 36V25L28 30L34 22L40 30L46 25V36Z"], // crowns
+SA:["#26282C","#D3DBE1",48,48,mQuad((x,y)=>`M${x-16} ${y}H${x-16}V${y-4}H${x-10}V${y-10}H${x-4}V${y-16}H${x+4}V${y-10}H${x+10}V${y-4}H${x+16}V${y+4}H${x+10}V${y+10}H${x+4}V${y+16}H${x-4}V${y+10}H${x-10}V${y+4}H${x-16}ZM${x-4} ${y-4}H${x+4}V${y+4}H${x-4}Z`,48,48)+"M8 24V20H14V14H20V8H28V14H34V20H40V28H34V34H28V40H20V34H14V28H8ZM20 20H28V28H20Z"], // southwest weave
+TOR:["#B40F2E","#17090C",18,26,"M9 0L14 7L4 19L9 26"], // the jagged pinstripes of 1995
+UTAH:["#4E1A86","#8FB8EC",44,40,"M4 40V22a18 18 0 0 1 36 0V40M11 40V22a11 11 0 0 1 22 0V40M18 40V22a4 4 0 0 1 8 0V40M0 40H44"], // arches
+WSH:["#0F2F62","#FF6E80",44,44,mPetal(11,11,9)+mPetal(33,33,9)]}; // cherry blossoms
+function motif(ab){const m=MOTIF[ab];if(!m)return"";const [,ln,w,h,d,fill]=m,line=`fill="none" stroke="${ln}" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"`;
+  // the lake and the sun start behind his head
+  if(w==="rings")return `<svg class="mo mo-c" viewBox="-400 -400 800 800" aria-hidden="true"><g ${line}>${[...Array(26)].map((_,i)=>`<circle r="${14+i*15}"/>`).join("")}</g></svg>`;
+  if(w==="rays")return `<svg class="mo mo-c" viewBox="-400 -400 800 800" aria-hidden="true"><path fill="${ln}" opacity=".38" d="${[...Array(22)].map((_,i)=>{const f=t=>(560*Math.cos(t)).toFixed(1)+" "+(560*Math.sin(t)).toFixed(1);return `M0 0L${f(i*Math.PI/11)}L${f((i+.5)*Math.PI/11)}Z`}).join("")}"/></svg>`;
+  return `<svg class="mo" aria-hidden="true"><defs><pattern id="mo-${ab}" width="${w}" height="${h}" patternUnits="userSpaceOnUse"><path d="${d}" ${fill?`fill="${ln}" opacity=".5"`:line}/></pattern></defs><rect width="100%" height="100%" fill="url(#mo-${ab})"/></svg>`}
+/* first name over last name, smaller when the longer of the two wouldn't fit beside his photo */
+function cardName(name,hc){const i=name.indexOf(" "),a=i<0?"":name.slice(0,i),b=i<0?name:name.slice(i+1),n=Math.max(a.length,b.length);
+  return `<h2 id="pcName" style="--n:${Math.max(n,9)}"><span class="pn">${a?`<span>${esc(a)}</span> `:""}<span>${esc(b)}${hcIcon(hc)}</span></span></h2>`}
+function cardTop(name,team,body,strip){const ab=espn(team),m=MOTIF[ab],no=(pinfo(name,team)||{}).no;
+  $("#pc").style.setProperty("--tc",m?m[0]:"#4B3F86");
+  return `<div class="pk">${motif(ab)}${no?`<b class="pk-no" aria-hidden="true">${esc(no)}</b>`:""}<div class="pk-b">${body||`<div class="pk-t">${cardName(name)}</div>`}</div>${strip||""}</div>`}
 function vPlayer(){
-  if(!D||!S.player)return;const name=S.player;S.ppTeam=null;
+  if(!D||!S.player)return;const name=S.player;
   // the player on screen drawn again (a star, fresh data): the page keeps its height until the log is back, or Safari jumps up
-  const body=$("#ppBody"),old=S.glArgs&&S.glArgs.got&&S.glArgs.name===name&&$("#pp").scrollTop>0&&$("#glog .glw"),left=old?old.scrollLeft:0;
+  const body=$("#pcBody"),old=S.glArgs&&S.glArgs.got&&S.glArgs.name===name&&cdY()>0&&$("#glog .glw"),left=old?old.scrollLeft:0;
   body.style.minHeight=old?body.offsetHeight+"px":"";
   const RK=["season","m1","w2","w1"],R=RK.map(r=>look(ctx(r).idx,name));const [sz,mo,two,one]=R;const base=sz||mo||two||one;
   const real=base?base.name:name;
   const team=(base||{}).team||"",pos=(base||{}).pos||"",hc=hotcold(real),src=photo(real,team);
-  $("#ppTitle").innerHTML=`<span class="pn">${esc(real)}</span>`;
-  if(!base){$("#ppAct").innerHTML=outIcon(name);$("#ppBody").innerHTML=`<div class="hero"><div><h2 id="ppName">${esc(name)}</h2><p class="sub">No ranking data for this player yet.</p></div></div>`;return}
+  $("#pcTitle").innerHTML=`<span class="pn">${esc(real)}</span>`;
+  if(!base){$("#pcAct").innerHTML=outIcon(name);$("#pcBody").innerHTML=cardTop(name,"","")+'<p class="empty">No ranking data for this player yet.</p>';return}
   const own=ownerOf(real),me=myTeam();const mine=own&&(own.id===-1||(me&&own.id===me.id));
   const ownChip=mine?`<span class="own me">On your team</span>`:own?`<span class="own">${esc(own.name)}</span>`:`<span class="own fa">Free agent</span>`;
   const rkc=(r,p,lab)=>`<button class="rkc" data-r="${r}" aria-pressed="${S.range===r}"><small>${lab}</small><div class="badge${p&&p.rank<=25?" top":""}${p?"":" none"}">${p?`<s>#</s><b>${p.rank}</b>`:"<b>–</b>"}</div><small>${p?`${p.g} GP · ${p.min!=null?Math.round(p.min)+"m":"–"}`:"No games"}</small></button>`;
@@ -3926,21 +4077,20 @@ function vPlayer(){
     return `<div class="wkr"><span class="wl">${lab}<br><span style="font-weight:500">${n} G${off===0?" left":""}</span></span>${g.map((x,i)=>x?`<span class="g${ymd(days[i])<today?" past":""}${sm&&sm.get(prev(days[i]))?" b2b":""}">${x[2]?"":"@"}${esc(x[1])}</span>`:'<span class="no"></span>').join("")}</div>`};
   const dayHead=`<div class="wkr"><span></span>${weekDays(0).map(d=>`<span class="dy${ymd(d)===today?" today":""}">${d.toLocaleDateString([], {weekday:"short"}).slice(0,2)}</span>`).join("")}</div>`;
   const id=espnId(real,team);
-  $("#ppAct").innerHTML=(own&&me?`<button class="ib" data-trade="${esc(real)}" aria-label="${mine?"Trades sending":"Trades for"} ${esc(real)}${mine?" away":""}">${ph("trade",21)}</button>`:"")+outIcon(real)+starBtn(real);
-  $("#ppBody").innerHTML=`
-<div class="hero wst"><div class="av"><div class="ph${pz(real)}">${src?`<img src="${esc(src)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(ini(real))}'))">`:esc(ini(real))}</div></div>
-<div><h2 id="ppName"><span class="pn">${esc(real)}</span>${hcIcon(hc)}</h2><div class="meta">${esc(tm3(team))} · ${esc(pos)} ${injTag(base.inj,real,team)}</div>${ownChip}</div>${mine?"":outBtn(outLink("player",real),"gobt",own?"Trade":"Add",(own?"Trade for ":"Add ")+real+" in the league app")}</div>
-${unoffNote(base.inj,real,team)}${injCard(real,team)}<div class="rks">${rkc("season",sz,"Season")}${rkc("m1",mo,"1M")}${rkc("w2",two,"2W")}${rkc("w1",one,"1W")}</div>${bdNote(real)}
+  $("#pcAct").innerHTML=(own&&me?`<button class="ib" data-trade="${esc(real)}" aria-label="${mine?"Trades sending":"Trades for"} ${esc(real)}${mine?" away":""}">${ph("trade",21)}</button>`:"")+outIcon(real)+starBtn(real);
+  $("#pcBody").innerHTML=`
+${cardTop(real,team,`${src?`<img class="pk-im" src="${esc(src)}" alt="" onerror="this.remove()">`:""}<div class="pk-t">${cardName(real,hc)}<div class="meta">${esc((D.teams[espn(team)]||{}).name||tm3(team))} · ${esc(pos)}</div><div class="pk-o">${ownChip}${injTag(base.inj,real,team)}${mine?"":outBtn(outLink("player",real),"gobt",own?"Trade":"Add",(own?"Trade for ":"Add ")+real+" in the league app")}</div></div>`,`<div class="rks">${rkc("season",sz,"Season")}${rkc("m1",mo,"1M")}${rkc("w2",two,"2W")}${rkc("w1",one,"1W")}</div>`)}
+${unoffNote(base.inj,real,team)}${injCard(real,team)}${bdNote(real)}
 ${muCard(real,team)}${trendCard(real)}${noteCard(real)}
 <h3><span>Hot categories</span><small>last 2 weeks vs season</small></h3>${hcs}
 <h3><span>Per game</span></h3>${prof}
 <h3><span>Schedule</span><small>underline = back-to-back</small></h3>${dayHead}${wk(0,"This wk")}${wk(1,"Next wk")}
 <h3><span>Minutes</span><small id="minSub">last 15 games</small></h3><div id="minChart">${logWait(id)}</div>
 <h3><span>Game log</span><small id="glSub"></small></h3><div id="glog">${logWait(id)}</div>`;
-  drawTrends($("#ppBody"));
+  drawTrends($("#pcBody"));
   S.glArgs={name,ab:(pinfo(real,team)||{}).team||espn(team),id,log:[],sz};
   if(!id){$("#minChart").innerHTML=$("#glog").innerHTML='<p class="hint">Game log isn\'t available for this player.</p>';return}
-  gameLog(id).then(log=>pushSettled().then(()=>log)).then(log=>{if(S.player!==name){body.style.minHeight="";return}
+  gameLog(id).then(log=>cdSettled().then(()=>log)).then(log=>{if(S.player!==name){body.style.minHeight="";return}
     if(!log){body.style.minHeight="";$("#minChart").innerHTML=$("#glog").innerHTML='<p class="hint">Couldn\'t load the game log. Check your connection.</p>';return}
     S.glArgs.log=log;S.glArgs.got=true;
     if(!log.length)$("#minChart").innerHTML='<p class="hint">No games played yet this season.</p>';else drawMinutes(log,sz);
@@ -4070,7 +4220,7 @@ function drawSearch(){const q=$("#q").value;$("#qx").hidden=!q;let h="";
 let srT=null;
 function openSearch(){const el=$("#srch");clearTimeout(srT);el.classList.remove("closing");el.hidden=false;document.body.classList.add("lock");drawSearch();muPlace();$("#q").focus({preventScroll:true})}
 /* now: drop it at once instead of fading it out, for when a full-screen page is still covering it */
-function closeSearch(now){const el=$("#srch");if(el.hidden)return;$("#q").blur();document.body.classList.remove("lock");clearTimeout(srT);if(now){el.hidden=true;el.classList.remove("closing");muPlace();return}el.classList.add("closing");muPlace();srT=setTimeout(()=>{el.hidden=true;el.classList.remove("closing")},200)}
+function closeSearch(now){const el=$("#srch");if(el.hidden)return;$("#q").blur();if(!over())document.body.classList.remove("lock");clearTimeout(srT);if(now){el.hidden=true;el.classList.remove("closing");muPlace();return}el.classList.add("closing");muPlace();srT=setTimeout(()=>{el.hidden=true;el.classList.remove("closing")},200)}
 
 $("#searchBtn").innerHTML=ph("search",20);$("#srchIsle").innerHTML=ph("search",25);$("#qic").innerHTML=ph("search",18);$("#qx").innerHTML=ph("x",14,"b");
 document.querySelectorAll("[data-refresh]").forEach(b=>b.innerHTML=ph("refresh",19));
@@ -4102,6 +4252,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-hreset]")){Object.assign(S.hc,{pos:"All",win:"w2",avail:"all",cat:-1,min:3,ok:0});S.faNeed=false;save();render();return}
   const pm=e.target.closest("[data-pm]");if(pm){S.pmode=pm.dataset.pm;if(S.pmode==="hot"||S.pmode==="cold")S.sort.hc={k:"trend",d:S.pmode==="cold"?1:-1};save();S.anim=true;render();return}
   if(e.target.closest("#themeBtn")){const t=theme();setTheme(t==="system"?"light":t==="light"?"dark":"system");return}
+  if(e.target.closest("[data-pcx]")){dropCard();return}
   if(e.target.closest("[data-close]")){closePlayer();return}
   const rc=e.target.closest(".rkc[data-r]");if(rc){S.range=rc.dataset.r;save();render();return}
   if(e.target.closest("#glMore")){S.glAll=!S.glAll;drawLog(S.glArgs.log,S.glArgs.sz);return}
@@ -4600,7 +4751,7 @@ const rcDays=()=>((D&&D.recap)||{}).days||[];
 /* the announcement: the day on one card over the dimmed app. It opens by itself once per game day */
 const annSeen=d=>{try{if(d)localStorage.setItem("hoops-pop",d);return localStorage.getItem("hoops-pop")||""}catch(e){return "9"}};
 const rcAgo=d=>Math.round((new Date(etDay()+"T12:00:00")-new Date(d+"T12:00:00"))/864e5);
-function recapPop(){const d=rcDays()[0];if(!d||annSeen()>=d.d||$("#ann")||!$("#sheet").hidden||S.menu||!$("#srch").hidden)return;
+function recapPop(){const d=rcDays()[0];if(!d||annSeen()>=d.d||$("#ann")||over()||S.menu||!$("#srch").hidden)return;
   const h=location.hash.slice(1);if(rcAgo(d.d)>3||(h&&!isTab(h)))return;
   annOpen(d)}
 const ANU=["FG","FT","3PM","PTS","REB","AST","STL","BLK"];
@@ -4632,7 +4783,7 @@ ${J.length?`<button class="anr anj" data-anf="inj"><span class="ank"><small>${ph
 function annOpen(R){const el=document.createElement("div");el.id="ann";el.className="ann";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Daily recap");el.tabIndex=-1;
   el.innerHTML=annHTML(R);const box=el.querySelector(".anc"),back=document.activeElement;let shut=false,moved=-1e3;
   const close=then=>{if(shut)return;shut=true;annSeen(R.d);document.removeEventListener("keydown",key,true);el.classList.add("out");if(then)then();
-    setTimeout(()=>{el.remove();if($("#sheet").hidden)document.body.classList.remove("lock");if(!then&&back&&back.focus)back.focus({preventScroll:true})},calm()?0:220)};
+    setTimeout(()=>{el.remove();if(!over())document.body.classList.remove("lock");if(!then&&back&&back.focus)back.focus({preventScroll:true})},calm()?0:220)};
   const key=e=>{if(e.key==="Escape")close();else if(e.key==="Tab"){const f=[...el.querySelectorAll("button")],i=f.indexOf(document.activeElement);f[(i+(e.shiftKey?(i<0?0:-1):1)+f.length)%f.length].focus()}else return;e.preventDefault();e.stopPropagation()};
   el.addEventListener("click",e=>{e.stopPropagation();if(performance.now()-moved<350)return;const p=e.target.closest("[data-anp]");
     if(e.target.closest(".anq")||!e.target.closest(".anc"))close();
@@ -4647,7 +4798,7 @@ function annOpen(R){const el=document.createElement("div");el.id="ann";el.classN
   // wait briefly for the photos so the card arrives complete
   const im=[...el.querySelectorAll("img")];im.forEach(i=>i.loading="eager");
   hdWait(Promise.race([Promise.all(im.map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,1200))])).then(()=>{
-    if(!$("#sheet").hidden||S.menu||!$("#srch").hidden||$("#ann")){document.removeEventListener("keydown",key,true);return}
+    if(over()||S.menu||!$("#srch").hidden||$("#ann")){document.removeEventListener("keydown",key,true);return}
     document.body.appendChild(el);document.body.classList.add("lock");void el.offsetWidth;el.classList.add("up");countUp(el);el.focus({preventScroll:true})})}
 const rcMine=n=>{const o=ownerOf(n),me=myTeam();return !!o&&(o.id===-1||(!!me&&o.id===me.id))};
 const rcOpp=o=>o[0]==="@"?"@"+tm3(o.slice(1)):"vs "+tm3(o.slice(3));
