@@ -1588,9 +1588,9 @@ p .pn{font:inherit;letter-spacing:inherit;text-transform:none}
 .sg .g5>b{background:var(--acc);color:var(--bg);font-weight:700}.sg .g4>b{background:rgba(var(--accrgb),.24)}.sg .g3>b{background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--mute)}.sg .g2>b{color:var(--bad)}.sg .g0>b{color:var(--mute)}
 [data-sgc].now>b{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 70%,transparent)}.sg-r>.p1{border-left:1px solid var(--line)}
 @media (hover:hover){.sg [data-sgc]:hover>b{background:rgba(var(--accrgb),.4)}.sg .g5:hover>b{background:var(--acc)}}
-/* blowouts: the word on finished games, the wind where there's only room for a mark */
+/* blowouts: a wind mark, or the word where there's room for it (scoreboard) */
 .blo{display:inline-block;margin-left:6px;padding:0 5px;border-radius:5px;background:rgba(var(--accrgb),.2);color:var(--acc);font-size:10px;line-height:15px;font-style:normal;font-weight:700;letter-spacing:.01em;vertical-align:1px}
-.glog .blo{margin-left:5px;padding:0 3.5px;border-radius:4px;font-size:8.5px;line-height:12px}
+.glog .blw{margin-left:5px;vertical-align:-2px}.glog .blw svg{width:13px;height:13px}#glSub .blw{margin:0 5px 0 12px;vertical-align:-2px}
 .blw{display:inline-flex;color:var(--vio);vertical-align:-1.5px;margin-left:3px}.blw svg,.blk svg,.bl-up svg{display:block;flex:none}
 .sched .g .blw{position:absolute;right:-8px;top:-7px;margin:0}.sched .g .gq+.blw{right:auto;left:-9px}
 .blk{display:flex;align-items:center;gap:6px;margin:12px 0 0 16px;font-size:12.5px;color:var(--mute)}.blk svg{color:var(--vio)}
@@ -2034,7 +2034,7 @@ const blRisk=m=>m==null?0:1/(1+Math.exp(1.134-.2287*(Math.abs(m)/10)**3)),blHi=g
 /* what that does to a player's stat line, against an average game, from 30,000 of them: regulars lose minutes in a blowout (28+ a game
    play 13% less), players who get under 25 gain some when one is likely, and everyone does a bit more per minute for the favourite */
 const blF=(min,m)=>{if(m==null)return 1;const p=blRisk(m)-.27,c=x=>Math.max(0,Math.min(1,x));return 1+(.4*c((25-(min||0))/8)-.127*c(((min||0)-25)/7))*p+.0139*m/10};
-const blTag='<i class="blo">Blowout</i>',blMark=(t="Blowout risk")=>`<i class="blw" role="img" aria-label="${t}" title="${t}">${ph("wind",11,"b")}</i>`;
+const blTag='<i class="blo">Blowout</i>',blMark=(t="Blowout risk")=>`<i class="blw"${t?` role="img" aria-label="${t}" title="${t}"`:""}>${ph("wind",11,"b")}</i>`;
 const blPct=g=>Math.round(blRisk(blUp(g))*100)+"%",
   blBy=g=>{const m=Math.abs(blUp(g));return D.blow.next[g[4]][1]?+m.toFixed(1):"about "+Math.round(m)}; // a worked-out line is only good to a few points
 function gamesLeft(team){const days=weekDays(0),today=etDay(),now=Date.now();return games(team,days).filter((g,i)=>{if(!g)return false;const d=ymd(days[i]);if(d!==today)return d>today;return !D.score||!g[3]||new Date(g[3]).getTime()>now}).length}
@@ -3970,16 +3970,17 @@ function drawLog(log,sz){
   const html=[];
   for(const r of up){const d=new Date(r.date);const t=r.date.length>10?`${d.toLocaleDateString([], {weekday:"short"})} ${tipTxt(r.date)}`:"";r.date=r.day;html.push(`<tr class="up">${first(r,esc(t))}${blHi(r.g)?`<td colspan="${C.length}" class="bl-up"><span>${ph("wind",13,"b")}${blPct(r.g)} blowout risk</span></td>`:blank}</tr>`)}
   for(const r of now){if(r.kind==="dnp"){html.push(`<tr class="dnp">${first(r,`DNP · ${esc(r.why||"")}`)}${C.map(()=>"<td>–</td>").join("")}</tr>`);continue}
-    const sub=`<i class="ld"></i>${esc(r.st.t)}${r.st.cls==="live"?", ":" "}${esc(r.st.s.replace(/ (vs|@) .*$/,""))}${r.st.cls==="fin"&&blWas(r.id,r.st.t)?blTag:""}`;
+    const sub=`<i class="ld"></i>${esc(r.st.t)}${r.st.cls==="live"?", ":" "}${esc(r.st.s.replace(/ (vs|@) .*$/,""))}${r.st.cls==="fin"&&blWas(r.id,r.st.t)?blMark("Blowout"):""}`;
     const b=r.b,x=b?{gs:b.gs,s:{minutes:String(b.min).replace(/:\d\d$/,""),"fieldGoalsMade-fieldGoalsAttempted":`${b.fgm}-${b.fga}`,"freeThrowsMade-freeThrowsAttempted":`${b.ftm}-${b.fta}`,"threePointFieldGoalsMade-threePointFieldGoalsAttempted":`${b.tpm}-${b.tpa||0}`,points:b.pts,totalRebounds:b.reb,assists:b.ast,steals:b.stl,blocks:b.blk,turnovers:b.to}}:null;
     html.push(`<tr class="${r.st.cls==="live"?"lvrow":""}">${first(r,sub,r.st.cls==="live"?"live":"")}${x?C.map(c=>cell(x,c,r.st.cls==="live",true)).join(""):blank}</tr>`)}
-  for(const r of pastShown){if(r.kind==="dnp"){const res=r.res?r.res.replace(" ",", "):"";html.push(`<tr class="dnp">${first(r,`<span class="${res[0]||""}">${esc(res)}</span> · DNP${blWas(r.g[4],r.res)?blTag:""}`)}${C.map(()=>"<td>–</td>").join("")}</tr>`);continue}
-    const x=r.x,dnp=!(+x.s.minutes>0);html.push(`<tr class="${dnp?"dnp":""}">${first(r,`<span class="${esc(x.res)}">${esc(x.res)}</span>, ${esc(x.score)}${blWas(x.id,x.score)?blTag:""}`)}${C.map(c=>cell(x,c)).join("")}</tr>`)}
+  for(const r of pastShown){if(r.kind==="dnp"){const res=r.res?r.res.replace(" ",", "):"";html.push(`<tr class="dnp">${first(r,`<span class="${res[0]||""}">${esc(res)}</span> · DNP${blWas(r.g[4],r.res)?blMark("Blowout"):""}`)}${C.map(()=>"<td>–</td>").join("")}</tr>`);continue}
+    const x=r.x,dnp=!(+x.s.minutes>0);html.push(`<tr class="${dnp?"dnp":""}">${first(r,`<span class="${esc(x.res)}">${esc(x.res)}</span>, ${esc(x.score)}${blWas(x.id,x.score)?blMark("Blowout"):""}`)}${C.map(c=>cell(x,c)).join("")}</tr>`)}
   const miss=past.filter(r=>r.kind==="dnp").length;
   const gs=played.map(started).filter(v=>v!=null);
   // last 5, oldest to newest: filled = started, hollow = off the bench
   const f5=l5.map(started).reverse(),l5s=f5.length&&f5.every(v=>v!=null)?`<span class="gs5" role="img" aria-label="Started ${f5.reduce((a,b)=>a+b,0)} of the last ${f5.length}, oldest to newest: ${f5.map(v=>v?"started":"bench").join(", ")}">${f5.map(v=>`<i class="gsd${v?"":" bn"}"></i>`).join("")}</span>`:"";
   $("#glSub").innerHTML=gs.length?`<i class="gsd"></i>Started ${gs.reduce((a,b)=>a+b,0)} of ${gs.length}`:`${played.length} games${miss?` · ${miss} missed`:""}`;
+  if(html.some(h=>h.includes('title="Blowout"')))$("#glSub").insertAdjacentHTML("beforeend",blMark("")+"Blowout"); // what the mark means
   const body=`${l5.length?`<tr class="avg"><td>Last ${l5.length} avg${l5s}</td>${C.map(c=>`<td>${c[2]===4&&UG===false?ldr("sm"):avg(c)}</td>`).join("")}</tr>`:""}${html.join("")}`;
   const more=past.length>10?`<button class="btn more" id="glMore">${S.glAll?"Show last 10":"Show all "+past.length+" games"}</button>`:"";
   // a live game redraws this every 30 seconds: only the rows change, so a swipe goes on and the columns in view stay
