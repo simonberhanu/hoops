@@ -1090,6 +1090,13 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .ij2g i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .ij2g .o i{background:rgba(var(--neg),.18);color:var(--bad)}.ij2g .r i{background:rgba(var(--pos),.2);color:var(--good)}.ij2g .q i{background:none;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 40%,transparent)}
 .ij2g small{font-size:12.5px;font-weight:600;color:var(--mute)}
+.ij2s{margin-top:14px;padding-top:13px;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.ij2h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:var(--mute)}.ij2h b{font-weight:600}.ij2h small{font-size:12.5px}
+.ij2p{display:grid;grid-template-columns:repeat(2,minmax(max-content,1fr));gap:12px;margin-top:10px}
+.ij2p button{display:flex;align-items:center;gap:9px;min-width:0;margin:-4px 0;padding:4px 0;border:0;background:none;color:inherit;font:inherit;text-align:left}
+.ij2p button>span:last-child{min-width:0}.ij2p .mu-av,.ij2p .av{width:36px;height:36px}.ij2p .pn{display:block;font-size:15.5px}
+.ij2p small{display:block;margin-top:4px;font-size:13.5px;color:var(--mute);white-space:nowrap}.ij2p em{font-style:normal;font-weight:700;color:var(--good)}
+@media(max-width:359px){.ij2p{grid-template-columns:1fr 1fr}.ij2p .pn{white-space:normal}}
 .ij2v{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:13px;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent);font-size:15px}
 .ij2v b{flex:none;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px}
 .ij2v.hold b{background:rgba(var(--pos),.18);color:var(--good)}.ij2v.drop b{background:rgba(var(--neg),.18);color:var(--bad)}
@@ -3527,6 +3534,13 @@ function irCall(name,F){const me=myTeam(),L=D.league||{};if(!me)return null;cons
   const hold=me1.aft*Math.max(0,me1.v-sv),stream=me1.miss*1.15*Math.max(0,sv-base);
   if(keepSet().has(r.name))return ["Hold","On your keep list"];
   return hold>=stream?["Hold","Worth a bench spot"]:["Drop","Streaming his spot is better"]}
+/* who steps in: the teammate who should gain the most minutes, and the one who should gain the most usage (else the next one
+   for minutes). Worked out in scripts/fetch_usage.py; teammates who are out themselves are skipped. Two at most, one number each */
+function stepIn(name,team,I){const F=(D.usage||{}).fill,f=F&&F[espnId(name,team||I.e.t)];if(!f)return "";
+  const ok=([id,,n],u)=>{const p=idPl(id);if(!p||p.team!==espn(team||I.e.t))return null;const J=irInfo(p.name,p.team);return J&&/^(O|INJ|OFS|D)$/.test(J.yc)?null:{id,p,n,u,c:J&&J.yc==="Q"?"Q":""}};
+  const M=f.m.map(r=>({...ok(r),v:r[1]})).filter(x=>x.p),U=f.u.map(r=>({...ok(r,1),v:r[1]})).filter(x=>x.p);
+  const a=M[0]||U[0];if(!a)return "";const b=U.find(x=>x.id!==a.id)||M.find(x=>x.id!==a.id),L=[a,b].filter(Boolean).sort((x,y)=>x.u===y.u?y.v-x.v:0),n=Math.min(...L.map(x=>x.n));
+  return `<div class="ij2s"><div class="ij2h"><b>${I.out||/^(O|INJ|OFS)$/.test(I.yc)?"While he's out":"If he sits"}</b><small>${n?`${n} games without him`:"estimate"}</small></div><div class="ij2p">${L.map(x=>`<button data-pl="${esc(x.p.name)}" aria-label="${esc(`${x.p.name}, ${x.v} ${x.u?"points of usage":"minutes"} more`)}"><span class="mu-av">${muFace(x.id,x.p.name,x.c)}</span><span>${pn(x.p.name)}<small><em>+${x.v}${x.u?"%":""}</em> ${x.u?"usage":"min"}${D.league&&!ownerOf(x.p.name)?" · FA":""}</small></span></button>`).join("")}</div></div>`}
 // the injury card: what it is, his status, the expected return, then the next games (or hold/drop for a long absence)
 function irCard(name,team){const I=irInfo(name,team);if(!I||I.yc==="P")return "";const {e}=I,today=etDay();
   const F=I.ofs||I.far?irFantasy(I,name,team):null,long=!!F&&(I.ofs||F.miss>=5),why=e.why||"inj",rest=why!=="inj";
@@ -3541,7 +3555,7 @@ function irCard(name,team){const I=irInfo(name,team);if(!I||I.yc==="P")return ""
   const st=(g,i)=>back?(g[0]<back[0]?"o":g===back?"r":I.states[i]==="q"?"q":"u"):i<3&&/^[oq]$/.test(I.states[i])?I.states[i]:"u";
   const games=!long&&!I.ofs&&(back||!out)?`<div class="ij2g">${left.slice(0,5).map((g,i)=>{const x=st(g,i);return `<div class="${x}"><i>${{o:"✕",r:"✓",q:"?",u:""}[x]}</i><small>${g[0]===today?"Today":IRWD(g[0])}</small></div>`}).join("")}</div>`:"";
   const call=long&&F.call?`<div class="ij2v ${F.call[0].toLowerCase()}"><b>${F.call[0]}</b><span>${esc(F.call[1])}${F.late?"":` · ${F.reg+F.pof} games after`}</span></div>`:"";
-  return `<div class="ij2 k-${rest?"rest":"inj"}"><div class="ij2t"><span class="ij2i">${ph(rest?"moon":"aid",20,"f")}</span><div class="ij2b"><b>${esc(what)}</b><small>${esc(sub)}</small></div>${when}</div>${games}${call}</div>`}
+  return `<div class="ij2 k-${rest?"rest":"inj"}"><div class="ij2t"><span class="ij2i">${ph(rest?"moon":"aid",20,"f")}</span><div class="ij2b"><b>${esc(what)}</b><small>${esc(sub)}</small></div>${when}</div>${games}${call}${stepIn(name,team,I)}</div>`}
 function injCard(name,team){if(D.injreport&&D.injreport.p){return irCard(name,team)}const I=injInfo(name,team);if(!I)return "";
   const head=I.kind==="q"?(I.lab==="D"?"Doubtful":"Questionable"):I.lab==="Season"?"Out for the season":I.lab==="Indef."?"Out indefinitely":"Out";
   const est=I.kind==="q"?"May miss the next game":I.lab==="Season"||I.lab==="Indef."?`Misses the rest of the schedule (${I.left} games)`:`Expected to miss ~${Math.ceil(I.miss)} game${Math.ceil(I.miss)>1?"s":""}`;
@@ -3579,12 +3593,14 @@ function roleFor(who,team,name){if(!who||!who.n)return null;const last=muLast(wh
   const back=left.find(g=>g[0]>=ret)||null;
   const me=irInfo(name,team),from=me&&me.out&&me.ret||today; // games he misses himself don't count
   return {...out,I,n:left.filter(g=>g[0]>=from&&g[0]<ret).length,back}}
+// a teammate's photo with his status in the corner
+function muFace(id,n,code){const p=idPl(id),src=p&&p.photo;return `<div class="av"><div class="ph${pz(n)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(n))}'))">`:esc(ini(n))}</div></div>${code?`<i class="mu-c">${code}</i>`:""}`}
 // the card: this week's minutes and usage, then one line per reason: who, for how long, and what it's worth (two at most)
 function muCard(name,team,opt={}){const W=muWhy(name,team);if(!W)return "";
   const sz=look(ctx("season").idx,name),one=look(ctx("w1").idx,name),R=W.role;
   const top=(ic,v,d,u,lab)=>`<span aria-label="${lab}">${ph(ic,16,"f")}${v}${u}<em class="${d>=0?"up":"dn"}">${muSg(d,0)}</em></span>`;
   const hd=!opt.flat&&sz&&one&&one.g>=2&&one.min!=null&&sz.min!=null?`<div class="mu-hd">${top("timer",Math.round(one.min),one.min-sz.min," min","Minutes, last week vs season")}${one.usg!=null&&sz.usg!=null?top("ball",Math.round(one.usg),one.usg-sz.usg,"%","Usage, last week vs season"):""}<small>1W</small></div>`:"";
-  const face=(id,n,code)=>{const p=idPl(id),src=p&&p.photo;return `<button class="mu-av" data-pl="${esc(n)}" aria-label="${esc(n)}"><div class="av"><div class="ph${pz(n)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(n))}'))">`:esc(ini(n))}</div></div>${code?`<i class="mu-c">${code}</i>`:""}</button>`};
+  const face=(id,n,code)=>`<button class="mu-av" data-pl="${esc(n)}" aria-label="${esc(n)}">${muFace(id,n,code)}</button>`;
   const line=(pic,head,sub,v,u,c)=>`<div class="mu-r">${pic}<div class="mu-b"><b>${esc(head)}</b>${sub?`<small>${esc(sub)}</small>`:""}</div><span class="mu-v ${c||""}">${v}<small>${u}</small></span></div>`;
   const lasts=x=>x.ofs?"Out for season":x.noRet?"No return date":!x.back?"":x.n?`~${x.n} more game${x.n>1?"s":""} · back ${alWhen(x.back[0])}`:"Back "+alWhen(x.back[0]);
   const rows=[];
