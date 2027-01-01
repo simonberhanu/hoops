@@ -1,5 +1,5 @@
 {
- "updated": 1798752604454,
+ "updated": 1798764291063,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -39,7 +39,7 @@
      "slot": "C",
      "name": "Walker Kessler",
      "el": "C",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "Util",
@@ -101,7 +101,8 @@
     {
      "slot": "G",
      "name": "Dejounte Murray",
-     "el": "G"
+     "el": "G",
+     "st": "Q"
     },
     {
      "slot": "G",
@@ -141,8 +142,7 @@
     {
      "slot": "BN",
      "name": "Fred VanVleet",
-     "el": "G",
-     "st": "P"
+     "el": "G"
     },
     {
      "slot": "BN",
@@ -183,8 +183,7 @@
     {
      "slot": "G",
      "name": "Jalen Brunson",
-     "el": "G",
-     "st": "Q"
+     "el": "G"
     },
     {
      "slot": "G",
@@ -307,8 +306,7 @@
     {
      "slot": "BN",
      "name": "Kevin Durant",
-     "el": "G,F",
-     "st": "P"
+     "el": "G,F"
     },
     {
      "slot": "BN",
@@ -430,7 +428,7 @@
      "slot": "G",
      "name": "Michael Porter Jr.",
      "el": "G,F",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "G",
@@ -487,8 +485,7 @@
     {
      "slot": "BN",
      "name": "Joel Embiid",
-     "el": "C",
-     "st": "P"
+     "el": "C"
     },
     {
      "slot": "IL",
@@ -563,7 +560,8 @@
     {
      "slot": "BN",
      "name": "Alex Sarr",
-     "el": "C"
+     "el": "C",
+     "st": "Q"
     },
     {
      "slot": "BN",
@@ -574,7 +572,7 @@
      "slot": "IL",
      "name": "Brandin Podziemski",
      "el": "G",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "IL",
@@ -797,7 +795,8 @@
     {
      "slot": "BN",
      "name": "Ace Bailey",
-     "el": "F"
+     "el": "F",
+     "st": "O"
     },
     {
      "slot": "BN",
@@ -849,13 +848,13 @@
     {
      "slot": "F",
      "name": "Jayson Tatum",
-     "el": "F"
+     "el": "F",
+     "st": "Q"
     },
     {
      "slot": "F",
      "name": "LeBron James",
-     "el": "F",
-     "st": "P"
+     "el": "F"
     },
     {
      "slot": "C",
@@ -959,7 +958,8 @@
     {
      "slot": "BN",
      "name": "Daniel Gafford",
-     "el": "C"
+     "el": "C",
+     "st": "D"
     },
     {
      "slot": "BN",
@@ -1362,10 +1362,6 @@
    [
     "2026-12-28",
     "Payton Pritchard"
-   ],
-   [
-    "2026-12-26",
-    "Morez Johnson Jr."
    ]
   ],
   "8": [
@@ -1376,10 +1372,6 @@
    [
     "2026-12-28",
     "Grayson Allen"
-   ],
-   [
-    "2026-12-26",
-    "Ryan Kalkbrenner"
    ]
   ],
   "9": [
@@ -1410,14 +1402,6 @@
    [
     "2026-12-28",
     "Rui Hachimura"
-   ],
-   [
-    "2026-12-26",
-    "Keaton Wagler"
-   ],
-   [
-    "2026-12-26",
-    "Keaton Wagler"
    ]
   ],
   "2": [
@@ -1442,14 +1426,6 @@
    [
     "2026-12-28",
     "Cameron Johnson"
-   ],
-   [
-    "2026-12-26",
-    "Jaxson Hayes"
-   ],
-   [
-    "2026-12-26",
-    "Duncan Robinson"
    ]
   ],
   "10": [
