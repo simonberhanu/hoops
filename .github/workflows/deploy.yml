@@ -54,6 +54,11 @@ jobs:
         if: env.FULL == 'true'
         continue-on-error: true
         run: python scripts/fetch_usage.py data
+      - name: Fetch blowouts and how likely the next games are to be one
+        continue-on-error: true
+        env:
+          RANKINGS_URL: ${{ secrets.RANKINGS_URL }}
+        run: python scripts/fetch_blowouts.py data
       - name: Fetch injury list
         continue-on-error: true
         env:
