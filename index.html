@@ -1046,20 +1046,11 @@ svg.trend{display:block;overflow:visible;touch-action:pan-y;-webkit-user-select:
 .hbtn:active{transform:scale(.96)}
 #offers .qrow:last-child{border-bottom:0}
 #offers .qi{background:color-mix(in srgb,var(--ink) 8%,transparent)}
-.wls{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:6px -16px 0;padding:0 16px}.wls::-webkit-scrollbar{display:none}
-.wli{flex:none;width:96px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px 10px;border:0;border-radius:14px;background:var(--sf);color:var(--ink);font:inherit;cursor:pointer;min-width:0}
-.wli:active{transform:scale(.96)}
-.wli .av{margin-bottom:5px}
-.wli>b{font-size:14px;font-weight:700;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wlr2{display:flex;gap:5px;align-items:baseline;font-size:13px}.wlr2 em{font-style:normal;font-weight:700}.wlr2 .up{color:var(--good);font-weight:700;font-size:12.5px}.wlr2 .dn{color:var(--bad);font-weight:700;font-size:12.5px}
-.wli small{font-size:12px;color:var(--mute);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wli .wlo{color:var(--hot);font-weight:700;letter-spacing:.04em}.wli .wlf{font-weight:600}
 #rosterSort{margin:22px 0 6px}
 #rosterSort .cnt{display:flex;align-items:baseline;gap:7px;color:var(--mute)}
 #rosterSort .hst{font-size:15.5px;font-weight:700;color:var(--ink)}
 #rosterSort .pill{min-height:32px;border:0;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
 #teamCats:empty,#alerts:empty,#offers:empty,#xTeam:empty{display:none}
-@media (min-width:900px){.wls{margin:6px 0 0;padding:0;flex-wrap:wrap}}
 
 /* injury report v2 (Dec 21) */
 .inj.r{color:var(--acc)}
@@ -1239,7 +1230,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .sh,.alsec{margin:20px 0 6px}
 /* generic rows, cards, badges */
 .badge,.badge.top,#list .badge{min-width:0;height:auto;padding:0;background:none;color:var(--ink)}.badge b,.pick .badge b,.sr .badge b,.wlr .badge b{font-size:16.5px;letter-spacing:-.01em}.badge s{font-size:12.5px;color:var(--mute);opacity:1}
-.sr{grid-template-columns:38px minmax(0,1fr) auto;gap:12px;padding:8px 16px;min-height:56px}.sr .av,.srow .av,.mvr2 .av,.lvp .av,.tdx-r .av,.wli .av{width:38px;height:38px}.sr .av .ph,.srow .av .ph,.mvr2 .av .ph,.lvp .av .ph,.tdx-r .av .ph{font-size:12px}
+.sr{grid-template-columns:38px minmax(0,1fr) auto;gap:12px;padding:8px 16px;min-height:56px}.sr .av,.srow .av,.mvr2 .av,.lvp .av,.tdx-r .av{width:38px;height:38px}.sr .av .ph,.srow .av .ph,.mvr2 .av .ph,.lvp .av .ph,.tdx-r .av .ph{font-size:12px}
 .sr .meta{margin:0}
 .srow{grid-template-columns:38px minmax(0,1fr) auto;gap:12px;padding:8px 16px;min-height:56px}
 .mvr2{padding:8px 16px;min-height:56px}.mvc2{padding:4px 16px}
@@ -1259,7 +1250,6 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
 .pp .hero .meta,.pp .hero .own{display:inline-flex;vertical-align:middle}.pp .hero .own::before{content:"·";margin:0 6px 0 5px}
 .mvtop{display:flex;align-items:center;justify-content:space-between;padding:0 16px}.mvtop .plm{flex:none;gap:14px}.mvtop span{font-size:13px;color:var(--mute)}
 .otag,.otag.me,.otag.fa{background:none;padding:0;font-size:12.5px;font-weight:600;letter-spacing:0;color:var(--mute)}.otag.me{color:var(--acc)}.sr .otag::after{content:" ·"}
-.wls{gap:18px;padding-block:0}.wli,.wli:hover{display:flex;flex-direction:row;align-items:center;gap:6px;width:auto;min-width:0;min-height:40px;padding:0;background:none;border:0}.wli .av{display:none}.wli b{font-size:14.5px;font-weight:600;max-width:none}.wli .wlr2{margin:0;font-size:14px;color:var(--mute)}.wli small{display:none}.wli small:has(.wlo){display:block;margin:0}
 .hbtn{background:none;padding:0 2px;min-height:34px;color:var(--acc);font-size:14px;font-weight:600}.qrow{padding:6px 0;min-height:52px;border:0}.qi{width:29px;height:29px}.hsec{min-height:31px}
 .alr .alav.av{width:38px!important;height:38px!important}.alwho{margin-top:2px;padding:4px 0}.alwho .alav.av{width:40px!important;height:45px!important}.alwho .alw b{font-size:16px}.aldb{margin:4px 0 0}.alstrip{margin-top:8px}
 .ph .t{font-weight:600}.days{margin-top:1px;gap:6px}.days span,.days span.on{width:auto;padding:0;background:none;color:var(--mute);opacity:.45;font-weight:500}.days span.on{opacity:1;color:var(--acc);font-weight:700}
@@ -1339,7 +1329,7 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
   .chrome>.top{padding:5px 0 0;min-height:49px;gap:4px}.chrome #rangeCtl{margin:0 0 4px}
   .pages>.view{padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(14px + env(safe-area-inset-right));padding-bottom:104px}
   body.plno .pages>#v-players{padding-top:calc(var(--hdrMin,51px) + env(safe-area-inset-top))}
-  .mvr2{grid-template-columns:38px minmax(0,1fr) 72px 50px;column-gap:10px}.sched,.wls,.fr,.tchips{margin-left:-14px;margin-right:-14px}.wls{padding-left:14px;padding-right:14px}.mvtop,.mvr2,.srow{padding-left:14px;padding-right:14px}
+  .mvr2{grid-template-columns:38px minmax(0,1fr) 72px 50px;column-gap:10px}.sched,.fr,.tchips{margin-left:-14px;margin-right:-14px}.mvtop,.mvr2,.srow{padding-left:14px;padding-right:14px}
   #v-trade .tdx{margin-top:8px}.plq{margin:0 0 8px}.sin.plq{height:45px}
   .list,.teams{margin:0 -14px;border-top:0}.pp .list{margin:0 -16px}
   .rdh,.t2,.lg.t2{column-gap:0;padding:0 14px;grid-template-columns:30px 30px minmax(0,1fr) 230px}
@@ -1651,6 +1641,29 @@ p .pn{font:inherit;letter-spacing:inherit;text-transform:none}
   .mub.low{left:calc(100vw - 300px)}
   body.muon .main{padding-bottom:112px}body.muon .pp{padding-bottom:112px}body.muon #toast{bottom:96px}
 }
+/* watchlist: one line on the Team tab (who is climbing most), the whole list on its own page */
+.wlc{display:flex;align-items:center;gap:7px;min-height:44px;margin-top:6px;color:inherit;text-decoration:none}
+.wlc>b{font-size:15px;font-weight:700;letter-spacing:-.01em}.wlc>small{font-size:13px;font-weight:600;color:var(--mute)}
+.wlu{flex:1;min-width:0;height:26px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 11px;overflow:hidden}
+.wlu>i{display:flex;align-items:center;gap:5px;height:26px;font-style:normal;font-size:13px;font-weight:600;color:var(--good);font-variant-numeric:tabular-nums}
+.wlu .av{width:26px;height:26px}.wlu .ph{font-size:10px}.wlc>svg{flex:none;color:var(--mute)}
+@media (hover:hover){.wlc:hover>b{color:var(--acc)}}
+.pp:has(.wlp) .pph .t{opacity:1;transform:none}.pph .t small{margin-left:7px;font-size:13px;font-weight:600;color:var(--mute)}
+.wlp .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wlt{display:flex;align-items:center;justify-content:space-between}.wlt .ib{margin-right:-10px}
+.wlp .list{margin:0 -14px}.wlp .rdh.pl{margin-top:14px}
+.wlp .ib,.wlp .ib:hover,.wlp .ib.star.on{border:0;background:none;box-shadow:none}.wlp .star{color:var(--mute)}.wlp .ib.star.on{color:var(--acc)}.wlp .star svg{width:19px;height:19px}.t2.gone>:not(.star){opacity:.4}
+.wlp .t2{position:relative}.wlp .t2n{padding-right:42px!important}.wlp .t2>.star{position:absolute;right:4px;top:4px;width:44px;height:44px}
+@media (max-width:899px){.wlc>b{font-size:17px}}
+/* the page beside the list on a computer is too narrow for one line per player: two lines there too, or the names are cut off */
+@media (min-width:900px){
+  .wlc{padding:0 14px}
+  .pp .t2:not(.lg){height:auto;min-height:80px;padding:9px 14px 6px;grid-template-columns:40px 40px minmax(0,1fr);column-gap:0;row-gap:3px;contain-intrinsic-size:auto 80px}
+  .pp .t2:not(.lg) .av{width:40px;height:40px}.pp .t2:not(.lg) .av .ph{font-size:13px}
+  .pp .t2:not(.lg) .t2k{flex-direction:column;align-items:flex-start;gap:1px;line-height:1.05;font-size:16px}.pp .t2:not(.lg) .t2k small{order:0;font-size:11px}
+  .pp .t2:not(.lg) .t2n{display:block;padding:0 0 0 12px}.pp .t2:not(.lg) .t2n b{display:block;font-size:16px}.pp .t2:not(.lg) .t2m{display:block;overflow:hidden;text-overflow:ellipsis}
+  .pp .rdh:not(.wkt){grid-template-columns:auto minmax(0,1fr);padding-top:8px}.pp .t2:not(.lg) .t2c,.pp .rdh:not(.wkt) .t2c{grid-column:1/-1;margin:0 -6px}.pp .rdh:not(.wkt) .t2c>*{min-height:28px}
+}
 </style>
 </head>
 <body>
@@ -1778,7 +1791,7 @@ function hdWait(p){const draw=()=>{document.querySelectorAll(".hdl").forEach(x=>
 /* team builds: up to two categories to give up, written like "PTS+AST". Turnovers can't be one: the rank already leaves them out */
 const BLD={},BDC=CATS.slice(0,8),bdKey=set=>BDC.filter((_,i)=>set.has(i)).join("+"),bdIdx=k=>k.split("+").map(c=>BDC.indexOf(c)).filter(i=>i>=0).slice(0,2);
 const S={view:"roster",sbCat:new Set(),range:"season",punt:new Set(),faPos:"All",faNeed:false,wk:0,open:null,give:new Set(),get:new Set(),trTeam:null,player:null,teamPg:null,pmode:"avail",menu:null,depth:0,glAll:false,hc:{mode:"hot",win:"w2",avail:"all",pos:"All",cat:-1,min:3},mv:{v:2,days:7,avail:"all",pos:"All",top:200},tp:{pos:"All",avail:"all",rd:0,ok:0},tq:"",
-  sort:{roster:{k:"rank",d:1},fa:{k:"rank",d:1},league:{k:"place",d:1},team:{k:"rank",d:1},opp:{k:"rank",d:1},trade:{k:"rank",d:1},sched:{k:"games",d:-1},hc:{k:"trend",d:-1},mv:{k:"move",d:-1},top:{k:"rank",d:1},wt:{k:"place",d:1}},lgm:"ranks",lw:null,sg:{k:"n",d:1,mine:false}};
+  sort:{roster:{k:"rank",d:1},fa:{k:"rank",d:1},league:{k:"place",d:1},team:{k:"rank",d:1},opp:{k:"rank",d:1},trade:{k:"rank",d:1},sched:{k:"games",d:-1},hc:{k:"trend",d:-1},mv:{k:"move",d:-1},top:{k:"rank",d:1},wt:{k:"place",d:1},watch:{k:"rank",d:1}},lgm:"ranks",lw:null,sg:{k:"n",d:1,mine:false}};
 const SORT0=structuredClone(S.sort);
 let D=null;
 const $=s=>document.querySelector(s);
@@ -1949,12 +1962,13 @@ function pagerInit(){const pg=pagesEl();
   matchMedia("(max-width:899px)").addEventListener("change",()=>{if(!D)return;const v=S.view;shown=null;VIEWS.forEach(([k])=>pageEl(k).style.transform="");showView(v)});
   if(document.fonts)document.fonts.ready.then(headerMetrics);headerMetrics()}
 function route(){if(!D)return;const h=decodeURIComponent(location.hash.slice(1)); // still loading: boot() comes back here with the data
-  if(h==="live"){S.live=true;S.rc=null;S.grid=false;S.bd=false;S.race=false;S.close=false;S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();liveTick();return}
-  S.live=false;S.al=null;S.grid=false;S.rc=null;S.race=false;S.close=false;S.bd=false;
+  if(h==="live"){S.live=true;S.rc=null;S.grid=false;S.bd=false;S.wp=false;S.race=false;S.close=false;S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();liveTick();return}
+  S.live=false;S.al=null;S.grid=false;S.rc=null;S.race=false;S.close=false;S.bd=false;S.wp=false;
   if(h==="closer"){S.close=true;S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();liveTick();return}
   if(h==="news"){history.replaceState(null,"","#roster");S.player=null;S.teamPg=null;closeSheet();showView("roster");const R=rcDays()[0];if(R&&!$("#ann"))annOpen(R);return}
   if(h==="race"){S.race=true;S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();return}
   if(h==="grid"){S.grid=true;S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();return}
+  if(h==="watch"){S.wp=true;S.wl=[...ME.watch.keys()];S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();return}
   if(h==="builds"){S.bd=true;S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();return}
   if(h==="recap"){S.rc=S.rcDay||"last";S.player=null;S.teamPg=null;if(!shown)showView(S.view);openSheet();return}
   if(h==="alerts"||/^a\/\d+$/.test(h)){S.al=h==="alerts"?"list":+h.slice(2);S.player=null;S.teamPg=null;if(!shown)showView(S.view);alertsLoad(true);openSheet();return}
@@ -2043,19 +2057,19 @@ const mvSmall=(d,t)=>d?`<small class="${d>0?"up":"dn"}" title="${d>0?"Up":"Down"
 function rowLine(o){return `<div class="t2${o.cls?" "+o.cls:""}" data-pl="${esc(o.name)}" role="button" tabindex="0" aria-label="${esc(o.name)}${o.p?", rank "+o.p.rank:""}"><span class="t2k">${o.p?o.p.rank:"–"}${o.mv||""}</span>
 ${av0(o.name,o.team)}
 <div class="t2n"><b>${pn(o.name)}${hcIcon(hotcold(o.name))}</b><span class="t2m">${o.sub||""}</span></div>
-<div class="t2c">${cells(o.p?o.p.cats:null,1.6,o.p,.3)}</div></div>`}
+<div class="t2c">${cells(o.p?o.p.cats:null,1.6,o.p,.3)}</div>${o.act||""}</div>`}
 /* the header above those rows: a title, a count and the category names (tap one to sort) */
 function rowHead(title,note,list,cls){const s=list&&S.sort[list],b=(k,x)=>list?`<button data-sk="${list}" data-sv="${k}" aria-label="Sort by ${x}" aria-pressed="${s.k===k}">${x}</button>`:`<span>${x}</span>`;
   const lab=CATS.map((x,i)=>b("c"+i,x));lab.splice(2,0,'<span class="tp">3P%</span>');lab.push('<span class="tp">USG</span>');
   return `<div class="rdh${cls?" "+cls:""}"><b>${title}</b><span class="rdr">${note??""}</span><div class="t2c">${lab.join("")}</div></div>`}
 const nextOpp=team=>{const g=team&&teamLeft(team)[0];return g?(g[2]?"vs ":"@")+esc(tm3(g[1])):""};
+// spots moved: Season shows the last 2 weeks against the season rank, the shorter ranges show themselves against it
+function spots(name,RG=S.range){const sz=look(ctx("season").idx,name),o=RG==="season"?(S.punt.size?null:look(ctx("w2").idx,name)):look(ctx(RG).idx,name);return sz&&o&&o.g>=2?sz.rank-o.rank:0}
 function row(name,slot,opt={}){
-  const RG=opt.range||S.range,p=look(ctx(RG).idx,name),sz=look(ctx("season").idx,name),two=look(ctx("w2").idx,name),b=p||sz||{},team=b.team||opt.team||"";
-  // spots moved: Season shows the last 2 weeks against the season rank, the shorter ranges show themselves against it
-  const o=RG==="season"?(S.punt.size?null:two):p,d=sz&&o&&o.g>=2?sz.rank-o.rank:0;
+  const RG=opt.range||S.range,p=look(ctx(RG).idx,name),sz=look(ctx("season").idx,name),b=p||sz||{},team=b.team||opt.team||"",d=spots(name,RG);
   const few=p&&RG!=="season"&&p.g<=2?`${p.g} GP`:"";
   const inj=injTag((sz||p||{}).inj,name,(sz||p||{}).team),info=few||(opt.gw?gamesLeft(team)+"G left":nextOpp(team));
-  return rowLine({name,team,p,cls:opt.cls,mv:mvSmall(d,RG==="season"?"over the last 2 weeks":"vs season"),sub:[esc(b.pos||""),esc(tm3(team)),inj||(opt.extra?few:info),opt.extra].filter(Boolean).join(" · ")})}
+  return rowLine({name,team,p,cls:opt.cls,act:opt.act,mv:mvSmall(d,RG==="season"?"over the last 2 weeks":"vs season"),sub:[esc(b.pos||""),esc(tm3(team)),inj||(opt.extra?few:info),opt.extra].filter(Boolean).join(" · ")})}
 function longOut(r){if(/^IL/.test(r.slot||""))return true;const sz=look(ctx("season").idx,r.name),I=injInfo(r.name,(sz||{}).team||"",(sz||{}).inj);return !!I&&I.kind==="out"&&I.miss>=3}
 /* players who can't be part of a suggested trade: anyone out on another team; of mine only those back too late to matter */
 function noDeal(r,mine){if(!mine)return longOut(r);if(noGive().has(norm(r.name)))return true;const p=look(ctx0("season").idx,r.name),L=p&&lateOut(r.name,p.team,p.inj);return !p||!!L&&L.w<.6}
@@ -2486,7 +2500,7 @@ function render(){
   bdBtn();
   ({roster:vRoster,players:vPlayers,league:vLeague,schedule:vSchedule,matchup:vMatchup,trade:vTrade})[S.view]();
   VIEWS.forEach(([k])=>{if(k!==S.view)dirty.add(k)});dirty.delete(S.view);flushDirty();
-  if((S.player||S.teamPg!=null||S.al!=null||S.rc!=null||S.race||S.close||S.bd||S.grid)&&!$("#sheet").hidden)vSheet();
+  if((S.player||S.teamPg!=null||S.al!=null||S.rc!=null||S.race||S.close||S.bd||S.grid||S.wp)&&!$("#sheet").hidden)vSheet();
   drawHead(S.view);
   if(S.menu)renderMenu();
   syncSegs();
@@ -3283,9 +3297,10 @@ function openSheet(){
   if(sh.dataset.closing){stopSheetAnims();delete sh.dataset.closing}
   sh.hidden=false;document.body.classList.add("lock");
   if(isMobile()){const ppx=$("#ppx");if(!was)delete sh.dataset.touched;if(!was||sh.dataset.swiped){const park=()=>{if(!sh.dataset.touched&&ppx.scrollLeft<ppx.clientWidth-1)ppx.scrollLeft=ppx.clientWidth};ppx.scrollLeft=ppx.clientWidth;requestAnimationFrame(park);setTimeout(park,450);if(sh.dataset.swiped&&!calm())setUnder(-ppx.clientWidth*PAR,1)}delete sh.dataset.swiped}
-  const key=S.live?"live":S.race?"race":S.grid?"grid":S.bd?"builds":S.close?"closer":S.rc!=null?"recap":S.al!=null?"a"+S.al:S.player?"p"+S.player:"t"+S.teamPg;const fresh=!was||key!==sheetKey;
-  if(fresh){pp.scrollTop=0;pp.classList.remove("scrolled")}
-  sheetKey=key;vSheet();if(fresh)muPpMini=false;muPlace();
+  const key=S.live?"live":S.race?"race":S.grid?"grid":S.bd?"builds":S.wp?"watch":S.close?"closer":S.rc!=null?"recap":S.al!=null?"a"+S.al:S.player?"p"+S.player:"t"+S.teamPg;const fresh=!was||key!==sheetKey;
+  if(fresh){if(was&&sheetKey==="watch")S.wlY=pp.scrollTop;pp.scrollTop=0;pp.classList.remove("scrolled")}
+  sheetKey=key;vSheet();if(fresh&&was&&key==="watch"&&S.navDir<0)pp.scrollTop=S.wlY||0; // back from a player: where you were in the list
+  if(fresh)muPpMini=false;muPlace();
   const dir=S.navDir||1;S.navDir=1;
   if(!fresh)return;
   if(isMobile()&&!calm()){
@@ -3781,7 +3796,7 @@ function closePlayer(){S.navDir=-1;if(S.depth>0){S.depth--;history.back()}else l
 /* from an open page to Trade check. The page may have been opened from search, which is still there underneath it: close that too */
 function goTrade(){S.player=null;S.teamPg=null;S.depth=0;history.replaceState(null,"","#trade");closeSearch(isMobile());closeSheet();showView("trade")}
 let sheetKey=null;
-function vSheet(){$("#ppAct").innerHTML="";if(S.live)vLive();else if(S.race)vRace();else if(S.grid)vGrid();else if(S.bd)vBuild();else if(S.close)vClose();else if(S.rc!=null)vRecap();else if(S.al!=null)vAlerts();else if(S.player)vPlayer();else if(S.teamPg!=null)vTeam()}
+function vSheet(){$("#ppAct").innerHTML="";if(S.live)vLive();else if(S.race)vRace();else if(S.grid)vGrid();else if(S.bd)vBuild();else if(S.wp)vWatch();else if(S.close)vClose();else if(S.rc!=null)vRecap();else if(S.al!=null)vAlerts();else if(S.player)vPlayer();else if(S.teamPg!=null)vTeam()}
 const split=v=>{const m=/^(\d+)-(\d+)$/.exec(v||"");return m?[+m[1],+m[2]]:[0,0]};
 function vPlayer(){
   if(!D||!S.player)return;const name=S.player;S.ppTeam=null;
@@ -4006,7 +4021,7 @@ document.addEventListener("click",e=>{
   const f=e.target.closest("[data-hf]");if(f){const k=f.dataset.hf,v=f.dataset.hv;if(k==="need"){S.faNeed=v==="1";S.sort.fa=S.faNeed?{k:"fit",d:-1}:{k:"rank",d:1}}else S.hc[k]=k==="cat"||k==="min"||k==="ok"?+v:v;save();S.anim=true;render();return}
 });
 document.addEventListener("keydown",e=>{if((e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))||(e.key==="k"&&(e.metaKey||e.ctrlKey))){e.preventDefault();openSearch();return}
-  if(e.key==="Escape"&&!$("#srch").hidden&&!(S.player||S.teamPg!=null)){closeSearch();return}if(e.key==="Escape"&&S.menu){closeMenu();return}if(e.key==="Escape"&&(S.player||S.teamPg!=null||S.al!=null||S.rc!=null||S.race||S.close||S.bd||S.grid)){closePlayer();return}
+  if(e.key==="Escape"&&!$("#srch").hidden&&!(S.player||S.teamPg!=null)){closeSearch();return}if(e.key==="Escape"&&S.menu){closeMenu();return}if(e.key==="Escape"&&(S.player||S.teamPg!=null||S.al!=null||S.rc!=null||S.race||S.close||S.bd||S.grid||S.wp)){closePlayer();return}
   if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("[data-wkteam]")){e.preventDefault();e.target.click()}else if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".row[data-pl],.t2[data-pl],.cwho-p[data-pl],.srow[data-pl]")){e.preventDefault();openPlayer(e.target.dataset.pl)}
   else if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("[data-sbcat]")){e.preventDefault();sbCatTap(e.target)}});
 $("#pp").addEventListener("scroll",()=>{const el=$("#pp"),y=el.scrollTop;el.classList.toggle("scrolled",y>90);
@@ -4169,11 +4184,20 @@ function seasonCard(){const h=HX(),t=myTeam();if(!h||!h.weeks||!t)return"";const
   return `<div class="xcard"><div class="xch"><b>Season so far</b><span class="tsub">${esc(t.record||"")}${t.place?" · "+ord(t.place):""}</span></div>
 <div class="wks" style="--n:${Math.min(ws.length,10)}">${ws.slice(-10).map(w=>{const live=!w[5];if(live&&w[1]==null){const M=matchCalc();w=M?[w[0],M.live[0],M.live[1],M.live[2]||0,w[4],w[5],w[6]]:[w[0],0,0,0,w[4]]}const cls=w[1]>w[2]?"w":w[1]<w[2]?"l":"t";return `<div class="wkb${live?" live":""}" title="Week ${w[0]} vs ${esc(opp(w[4]))}: ${w[1]}-${w[2]}-${w[3]}${live?" (in progress)":""}"><div class="bx ${cls}">${w[1]}-${w[2]}${w[3]?"-"+w[3]:""}</div><small>W${w[0]}${live?" · live":""}</small></div>`}).join("")}</div>
 ${n?`<div class="xch" style="margin-top:12px"><b class="s">Categories won</b><span class="tsub">${n} week${n>1?"s":""}</span></div><div class="cwg">${CATK.map((c,i)=>{const r=won[i]/n,cls=r>=.6?"hi":r<=.3?"lo":"";return `<div class="cw"><div class="bx ${cls}">${won[i]}/${n}</div><small>${c}</small></div>`}).join("")}</div>`:""}</div>`}
-function watchCard(){if(!signedIn()||!ME.watch.size)return"";const c=ctx("season"),owner=new Map();(D.league?D.league.teams:[]).forEach(t=>t.roster.forEach(r=>owner.set(norm(r.name),t)));const me=myTeam();
-  const items=[...ME.watch.keys()].map(n=>{const p=look(c.idx,n),a=series(n,"season")||[],v=a.filter(x=>x!=null),wk=v.length>7?v[v.length-8]:null;return {n,p,d:p&&wk!=null&&!S.punt.size?wk-p.rank:null}}).sort((a,b)=>(a.p?a.p.rank:1e4)-(b.p?b.p.rank:1e4));
-  return `<div class="hsec"><div><b>Watchlist</b><small>${items.length} player${items.length>1?"s":""}</small></div></div><div class="wls">${items.map(({n,p,d})=>{const o=owner.get(norm(n)),fa=!o,mine=o&&me&&o.id===me.id,R=D.injreport?irInfo(n,p&&p.team):null,I=injInfo(n,p&&p.team),out=R?true:I&&I.kind==="out",q=!R&&I&&I.kind==="q",src=p&&photo(n,p.team);
-    const st=out?`<span class="wlo">${R?R.yc:/^\d+g$/.test(I.lab)&&+I.lab.slice(0,-1)<3||I.lab==="1g"?"O":I.lab==="Season"?"OFS":"INJ"}</span>`:q?`<span class="wlo">${I.lab==="D"?"D":"Q"}</span>`:fa?'<span class="wlf">Free agent</span>':mine?'<span class="wlf me">Yours</span>':`<span>${esc(o.name)}</span>`;
-    return `<button class="wli" data-pl="${esc(n)}"><div class="av sm"><div class="ph${pz(n)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ini(n))}'))">`:esc(ini(n))}</div></div><b>${pn(n)}</b><span class="wlr2"><em>${p?"#"+p.rank:"–"}</em>${d?`<span class="${d>0?"up":"dn"}">${d>0?"▲":"▼"}${Math.abs(d)}</span>`:""}</span><small>${st}</small></button>`}).join("")}</div>`}
+/* one line, however long the list gets: how many, and who climbed the most (the same numbers as in the list) */
+function watchCard(){if(!signedIn()||!ME.watch.size)return"";const L=[...ME.watch.keys()],me=myTeam(),mine=new Set(rosterOf(me).map(r=>norm(r.name)));
+  const up=L.filter(n=>!mine.has(norm(n))).map(n=>({n,d:spots(n)})).filter(x=>x.d>0).sort((a,b)=>b.d-a.d).slice(0,3);
+  return `<a class="wlc" href="#watch" aria-label="Watchlist, ${L.length} player${L.length>1?"s":""}${up.length?". Climbing most: "+up.map(x=>esc(shortName(x.n))+" up "+x.d).join(", "):""}"><b>Watchlist</b><small>${L.length}</small><span class="wlu" aria-hidden="true">${up.map(({n,d})=>`<i>${av0(n,(look(ctx("season").idx,n)||{}).team)}▲${d}</i>`).join("")}</span>${ph("next",13,"b")}</a>`}
+/* the whole list: who you could add today, then who you'd have to trade for. A player you take off stays, dimmed, until you leave the page, so a slip is one tap to undo */
+function vWatch(){if(!D)return;const n=ME.watch.size,body=$("#ppBody"),h2='<h2 class="vh" id="ppName">Watchlist</h2>';$("#ppTitle").innerHTML=`Watchlist${n?`<small>${n}</small>`:""}`;
+  if(!signedIn()){body.innerHTML=`<div class="wlp">${h2}<button class="xrow" data-signin="watch"><span>Sign in to see your watchlist</span><b>Sign in</b></button></div>`;return}
+  const all=[...new Set([...(S.wl||[]),...ME.watch.keys()])];
+  if(!all.length){body.innerHTML=`<div class="wlp">${h2}<div class="alempty">${ph("star",30)}Star a player to watch</div></div>`;return}
+  sortBar("watch",PKEYS,PSORT);const me=myTeam(),G=[["Free agents",[]],["Other teams",[]],["Your team",[]]];
+  sortItems(all,"watch",x=>x).forEach(x=>{const o=ownerOf(x),mine=o&&(o.id===-1||me&&o.id===me.id);G[mine?2:o?1:0][1].push([x,o&&!mine?o.name:""])});
+  const line=([x,own])=>row(x,null,{cls:isWatched(x)?"":"gone",extra:own&&esc(own),act:starBtn(x)});
+  body.innerHTML=`<div class="wlp">${h2}<div class="wlt"><div class="plm" role="group" aria-label="Range">${[["season","Season"],["m1","1M"],["w2","2W"],["w1","1W"]].map(([k,l])=>`<button data-wlr="${k}" aria-pressed="${S.range===k}">${l}</button>`).join("")}</div><button class="ib" data-sm="watch" aria-label="Sort">${ph("sort",19)}</button></div>
+<div class="list">${G.filter(g=>g[1].length).map(([t,l],i)=>{const c=l.filter(x=>isWatched(x[0])).length;return (i?`<div class="rdh pl"><b>${t}</b><span class="rdr">${c}</span></div>`:rowHead(t,c,"watch"))+l.map(line).join("")}).join("")}</div></div>`}
 
 
 /* ---------- trade offers: quick add (Dec 21) ---------- */
@@ -4313,6 +4337,7 @@ function xclick(e){
   const pf=e.target.closest("[data-pref]");if(pf){if(!pf.disabled)setPref(pf.dataset.pref);return true}
   const alo=e.target.closest("[data-alo]");if(alo){if(!alo.disabled){const v=alo.dataset.alv;setPref(null,[alo.dataset.alo,/^\d+$/.test(v)?+v:v])}return true}
   const w=e.target.closest("[data-watch]");if(w){toggleWatch(w.dataset.watch);return true}
+  const wr=e.target.closest("[data-wlr]");if(wr){S.range=wr.dataset.wlr;save();render();return true}
   const tw=e.target.closest("[data-trw]");if(tw){S.range=tw.dataset.trw;save();render();if(tw.isConnected)rerenderTrend(tw);return true}
   const trl=e.target.closest("[data-trl=w]");if(trl){S.trW2=!trendW2();rerenderTrend(trl);return true}
   const mv=e.target.closest("[data-mv]");if(mv){S.mvDir=mv.dataset.mv;S.anim=true;render();return true}
