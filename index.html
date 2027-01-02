@@ -1528,7 +1528,6 @@ body:not(.lgwk) #rangeCtl #lgWks,body.lgwk #rangeCtl #range,body.lgwk #rangeCtl 
 .pk .meta{margin-top:7px;font-size:14px;font-weight:500;color:rgba(255,255,255,.88);white-space:nowrap}
 .pk-o{display:flex;align-items:center;gap:9px;min-height:20px;margin-top:2px;font-size:14px;white-space:nowrap}.pk-o .own{color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis}
 .pk-o .inj{flex:none;padding:2px 7px;border-radius:6px;background:#fff;color:#B3101C;font-size:12px}.pk-o .inj .ir{color:inherit}
-.pk-o .gobt{position:relative;height:28px;padding:0 11px;border-radius:9px;background:#fff;color:#14101F;font-size:13.5px}.pk-o .gobt::after{content:"";position:absolute;inset:-9px -6px}
 .pk .rks{position:relative;gap:0;padding:0 28px;border-bottom:1px solid var(--line);background:var(--tr);color:var(--ink)}
 .pk .rkc{padding:9px 0 11px}
 @media (max-width:899px){
@@ -1578,15 +1577,11 @@ body:not(.lgwk) #rangeCtl #lgWks,body.lgwk #rangeCtl #range,body.lgwk #rangeCtl 
 .acf .btn .ldr{margin:auto}.acf .btn:has(.ldr){opacity:1}
 .qsave{position:relative}.qsave:has(.ldr){opacity:1;color:transparent}.qsave .ldr.ldr{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;color:var(--bg)}
 .tsave .btn:has(.ldr),.tsave .ib:has(.ldr){opacity:1}.tsave :disabled{opacity:.45}
-/* ---------- buttons that open the league app (Dec 25) ---------- */
-.goln,.gobt,.gosend{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:opacity .15s,transform .15s}
-.goln svg,.gobt svg,.gosend svg{flex:none}.goln:active,.gobt:active,.gosend:active{opacity:.7}.gobt:active,.gosend:active{transform:scale(.97)}
-.goln{margin-left:12px;min-height:36px;color:var(--acc);font-size:14px;font-weight:600;gap:4px}
-.gobt{align-self:center;height:40px;padding:0 15px;border-radius:12px;background:var(--acc);color:var(--bg);font-size:15px}
-.hero:has(>.gobt) .own{display:block;margin:1px 0 0}.hero:has(>.gobt) .own::before{content:none}
-.gosend{display:flex;min-height:48px;margin:12px 0 0;border-radius:12px;background:var(--acc);color:var(--bg);font-size:16px}
+/* ---------- Set lineup, opens the league app (Dec 25) ---------- */
+.goln{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;margin-left:12px;color:var(--acc);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:opacity .15s}
+.goln svg{flex:none}.goln:active{opacity:.7}
 @media (max-width:899px){.goln{position:absolute;right:0;top:0;padding:0 14px;min-height:40px}}
-@media (prefers-reduced-motion:reduce){.goln,.gobt,.gosend{transition:none}}
+@media (prefers-reduced-motion:reduce){.goln{transition:none}}
 /* team builds */
 .chrome #puntBtn{text-decoration:none}.chrome #puntBtn.on{display:flex;align-items:center;gap:7px;width:auto;padding-left:8px;color:var(--acc);font-size:13px;font-weight:600;white-space:nowrap}.chrome #puntBtn.on svg{flex:none;margin-right:11px}
 .bd .ra-o b{min-height:32px}.bd .ra-o span:last-child{flex:1}
@@ -1738,7 +1733,7 @@ p .pn{font:inherit;letter-spacing:inherit;text-transform:none}
 .hold-d{position:absolute;inset:0;background:rgba(18,16,31,.42)}
 .hold-m{position:absolute;width:min(246px,calc(100vw - 24px));padding:5px 0;border-radius:20px;background:var(--chip);color:var(--ink);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent),0 18px 50px rgba(8,6,20,.38);overflow:hidden;outline:none}
 .hm-i{display:flex;align-items:center;gap:13px;width:100%;min-height:48px;padding:0 17px;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:600;text-align:left;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:none}
-.hm-i>svg{flex:none;color:var(--mute)}.hm-i>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hm-i small{flex:none;font-size:13px;font-weight:600;color:var(--mute)}
+.hm-i>svg{flex:none;color:var(--mute)}.hm-i>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hm-i[aria-checked=true]>svg{color:var(--acc)}
 .hm-i:active,.hm-i.on{transform:none;opacity:1;background:color-mix(in srgb,var(--ink) 9%,transparent)}@media (hover:hover){.hm-i:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}}.hm-i:focus-visible{outline:2px solid var(--acc);outline-offset:-3px;border-radius:14px}
 .hm-l{height:1px;margin:5px 17px;background:color-mix(in srgb,var(--ink) 11%,transparent)}
@@ -2620,9 +2615,6 @@ const SHORTR={season:"Season",m1:"1M",w2:"2W",w1:"1W"};
 /* above a loaded trade: back to the list for the player it is about, else the one I give or get, else the whole finder */
 function moreFor(){const w=trWho(),grp=w&&w.all.length>1&&w.all.some(k=>S.give.has(k)),n=w&&(grp||S.give.has(w.n)||S.get.has(w.n))?w.n:S.give.size===1?[...S.give][0]:S.get.size===1?[...S.get][0]:"";
   return `<button class="lnk tback" data-trlist="${esc(n)}">${ph("back",14,"b")}More trades${n?" for "+(grp?w.all:[n]).map(k=>pn(k)).join(" + "):""}</button>`}
-/* the league app opens an offer from one player: the best one you'd get */
-function offerBtn(G,R){if(!G.length||!R.length)return"";const x=R.filter(x=>outLink("player",x.name)).sort((a,b)=>(a.p?a.p.rank:999)-(b.p?b.p.rank:999))[0];
-  return x?outBtn(outLink("player",x.name),"gosend","Start offer","Start the offer for "+x.name+" in the league app"):""}
 function tradeHTML(c){
   const me=myTeam(),ot=D.league.teams.find(t=>t.id===S.trTeam);
   const G=[...S.give].map(n=>rosOf(n,c)),R=[...S.get].map(n=>rosOf(n,c));
@@ -2665,7 +2657,7 @@ function tradeHTML(c){
   const ico={inj:"info",warn:"info",up:"check",dn:"x",info:"team"};
   return `<div class="tverd ${vcls}"><div><small>Verdict</small><b>${verdict}</b></div>${!S.give.size||!S.get.size?"":`<div class="tvn"><small>Rest of season</small><div class="tvb"><span class="${d>0?"up":d<0?"dn":""}">${fmt(d)}</span></div></div>`}
 ${!S.give.size||!S.get.size?"":(()=>{const mx=Math.max(Math.abs(rosR),Math.abs(rosG),1),w=v=>Math.max(2,Math.round(Math.max(0,v)/mx*100));return `<div class="tvv"><div><small>Get</small><span class="tvg"><i style="width:${w(rosR)}%"></i></span><b>${rosR.toFixed(1)}</b></div><div><small>Give</small><span class="tvr"><i style="width:${w(rosG)}%"></i></span><b>${rosG.toFixed(1)}</b></div></div>`})()}${G.length&&R.length&&raceOn()?`<div class="tfx ra-x" id="raceTr">${ldr("sm")}</div>`:""}</div>
-${offerBtn(G,R)}${tradeSaveRow()}<div class="tcols">${col(G,"give","You give",me&&me.name)}${col(R,"get","You get",ot&&ot.name)}</div>
+${tradeSaveRow()}<div class="tcols">${col(G,"give","You give",me&&me.name)}${col(R,"get","You get",ot&&ot.name)}</div>
 ${G.length&&R.length?balanceHTML(G,R,c)+marketHTML(G,R):""}
 ${G.length&&R.length?`<div class="tcmp"><table><thead><tr><th>Give</th><th></th><th>Get</th><th class="yr">Your rank</th></tr></thead><tbody>${rows}</tbody></table><p class="hint">Per-game averages. Your rank counts every roster for the rest of the season, adjusted for injuries.</p></div>`:""}
 ${why.length?`<ul class="twhy">${why.map(w=>`<li class="w-${w.t}">${ph(ico[w.t],15,"f")}<div><b>${w.h}</b><small>${w.s}</small></div></li>`).join("")}</ul>`:""}`;
@@ -4155,7 +4147,7 @@ function vPlayer(){
   const real=base?base.name:name;
   const team=(base||{}).team||"",pos=(base||{}).pos||"",hc=hotcold(real),src=photo(real,team);
   $("#pcTitle").innerHTML=`<span class="pn">${esc(real)}</span>`;
-  if(!base){$("#pcAct").innerHTML=outIcon(name);$("#pcBody").innerHTML=cardTop(name,"","")+'<p class="empty">No ranking data for this player yet.</p>';return}
+  if(!base){$("#pcAct").innerHTML="";$("#pcBody").innerHTML=cardTop(name,"","")+'<p class="empty">No ranking data for this player yet.</p>';return}
   const own=ownerOf(real),me=myTeam();const mine=own&&(own.id===-1||(me&&own.id===me.id));
   const ownChip=mine?own.id>0&&me?markBtn(real):`<span class="own me">On your team</span>`:own?`<span class="own">${esc(own.name)}</span>`:`<span class="own fa">Free agent</span>`;
   const rkc=(r,p,lab)=>`<button class="rkc" data-r="${r}" aria-pressed="${S.range===r}"><small>${lab}</small><div class="badge${p&&p.rank<=25?" top":""}${p?"":" none"}">${p?`<s>#</s><b>${p.rank}</b>`:"<b>–</b>"}</div><small>${p?`${p.g} GP · ${p.min!=null?Math.round(p.min)+"m":"–"}`:"No games"}</small></button>`;
@@ -4172,9 +4164,9 @@ function vPlayer(){
     return `<div class="wkr"><span class="wl">${lab}<br><span style="font-weight:500">${n} G${off===0?" left":""}</span></span>${g.map((x,i)=>x?`<span class="g${ymd(days[i])<today?" past":""}${sm&&sm.get(prev(days[i]))?" b2b":""}">${x[2]?"":"@"}${esc(x[1])}</span>`:'<span class="no"></span>').join("")}</div>`};
   const dayHead=`<div class="wkr"><span></span>${weekDays(0).map(d=>`<span class="dy${ymd(d)===today?" today":""}">${d.toLocaleDateString([], {weekday:"short"}).slice(0,2)}</span>`).join("")}</div>`;
   const id=espnId(real,team);
-  $("#pcAct").innerHTML=(own&&me?`<button class="ib" data-trade="${esc(real)}" aria-label="${mine?"Trades sending":"Trades for"} ${esc(real)}${mine?" away":""}">${ph("trade",21)}</button>`:"")+outIcon(real)+starBtn(real);
+  $("#pcAct").innerHTML=(own&&me?`<button class="ib" data-trade="${esc(real)}" aria-label="${mine?"Trades sending":"Trades for"} ${esc(real)}${mine?" away":""}">${ph("trade",21)}</button>`:"")+starBtn(real);
   $("#pcBody").innerHTML=`
-${cardTop(real,team,`${src?`<img class="pk-im" src="${esc(src)}" alt="" onerror="this.remove()">`:""}<div class="pk-t">${cardName(real,hc)}<div class="meta">${esc((D.teams[espn(team)]||{}).name||tm3(team))} · ${esc(pos)}</div><div class="pk-o">${ownChip}${injTag(base.inj,real,team)}${mine?"":outBtn(outLink("player",real),"gobt",own?"Trade":"Add",(own?"Trade for ":"Add ")+real+" in the league app")}</div></div>`,`<div class="rks">${rkc("season",sz,"Season")}${rkc("m1",mo,"1M")}${rkc("w2",two,"2W")}${rkc("w1",one,"1W")}</div>`)}
+${cardTop(real,team,`${src?`<img class="pk-im" src="${esc(src)}" alt="" onerror="this.remove()">`:""}<div class="pk-t">${cardName(real,hc)}<div class="meta">${esc((D.teams[espn(team)]||{}).name||tm3(team))} · ${esc(pos)}</div><div class="pk-o">${ownChip}${injTag(base.inj,real,team)}</div></div>`,`<div class="rks">${rkc("season",sz,"Season")}${rkc("m1",mo,"1M")}${rkc("w2",two,"2W")}${rkc("w1",one,"1W")}</div>`)}
 ${unoffNote(base.inj,real,team)}${injCard(real,team)}${bdNote(real)}
 ${muCard(real,team)}${trendCard(real)}${noteCard(real)}
 <h3><span>Hot categories</span><small>last 2 weeks vs season</small></h3>${hcs}
@@ -4390,17 +4382,10 @@ const ME={token:null,user:null,watch:new Map(),notes:new Map(),trades:[],signupO
 try{const c=JSON.parse(localStorage.getItem("hoops-me")||"null");if(c&&c.token){ME.token=c.token;ME.user=c.user;(c.watch||[]).forEach(w=>ME.watch.set(w.player,w));(c.notes||[]).forEach(n=>ME.notes.set(n.player,n));ME.trades=c.trades||[];ME.links=c.links||null}}catch(e){}
 const meSave=()=>{try{localStorage.setItem("hoops-me",JSON.stringify(ME.token?{token:ME.token,user:ME.user,watch:[...ME.watch.values()],notes:[...ME.notes.values()],trades:ME.trades,links:ME.links}:null))}catch(e){}};
 const signedIn=()=>!!ME.token;
-/* buttons that open your league's own app. The addresses come with your account, so they aren't in this file: no sign-in, no buttons.
-   One address covers any player who isn't yours: the app offers to add a free agent, or to trade for someone else's player */
-function idMap(o){const m=new Map();for(const n in o||{}){const k=norm(n);m.set(k,m.has(k)&&m.get(k)!==o[n]?0:o[n])}return m}
-const leagueId=n=>{const k=norm(n),v=D.ids.get(k);return v!==undefined?v:D.ids.get(k[0]+k.slice(k.indexOf(" ")))||0};
-function outLink(kind,name){const u=signedIn()&&ME.links&&ME.links[kind];if(!u||!/^https:/.test(u))return"";
-  if(kind==="lineup")return u;const id=leagueId(name);return id?u.replace("{id}",id):""}
+/* Set lineup opens your league's own app. The address comes with your account, so it isn't in this file: no sign-in, no button.
+   It is the only way into that app on purpose: the add, trade and player links were taken out Jan 1 */
+function outLink(kind){const u=signedIn()&&ME.links&&ME.links[kind];return u&&/^https:/.test(u)?u:""}
 const outBtn=(u,cls,lab,aria)=>u?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(aria)}">${lab}<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l8-8M5.5 4H12v6.5"/></svg></a>`:"";
-/* the icon at the top of every player page opens his profile, whoever has him. The app's own mark comes with the addresses too; without it, a plain arrow out of a box */
-function outIcon(name){const u=outLink("profile",name);if(!u)return"";
-  const k=ME.links.mark||"",m=/^[MLHVCSQTAZ\d\s.,-]+$/i.test(k)?k:"";
-  return `<a class="ib" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Open ${esc(name)} in the league app">${m?`<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${m}"/></svg>`:icon('<path d="M10 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4M14 4h6v6M20 4l-9 9"/>',21)}</a>`}
 async function api(path,opt={}){
   const r=await fetch(API+path,{method:opt.method||"GET",headers:{"content-type":"application/json",...(ME.token?{authorization:"Bearer "+ME.token}:{})},body:opt.body?JSON.stringify(opt.body):undefined});
   const j=await r.json().catch(()=>({}));
@@ -5348,7 +5333,7 @@ function bdClick(e){if(!S.bd)return false;
   return false}
 const load=f=>fetch(`data/${f}.json`,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
 let loadedAt=0;
-function boot(){return Promise.all([...["rankings","roster","players","teams","league","schedule","score","injuries","history","threes","injreport","usage","recap","weeks","ids","blowouts"].map(load),S.punt.size?bdLoad(true):BLD.season&&bdLoad(!!BLD.w1)]).then(([rk,ro,pl,tm,lg,sc,scr,ij,hx,th,ir,us,rcp,pw,ids,blw])=>{
+function boot(){return Promise.all([...["rankings","roster","players","teams","league","schedule","score","injuries","history","threes","injreport","usage","recap","weeks","blowouts"].map(load),S.punt.size?bdLoad(true):BLD.season&&bdLoad(!!BLD.w1)]).then(([rk,ro,pl,tm,lg,sc,scr,ij,hx,th,ir,us,rcp,pw,blw])=>{
   const first=!D,bt=$("#boot");
   if(!rk||!ro){if(first)bt.innerHTML=ldErr("Couldn't load your team.","data-boot");return}
   if(S.punt.size&&!(BLD.season&&BLD.w1)){S.punt=new Set();setTimeout(()=>toast("Couldn't load your build, showing normal ranks"),600)}
@@ -5357,7 +5342,7 @@ function boot(){return Promise.all([...["rankings","roster","players","teams","l
   if(th&&th.p&&pl)for(const r in rk.ranks)for(const p of rk.ranks[r]||[]){const n=norm(p.name),e=pl[n]||pl["~"+n.split(" ").pop()+"|"+espn(p.team||"")],t=e&&th.p[e.id]&&th.p[e.id][r];if(t&&t[2]){p.tpp=t[1]?t[0]/t[1]:null;p.tpa=t[1]/t[2]}}
   // usage % and fouls per range (reference only, like 3P%: not a league category, not in any math)
   if(us&&us.p&&pl)for(const r in rk.ranks)for(const p of rk.ranks[r]||[]){const n=norm(p.name),e=pl[n]||pl["~"+n.split(" ").pop()+"|"+espn(p.team||"")],u=e&&us.p[e.id],f=e&&us.pf&&us.pf[e.id];if(u&&u[r]!=null)p.usg=u[r];if(f&&f[r]!=null)p.pf=f[r]}
-  D={ranks:rk.ranks,updated:rk.updated,rosterFile:ro,players:pl||{},teams:tm||{},league:lg,schedule:sc||{},score:scr,injuries:ij,history:hx,injreport:ir,usage:us,recap:rcp,past:pw,ids:idMap(ids&&ids.ids),blow:blw||{}};INJ=null;if(bt)bt.remove();
+  D={ranks:rk.ranks,updated:rk.updated,rosterFile:ro,players:pl||{},teams:tm||{},league:lg,schedule:sc||{},score:scr,injuries:ij,history:hx,injreport:ir,usage:us,recap:rcp,past:pw,blow:blw||{}};INJ=null;if(bt)bt.remove();
   if(first)route();else{render();window.scrollTo(0,y)}muDraw();drawBell();
   const lv=liveTick();recapPop();return lv;
 })}
@@ -5506,8 +5491,8 @@ function holdItems(n){const me=D.league?myTeam():null,own=ownerOf(n),at=own&&own
   const wn=rk?rk.name:real,watch=signedIn()?it("watch","star",isWatched(wn)?"Watching":"Watch",isWatched(wn)):"";let h="";
   if(mine){const d=okSet().has(real);h=it("drop","undrop","Droppable",d)+it("keep","lock","Never drop",!d&&keepRaw().has(real))+line+it("trade","trade","Trade")+it("nogive","no","Don’t trade",noGive().has(norm(real)))}
   else if(own)h=it("trade","trade","Trade")+watch+(own.id>0&&(S.player||S.teamPg!==own.id)?it("team","team",own.name):"");
-  else{const u=outLink("player",real),w=wvDay(real),late=w&&w>etDay()?`<small>Clears ${new Date(w+"T12:00").toLocaleDateString([],{weekday:"short"})}</small>`:"",tm=rk&&D.schedule&&D.schedule[espn(rk.team)]?espn(rk.team):"";
-    h=(u?`<a class="hm-i" role="menuitem" tabindex="-1" data-hm="go" href="${esc(u)}" target="_blank" rel="noopener">${ph("players",21)}<span>${late?"Claim":"Add"}</span>${late}${icon('<path d="M7 17 17 7M9 7h8v8"/>',16)}</a>`:"")+watch+(tm&&!(S.menu&&S.menu.type==="wkt")?it("wkt","cal",tm3(tm)+" games this week"):"")}
+  else{const tm=rk&&D.schedule&&D.schedule[espn(rk.team)]?espn(rk.team):"";
+    h=watch+(tm&&!(S.menu&&S.menu.type==="wkt")?it("wkt","cal",tm3(tm)+" games this week"):"")}
   return {h,real,wn,own,tm:rk?espn(rk.team):""}}
 /* the part of the row that can be seen: inside whatever scrolls it, below the header, above the floating buttons */
 function holdBox(el){const box=el.closest(".pr-mr,tr")||el,r=box.getBoundingClientRect(),q={l:r.left,t:r.top,r:r.right,b:r.bottom},wide=r.width>innerWidth*.6,pad=wide?0:6;q.l-=pad;q.r+=pad;q.t-=pad;q.b+=pad;
@@ -5529,7 +5514,6 @@ function holdOpen(el,x,y,key){const n=el.dataset.pl||el.dataset.spl||el.dataset.
 function holdClose(now){const m=$("#hold");if(!m)return;m.removeAttribute("id");HOLD.over=null;if(now||calm())m.remove();else{m.classList.add("bye");setTimeout(()=>m.remove(),170)}
   const b=HOLD.back;HOLD.back=null;if(!now&&HOLD.ptr!=="touch"&&b&&b.isConnected&&b.focus)b.focus({preventScroll:true})}
 function holdDo(act,I){const n=I.real,s=shortName(n);holdClose();
-  if(act==="go")return; // the link does the rest
   if(act==="drop"||act==="keep"){const on=act==="drop"?!okSet().has(n):okSet().has(n)||!keepRaw().has(n);setDrop(n,on?act:"");S.prepOpen=null;render();
     toast(act==="drop"?on?`${s} goes first when you stream`:`${s} is off your drop list`:on?`${s} is never dropped`:`${s} can be dropped again`);return}
   if(act==="nogive"){const on=!noGive().has(norm(n));toggleNoGive(n);render();toast(on?`${s} stays out of trades`:`${s} can be traded`);return}
