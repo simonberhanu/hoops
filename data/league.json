@@ -1,5 +1,5 @@
 {
- "updated": 1798850482494,
+ "updated": 1798861178017,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -349,7 +349,8 @@
     {
      "slot": "G",
      "name": "Kris Dunn",
-     "el": "G"
+     "el": "G",
+     "st": "O"
     },
     {
      "slot": "F",
@@ -385,7 +386,8 @@
     {
      "slot": "BN",
      "name": "Ja Morant",
-     "el": "G"
+     "el": "G",
+     "st": "Q"
     },
     {
      "slot": "BN",
@@ -610,7 +612,8 @@
     {
      "slot": "C",
      "name": "Paul Reed",
-     "el": "F,C"
+     "el": "F,C",
+     "st": "Q"
     },
     {
      "slot": "Util",
@@ -726,7 +729,7 @@
      "slot": "BN",
      "name": "Stephen Curry",
      "el": "G",
-     "st": "Q"
+     "st": "P"
     },
     {
      "slot": "IL",
