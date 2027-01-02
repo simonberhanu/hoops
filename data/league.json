@@ -1,5 +1,5 @@
 {
- "updated": 1798838949589,
+ "updated": 1798850482494,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -24,7 +24,7 @@
      "slot": "G",
      "name": "VJ Edgecombe",
      "el": "G",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "F",
@@ -34,14 +34,13 @@
     {
      "slot": "F",
      "name": "Tari Eason",
-     "el": "G,F",
-     "st": "Q"
+     "el": "G,F"
     },
     {
      "slot": "C",
      "name": "Walker Kessler",
      "el": "C",
-     "st": "O"
+     "st": "Q"
     },
     {
      "slot": "Util",
@@ -132,13 +131,12 @@
      "slot": "Util",
      "name": "Jakob Poeltl",
      "el": "C",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "Util",
      "name": "Dejounte Murray",
-     "el": "G",
-     "st": "Q"
+     "el": "G"
     },
     {
      "slot": "BN",
@@ -184,7 +182,7 @@
      "slot": "G",
      "name": "Ryan Rollins",
      "el": "G",
-     "st": "Q"
+     "st": "O"
     },
     {
      "slot": "G",
@@ -275,13 +273,13 @@
     },
     {
      "slot": "F",
-     "name": "Quentin Grimes",
+     "name": "Kevin Durant",
      "el": "G,F"
     },
     {
      "slot": "F",
-     "name": "Kevin Durant",
-     "el": "G,F"
+     "name": "Santi Aldama",
+     "el": "F"
     },
     {
      "slot": "C",
@@ -357,7 +355,7 @@
      "slot": "F",
      "name": "Zion Williamson",
      "el": "F,C",
-     "st": "Q"
+     "st": "P"
     },
     {
      "slot": "F",
@@ -380,10 +378,9 @@
      "el": "G"
     },
     {
-     "slot": "BN",
-     "name": "Josh Giddey",
-     "el": "G",
-     "st": "Q"
+     "slot": "Util",
+     "name": "Max Strus",
+     "el": "F"
     },
     {
      "slot": "BN",
@@ -401,9 +398,15 @@
      "el": "F"
     },
     {
-     "slot": "IL",
+     "slot": "BN",
      "name": "Anthony Davis",
      "el": "F,C"
+    },
+    {
+     "slot": "IL",
+     "name": "Josh Giddey",
+     "el": "G",
+     "st": "Q"
     },
     {
      "slot": "IL",
@@ -509,8 +512,8 @@
     },
     {
      "slot": "G",
-     "name": "Darius Garland",
-     "el": "G",
+     "name": "Kon Knueppel",
+     "el": "G,F",
      "st": "O"
     },
     {
@@ -565,8 +568,8 @@
     },
     {
      "slot": "IL",
-     "name": "Kon Knueppel",
-     "el": "G,F",
+     "name": "Darius Garland",
+     "el": "G",
      "st": "O"
     },
     {
@@ -585,14 +588,14 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Stephon Castle",
-     "el": "G,F",
-     "st": "O"
+     "name": "Derrick White",
+     "el": "G"
     },
     {
      "slot": "G",
-     "name": "Derrick White",
-     "el": "G"
+     "name": "Cooper Flagg",
+     "el": "G,F",
+     "st": "O"
     },
     {
      "slot": "F",
@@ -646,9 +649,9 @@
     },
     {
      "slot": "IL",
-     "name": "Cooper Flagg",
+     "name": "Stephon Castle",
      "el": "G,F",
-     "st": "D"
+     "st": "O"
     },
     {
      "slot": "IL",
@@ -779,13 +782,13 @@
     {
      "slot": "Util",
      "name": "Immanuel Quickley",
-     "el": "G",
-     "st": "Q"
+     "el": "G"
     },
     {
      "slot": "Util",
      "name": "Saddiq Bey",
-     "el": "F"
+     "el": "F",
+     "st": "P"
     },
     {
      "slot": "BN",
@@ -854,7 +857,8 @@
     {
      "slot": "C",
      "name": "Jarrett Allen",
-     "el": "C"
+     "el": "C",
+     "st": "Q"
     },
     {
      "slot": "Util",
@@ -937,9 +941,8 @@
     },
     {
      "slot": "Util",
-     "name": "Daniel Gafford",
-     "el": "C",
-     "st": "D"
+     "name": "Zaccharie Risacher",
+     "el": "F"
     },
     {
      "slot": "BN",
@@ -963,6 +966,12 @@
     },
     {
      "slot": "IL",
+     "name": "Daniel Gafford",
+     "el": "C",
+     "st": "O"
+    },
+    {
+     "slot": "IL",
      "name": "Terrence Shannon Jr.",
      "el": "G,F",
      "st": "O"
@@ -976,290 +985,44 @@
   {
    "a": 1,
    "b": 2,
-   "score": [
-    6,
-    3
-   ],
-   "games": {
-    "1": {
-     "played": 21,
-     "max": 38,
-     "left": 17
-    },
-    "2": {
-     "played": 23,
-     "max": 42,
-     "left": 19
-    }
-   },
-   "totals": {
-    "1": {
-     "fgma": "97/177",
-     "fgp": ".548",
-     "ftma": "41/49",
-     "ftp": ".837",
-     "tpm": "31",
-     "pts": "266",
-     "reb": "138",
-     "ast": "68",
-     "stl": "31",
-     "blk": "20",
-     "to": "29"
-    },
-    "2": {
-     "fgma": "130/279",
-     "fgp": ".466",
-     "ftma": "70/84",
-     "ftp": ".833",
-     "tpm": "47",
-     "pts": "377",
-     "reb": "119",
-     "ast": "86",
-     "stl": "25",
-     "blk": "11",
-     "to": "45"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   },
   {
    "a": 3,
    "b": 10,
-   "score": [
-    4,
-    5
-   ],
-   "games": {
-    "3": {
-     "played": 21,
-     "max": 33,
-     "left": 12
-    },
-    "10": {
-     "played": 20,
-     "max": 32,
-     "left": 12
-    }
-   },
-   "totals": {
-    "3": {
-     "fgma": "123/270",
-     "fgp": ".456",
-     "ftma": "65/91",
-     "ftp": ".714",
-     "tpm": "32",
-     "pts": "343",
-     "reb": "82",
-     "ast": "64",
-     "stl": "11",
-     "blk": "10",
-     "to": "42"
-    },
-    "10": {
-     "fgma": "96/203",
-     "fgp": ".473",
-     "ftma": "50/65",
-     "ftp": ".769",
-     "tpm": "22",
-     "pts": "264",
-     "reb": "84",
-     "ast": "60",
-     "stl": "27",
-     "blk": "8",
-     "to": "30"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   },
   {
    "a": 4,
    "b": 7,
-   "score": [
-    3,
-    6
-   ],
-   "games": {
-    "4": {
-     "played": 20,
-     "max": 36,
-     "left": 16
-    },
-    "7": {
-     "played": 26,
-     "max": 45,
-     "left": 19
-    }
-   },
-   "totals": {
-    "4": {
-     "fgma": "112/223",
-     "fgp": ".502",
-     "ftma": "56/70",
-     "ftp": ".800",
-     "tpm": "32",
-     "pts": "312",
-     "reb": "104",
-     "ast": "59",
-     "stl": "16",
-     "blk": "10",
-     "to": "30"
-    },
-    "7": {
-     "fgma": "144/330",
-     "fgp": ".436",
-     "ftma": "73/91",
-     "ftp": ".802",
-     "tpm": "41",
-     "pts": "402",
-     "reb": "138",
-     "ast": "88",
-     "stl": "15",
-     "blk": "20",
-     "to": "50"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   },
   {
    "a": 5,
    "b": 11,
-   "score": [
-    4,
-    5
-   ],
-   "games": {
-    "5": {
-     "played": 21,
-     "max": 32,
-     "left": 11
-    },
-    "11": {
-     "played": 15,
-     "max": 23,
-     "left": 8
-    }
-   },
-   "totals": {
-    "5": {
-     "fgma": "80/190",
-     "fgp": ".421",
-     "ftma": "51/76",
-     "ftp": ".671",
-     "tpm": "20",
-     "pts": "231",
-     "reb": "106",
-     "ast": "87",
-     "stl": "24",
-     "blk": "10",
-     "to": "41"
-    },
-    "11": {
-     "fgma": "77/152",
-     "fgp": ".507",
-     "ftma": "58/74",
-     "ftp": ".784",
-     "tpm": "25",
-     "pts": "237",
-     "reb": "54",
-     "ast": "65",
-     "stl": "9",
-     "blk": "4",
-     "to": "31"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   },
   {
    "a": 6,
    "b": 8,
-   "score": [
-    2,
-    7
-   ],
-   "games": {
-    "6": {
-     "played": 22,
-     "max": 38,
-     "left": 16
-    },
-    "8": {
-     "played": 22,
-     "max": 42,
-     "left": 20
-    }
-   },
-   "totals": {
-    "6": {
-     "fgma": "119/250",
-     "fgp": ".476",
-     "ftma": "62/69",
-     "ftp": ".899",
-     "tpm": "37",
-     "pts": "337",
-     "reb": "64",
-     "ast": "72",
-     "stl": "13",
-     "blk": "5",
-     "to": "25"
-    },
-    "8": {
-     "fgma": "145/304",
-     "fgp": ".477",
-     "ftma": "66/79",
-     "ftp": ".835",
-     "tpm": "50",
-     "pts": "406",
-     "reb": "116",
-     "ast": "112",
-     "stl": "31",
-     "blk": "19",
-     "to": "31"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   },
   {
    "a": 9,
    "b": 12,
-   "score": [
-    4,
-    4
-   ],
-   "games": {
-    "9": {
-     "played": 22,
-     "max": 35,
-     "left": 13
-    },
-    "12": {
-     "played": 17,
-     "max": 30,
-     "left": 13
-    }
-   },
-   "totals": {
-    "9": {
-     "fgma": "125/283",
-     "fgp": ".442",
-     "ftma": "64/82",
-     "ftp": ".780",
-     "tpm": "45",
-     "pts": "359",
-     "reb": "105",
-     "ast": "61",
-     "stl": "20",
-     "blk": "11",
-     "to": "52"
-    },
-    "12": {
-     "fgma": "89/174",
-     "fgp": ".511",
-     "ftma": "47/69",
-     "ftp": ".681",
-     "tpm": "13",
-     "pts": "238",
-     "reb": "107",
-     "ast": "70",
-     "stl": "19",
-     "blk": "11",
-     "to": "32"
-    }
-   }
+   "score": null,
+   "games": null,
+   "totals": {}
   }
  ],
  "sched": {
@@ -1473,6 +1236,44 @@
   ]
  },
  "adds": {
+  "12": [
+   [
+    "2027-01-01",
+    "Zaccharie Risacher"
+   ],
+   [
+    "2026-12-30",
+    "Cam Thomas"
+   ],
+   [
+    "2026-12-30",
+    "Jaxson Hayes"
+   ]
+  ],
+  "5": [
+   [
+    "2027-01-01",
+    "Max Strus"
+   ],
+   [
+    "2026-12-31",
+    "Sam Merrill"
+   ]
+  ],
+  "4": [
+   [
+    "2027-01-01",
+    "Santi Aldama"
+   ],
+   [
+    "2026-12-31",
+    "Quentin Grimes"
+   ],
+   [
+    "2026-12-30",
+    "Duncan Robinson"
+   ]
+  ],
   "7": [
    [
     "2027-01-01",
@@ -1515,22 +1316,6 @@
     "Payton Pritchard"
    ]
   ],
-  "4": [
-   [
-    "2026-12-31",
-    "Quentin Grimes"
-   ],
-   [
-    "2026-12-30",
-    "Duncan Robinson"
-   ]
-  ],
-  "5": [
-   [
-    "2026-12-31",
-    "Sam Merrill"
-   ]
-  ],
   "3": [
    [
     "2026-12-31",
@@ -1555,16 +1340,6 @@
    [
     "2026-12-28",
     "Christian Braun"
-   ]
-  ],
-  "12": [
-   [
-    "2026-12-30",
-    "Cam Thomas"
-   ],
-   [
-    "2026-12-30",
-    "Jaxson Hayes"
    ]
   ],
   "6": [
@@ -1585,6 +1360,44 @@
   ]
  },
  "picked": {
+  "12": [
+   [
+    "2027-01-01",
+    "Zaccharie Risacher"
+   ],
+   [
+    "2026-12-30",
+    "Cam Thomas"
+   ],
+   [
+    "2026-12-30",
+    "Jaxson Hayes"
+   ]
+  ],
+  "5": [
+   [
+    "2027-01-01",
+    "Max Strus"
+   ],
+   [
+    "2026-12-31",
+    "Sam Merrill"
+   ]
+  ],
+  "4": [
+   [
+    "2027-01-01",
+    "Santi Aldama"
+   ],
+   [
+    "2026-12-31",
+    "Quentin Grimes"
+   ],
+   [
+    "2026-12-30",
+    "Duncan Robinson"
+   ]
+  ],
   "7": [
    [
     "2027-01-01",
@@ -1611,10 +1424,6 @@
    [
     "2026-12-28",
     "Collin Gillespie"
-   ],
-   [
-    "2026-12-27",
-    "CJ McCollum"
    ]
   ],
   "1": [
@@ -1629,22 +1438,6 @@
    [
     "2026-12-28",
     "Payton Pritchard"
-   ]
-  ],
-  "4": [
-   [
-    "2026-12-31",
-    "Quentin Grimes"
-   ],
-   [
-    "2026-12-30",
-    "Duncan Robinson"
-   ]
-  ],
-  "5": [
-   [
-    "2026-12-31",
-    "Sam Merrill"
    ]
   ],
   "3": [
@@ -1671,16 +1464,6 @@
    [
     "2026-12-28",
     "Christian Braun"
-   ]
-  ],
-  "12": [
-   [
-    "2026-12-30",
-    "Cam Thomas"
-   ],
-   [
-    "2026-12-30",
-    "Jaxson Hayes"
    ]
   ],
   "6": [
@@ -1707,6 +1490,7 @@
   "Collin Gillespie": "2027-01-03",
   "CJ McCollum": "2027-01-03",
   "Nic Claxton": "2027-01-03",
+  "Quentin Grimes": "2027-01-03",
   "Morez Johnson Jr.": "2027-01-02"
  },
  "po": [
