@@ -1512,7 +1512,7 @@ body:not(.lgwk) #rangeCtl #lgWks,body.lgwk #rangeCtl #range,body.lgwk #rangeCtl 
 .pcs[data-closing]{pointer-events:none} /* on its way out: the page behind takes the next touch */
 /* reading the card is a scroller of its own. It must not snap: Safari brakes early in anything that does */
 .pcr{height:100%;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-#pcBody{min-height:100%;background:var(--bg);padding:0 28px calc(40px + env(safe-area-inset-bottom))}
+#pcBody{min-height:100%;background:linear-gradient(transparent 60px,var(--bg) 60px);padding:0 28px calc(40px + env(safe-area-inset-bottom))} /* nothing behind the top's round corners: pulled past its top, the card's own color shows there */
 .pcs.closing .pcx{animation:outR .22s cubic-bezier(.4,0,1,1) forwards}.pcs.closing .scrim{animation:fadeout .24s forwards}
 .pc .glh{top:calc(var(--pph) - 1px)}
 .pc .pph{position:absolute;inset:0 0 auto;min-height:var(--pph);margin:0;padding:5px 16px 2px;gap:0;background:none;border:0;color:#fff}
