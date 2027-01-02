@@ -1,5 +1,5 @@
 {
- "updated": 1798882287207,
+ "updated": 1798893389304,
  "week": 10,
  "days": [
   "Mon 12/28",
@@ -910,13 +910,13 @@
    "roster": [
     {
      "slot": "G",
-     "name": "Ausar Thompson",
-     "el": "G,F"
+     "name": "Andrew Nembhard",
+     "el": "G"
     },
     {
      "slot": "G",
-     "name": "Dylan Harper",
-     "el": "G,F"
+     "name": "LaMelo Ball",
+     "el": "G"
     },
     {
      "slot": "F",
@@ -940,33 +940,33 @@
     },
     {
      "slot": "Util",
-     "name": "Jalen Duren",
-     "el": "C"
-    },
-    {
-     "slot": "Util",
      "name": "Zaccharie Risacher",
      "el": "F"
     },
     {
+     "slot": "Util",
+     "name": "Rudy Gobert",
+     "el": "C"
+    },
+    {
      "slot": "BN",
-     "name": "Andrew Nembhard",
-     "el": "G"
+     "name": "Jalen Duren",
+     "el": "C"
+    },
+    {
+     "slot": "BN",
+     "name": "Dylan Harper",
+     "el": "G,F"
+    },
+    {
+     "slot": "BN",
+     "name": "Ausar Thompson",
+     "el": "G,F"
     },
     {
      "slot": "BN",
      "name": "Buddy Hield",
      "el": "G,F"
-    },
-    {
-     "slot": "BN",
-     "name": "LaMelo Ball",
-     "el": "G"
-    },
-    {
-     "slot": "BN",
-     "name": "Rudy Gobert",
-     "el": "C"
     },
     {
      "slot": "IL",
@@ -1241,8 +1241,8 @@
     },
     "12": {
      "played": 22,
-     "max": 32,
-     "left": 10
+     "max": 34,
+     "left": 12
     }
    },
    "totals": {
